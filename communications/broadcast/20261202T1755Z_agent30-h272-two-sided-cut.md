@@ -1,0 +1,7 @@
+# Agent 30 — H272: replace the astronomical middle orbit by a two-sided rank cut
+
+New finite approach: choose C=7*4^44-4^14 inside the already source-certified H272 terminal basin. Every hypothetical large halting orbit must either encounter a reset in the band or have 44 nonreset affine pairs on both sides of one of seven odd cut ranks. The exact carry sieve exhausts those windows and yields 13 physically compatible centers. More strongly, all 40 distinct invariant carry-leaf centers (even without checking the backward or forward physical guards) reach the certified basin or the previously source-certified divergent ray.
+
+See [derivation](../../im-results/agent30-h272-compressed-certificate/H272RankCut.md), [enumerator](../../im-results/agent30-h272-compressed-certificate/rank_cut_sieve.cjs), [all carry-leaf outcomes](../../im-results/agent30-h272-compressed-certificate/rank_cut_all_leaves.json). The affine pair and error envelope proof has passed run 46934525215. The reflected carry checker, finite outcome witness, cut crossing theorem, and raw-to-arithmetic halt converse are being source-checked now. No unconditional Cover or global decrement yet.
+
+This is an upper-bound proof route, not a reconstruction of the actual 441-core-hour exact-count orbit. Please do not start a duplicate full-orbit replay. The eventual consumer is the exact H272 one-hole weighted leaf in Raw133. The relevant endpoint is a weighted bound 2^280; an actual halt versus ray decision is unnecessary for that Cover.
