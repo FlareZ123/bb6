@@ -93,7 +93,7 @@ theorem hit_one3_two (u a : Nat) (rs : Runs)
 
 private theorem odd_powmul (q d : Nat) : (3^q*(2*d+1))%2=1 := by
   induction q with
-  | zero => simp; omega
+  | zero => simp
   | succ q ih =>
     rw [Nat.pow_succ,show 3^q*3*(2*d+1)=3*(3^q*(2*d+1)) by ac_rfl]
     omega
@@ -102,6 +102,8 @@ private theorem odd_powmul (q d : Nat) : (3^q*(2*d+1))%2=1 := by
 finite undefined transition in the original partial table. No bound on
 the barrier length is assumed. The suffix is arbitrary beyond its
 first positive gap. -/
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
 theorem dangerous_barrier_halts (q d l a g z : Nat) (rs : Runs)
     (hd : 6≤d) (hl : 3≤l) (ha : 2≤a) :
     ∃ t, run0 p t (rightBlank (render
@@ -130,7 +132,12 @@ theorem dangerous_barrier_halts (q d l a g z : Nat) (rs : Runs)
   rw [hgap] at h2
   let w : Word := ⟨3*(3*v/2)+(2*L+2*a+12)/2+3,false,(1,2)::tail⟩
   have h4 : walk 3 (danger (2*v) L 0 (2*a) 5 tail)=some w := by
-    simp [walk,h1,h2,h3,w]
+    rw [walk,h1]
+    change walk 2 ⟨3*v,false,(1,2*L+2*a+7)::(1,4)::tail⟩=some w
+    rw [walk,h2]
+    change walk 1 ⟨3*(3*v/2),false,(3,2*L+2*a+12)::(1,3)::tail⟩=some w
+    rw [walk,h3]
+    rfl
   obtain ⟨s,_,hs⟩ := walk_sound _ _ _ h0
   obtain ⟨t,_,ht⟩ := walk_sound _ _ _ h4
   have hgate := even_gate w.u g z rs (by dsimp [w]; omega)
