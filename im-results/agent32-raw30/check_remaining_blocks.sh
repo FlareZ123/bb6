@@ -5,6 +5,20 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  ZeroREZeroLE)
+    "$LEAN" -o SweepPumping.olean SweepPumping.lean
+    "$LEAN" -o Raw30ZeroREZeroLEPump.olean Raw30ZeroREZeroLEPump.lean
+    cat >> extra-child.manifest <<'EOF'
+1RB---1RC0LD0RD0RE1LB0LB0LE1RF1RD1RA Raw30ZeroREZeroLEPump BB6.Agent32Raw30ZeroREZeroLEPump never
+EOF
+    cat > block-hard.manifest <<'EOF'
+1RB0LF1RC1RA0RD0RE1LB---0LE1LA0RA0LF 5 1 1
+1RB---1RC0LB0RD0RE1LB1RF0LE1RD1RE0RA 2 0:4:2:3 0:4:2:3
+1RB---1RC0LB0RD0RE1LB1RF0LE1RD1RD1RA 3 0:4:2:1 0:4:2:1
+1RB---1RC0LB0RD0RE1LB1RF0LE1RD1RE1RA 3 0:4:1:3 0:4:1:3
+1RB1LA1RC1RA0RD0RE1LB---0LE1LF0RA0LF 5 1 1
+EOF
+    late_count=0 ;;
   ZeroREZeroRF)
     cat > block-hard.manifest <<'EOF'
 1RB0LF1RC1LF0RD0RE1LB1RC0RF---1LA0LD 3 3 3
