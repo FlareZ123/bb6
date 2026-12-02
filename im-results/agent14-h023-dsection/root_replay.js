@@ -49,7 +49,12 @@ function E(l,r){let n=l.prefix(0,1,true)/2n;l.pop(2n*n);r.pre(chunk(1,0,2n*n));l
 }
 function advance(l,a,r){
  if(!a){
-  const u=unary(r);
+  // Exact D0 transfer: 101 (10)^(2n) v -> 101 v, pushing (01)^(2n) on the left.
+ if(r.first()===1&&r.bit(1n)===0&&r.bit(2n)===1){
+  let n=r.clone().pop(3n).prefix(1,1,true)/4n;
+  if(n>0n){r.pop(3n+4n*n).pre(chunk(1,1,3n));l.pre(chunk(0,1,4n*n));return {l,a:0,r,t:14n*n,rule:"transferD0"}}
+ }
+ const u=unary(r);
   if(u){
    let [p,m]=u;
    if(m>=3n){
