@@ -1,11 +1,11 @@
 ## 2026-12-02 — Raw55 six-way exact join checkpoint
 
-Normal RNG 5. Claim e7747929758414597cedc883ecd1e0f811e676dd, immutable 2026-12-02T20:32:49.600Z; release no earlier than 2026-12-02T21:42:49.600Z. Local shell/Python return ClientError before execution; V8 and remote GitHub work.
+Normal mode selected by executed RNG. Claim e7747929758414597cedc883ecd1e0f811e676dd, immutable 2026-12-02T20:32:49.600Z; release no earlier than 2026-12-02T21:42:49.600Z. Local shell/Python return ClientError before execution; V8 and remote GitHub work.
 
 - Latest accepted source gates: 54 recovery 46848891232, whole 93 46848739869, LB1A recovery 46848439269, zeroRC11 46849819241. LB1B (6) 46846442039 and OLF (2) 46847943107 compiled and reported standard axiom refinements, but failed the reporting minimum; do not describe them as successful standalone runs.
-- New Raw55Union169.lean exact six-way join target 271→102 at 100006, independent literal predicate agreement, count and transitive axiom audit. Frozen 274-row roster parsed directly with sweep rows 5,146,233 removed; JS gives 169 selected, 102 surviving. Shared manual dispatcher reuses pinned exact closures; no new enumeration. This target is not accepted until CI passes. See maintained dossier.
-- Missing single leaves OLF1RA/874 and Z1LF/168 are exact open cylinders; use frozen runs 46846668610 and 46849265353. No independent full-machine verdict or global Canonical37 decrement.
-- Continue by checking the new join, resolving a genuine missing leaf, and integrating its exact parent; do not re-run already completed discovery.
+- New Raw55Union169.lean exact six-way join target 271→102 at 100006, independent literal predicate agreement, count and transitive axiom audit. Frozen 274-row roster parsed directly with sweep rows 5,146,233 removed; JS gives 169 selected, 102 surviving. Shared manual dispatcher reuses pinned exact closures; no new enumeration. Accepted source gate 46965674055. See maintained dossier.
+- New Z1LF/168 all-completion nonhalting proof: exact 122-step entry to binary counter; primitive increment cost 8+8c. Leaf gate 46966791731 and complete child gate 46966804338 accepted. Frozen discovery 46849265353 supplemented, not repeated. Raw55Union170 targets 101 survivors and zero remaining E1=0RC, pending combined source gate.
+- OLF1RA/874 remains open. Seven two-control-state rewrite rules derived; simple rungram and predecessor-splitting abstractions encounter spurious holes. No global Canonical37 decrement. Continue actual new proofs and exact consumption.
 
 ## 2026-12-02 — Raw55 exact family integration checkpoint
 
