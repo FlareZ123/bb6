@@ -34,8 +34,8 @@ theorem weighted_split (d e : Nat) (w : List Nat) :
   | succ d ih =>
     rw [show d+1+e=(d+e)+1 by omega]
     simp only [charges,weighted,liftN,ih,Nat.pow_succ]
-    rw [Nat.mul_add]
-    omega
+    simp only [Nat.mul_add]
+    ac_rfl
 
 theorem weighted_stops (w : List Nat) (D j : Nat)
     (he : liftN D w=[]) (hj : D≤j) :
@@ -68,12 +68,14 @@ theorem headSix_iff_charge (d : Nat) (w : List Nat) (a : Nat)
   cases h : evalCharges (charges d w) a with
   | none =>
     rw [he]
-    simp only [List.head?_nil,reduceCtorEq, false_iff]
-    intro heq
-    have hc := (evalCharges_some_iff (charges d w) a 4).mpr
-      (by simpa [charges_length] using heq)
-    rw [h] at hc
-    contradiction
+    constructor
+    · intro hh
+      simp at hh
+    · intro heq
+      have hc := (evalCharges_some_iff (charges d w) a 4).mpr
+        (by simpa [charges_length] using heq)
+      rw [h] at hc
+      contradiction
   | some t =>
     rw [he]
     have hc := (evalCharges_some_iff (charges d w) a t).mp h
@@ -186,9 +188,20 @@ theorem safe_mass_bound_empty (f : Nat) (w : List Nat)
 
 theorem exists_leastEmpty (w : List Nat) (hg : GoodWord w)
     (hs : ¬ HasSix w) : ∃ D,LeastEmpty w D := by
-  have hex : ∃ d,liftN d w=[] :=
-    ⟨w.sum/3,safe_mass_bound_empty _ w hg hs (by omega)⟩
-  exact ⟨Nat.find hex,Nat.find_spec hex,fun j hj => Nat.find_min' hex hj⟩
+  have hb : ∀ n, liftN n w=[] → ∃ D,LeastEmpty w D := by
+    intro n
+    induction n with
+    | zero =>
+      intro he
+      exact ⟨0,he,fun j hj => by omega⟩
+    | succ n ih =>
+      intro he
+      by_cases hh : liftN n w=[]
+      · exact ih hh
+      · refine ⟨n+1,he,?_⟩
+        intro j hj hj'
+        exact hh (empty_stays w j n hj' (by omega))
+  exact hb _ (safe_mass_bound_empty (w.sum/3) w hg hs (by omega))
 
 #print axioms Agent27.G16.AppendCharge.hazard_ray
 #print axioms Agent27.G16.AppendCharge.hasSix_iff_ray
