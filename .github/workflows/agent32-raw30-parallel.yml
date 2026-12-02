@@ -325,11 +325,12 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-counter/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
-          cp "$d"/{Raw30ZeroLAZeroLECounter,Raw30ZeroLAJoin}.lean "$w/"
+          cp "$d"/{Raw30ZeroLAZeroLECounter,Raw30ZeroLAJoin,FastCut}.lean "$w/"
           cd "$w"
           export LEAN_PATH=.:deps
           lean -o SweepPumping.olean SweepPumping.lean
           lean -o Raw30ZeroLAZeroLECounter.olean Raw30ZeroLAZeroLECounter.lean 2>&1 | tee check.log
+          lean -o FastCut.olean FastCut.lean
           lean -o Raw30ZeroLAJoin.olean Raw30ZeroLAJoin.lean 2>&1 | tee -a check.log
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
           grep -F "'BB6.Agent32Raw30ZeroLAZeroLECounter.V0.never' depends on axioms:" check.log

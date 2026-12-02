@@ -38,3 +38,7 @@ An all-010 finite suffix has a first implicit 000, so a turn always occurs. Righ
 ## 09:21 UTC: all retained canonical children candidate-complete
 
 The final three roots now have no unclassified leaves: A1=0LE has nine aligned-block invariants and two alternating-frame proofs; A1=0RE has four aligned-block invariants (including width 10) and one late query at 864; A1=1LE has 1,211,017 tree nodes, 25,307 open leaves, 22,238 ngram and 2,994 run certificates, then 49 aligned-block invariants and 26 late queries at most 2,350 steps. All 75 final tables are in zerola-onele-hard.txt. The 1LE bound is 20,000, other new children 2,000. The manifests in check_remaining_blocks.sh integrate these witnesses with the packed kernel workflow. This is candidate completeness for the entire 25^7 parent (11 retained canonical codes, 9 cycle codes, halting case); not a claim of full kernel closure.
+
+## 09:35 UTC: kernel-accepted nonhalting source theorems
+
+Run [46850378188](https://github.com/FlareZ123/bb6/actions/runs/46850378188) prints `BB6.Agent32Raw30ZeroLAZeroLECounter.V0.never` and `.V1.never` with axioms `[propext, Quot.sound]`, after successful compilation of the module. The overall run failed only on the following independent parent join's missing FastCut import. Both 0LD and 1LC root child gates are green and installed in zerola-accepted.tsv. Parent composition is still pending, not accepted; the first attempt failed on filename case, fixed in this revision.

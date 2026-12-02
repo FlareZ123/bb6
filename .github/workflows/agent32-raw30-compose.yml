@@ -37,6 +37,7 @@ jobs:
           d=im-results/agent32-raw30
           mkdir -p "$w/deps" "$w/objects"
           key="${PARENT,}"
+          if [[ "$PARENT" == ZeroLA ]]; then key=zerola; fi
           cp "$d/Raw30${PARENT}Join.lean" "$d/assemble_$key.py" "$d/$key-accepted.tsv" "$w/"
           if [[ "$PARENT" == OneLC ]]; then cp "$d/Raw30OneLCZeroLBGrowth.lean" "$w/"; fi
           cd "$w"
