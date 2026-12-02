@@ -5,8 +5,22 @@ set_option maxHeartbeats 0
 namespace BB6.Agent32Raw30ZeroREZeroLDCounter
 open BB6Coverage BB6Coverage.Agent31Pump
 
-/-- Raw30 / C1=0RE / E0=0LD: two F1-hole variants. -/
-def table (v : Bool) : PartialMachine := fun s => match s.1.val,s.2 with
+/-- Three F1-hole variants, including E0 redirected to F0 instead of D0. -/
+inductive Variant where
+  | right | left | redirected
+
+def e0Next : Variant → Fin 6
+  | .redirected => 5
+  | _ => 3
+
+def entryCost : Variant → Nat
+  | .right => 3
+  | _ => 1
+
+def extraCost : Variant → Nat
+  | .right => 2
+  | _ => 0
+def table (v : Variant) : PartialMachine := fun s => match s.1.val,s.2 with
   | 0,false => some (some ⟨true,true,1⟩)
   | 0,true => some (some ⟨true,false,5⟩)
   | 1,false => some (some ⟨true,true,2⟩)
@@ -15,9 +29,11 @@ def table (v : Bool) : PartialMachine := fun s => match s.1.val,s.2 with
   | 2,true => some (some ⟨false,true,4⟩)
   | 3,false => some (some ⟨true,false,1⟩)
   | 3,true => some (some ⟨false,false,0⟩)
-  | 4,false => some (some ⟨false,false,3⟩)
+  | 4,false => some (some ⟨false,false,e0Next v⟩)
   | 4,true => some (some ⟨false,true,2⟩)
-  | 5,false => if v then some (some ⟨true,false,1⟩) else some (some ⟨false,true,1⟩)
+  | 5,false => match v with
+    | .right => some (some ⟨false,true,1⟩)
+    | _ => some (some ⟨true,false,1⟩)
   | _,_ => none
 
 def O : List Bool := [true,true]
@@ -54,7 +70,7 @@ def view (q : Fin 6) (L R : List Bool) : Z0 :=
   ⟨q,R.headD false :: L,R.tail⟩
 
 /-- C/E clears exactly n pairs of ones, preserving both arbitrary tails. -/
-theorem scan (v : Bool) (n : Nat) (L R : List Bool) :
+theorem scan (v : Variant) (n : Nat) (L R : List Bool) :
     run0 (table v) (2*n) (view 2 L (rep O n ++ R)) =
       some (view 2 (rep Z n ++ L) R) := by
   induction n generalizing L with
@@ -69,7 +85,7 @@ theorem scan (v : Bool) (n : Nat) (L R : List Bool) :
 
 /-- B0 sets the next binary digit, resets all lower pairs, and returns to
     the least significant digit. The boundary zero may initially be implicit. -/
-theorem reset (v : Bool) (n : Nat) (L : List Bool) (b : Bool) :
+theorem reset (v : Variant) (n : Nat) (L : List Bool) (b : Bool) :
     run0 (table v) (2*n+4)
       ⟨1,false::L,rep O n ++ (true::pad b)⟩ =
       some ⟨1,rep Z n ++ (true::L),[true,false]⟩ := by
@@ -77,7 +93,7 @@ theorem reset (v : Bool) (n : Nat) (L : List Bool) (b : Bool) :
       some (view 2 (true::L) (rep O n ++ (true::pad b))) := rfl
   have h2 := scan v n (true::L) (true::pad b)
   have h3 : run0 (table v) 3 (view 2 (rep Z n ++ (true::L)) (true::pad b)) =
-      some ⟨1,rep Z n ++ (true::L),[true,false]⟩ := by cases b <;> rfl
+      some ⟨1,rep Z n ++ (true::L),[true,false]⟩ := by cases b <;> cases v <;> rfl
   have H := join0 (join0 h1 h2) h3
   simpa only [show 1+2*n+3=2*n+4 by omega] using H
 
@@ -87,7 +103,7 @@ def carryCost : Nat → Nat
 
 /-- The entire binary carry through n initially zero pairs, not a simulation
     up to a fixed n. Every step touches only assigned transitions. -/
-theorem carry (v : Bool) (n : Nat) (L : List Bool) (b : Bool) :
+theorem carry (v : Variant) (n : Nat) (L : List Bool) (b : Bool) :
     run0 (table v) (carryCost n) ⟨1,rep Z n ++ L,true::pad b⟩ =
       some ⟨1,L,rep O n ++ (true::pad (padAfter n b))⟩ := by
   induction n generalizing L b with
@@ -106,7 +122,7 @@ theorem carry (v : Bool) (n : Nat) (L : List Bool) (b : Bool) :
         some ⟨1,L,rep O (n+1) ++ [true,false]⟩ := rfl
     exact join0 (join0 (join0 h1' h2) h3) h4
 
-theorem exitCarry (v : Bool) (n : Nat) (L : List Bool) :
+theorem exitCarry (v : Variant) (n : Nat) (L : List Bool) :
     run0 (table v) 2 ⟨1,true::true::L,rep O n ++ [true,false]⟩ =
       some ⟨0,L,false::(rep O (n+1) ++ [false])⟩ := by
   have h : run0 (table v) 2 ⟨1,true::true::L,rep O n ++ [true,false]⟩ =
@@ -121,7 +137,7 @@ def oddCost (n : Nat) : Nat := 2+2*n+3+carryCost n+2
 def evenCost (n : Nat) : Nat := 2+2*n+2+carryCost n+(2*n+4)+carryCost n+2
 
 /-- Odd length: A moves one cell left and restores a unary run of even length. -/
-theorem odd (v : Bool) (n : Nat) (L : List Bool) :
+theorem odd (v : Variant) (n : Nat) (L : List Bool) :
     run0 (table v) (oddCost n)
       ⟨0,false::L,false::true::(rep O n ++ [false])⟩ =
       some ⟨0,L,false::(rep O (n+1) ++ [false])⟩ := by
@@ -131,14 +147,14 @@ theorem odd (v : Bool) (n : Nat) (L : List Bool) :
   have h2 := scan v n (true::true::L) [true,false]
   have h3 : run0 (table v) 3
       (view 2 (rep Z n ++ (true::true::L)) [true,false]) =
-      some ⟨1,rep Z n ++ (true::true::L),[true,false]⟩ := rfl
+      some ⟨1,rep Z n ++ (true::true::L),[true,false]⟩ := by cases v <;> rfl
   have h4 := carry v n (true::true::L) true
   rw [padAfter_true] at h4
   exact join0 (join0 (join0 (join0 h1 h2) h3) h4) (exitCarry v n L)
 
 /-- Even length: A remains at the same cell, writes 1, and grows the right
     unary run by two. The newly visited right edge is initially implicit. -/
-theorem even (v : Bool) (n : Nat) (L : List Bool) :
+theorem even (v : Variant) (n : Nat) (L : List Bool) :
     run0 (table v) (evenCost n)
       ⟨0,false::L,false::(rep O n ++ [false])⟩ =
       some ⟨0,true::L,false::(rep O (n+1) ++ [false])⟩ := by
@@ -185,7 +201,7 @@ def incCost : List Bool → Nat → Nat
 
 /-- The first zero digit (explicit or implicit) ends the left carry.
     C/E clears its right marker run and D1 enters the odd A sweep. -/
-theorem leftTurn (v : Bool) (l : List Bool) (h : l.headD false = false) (k n : Nat) :
+theorem leftTurn (v : Variant) (l : List Bool) (h : l.headD false = false) (k n : Nat) :
     run0 (table v) (1+2*(k+1)+2) ⟨1,l,leftR k n⟩ =
       some ⟨0,false::(rep Z (k+1) ++ (true::l.tail)),
         false::true::(rep O n ++ [false])⟩ := by
@@ -205,7 +221,7 @@ theorem leftTurn (v : Bool) (l : List Bool) (h : l.headD false = false) (k n : N
   exact join0 (join0 h1 h2) h3
 
 /-- Unbounded increment on the left binary register. -/
-theorem leftCarry (v : Bool) (ds : List Bool) (k n : Nat) :
+theorem leftCarry (v : Variant) (ds : List Bool) (k n : Nat) :
     run0 (table v) (incCost ds k) ⟨1,digits ds,leftR k n⟩ =
       some ⟨0,false::(rep Z (k+1) ++ digits (bump ds)),
         false::true::(rep O n ++ [false])⟩ := by
@@ -225,14 +241,14 @@ def edge (n : Nat) (ds : List Bool) : Z0 :=
   ⟨5,if ds.isEmpty then [] else false::digits ds,
     true::false::(rep O (n+1) ++ [false])⟩
 
-theorem startCarry (v : Bool) (n : Nat) (ds : List Bool) :
-    run0 (table v) (if v then 1 else 3) (edge n ds) =
+theorem startCarry (v : Variant) (n : Nat) (ds : List Bool) :
+    run0 (table v) (entryCost v) (edge n ds) =
       some ⟨1,digits ds,leftR 0 n⟩ := by cases ds <;> cases v <;> rfl
 
-def epochCost (v : Bool) (n : Nat) (ds : List Bool) : Nat :=
-  (if v then 1 else 3)+incCost ds 0+oddCost n+evenCost (n+1)+1
+def epochCost (v : Variant) (n : Nat) (ds : List Bool) : Nat :=
+  (entryCost v)+incCost ds 0+oddCost n+evenCost (n+1)+1
 
-theorem epoch (v : Bool) (n : Nat) (ds : List Bool) :
+theorem epoch (v : Variant) (n : Nat) (ds : List Bool) :
     run0 (table v) (epochCost v n ds) (edge n ds) =
       some (edge (n+1) (bump ds)) := by
   have h1 := startCarry v n ds
@@ -245,14 +261,14 @@ theorem epoch (v : Bool) (n : Nat) (ds : List Bool) :
     simp [edge,bump_nonempty,run0,step0,table,move0]
   exact join0 (join0 (join0 (join0 h1 h2) h3) h4) h5
 
-theorem first (v : Bool) :
+theorem first (v : Variant) :
     run0 (table v) 11 ⟨0,[],[]⟩ = some (edge 0 []) := by cases v <;> rfl
 
 def bits : Nat → List Bool
   | 0 => []
   | n+1 => bump (bits n)
 
-theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalts m :=
+theorem never (v : Variant) (m : Machine) (hm : compatible (table v) m) : NeverHalts m :=
   never_of_growth (table v) (fun n => edge n (bits n)) 11
     (fun n => epochCost v n (bits n)) (first v)
     (by intro n; unfold epochCost; omega)
@@ -291,28 +307,35 @@ theorem incCost_exact (ds : List Bool) (k : Nat) :
       simp only [incCost,trailing,ih]
       omega
 
-theorem epochCost_exact (v : Bool) (n : Nat) (ds : List Bool) :
-    epochCost v n ds = 40*2^n + 4*trailing ds + (if v then 0 else 2) := by
+theorem epochCost_exact (v : Variant) (n : Nat) (ds : List Bool) :
+    epochCost v n ds = 40*2^n + 4*trailing ds + (extraCost v) := by
   have h1 := oddCost_exact n
   have h2 := evenCost_exact (n+1)
   have h3 := incCost_exact ds 0
   rw [Nat.pow_succ] at h2
-  cases v <;> simp [epochCost] <;> omega
+  cases v <;> simp [epochCost,entryCost,extraCost] <;> omega
 
 namespace V0
-def table := BB6.Agent32Raw30ZeroREZeroLDCounter.table false
+def table := BB6.Agent32Raw30ZeroREZeroLDCounter.table .right
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  BB6.Agent32Raw30ZeroREZeroLDCounter.never false m hm
+  BB6.Agent32Raw30ZeroREZeroLDCounter.never .right m hm
 end V0
 
 namespace V1
-def table := BB6.Agent32Raw30ZeroREZeroLDCounter.table true
+def table := BB6.Agent32Raw30ZeroREZeroLDCounter.table .left
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  BB6.Agent32Raw30ZeroREZeroLDCounter.never true m hm
+  BB6.Agent32Raw30ZeroREZeroLDCounter.never .left m hm
 end V1
+
+namespace V2
+def table := BB6.Agent32Raw30ZeroREZeroLDCounter.table .redirected
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30ZeroREZeroLDCounter.never .redirected m hm
+end V2
 
 #print axioms epoch
 #print axioms epochCost_exact
 #print axioms V0.never
 #print axioms V1.never
+#print axioms V2.never
 end BB6.Agent32Raw30ZeroREZeroLDCounter

@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -83,6 +83,10 @@ jobs:
           if [[ "$CHILD" == OneLCOneRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCOneREFAR,Raw30OneLCOneREBinary}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCZeroLE ]]; then cp "$d/Raw30OneLCZeroLEFAR.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCZeroRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCZeroRERadix,Raw30OneLCZeroREBinary,Raw30OneLCZeroRESweep}.lean "$w/"; fi
+          if [[ "$CHILD" == ZeroREZeroLD || "$CHILD" == ZeroREZeroLF ]]; then
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+            cp "$d/Raw30ZeroREZeroLDCounter.lean" "$w/"
+          fi
           if [[ "$CHILD" == ZeroLAZeroLE ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
             cp "$d/Raw30ZeroLAZeroLECounter.lean" "$w/"
@@ -333,6 +337,7 @@ jobs:
             lean -o Raw30ZeroREZeroLDCounter.olean Raw30ZeroREZeroLDCounter.lean 2>&1 | tee check.log
             grep -F "'BB6.Agent32Raw30ZeroREZeroLDCounter.V0.never' depends on axioms:" check.log
             grep -F "'BB6.Agent32Raw30ZeroREZeroLDCounter.V1.never' depends on axioms:" check.log
+            grep -F "'BB6.Agent32Raw30ZeroREZeroLDCounter.V2.never' depends on axioms:" check.log
             if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
             exit 0
           fi
