@@ -1,0 +1,45 @@
+name: Raw55 OLF874 macro regular invariant synthesis
+run-name: Raw55 OLF874 macro regular invariant ${{ inputs.orientation }} ${{ inputs.sizes }}
+on:
+  workflow_dispatch:
+    inputs:
+      orientation:
+        description: forward or backward
+        type: choice
+        options: [forward, backward]
+        required: true
+      sizes:
+        description: Comma separated left x right state sizes
+        required: true
+        type: string
+      timeout:
+        description: Solver seconds per size
+        default: '100'
+        type: string
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install --user z3-solver
+      - name: Synthesize independently checkable finite matrices
+        env:
+          ORIENTATION: ${{ inputs.orientation }}
+          SIZES: ${{ inputs.sizes }}
+          TIMEOUT: ${{ inputs.timeout }}
+        run: |
+          set -euo pipefail
+          args=()
+          [[ "$ORIENTATION" != backward ]] || args+=(--backward)
+          python3 im-results/agent9-raw55-re/olf874_regular.py --sizes "$SIZES" --timeout "$TIMEOUT" "${args[@]}" --output cert.json | tee regular.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw55-olf874-regular
+          path: |
+            regular.log
+            cert.json
+          if-no-files-found: warn
