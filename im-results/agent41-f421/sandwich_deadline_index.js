@@ -9,11 +9,12 @@ function makeIndex(K) {
     const W=n.U+n.V-n.L,k=n.hi-n.lo+1n,left=sum(n.a),mid=k*W;
     if(W<=0n)throw Error("nonpositive loss");
     n.sum=left+mid+sum(n.b);
+    n.sumL=(n.a?n.a.sumL:0n)+k*n.L+(n.b?n.b.sumL:0n);
     n.mx=max(left+mid+n.L,n.a?n.a.mx:0n,n.b?left+mid+n.b.mx:0n);
     return n;
   }
-  function node(lo,hi,U,V,L){return pull({lo,hi,U,V,L,p:priority(),a:null,b:null,lazy:1n})}
-  function scale(n,f){if(n){n.U*=f;n.V*=f;n.L*=f;n.sum*=f;n.mx*=f;n.lazy*=f}return n}
+  function node(lo,hi,U,V,L,S){return pull({lo,hi,U,V,L,S,p:priority(),a:null,b:null,lazy:1n})}
+  function scale(n,f){if(n){n.U*=f;n.V*=f;n.L*=f;n.S*=f;n.sum*=f;n.sumL*=f;n.mx*=f;n.lazy*=f}return n}
   function push(n){if(n&&n.lazy!==1n){scale(n.a,n.lazy);scale(n.b,n.lazy);n.lazy=1n}}
   function join(a,b){
     if(!a||!b)return a||b;
@@ -26,7 +27,7 @@ function makeIndex(K) {
     visits++;push(n);
     if(x<=n.lo){const [a,b]=split(n.a,x);n.a=b;return [a,pull(n)]}
     if(x>n.hi){const [a,b]=split(n.b,x);n.b=a;return [pull(n),b]}
-    return [join(n.a,node(n.lo,x-1n,n.U,n.V,n.L)),join(node(x,n.hi,n.U,n.V,n.L),n.b)];
+    return [join(n.a,node(n.lo,x-1n,n.U,n.V,n.L,n.S)),join(node(x,n.hi,n.U,n.V,n.L,n.S),n.b)];
   }
   function seek(n,budget){
     if(!n||n.mx<=budget)throw Error("no deadline");
@@ -40,23 +41,23 @@ function makeIndex(K) {
     }
     return seek(n.b,budget-k*W);
   }
-  let root=K>0n?node(1n,K,2n,2n,1n):null,cap=K,failure=null;
+  let root=K>0n?node(1n,K,2n,2n,1n,1n):null,cap=K,failure=null;
   function point(t){
     let n=root;
-    while(n){visits++;push(n);if(t<n.lo)n=n.a;else if(t>n.hi)n=n.b;else return {U:n.U,V:n.V,L:n.L}}
+    while(n){visits++;push(n);if(t<n.lo)n=n.a;else if(t>n.hi)n=n.b;else return {U:n.U,V:n.V,L:n.L,S:n.S}}
     throw Error("point outside safe cap");
   }
   function insert(b,P,id,protect=false){
     if(P<=0n)throw Error("nonpositive P");
-    if(b>=cap)return {alive:true,p:P};
+    if(b>=cap)return {alive:true,p:P,gain:0n};
     const [past,future]=split(root,b+1n);
     if(future.mx<=P-1n){
-      const p=P-future.sum;
+      const p=P-future.sum,gain=(future.sum-future.sumL)/2n;
       root=join(past,scale(future,2n));
-      return {alive:true,p};
+      return {alive:true,p,gain};
     }
     const d=seek(future,P-1n),[live,fromDeath]=split(future,d.t);
-    const p=d.p;
+    const p=d.p,gain=(live?(live.sum-live.sumL)/2n:0n);
     if(protect||P%2n===0n){
       root=join(past,scale(live,2n));cap=d.t-1n;
       failure={...d,id,kind:protect?"protected-farthest":"even-guard"};
@@ -69,9 +70,9 @@ function makeIndex(K) {
     const inFirst=p<=d.U-1n;
     if(inFirst)at.U+=p+1n;
     else {at.U*=2n;at.V+=p-d.U+1n}
-    pull(at);
+    at.S*=2n;pull(at);
     root=join(join(past,scale(live,2n)),join(at,after));
-    return {alive:false,t:d.t,stage:inFirst?1:2,p};
+    return {alive:false,t:d.t,stage:inFirst?1:2,p,gain:gain+(p+1n)/2n};
   }
   return {point,insert,get cap(){return cap},get failure(){return failure},get visits(){return visits}};
 }
@@ -158,5 +159,81 @@ function selftest(){
   return {cases,passed,failed,checkedRows,deaths,separate,visits,hugeHorizonBits:H.toString(2).length,hugeVisits:big.ix.visits,hugeSafe:big.ix.cap===H};
 }
 
-if(typeof module!=='undefined')module.exports={makeIndex,runIndex,brute,separateDrains,selftest};
+function restorePrefix(P){
+  if(!P.length)throw Error("protected farthest required");
+  let U=2n,L=1n,out=[];
+  for(let i=0;i<P.length;i++){
+    const p=P[i];
+    if(p<=0n)throw Error("nonpositive initial P");
+    if(p<=U-1n){
+      if(i===0||p%2n===0n)return {failure:i,stage:"initial-terminal",p,U};
+      U+=p+1n;continue;
+    }
+    const residual=p-U+1n;
+    if(residual<2n)return {failure:i,stage:"initial-short",p,U};
+    out.push(residual+L-1n);U*=2n;L*=2n;
+  }
+  return {P:out,U,L};
+}
+
+function certifyInitialPrefix(P,K){
+  const r=restorePrefix(P);
+  if(r.failure!==undefined)return {restore:r,firstSweep:null};
+  const firstSweep=runIndex(r.P,K,false);
+  const turn=firstSweep.ix.failure?null:restorePrefix(firstSweep.rows.filter(x=>x.result.alive).map(x=>x.result.p));
+  return {restore:r,firstSweep,turn};
+}
+
+function runPairedIndex(near,K){
+  if(!near.length)throw Error("nonempty list required");
+  const ix=makeIndex(K),rows=near.map(({p,q},id)=>({p,q,id,b:0n,protect:id===0}));
+  for(const r of rows)r.result=ix.insert(r.b,r.p,r.id,r.protect);
+  for(let b=1n;b<=ix.cap;b++){
+    const {U,V,L,S}=ix.point(b),r={p:U+V+L-1n,q:S+(U+V)/2n-1n-L,id:rows.length,b};
+    if(L<2n||r.p%2n!==1n||r.q<1n)throw Error("invalid birth");
+    r.result=ix.insert(b,r.p,r.id);rows.push(r);
+  }
+  if(ix.failure)return {ix,rows,near:null};
+  let q=0n,out=[];
+  for(const r of rows){
+    q+=r.q+r.result.gain;
+    if(r.result.alive){out.push({p:r.result.p,q,mark:true});q=0n}
+  }
+  if(q!==0n)throw Error("unassigned trailing ancestry");
+  return {ix,rows,near:out,b:1n<<BigInt(out.length)};
+}
+
+function guardedDrain(near,a,b){
+  let U=2n,g=0n,C=[];
+  for(let i=0;i<near.length;i++){
+    const {p,q}=near[i];
+    if(p<=0n||q<1n)throw Error("invalid marked near input");
+    if(p<=U-1n){
+      if(p%2n===0n)throw Error("even terminal");
+      g+=q+(p+1n)/2n;U+=p+1n;
+    }else{
+      const r=p-U+1n;if(r<2n)throw Error("short survivor");
+      C.push({p:r,q:q+U/2n+g,mark:false});g=0n;U*=2n;
+    }
+  }
+  return {C,a:a+U-2n,b:b+U/2n-1n+g};
+}
+
+function restorePaired(near,a,b){
+  const d=guardedDrain(near,a,b),L=1n<<BigInt(d.C.length);
+  if(!d.C.length)throw Error("farthest not protected");
+  return {near:d.C.map(({p,q},i)=>{let s=1n<<BigInt(i);return {p:p+s-1n,q:q-s,mark:true}}).concat([{p:d.a+L,q:d.b-L,mark:true}]),b:2n*L};
+}
+
+function turnFromFirst(near){
+  const n=near.length,d=guardedDrain(near,1n,1n<<BigInt(n)),m=d.C.length,L=1n<<BigInt(m);
+  if(!m||d.C[0].q<3n||d.C.some(({q},i)=>q<(2n<<BigInt(i))+1n)||d.b<2n*L-1n)throw Error("turn budget");
+  const out=d.C.map(({p,q},i)=>{let s=1n<<BigInt(i);return {p:p+2n*s-1n,q:q-2n*s,mark:true}});
+  if(d.b===2n*L-1n)out.at(-1).p=d.a+2n*L+d.C.at(-1).p-1n+L;
+  else out.push({p:d.a+2n*L,q:d.b-2n*L,mark:true});
+  if(out.some(({p,q},i)=>p<(2n<<BigInt(i))+1n||q<1n))throw Error("turn output budget");
+  return {near:out,b:4n*L};
+}
+
+if(typeof module!=='undefined')module.exports={makeIndex,runIndex,brute,separateDrains,selftest,restorePrefix,certifyInitialPrefix,runPairedIndex,guardedDrain,restorePaired,turnFromFirst};
 if(typeof require!=='undefined'&&require.main===module)console.log(JSON.stringify(selftest()));
