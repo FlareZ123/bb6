@@ -1,5 +1,5 @@
 {
-  "status": "JS finite closure or exact trace; source gate pending",
+  "status": "JS finite closure or exact trace; source gate pending. All width-one recipes replaced by verified width-two finite closures.",
   "rows": [
     {
       "kind": "open",
@@ -20,7 +20,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -46,7 +46,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -72,7 +72,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -98,7 +98,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -124,7 +124,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -150,7 +150,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -176,7 +176,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -202,7 +202,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -228,7 +228,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -254,7 +254,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -280,7 +280,7 @@
       ],
       "recipe": [
         "far",
-        1,
+        2,
         2,
         3,
         2,
@@ -415,9 +415,9 @@
       ],
       "recipe": [
         "far",
-        1,
         2,
         2,
+        3,
         2,
         false
       ]
@@ -447,9 +447,9 @@
       ],
       "recipe": [
         "far",
-        1,
         2,
         2,
+        3,
         2,
         false
       ]
