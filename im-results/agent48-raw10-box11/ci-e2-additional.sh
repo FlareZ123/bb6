@@ -56,7 +56,7 @@ if [[ "${TARGET:-}" == "e2cut" ]]; then
 fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
 P="E${E}B$B"
-if [[ "$E" == 4 && ( "$B" == 22 || "$B" == 21 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 22 || "$B" == 21 || "$B" == 18 ) ]]; then
   tar xzf "$ROOT/im-results/agent48-generic-block/source.tar.gz" -C "$WORK"
   sed -i '/^import FastThreeHoleAudit$/d' GenericSparseBlock.lean
   for m in GenericBlock GenericSparseBlock; do
@@ -109,7 +109,7 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
     python3 "$D/emit-multisweep.py" "$D/e4b${B}-multisweep.json" "${P}Sweep.lean" --branch "$B"
   fi
 fi
-if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 22 || "$B" == 21 || "$B" == 8 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 || "$B" == 4 || "$B" == 2 || "$B" == 24 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 22 || "$B" == 21 || "$B" == 18 || "$B" == 8 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 || "$B" == 4 || "$B" == 2 || "$B" == 24 ) ]]; then
   if [[ "${TARGET:-}" == "e4b24split" ]]; then
     [[ "$B" == 24 ]]
     python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile --stop-after-hard | tee "${P}Prepare.log"
@@ -139,6 +139,6 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
   tar czf "/tmp/box11-e2-output/${P}-sweep-deps.tar.gz" RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log}
 fi
 
-if [[ "$E" == 4 && ( "$B" == 22 || "$B" == 21 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 22 || "$B" == 21 || "$B" == 18 ) ]]; then
   tar czf "/tmp/box11-e2-output/${P}-generic-deps.tar.gz" Generic{Block,SparseBlock}.{lean,olean,log}
 fi
