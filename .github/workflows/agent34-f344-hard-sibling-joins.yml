@@ -67,6 +67,9 @@ jobs:
           done
           test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
           test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
+          if [[ "$MOVE" == 1RA ]]; then
+            overrides+=(--provenance-input im-results/agent34-f344-f1rd/pair_run_1ra959.js --provenance-input im-results/agent34-f344-f1rd/emit_pair_run_1ra959.py --provenance-input im-results/agent32-raw59/emit_mask.py --provenance-input "$root/data/1RA959-pair-run.json")
+          fi
           python tools/lean_compile_closure.py "${overrides[@]}" --override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean --workdir "$root/compiled" --jobs 1 \
             --source-root "$root/inputs/raw133" --source-root "$root/generated" \
             --manifest "$root/manifest.json" --label f344-f1-${{ matrix.move }} \
@@ -77,6 +80,9 @@ jobs:
             --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
             --provenance-input "$root/tools/ngram" --provenance-input "$root/tools/minimize132.py" --provenance-input "$root/tools/run42.py" --provenance-input "$root/tools/emit_packed132.py" "$root/generated/F1$NAME.lean" 2>&1 | tee "$root/audit.log"
           python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50F344F1.$NAME.F1$NAME.closed"
+          if [[ "$MOVE" == 1RA ]]; then
+            python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" BB6.Agent34F344F1.OneRA959.never
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

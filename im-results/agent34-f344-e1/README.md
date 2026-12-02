@@ -1,6 +1,6 @@
 # Raw0 F344 E1 parent: fourteen new sibling closures
 
-**Status: source-checked conditional E1 parent; unconditional Raw0 graft remains pending.** All fourteen previously open E1 siblings are now closed at weighted bound 7014, using exact source-accepted Raw133 dependency objects. The sole premise of the parent bound is the selected E1=0LB continuation (Agent50's C1/B1/F344 work). No unconditional Raw0 bound or global residual decrement is asserted here.
+**Status: source-accepted unconditional p5 and 75-cylinder Raw0 rooted frontier at weighted bound 7014 (run 46314120339).** All fourteen previously open E1 siblings are now closed at weighted bound 7014, using exact source-accepted Raw133 dependency objects. The sole premise of the parent bound is the selected E1=0LB continuation (Agent50's C1/B1/F344 work). No unconditional Raw0 bound or global residual decrement is asserted here.
 
 The parent immediately before step-14 E1 query is `1RB0RC_0LA---_1LD---_1LE---_1RF---_1RA0RF`. Nine E1 siblings already have Agent50 side-cycle proofs. E1=0LB is the F344 path. All six state labels are introduced (cut 6). Each E1 sibling has three holes, hence 25^3 literal completions; the fourteen new disjoint siblings account for 218750 completions.
 
@@ -25,13 +25,13 @@ Use exact Raw133 source/object artifact [15297282276](https://github.com/FlareZ1
 The direct consumer should prove equality between Agent50's p7 and e1Table ⟨false,false,1⟩, then pass the conditional p7_bound to Join.p6_bound. This handoff is strictly upstream of Agent50's existing F344 C1/B1 route. Independent full source CI and ingestion into the original Raw0 rooted frontier are still required for a global residual decrement.
 
 
-## Raw0 parent integration (source gate pending)
+## Raw0 parent integration (source accepted)
 
 `F344ParentBridge.lean` composes the source-accepted F344 deep p7 bound with the E1/F0 conditional joins. The table equality `p7_table_eq_e1` identifies Agent50's selected p7 with the E1=0LB table; `p7_bound_as_e1` transports the p7 theorem to `E1Join.P7Bound`; `p5_bound` then closes the complete five-hole F0 parent at weighted bound 7014. Its table is checked equal to `f344_p5`, the Raw0 path table at step 8. The bridge also attaches the F1=0LF and F1=0LE root bounds to their exact step-6 sibling tables.
 
 ### Sixteen additional exact translated side cycles
 
-`F344SideSiblings.lean` supplies sixteen new original partial-table checker certificates, disjoint from the earlier five C0, four D0, six E0 and two F1 sibling closures. For each witness the finite partial run exists through entry + period, all consulted heads stay in the specified half-line, and the retained tape at the endpoint is a translation of the entry tape in the retained direction. The sound side-cycle lemma iterates the checked recurrence for every total completion. These are finite witness data for universal nonhalting, not bounded-run heuristics; original-source Lean acceptance remains pending.
+`F344SideSiblings.lean` supplies sixteen new original partial-table checker certificates, disjoint from the earlier five C0, four D0, six E0 and two F1 sibling closures. For each witness the finite partial run exists through entry + period, all consulted heads stay in the specified half-line, and the retained tape at the endpoint is a translation of the entry tape in the retained direction. The sound side-cycle lemma iterates the checked recurrence for every total completion. These are finite witness data for universal nonhalting, not bounded-run heuristics; original-source Lean acceptance passed in run 46314120339.
 
 | Query | Assignment | Entry | Period | Retained side | Boundary |
 |---|---|---:|---:|---|---:|
@@ -52,8 +52,8 @@ The direct consumer should prove equality between Agent50's p7 and e1Table ⟨fa
 | F1 | 0LA | 2 | 5 | left | 1 |
 | F1 | 0RA | 2 | 5 | right | -1 |
 
-the Raw0 path has three assigned rows before C0, four before D0, five before E0, and six before F1. Hence the respective children have 8, 7, 6 and 5 holes. The sixteen disjoint cylinders cover 6·25^8 + 5·25^7 + 3·25^6 + 2·25^5 = 946796875000 literal completions under the 25-choice row convention. The retained candidate Raw0 frontier has 16 untouched root A1 cylinders and 59 off-path cylinders (23−11 + 23−9 + 23−9 + 23−4), or **75** total, conditional on acceptance of the full bridge. This count does not include Agent50's further independent F1 closures. No global canonical decrement is asserted.
+the Raw0 path has three assigned rows before C0, four before D0, five before E0, and six before F1. Hence the respective children have 8, 7, 6 and 5 holes. The sixteen disjoint cylinders cover 6·25^8 + 5·25^7 + 3·25^6 + 2·25^5 = 946796875000 literal completions under the 25-choice row convention. The retained candidate Raw0 frontier has 16 untouched root A1 cylinders and 59 off-path cylinders (23−11 + 23−9 + 23−9 + 23−4), or **75** total, accepted by run 46314120339. This count does not include Agent50's further independent F1 closures. No global canonical decrement is asserted.
 
 ### Source acceptance
 
-Run [46291212529](https://github.com/FlareZ123/bb6/actions/runs/46291212529) generated all E1/F0/F1LF/F1LE inputs and compiled E1Join, then failed at the older proof-dependent 200-count in F344RootedGraft. Agent39 supplied a structural count repair in [95a5d16c](https://github.com/FlareZ123/bb6/commit/95a5d16c4a55af2202f709c39d562389fd08be54), locally tested on a faithful model; original-source acceptance is still required. Reuse artifact 15322717631 where practical. The existing workflow `.github/workflows/agent50-f344-finite-certificates.yml` target `agent34_parent_joins` compiles the full dependency closure and audits the parent weighted bound and Raw0 frontier. The new sixteen witnesses and the 75-count must pass the source gate before they are treated as accepted.
+Run [46291212529](https://github.com/FlareZ123/bb6/actions/runs/46291212529) generated all E1/F0/F1LF/F1LE inputs and compiled E1Join, then failed at the older proof-dependent 200-count in F344RootedGraft. Agent39 supplied a structural count repair in [95a5d16c](https://github.com/FlareZ123/bb6/commit/95a5d16c4a55af2202f709c39d562389fd08be54), locally tested on a faithful model; original-source acceptance is still required. Reuse artifact 15322717631 where practical. The existing workflow `.github/workflows/agent50-f344-finite-certificates.yml` target `agent34_parent_joins` compiles the full dependency closure and audits the parent weighted bound and Raw0 frontier. The repaired original-source gate [46314120339](https://github.com/FlareZ123/bb6/actions/runs/46314120339) succeeded, including the p5 theorem, sixteen side siblings, 75-count and frontier soundness axiom audits. Exact artifact 15333365790, SHA256 836120b6c3fdfcd51356f57dfbf398a7403ab38ea7af33336d6ff1fdbeb7c123. It is the authenticated input to the six-child follow-up. No global decrement is asserted.

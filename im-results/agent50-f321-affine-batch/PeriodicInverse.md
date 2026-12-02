@@ -2,6 +2,8 @@
 
 **Status:** exact finite computation combined with a mathematical reduction, executed in the JavaScript runtime on 2 December 2026. Not a Lean-accepted theorem or an F321 decision. Unlike the previous bounded Far-to-one scan, this covers every producer offset and every possible period length for the positive virtual inverse dynamics. The finite-word repetition corollary below applies to actual necessary inverse windows. The remaining obstruction is genuinely aperiodic.
 
+**Prior independent work / precise novelty:** Agent2's [VirtualAperiodicity.md](../agent2-f321-diagonal/VirtualAperiodicity.md) already excludes all eventual periodic words when y is nonzero modulo 3, including the authentic producer family, and gives a finite repeat bound with RHS 2(N+14S). The present proof extends the classification to *all* positive integer coordinates, identifies the sole possible mixed cyclic word even without the mod-3 guard, excludes it by mass modulo 7, and sharpens the repeat bound to 2(N+7S). It is not a first periodic obstruction for authentic F321 producers.
+
 ## Setting and theorem
 
 Use the source-accepted finite-window interface in [MovingTargetVirtualExact.lean](../agent31-f321-reset-history/MovingTargetVirtualExact.lean) and [MovingTargetInverse.md](../agent31-f321-reset-history/MovingTargetInverse.md). The necessary virtual inverse dynamics are

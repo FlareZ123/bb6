@@ -16,7 +16,7 @@ here = pathlib.Path(__file__).resolve().parent
 siblings = here.parent / "agent50-f344-f1-siblings"
 out, data, tools = (pathlib.Path(p).resolve() for p in sys.argv[1:4])
 move = sys.argv[4]
-names = {"0RB":"ZeroRB", "0RC":"ZeroRC", "0RE":"ZeroRE", "1RC":"OneRC", "1RD":"OneRD", "1RF":"OneRF"}
+names = {"0RB":"ZeroRB", "0RC":"ZeroRC", "0RE":"ZeroRE", "1RC":"OneRC", "1RD":"OneRD", "1RF":"OneRF", "1RA":"OneRA", "1RB":"OneRB"}
 name = names[move]
 out.mkdir(parents=True, exist_ok=True)
 data.mkdir(parents=True, exist_ok=True)
@@ -59,9 +59,15 @@ proofs = {
     "0RB": {1069: ("ZeroRB1069", ns + "ZeroRB1069.never")},
     "0RE": {889: ("ZeroRE889", ns + "ZeroRE889.never")},
     "1RC": {i: (f"OneRC{i}", ns + f"OneRC{i}.never") for i in (3001,3002)},
+    "1RA": {959: ("OneRA959", ns + "OneRA959.never")},
+    "1RB": {},
     "1RF": {1312: ("OneRF1312", ns + "OneRF1312.never")},
     "1RD": {i: ("OneRDAudit", ns + f"OneRDAudit.Leaf{i}.never") for i in (471,472,2579,3008)},
 }[move]
+if move == "1RA":
+    with (data/"1RA959-pair-run.json").open("w") as f:
+        subprocess.run(["node",str(here/"pair_run_1ra959.js"),"--json"],stdout=f,check=True)
+    subprocess.run([sys.executable,str(here/"emit_pair_run_1ra959.py"),str(data/"1RA959-pair-run.json"),str(out)],check=True)
 assert set(proofs).isdisjoint(late)
 assert set(inventory) == set(proofs)|set(late), (inventory, proofs, late)
 def incoming_delay(table):
