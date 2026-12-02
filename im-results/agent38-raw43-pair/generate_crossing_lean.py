@@ -55,7 +55,7 @@ def products(d,nxt,es,start):
 def generate(c):
     mid = c['id']; P = c['period']; ls = c['languages']; raw = c['edges']
     assert P == len(ls) == len(raw)
-    source = ['import CrossingSparse', '', 'set_option maxRecDepth 1000000', 'set_option maxHeartbeats 0',
+    source = ['import A38CrossingSparse', '', 'set_option maxRecDepth 1000000', 'set_option maxHeartbeats 0',
               f'namespace BB6Coverage.Agent38Crossing.Raw44Cross{mid}',
               'open BB6Coverage Agent50Zipper Agent38Crossing', '',
               'def table : PartialMachine := fun s => match s.1.val,s.2 with']
