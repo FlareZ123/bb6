@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Exact-source resumable prepare/shard/join for the B24 conditional branch.
+# A previous 65-minute monolithic gate timed out at Shard826; keep the hard
+# bank and distribute independent shards instead of increasing a timeout.
+set -euo pipefail
+stage="${1:?package|shard|join}"
+WORK=/tmp/box11-e2
+Z=/tmp/box11-zips
+P=E4B24
+ROOT="${GITHUB_WORKSPACE:?}"
+D="$ROOT/im-results/agent48-raw10-box11"
+if [[ "$stage" == package ]]; then
+  cd "$WORK"
+  test -s "$P"External.olean
+  mkdir -p /tmp/box11-b24-prepared
+  # The exact base archives are separately recovered by every consumer.
+  # Keep all newly compiled work-root dependencies and the entire source DAG.
+  find . -maxdepth 1 -type f \( -name '*.lean' -o -name '*.olean' -o -name '*.log' -o -name 'compile_e2.py' \) -print0 | sort -z > /tmp/box11-b24-files
+  xargs -0 sha256sum < /tmp/box11-b24-files > /tmp/box11-b24-prepared/FILES.sha256
+  tar czf /tmp/box11-b24-prepared/prepared.tar.gz --null -T /tmp/box11-b24-files
+  sha256sum /tmp/box11-b24-prepared/prepared.tar.gz | cut -d' ' -f1 > /tmp/box11-b24-prepared/PACKAGE.sha256
+  find . -maxdepth 1 -name "$P"'Shard*.lean' | wc -l > /tmp/box11-b24-prepared/SHARDS
+  git -C "$ROOT" rev-parse HEAD > /tmp/box11-b24-prepared/SOURCE_REV
+  exit 0
+fi
+: "${GH_TOKEN:?GitHub Actions token}"
+prep=/tmp/box11-b24-prepared
+[[ "$(cat "$prep/SOURCE_REV")" == "$(git -C "$ROOT" rev-parse HEAD)" ]]
+[[ "$(sha256sum "$prep/prepared.tar.gz" | cut -d' ' -f1)" == "$(cat "$prep/PACKAGE.sha256")" ]]
+mkdir -p "$WORK/deps" "$Z"
+for id in 15158192432 15250836225; do
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$Z/$id.zip"
+done
+printf '%s\n' \
+ '783b0daa58f8d42e6bc49bb29b6cb743b70acc6070337faa2686aa02379c55e9  /tmp/box11-zips/15158192432.zip' \
+ 'bf8ed92ad5dc8a2ef10c0c86df6602c82afcf027d2cf149ff960239ef5b33706  /tmp/box11-zips/15250836225.zip' | sha256sum -c -
+unzip -q "$Z/15158192432.zip" -d "$WORK/deps"
+unzip -p "$Z/15250836225.zip" | tar xz -C "$WORK"
+cd "$WORK"
+tar xzf "$prep/prepared.tar.gz"
+sha256sum --quiet -c "$prep/FILES.sha256"
+export LEAN_PATH="$WORK:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof"
+n="$(cat "$prep/SHARDS")"
+[[ "$n" =~ ^[0-9]+$ && "$n" -gt 8 ]]
+if [[ "$stage" == shard ]]; then
+  i="${2:?matrix index}"
+  [[ "$i" =~ ^[0-7]$ ]]
+  start=$((n*i/8))
+  end=$((n*(i+1)/8))
+  export start end
+  python3 - <<'PY'
+import os, pathlib, subprocess
+from concurrent.futures import ThreadPoolExecutor
+start,end=map(int,(os.environ['start'],os.environ['end']))
+def compile_one(i):
+    p=pathlib.Path(f'E4B24Shard{i}.lean')
+    assert p.is_file(), p
+    with p.with_suffix('.log').open('w') as log:
+        proc=subprocess.run(['lean','-j1','-o',str(p.with_suffix('.olean')),str(p)],stdout=log,stderr=subprocess.STDOUT)
+    if proc.returncode:
+        print(p.with_suffix('.log').read_text(),flush=True)
+        raise RuntimeError(f'{p} failed ({proc.returncode})')
+    print(f'{p} checked',flush=True)
+with ThreadPoolExecutor(max_workers=2) as pool:
+    list(pool.map(compile_one,range(start,end)))
+PY
+  out=/tmp/box11-b24-shard
+  mkdir -p "$out"
+  files=()
+  for ((j=start;j<end;j++)); do
+    test -s "$P"Shard"$j".olean
+    files+=("$P"Shard"$j".olean "$P"Shard"$j".log)
+  done
+  tar czf "$out/shards.tar.gz" "${files[@]}"
+  printf '%s\n' "$i" "$start" "$end" "$(cat "$prep/PACKAGE.sha256")" "$(sha256sum "$out/shards.tar.gz" | cut -d' ' -f1)" > "$out/RECEIPT"
+  exit 0
+fi
+[[ "$stage" == join ]]
+for i in {0..7}; do
+  a="/tmp/box11-b24-shards/box11-e4-b24-shard-$i"
+  mapfile -t r < "$a/RECEIPT"
+  [[ "${#r[@]}" == 5 && "${r[0]}" == "$i" && "${r[1]}" == "$((n*i/8))" && "${r[2]}" == "$((n*(i+1)/8))" && "${r[3]}" == "$(cat "$prep/PACKAGE.sha256")" ]]
+  [[ "${r[4]}" == "$(sha256sum "$a/shards.tar.gz" | cut -d' ' -f1)" ]]
+  tar xzf "$a/shards.tar.gz"
+done
+for ((j=0;j<n;j++)); do test -s "$P"Shard"$j".olean; done
+njoin="$(find . -maxdepth 1 -name "$P"'JoinPack*.lean' | wc -l)"
+[[ "$njoin" -gt 0 ]]
+python3 compile_e2.py "$P" JoinPack 0 "$njoin" 1 | tee "$P"Join.log
+lean -j1 -o "$P"Cover.olean "$P"Cover.lean | tee "$P"Cover.log
+grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "$P"Cover.log
+if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$P"Cover.log; then exit 1; fi
+mkdir -p /tmp/box11-e2-output
+tar czf /tmp/box11-e2-output/"$P".tar.gz "$P"*.lean "$P"*.olean "$P"Cover.log Box11Core.{lean,olean} Box11BranchCore.{lean,olean} Box11Join.{lean,olean} OneRASparse*.lean OneRASparse*.olean
+tar czf /tmp/box11-e2-output/"$P"-conditional-deps.tar.gz Box11Conditional.{lean,olean,log}
+tar czf /tmp/box11-e2-output/"$P"-sweep-deps.tar.gz RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log}
+cp "$P"Cover.log /tmp/box11-e2-output/
+cp "$prep/SOURCE_REV" "$prep/PACKAGE.sha256" /tmp/box11-e2-output/

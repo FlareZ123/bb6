@@ -53,7 +53,10 @@ def main():
     ap.add_argument('--branch',type=int,choices=[1,2,3,4,10,12,13,14,15,16,17,19,20,22,23,24],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
+    ap.add_argument('--stop-after-hard',action='store_true',help='Compile common dependencies and the entire independent hard bank, then emit the prepared shard DAG')
+
     args=ap.parse_args()
+    if args.stop_after_hard and not args.compile: ap.error('--stop-after-hard requires --compile')
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
@@ -247,6 +250,7 @@ def main():
             run(sys.executable,'compile_e2.py',prefix,stage,0,n,2 if stage=='Shard' or (b in (2,4,24) and stage=='HardPack') else 1)
             if stage=='HardPack':
                 run('lean','-j1','-o',prefix+'External.olean',prefix+'External.lean')
+                if args.stop_after_hard: return
         run('lean','-j1','-o',prefix+'Cover.olean',prefix+'Cover.lean')
 
 if __name__=='__main__':main()

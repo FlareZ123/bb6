@@ -5,7 +5,7 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4, e4b24discover, e4b2partial, e4b24partial, e4replace, e4extrafar, e4b2counter, e4b2index8, e4b2join, e4b22, e4counterextend]
+        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4, e4b24discover, e4b2partial, e4b24partial, e4replace, e4extrafar, e4b2counter, e4b2index8, e4b2join, e4b22, e4counterextend, e4b24split]
         default: e2
       b1:
         description: 'B1 code for the E0=4 replay census'
@@ -17,7 +17,7 @@ permissions:
   actions: read
 jobs:
   branch:
-    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4replace' && inputs.target != 'e4counterextend' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' && inputs.target != 'e4b24discover' }}
+    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4replace' && inputs.target != 'e4counterextend' && inputs.target != 'e4b24split' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' && inputs.target != 'e4b24discover' }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -166,3 +166,95 @@ jobs:
           git fetch origin main
           git rebase origin/main
           git push origin HEAD:main
+
+  e4b24prepare:
+    if: ${{ inputs.target == 'e4b24split' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      B: '24'
+      E: '4'
+      TARGET: e4b24split
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare exact source DAG and hard bank
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent48-raw10-box11/ci-e2-additional.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-b24-prepared
+          path: /tmp/box11-b24-prepared/
+          retention-days: 90
+          if-no-files-found: error
+
+  e4b24shards:
+    needs: e4b24prepare
+    if: ${{ inputs.target == 'e4b24split' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        i: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: box11-e4-b24-prepared
+          path: /tmp/box11-b24-prepared/
+      - name: Kernel check assigned independent source shards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent48-raw10-box11/ci-e4-b24-split.sh shard ${{ matrix.i }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-b24-shard-${{ matrix.i }}
+          path: /tmp/box11-b24-shard/
+          retention-days: 90
+          if-no-files-found: error
+
+  e4b24join:
+    needs: e4b24shards
+    if: ${{ inputs.target == 'e4b24split' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: box11-e4-b24-prepared
+          path: /tmp/box11-b24-prepared/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: box11-e4-b24-shard-*
+          path: /tmp/box11-b24-shards/
+      - name: Check exact shard receipts and compile parent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent48-raw10-box11/ci-e4-b24-split.sh join
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-b24-partial-checked
+          path: /tmp/box11-e2-output/
+          retention-days: 90
+          if-no-files-found: error

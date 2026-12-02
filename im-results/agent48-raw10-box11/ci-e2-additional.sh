@@ -30,7 +30,7 @@ PY
 for m in Box11Core Box11BranchCore Box11Join; do
   lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
 done
-if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" ]]; then
+if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" || "${TARGET:-}" == "e4b24split" ]]; then
   cp "$D/Box11Conditional.lean" .
   lean -j1 -o Box11Conditional.olean Box11Conditional.lean | tee Box11Conditional.log
 fi
@@ -108,6 +108,12 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
   fi
 fi
 if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 22 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 || "$B" == 4 || "$B" == 2 || "$B" == 24 ) ]]; then
+  if [[ "${TARGET:-}" == "e4b24split" ]]; then
+    [[ "$B" == 24 ]]
+    python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile --stop-after-hard | tee "${P}Prepare.log"
+    bash "$D/ci-e4-b24-split.sh" package
+    exit 0
+  fi
   python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
 elif [[ "$E" == 2 ]]; then
   python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
@@ -115,7 +121,7 @@ else
   echo "unsupported branch E=$E B=$B" >&2
   exit 2
 fi
-if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" ]]; then
+if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" || "${TARGET:-}" == "e4b24split" ]]; then
   grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "${P}Cover.log"
 else
   grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "${P}Cover.log"
@@ -123,7 +129,7 @@ fi
 mkdir -p /tmp/box11-e2-output
 tar czf "/tmp/box11-e2-output/${P}.tar.gz" "${P}"*.lean "${P}"*.olean "${P}Cover.log" Box11Core.{lean,olean} Box11BranchCore.{lean,olean} Box11Join.{lean,olean} OneRASparse*.lean OneRASparse*.olean
 cp "${P}Cover.log" /tmp/box11-e2-output/
-if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" ]]; then
+if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" || "${TARGET:-}" == "e4b24split" ]]; then
   tar czf "/tmp/box11-e2-output/${P}-conditional-deps.tar.gz" Box11Conditional.{lean,olean,log}
 fi
 
