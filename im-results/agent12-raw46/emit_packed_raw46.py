@@ -9,6 +9,19 @@ import argparse,json
 
 BOUND=120000
 HARD={
+ '1RB1LE1RC0RB0RD0RE1LD0LC1LF1LA0LA---':('Raw46Hard0RE','counter','safeCounter'),
+ '1RB---1RC0RE0RD1RA1LD0LC0RB1RF1LF0LD':('Raw46Hard1RA','p0','safe0'),
+ '1RB---1RC0RF0RD1RA1LD0LC1LE0LD0RB1RE':('Raw46Hard1RA','p1','safe1'),
+ '1RB---1RC0RE0RD1RA1LD0LC0RF0LD0RB0LD':('Raw46Hard1RA','p2','safe2'),
+ '1RB---1RC0RF0RD1RA1LD0LC0RB0LD0RE0LD':('Raw46Hard1RA','p3','safe3'),
+ '1RB---1RC0RE0RD1RA1LD0LC0RF1LE0RB0LD':('Raw46Hard1RA','p4','safe4'),
+ '1RB---1RC0RF0RD1RA1LD0LC0RB0LD0RE1LF':('Raw46Hard1RA','p5','safe5'),
+ '1RB---1RC0RE0RD1RA1LD0LC1RF0LD0RB0LD':('Raw46Hard1RA','p6','safe6'),
+ '1RB---1RC0RF0RD1RA1LD0LC0RB0LD1RE0LD':('Raw46Hard1RA','p7','safe7'),
+ '1RB---1RC0RE0RD1RA1LD0LC1RF0LD0RB1LB':('Raw46Hard1RA','p8','safe8'),
+ '1RB---1RC0RF0RD1RA1LD0LC0RB1LB1RE0LD':('Raw46Hard1RA','p9','safe9'),
+ '1RB---1RC0RE0RD1RA1LD0LC1RF0LD0RB1LF':('Raw46Hard1RA','p10','safe10'),
+ '1RB---1RC0RF0RD1RA1LD0LC0RB1LE1RE0LD':('Raw46Hard1RA','p11','safe11'),
  '1RB1RF1RC---0RD1LE1LD0LC0RA1LE1RA1RD':('Raw46HardLE','ternary','safeTernary'),
  '1RB0LF1RC1RE0RD1LE1LD0LC1LA0RB0RE---':('Raw46HardLE','late0','safe0'),
  '1RB1LF1RC1RE0RD1LE1LD0LC1LA0RB1RB---':('Raw46HardLE','late1','safe1'),
@@ -141,8 +154,8 @@ end {ns}
 ''')
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('mv',choices=['1LE','1RE']);ap.add_argument('branch');ap.add_argument('--budget',type=int,default=1500);a=ap.parse_args();stem=f'packed-{a.mv}-{a.branch}';root=f'1RB---1RC---0RD{a.mv}1LD0LC------------';cut=5
+    ap=argparse.ArgumentParser();ap.add_argument('mv',choices=['1LE','1RE','0RE','1RA']);ap.add_argument('branch');ap.add_argument('--budget',type=int,default=1500);a=ap.parse_args();stem=f'packed-{a.mv}-{a.branch}';root=f'1RB---1RC---0RD{a.mv}1LD0LC------------';cut=4 if a.mv=='1RA' else 5
     if a.branch!='all':
-        idx=int(a.branch);root=root[:24]+move(idx)+root[27:];cut=max(5,idx%6+1)
+        idx=int(a.branch);slot=3 if a.mv=='1RA' else 8;root=root[:3*slot]+move(idx)+root[3*slot+3:];cut=max(cut,idx%6+1)
     certs=dict(read_cert(stem+'.cert'));tree=load_tree(stem+'.tsv',root,cut,certs);prefix='R46'+a.mv+'K'+a.branch;ns='BB6.Agent12Packed.'+prefix;base='Raw46_'+a.mv.title();generate(tree,certs,Path(stem),prefix,ns,base,a.branch,a.budget)
 if __name__=='__main__':main()

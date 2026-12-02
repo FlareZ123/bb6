@@ -7,13 +7,17 @@ import argparse
 from pathlib import Path
 
 CYCLES = {
+    '0RE': {1:(16,1,False,0),2:(9,1,False,1),3:(8,1,False,0),4:(7,1,False,1),9:(10,1,False,2),14:(11,1,False,1),15:(8,1,False,0),16:(7,1,False,1),21:(17,1,False,3)},
+    '1RA': {1:(17,1,False,-1),2:(0,13,True,0),3:(0,14,True,0),8:(0,10,True,0),9:(3,8,False,3),15:(6,4,True,0),19:(6,9,True,0),20:(0,10,True,0),21:(0,11,True,0)},
     '1LE': {1:(16,1,False,-2),2:(9,1,False,-1),3:(8,1,False,-2),4:(7,1,False,-1),8:(6,2,False,0),9:(10,1,False,0),14:(11,1,False,-1),15:(8,1,False,-2),16:(7,1,False,-1),21:(5,3,False,1)},
     '1RE': {2:(6,2,True,0),3:(10,1,False,0),9:(14,1,False,0),15:(10,1,False,0),21:(9,7,True,1)},
 }
 
 def generate(mv, branches):
     selected=set(branches); cycles=CYCLES[mv]
-    assert len(selected)==len(branches) and selected <= set(range(24))-cycles.keys()
+    cut=4 if mv=='1RA' else 5
+    allowed={k for k in range(24) if k%6<=cut}
+    assert len(selected)==len(branches) and selected <= allowed-cycles.keys()
     name='Raw46Packed'+mv+'Join'
     ns='BB6.Agent12Raw46Packed'+mv
     base='BB6.Agent1Raw46_'+mv.title()
@@ -27,28 +31,42 @@ def generate(mv, branches):
         elif k in cycles:
             e,n,r,b=cycles[k]; cuts.append(f'.closed (.cycle {e} {n} {str(r).lower()} ({b}))')
         else: cuts.append('.unresolved')
-    count=24-len(selected)-len(cycles)
+    rest=allowed-selected-cycles.keys()
+    count=len(rest)
+    mass=sum((6-cut if k%6==cut else 1)*25**5 for k in rest)
+    steps,slot=(8,'(1,true)') if mv=='1RA' else (7,'(4,false)')
+    support=f'{base}.parent_support'
+    support4=''
+    if mv=='1RA':
+        support='parentSupport4'
+        support4=f'''theorem parentSupport4 : TNFSupport {base}.parent 4 := by
+  simpa [{base}.parent, BB6.Agent12Raw46.child] using
+    (refine_support BB6.Agent12Raw46.parent (2,true) ⟨true,true,0⟩ 4 4 BB6.Agent12Raw46.parent_support
+      (by decide) (by decide) (by decide))
+'''
+
     code='\n'.join(imports)+f'''
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace {ns}
-open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent31ThreeHole
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent31ThreeHole BB6.Agent50TNFPilot
 
-def cut : Cut := .split 7 (4,false) (byCutMove [
+{support4}
+def cut : Cut := .split {steps} {slot} (byCutMove [
   '''+',\n  '.join(cuts)+f'''])
 
-def frontier := residuals {base}.parent 5 cut
+def frontier := residuals {base}.parent {cut} cut
 
-theorem checked : check 120000 {base}.parent 5 cut = true := by decide
+theorem checked : check 120000 {base}.parent {cut} cut = true := by decide
 theorem frontier_count : frontier.length = {count} := by decide
-theorem frontier_mass : openMass 6 5 cut = {count*25**5} := by decide
+theorem frontier_mass : openMass 6 {cut} cut = {mass} := by decide
 
 theorem refine (T : Nat) (hT : 120000 ≤ T)
     (hrest : ∀ e ∈ frontier, ∀ m, compatible e.2 m → WeightedBound T m)
     (m : Machine) (hm : compatible {base}.parent m) : WeightedBound T m := by
-  exact bound_of_residuals 120000 T {base}.parent 5 cut hT (by decide)
-    {base}.parent_support {base}.parent_root {base}.parent_nohalt checked hrest m
+  exact bound_of_residuals 120000 T {base}.parent {cut} cut hT (by decide)
+    {support} {base}.parent_root {base}.parent_nohalt checked hrest m
     ({base}.compatible_quotient_of_compatible _ m hm)
 
 #print axioms refine
