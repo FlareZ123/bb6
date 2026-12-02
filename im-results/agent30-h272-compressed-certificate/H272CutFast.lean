@@ -24,7 +24,7 @@ theorem phase_eq (eps v : Nat) : phase eps v=true ↔ ((eps:Int)-(v:Int))%4=1 :=
 
 theorem dNat_eq (eps v : Nat) (e : Bool) :
     (dNat eps v e:Int)=backDelta eps v e := by
-  cases e <;> simp [dNat,backDelta,phase_eq]
+  cases e <;> simp [dNat,backDelta,phase_eq] <;> split <;> rfl
 
 theorem adjust_eq (eps v c : Nat) (e : Bool) (hv : v≤616) :
     (adjust eps v c e:Int)=(c:Int)+3*(shift:Int)-halfTerm eps v e := by
@@ -91,7 +91,9 @@ theorem highExists_sound {eps v c g : Nat} {q : Int} {fs es : List Bool}
       have hb := dNat_bound eps v e
       have ht := ih (v := v+dNat eps v e) (c := adjust eps v c e/4+2*(bit f).toNat)
         (g := g/4) (by simp at hv; omega) (by simpa using hlen) hg1 hh
-      cases e <;> simp [highExists,hg0,hm,ht,dNat] at *
+      cases e <;> simp [highExists,hg0,hm,dNat] at *
+      · exact Or.inl ht
+      · exact Or.inr ht
 
 /-- The first 30 forward digits are uniquely determined modulo four
     once a backward bit has been chosen. Reconstruct the Cantor integer
