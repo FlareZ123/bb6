@@ -74,7 +74,10 @@ theorem terminal_path_no_large {a b : Int}
   intro hl
   obtain ⟨n,r,h⟩ := h
   have he : Reach a b haltA (haltA+3) n r := by
-    simpa [H272Region.resetPoint,H272Region.Point.a,H272BasinSource.haltPoint] using h
+    simp only [H272Region.resetPoint,H272Region.Point.a,H272BasinSource.haltPoint] at h
+    rw [show a+b-(a+b-a)=a by omega,show a+b-a=b by omega,
+      show 2*haltA+3-(haltA+3)=haltA by omega] at h
+    exact h
   obtain ⟨c,d,k,t,hlarge,hh,hm⟩ := hl
   have hb := H272BarrierObstruction.terminal_rank he
     (show aStep haltA (haltA+3)=none by simp [aStep]) hlarge
@@ -110,7 +113,10 @@ theorem safe_not_large {a b : Int} (h : Safe a b) : ¬ Large a b := by
   · obtain ⟨hl',hh',hc⟩ := hb
     obtain ⟨j,w,hpath⟩ := H272BasinSource.terminal_of_canonical_band hc hl' hh'
     have hp : Reach c d haltA (haltA+3) j w := by
-      simpa [H272Region.resetPoint,H272Region.Point.a,H272BasinSource.haltPoint] using hpath
+      simp only [H272Region.resetPoint,H272Region.Point.a,H272BasinSource.haltPoint] at hpath
+      rw [show c+d-(c+d-c)=c by omega,show c+d-c=d by omega,
+        show 2*haltA+3-(haltA+3)=haltA by omega] at hpath
+      exact hpath
     have hbound := H272BarrierObstruction.terminal_rank
       (H272Region.reach_trans hr hp) (show aStep haltA (haltA+3)=none by simp [aStep]) hlarge
     unfold M haltA at *
@@ -210,7 +216,8 @@ theorem terminal_bound
     (checks : ∀ eps : Int, 1≤eps → eps≤13 → eps%2=1 →
       checkOffset eps (leaf eps)=true)
     {c d n r : Int} (h : Reach 6 1 c d n r) (ht : aStep c d=none) : c+d≤M := by
-  by_contra hn
+  apply Classical.byContradiction
+  intro hn
   have hm : M<c+d := by omega
   have hroot : H272RankBound.Inv 6 1 := by decide
   obtain ⟨a,b,k,t,hr,hi,hlo,hhi⟩ := reach_first_cross h hroot
