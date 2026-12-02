@@ -1,14 +1,35 @@
 # Raw55 E1 sibling coverage
 
-**Current mathematical status.** Raw55 is still one of the residual representatives in the source-accepted Canonical37 conditional maximality theorem. The seven-hole parent is `1RB---_1RC---_0RD---_1LD0RE_------_------`. The maintained quotient-aware cut has 274 five-hole canonical residuals, of which three already have explicit sweep proofs. A six-hole literal E1 cylinder has 25^6 = 244,140,625 completions before canonical quotient. Source acceptance of a sibling Cover can discharge all matching canonical residuals, but an accepted combined refinement and a global graft are separate proof obligations.
+**Current mathematical status (2 December 2026).** Raw55 remains a representative in the source-accepted Canonical37 conditional maximality theorem. The seven-hole parent is `1RB---_1RC---_0RD---_1LD0RE_------_------`. Its quotient-aware cut contains 274 canonical five-hole residuals; three explicit sweep proofs reduce that baseline to 271. Each five-hole literal cylinder has 25^5 = 9,765,625 completions before quotient. Local refinements do not alone remove a Canonical37 representative.
 
-## 30 November 11:08 UTC — source-accepted child progress
+## Accepted local coverage and exact union
 
-The [41-child refinement](Raw55LAOLFLFUnion.lean) passed [46401727508](https://github.com/FlareZ123/bb6/actions/runs/46401727508), proving 271→230 at weighted bound 13,000. Five further independent children have source-accepted refinements: [LA11LB](https://github.com/FlareZ123/bb6/actions/runs/46399953951), [LA11RA](https://github.com/FlareZ123/bb6/actions/runs/46403991007), [LA11LF](https://github.com/FlareZ123/bb6/actions/runs/46403299577), [LF0RA](https://github.com/FlareZ123/bb6/actions/runs/46404007845), [LF1RA](https://github.com/FlareZ123/bb6/actions/runs/46404016578). The [46-child composition](Raw55Accepted46.lean) is dispatched, not yet accepted. The entire LF0LE hard carry family is [source accepted](https://github.com/FlareZ123/bb6/actions/runs/46403856059); full child source gate remains pending.
+The [46-child refinement](Raw55Accepted46.lean) passed [46406391086](https://github.com/FlareZ123/bb6/actions/runs/46406391086): 271→225 at weighted bound 55,000. It subsumes the earlier [41-child union](Raw55LAOLFLFUnion.lean) (271→230 at 13,000). Eight further exact child refinements independently passed:
 
-The four new LF child discovery runs assign 13,393 of 13,395 open leaves. [Supplement](lf_new_supplement.json) adds six exact BiDFA witnesses and one 53,596-step last query. The three complete discovery banks (LF0LA, LF0LB, LF1LA) have separate full-source gates pending. LF1LB index 2266 now has an [all-completion paper nonhalting proof](Raw55LF1LB2266Counter.md), with 14 exact protected-tail caps, 132-step blank entry and an inductively closed two-language counter recurrence. Original-source Lean acceptance and integration remain pending. LF1LB index 156 now has an [all-completion paper nonhalting proof](Raw55LF1LB156Epoch.md): exact blank entry at 19,533 and an affine two-block epoch S(n)→S(n+1) of cost 129,982+119,328n, with six protected caps and a frozen independently replayed symbolic schedule. Both hard leaves are now mathematically classified; source acceptance and the complete LF1LB partition join are outstanding. See the [run-list reduction](Raw55LF1LB156Macro.md). This discovery count is not a kernel-verified bound. No global Canonical37 decrement is claimed.
+| Child | Source gate |
+|---|---|
+| LA11RF | [46403999924](https://github.com/FlareZ123/bb6/actions/runs/46403999924) |
+| LF0LE | [46405296905](https://github.com/FlareZ123/bb6/actions/runs/46405296905) |
+| LF0LA | [46405305054](https://github.com/FlareZ123/bb6/actions/runs/46405305054) |
+| LF0LB | [46405313678](https://github.com/FlareZ123/bb6/actions/runs/46405313678) |
+| LF1LA | [46405323453](https://github.com/FlareZ123/bb6/actions/runs/46405323453) |
+| LF1LB | [46615034712](https://github.com/FlareZ123/bb6/actions/runs/46615034712) |
+| LF1RE | [46404024958](https://github.com/FlareZ123/bb6/actions/runs/46404024958) |
+| OLF1RE | [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548) |
 
-## Earlier branch certificate ledger (historical snapshot)
+The [54-child union](Raw55Accepted54.lean) is committed and its gate [46847304819](https://github.com/FlareZ123/bb6/actions/runs/46847304819) is in progress. Target: 271→217 at 55,000. It also checks that no E1=1LA or E1=1LF cylinder remains (20 and 22 respective canonical children); 12 E1=0LF children supply the remainder. These joint conclusions remain candidates until the new source gate passes.
+
+The two former LF1LB hard leaves have full exact nonhalting proofs: [2266 counter](Raw55LF1LB2266Counter.md), [156 affine epoch](Raw55LF1LB156Epoch.md), with [original-source hard-leaf gate 46753509787](https://github.com/FlareZ123/bb6/actions/runs/46753509787) and full child gate above. No unresolved discovery leaf remains in that child.
+
+## Active exact E1=1LB work
+
+[Batch A](Raw55LB1BatchA.lean) originally failed only its cardinality assertions; four branch proofs compiled, but C1=0RC duplicates the existing viaB sweep. The corrected independent literal checks and 271→268 target (three new children) are under [46845697768](https://github.com/FlareZ123/bb6/actions/runs/46845697768). [Batch B](Raw55LB1BatchB.lean) consumes six already computed discovery artifacts via [prepare_lb1.py](prepare_lb1.py) and [lb1_discovery_runs.json](lb1_discovery_runs.json); incomplete, overlapping or mismatched tables cannot be silently counted. [46846442039](https://github.com/FlareZ123/bb6/actions/runs/46846442039) is pending.
+
+Three additional exact E1=0LF children (F0=0LB,1LC,1RA) are being investigated with the accumulated witness bank, using the existing discovery workflow. The new discovery is not a theorem.
+
+## Historical source and discovery ledger
+
+### Earlier branch certificate ledger (historical snapshot)
 
 | E1 | Current original-source status | Weighted bound | Matches among post-sweep canonical residuals |
 |---|---|---:|---:|

@@ -1,3 +1,14 @@
+## 2026-12-02 — Raw55 exact family integration checkpoint
+
+Normal RNG 7. Claim `0ddd34dd8f2daac2881302909303adeefd5eec3e`, immutable `2026-12-02T08:50:28.384Z`, run_id `agent9-lf1lb-2026-12-02T08:50:28.384Z`; release no earlier than 10:00:28.384Z. Current local shell/Python return ClientError, V8 and remote GitHub Actions available.
+
+- Previous hard LF1LB original-source gate 46753509787 succeeded; full LF1LB parent 46615034712 succeeded. No additional discovery required there.
+- Prior 46-child combined source gate 46406391086 succeeded (271→225). Eight additional independent exact children accepted: LA11RF 46403999924, LF0LE 46405296905, LF0LA 46405305054, LF0LB 46405313678, LF1LA 46405323453, LF1LB 46615034712, LF1RE 46404024958, OLF1RE 46755910548. New exact union `Raw55Accepted54.lean` 22feae7e34daa1a8ef45ad6b60c217d17066338f, gate 46847304819 pending: 271→217 at 55000, all 20 E1=1LA and all 22 E1=1LF canonical children removed. Includes explicit kernel count of zero remaining in either E1 category. No global decrement yet.
+- Fixed prior BatchA gate 46615852054: all four LB1 child proofs compiled but its count was false because C1=0RC is already the viaB sweep. Commit 28af61ac0458540cc951cad3a0ea200e87e7b823; source gate 46845697768 pending; three new exact children (0LD,0RD,1RD), candidate 271→268. Literal equality proofs bind producer parent and independently specified expected table.
+- BatchB consumes six previous immutable discovery artifacts (no duplicate search), refuses incomplete or overlapping tables; auto-emits independent exact union. Commit b9d859b9f7f5b2291c55a5c1bfb079ecf9fd3301, gate 46846442039 pending. See lb1_discovery_runs.json; do not claim new count until source acceptance.
+- Extended remaining zero-LF discovery with all earlier OLF seeds (ea91c99c4e636d8d4c56fdf33bed6dd985781a42); dispatched OLF0LB, OLF1LC, OLF1RA via existing workflow, run IDs {46846650248,46846658614,46846668610}. Do not repeat searches. Need consume only complete artifacts or solve exact unresolved leaves.
+- Raw55 remains conditional; no exact BB(6) value established. Next use accepted 54/A/B union and broad sibling Covers as available, then attack genuinely unresolved groups.
+
 ## 2026-12-01 09:08 UTC — exact LF1LB formalization checkpoint
 
 Normal RNG 5. Immutable lease claim at 2026-12-01T08:51:18.768Z, claim 2648f4d0b66ea3f6fd77af18ea2de319124628a2, earliest release 10:01:18.768Z. Current elapsed about 17 minutes, continue. Agent25 informed of ownership.
