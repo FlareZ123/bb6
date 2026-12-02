@@ -29,7 +29,7 @@ def table (v : Variant) : PartialMachine := fun s => match s.1.val,s.2 with
 
 def I : List Bool := [true,true]
 def P : List Bool := [false,true]
-def section (n : Nat) (V : List Bool) : Z0 :=
+def frame (n : Nat) (V : List Bool) : Z0 :=
   ⟨0,false::(rep I (n+1) ++ true::V),[true]⟩
 
 def Reach (v : Variant) (a b : Z0) : Prop :=
@@ -96,8 +96,8 @@ theorem aPair (v : Variant) (L R : List Bool) :
 
 theorem startSweep (v : Variant) (n : Nat) (V : List Bool)
     (h : V.headD false = false) :
-    Positive v (section n V) ⟨0,V.tail,I++rep P (n+2)⟩ := by
-  have h1 : Positive v (section n V) ⟨1,rep I (n+1) ++ true::V,P⟩ :=
+    Positive v (frame n V) ⟨0,V.tail,I++rep P (n+2)⟩ := by
+  have h1 : Positive v (frame n V) ⟨1,rep I (n+1) ++ true::V,P⟩ :=
     ⟨3,by decide,by rfl⟩
   have h2 := bSweep v (n+1) (true::V) P
   have hp : rep P (n+1) ++ P = rep P (n+2) := by rw [rep_snoc]; rfl
@@ -137,7 +137,7 @@ theorem finish (v : Variant) (m : Nat) (L : List Bool) :
 theorem finishK (v : Variant) (k m : Nat) (hk : k < 4)
     (l : List Bool) (h : l.headD false = false) :
     Reach v ⟨1,l,false::(rep [true] k ++ rep P (m+1))⟩
-      (section m (rep [false] k ++ true::l.tail)) := by
+      (frame m (rep [false] k ++ true::l.tail)) := by
   have H := restoreBlock v k hk l (rep P m) h
   exact join H (finish v m (true::(rep [false] k ++ true::l.tail)))
 
@@ -150,15 +150,15 @@ theorem consumePairs (v : Variant) (k : Nat) (l R : List Bool)
 
 /-- An all-blank counter prefix starts the first unary digit. -/
 theorem epochEmpty (v : Variant) (n : Nat) :
-    Positive v (section n []) (section (n+1) [false,false,true]) := by
+    Positive v (frame n []) (frame (n+1) [false,false,true]) := by
   have h1 := startSweep v n [] rfl
   have h2 := aZero v [] (rep P (n+2)) rfl
   have h3 := finishK v 2 (n+1) (by decide) [] rfl
   exact posJoin (posJoin h1 h2) h3
 
 theorem epochThree (v : Variant) (n : Nat) (L : List Bool) :
-    Positive v (section n (false::false::false::L))
-      (section (n+1) (false::false::true::L)) := by
+    Positive v (frame n (false::false::false::L))
+      (frame (n+1) (false::false::true::L)) := by
   have h1 := startSweep v n (false::false::false::L) rfl
   have h2 := aZero v (false::false::L) (rep P (n+2)) rfl
   have h3 := finishK v 2 (n+1) (by decide) (false::L) rfl
@@ -166,8 +166,8 @@ theorem epochThree (v : Variant) (n : Nat) (L : List Bool) :
 
 theorem epochTwoEven (v : Variant) (n k : Nat) (X : List Bool)
     (h : X.headD false = false) :
-    Positive v (section n (false::false::(rep I (k+1)++X)))
-      (section (n+1) (false::(rep I (k+1)++false::true::X.tail))) := by
+    Positive v (frame n (false::false::(rep I (k+1)++X)))
+      (frame (n+1) (false::(rep I (k+1)++false::true::X.tail))) := by
   have h1 := startSweep v n (false::false::(rep I (k+1)++X)) rfl
   have h2 := aZero v (false::(rep I (k+1)++X)) (rep P (n+2)) rfl
   have h3 := bSweep v (k+1) X (false::(I++rep P (n+2)))
@@ -180,14 +180,14 @@ theorem epochTwoEven (v : Variant) (n k : Nat) (X : List Bool)
   have h5 := finishK v 1 (n+1) (by decide)
     (false::(rep I k++true::false::true::X.tail)) rfl
   have H := posJoin (posJoin (posJoin (posJoin h1 h2) h3) h4) h5
-  change Positive v _ (section (n+1) (false::true::(rep I k++true::false::true::X.tail))) at H
+  change Positive v _ (frame (n+1) (false::true::(rep I k++true::false::true::X.tail))) at H
   rw [pushTrue] at H
   exact H
 
 theorem epochOneEven (v : Variant) (n k : Nat) (X : List Bool)
     (h : X.headD false = false) :
-    Positive v (section n (false::(rep I (k+1)++X)))
-      (section (n+1)
+    Positive v (frame n (false::(rep I (k+1)++X)))
+      (frame (n+1)
         (if k=0 then false::false::false::true::X.tail
          else false::false::(rep I k++false::true::X.tail))) := by
   have h1 := startSweep v n (false::(rep I (k+1)++X)) rfl
@@ -204,13 +204,13 @@ theorem epochOneEven (v : Variant) (n k : Nat) (X : List Bool)
     have h5 := finishK v 2 (n+1) (by decide)
       (false::(rep I k++true::false::true::X.tail)) rfl
     have G := posJoin (posJoin H h4) h5
-    change Positive v _ (section (n+1) (false::false::true::(rep I k++true::false::true::X.tail))) at G
+    change Positive v _ (frame (n+1) (false::false::true::(rep I k++true::false::true::X.tail))) at G
     rw [pushTrue] at G
     simpa using G
 
 theorem epochTwoOdd (v : Variant) (n k : Nat) :
-    Positive v (section n (false::false::(rep I k++[true])))
-      (section (n+1) (false::(rep I (k+1)++[false,false,true]))) := by
+    Positive v (frame n (false::false::(rep I k++[true])))
+      (frame (n+1) (false::(rep I (k+1)++[false,false,true]))) := by
   have h1 := startSweep v n (false::false::(rep I k++[true])) rfl
   have h2 := aZero v (false::(rep I k++[true])) (rep P (n+2)) rfl
   have h3 := bSweep v k [true] (false::(I++rep P (n+2)))
@@ -226,7 +226,7 @@ theorem epochTwoOdd (v : Variant) (n k : Nat) :
   have h8 := finishK v 1 (n+1) (by decide)
     (false::(rep I k++[true,false,false,true])) rfl
   have H := posJoin (posJoin (posJoin (posJoin (posJoin (posJoin (posJoin h1 h2) h3) h4) h5) h6) h7) h8
-  change Positive v _ (section (n+1) (false::true::(rep I k++[true,false,false,true]))) at H
+  change Positive v _ (frame (n+1) (false::true::(rep I k++[true,false,false,true]))) at H
   rw [pushTrue] at H
   exact H
 
@@ -260,7 +260,7 @@ theorem onesOdd (k : Nat) : rep [true] (2*k+1) = rep I k ++ [true] := by
   simpa only [I,List.cons_append,List.nil_append] using H
 
 theorem close (v : Variant) (n : Nat) (V : List Bool) (h : Good V) :
-    ∃ W, Good W ∧ Positive v (section n V) (section (n+1) W) := by
+    ∃ W, Good W ∧ Positive v (frame n V) (frame (n+1) W) := by
   induction h with
   | empty =>
     exact ⟨_,Good.single 0,epochEmpty v n⟩
@@ -296,7 +296,7 @@ theorem close (v : Variant) (n : Nat) (V : List Bool) (h : Good V) :
     have h := epochThree v n (rep I a++[true,false,true])
     have he : true::(rep I a++[true,false,true]) = rep I (a+1)++[false,true] :=
       pushTrue a [false,true]
-    change Positive v _ (section (n+1) (false::false::true::(rep I a++[true,false,true]))) at h
+    change Positive v _ (frame (n+1) (false::false::true::(rep I a++[true,false,true]))) at h
     rw [he] at h
     -- pair with a single leading one and an even second run
     exact ⟨_,Good.pair 0 a false,h⟩
@@ -308,7 +308,7 @@ theorem close (v : Variant) (n : Nat) (V : List Bool) (h : Good V) :
       have he : true::(rep I (a+1)++[false,true]) = rep I (a+1)++[true,false,true] := by
         have H := congrArg (fun w : List Bool => w++[false,true]) (rotate true [true] (a+1))
         simpa only [I,List.append_assoc,List.cons_append,List.nil_append] using H
-      change Positive v _ (section (n+1) (false::false::false::true::(rep I (a+1)++[false,true]))) at h
+      change Positive v _ (frame (n+1) (false::false::false::true::(rep I (a+1)++[false,true]))) at h
       rw [he] at h
       exact ⟨_,Good.specialTriple (a+1),h⟩
     | succ k =>
@@ -316,22 +316,22 @@ theorem close (v : Variant) (n : Nat) (V : List Bool) (h : Good V) :
       have he : true::(rep I (a+1)++[false,true]) = rep I (a+1)++[true,false,true] := by
         have H := congrArg (fun w : List Bool => w++[false,true]) (rotate true [true] (a+1))
         simpa only [I,List.append_assoc,List.cons_append,List.nil_append] using H
-      change Positive v _ (section (n+1) (false::false::(rep I (k+1)++false::true::(rep I (a+1)++[false,true])))) at h
+      change Positive v _ (frame (n+1) (false::false::(rep I (k+1)++false::true::(rep I (a+1)++[false,true])))) at h
       rw [he] at h
       exact ⟨_,Good.specialOdd (a+1) k,h⟩
   | specialOdd a k =>
     have h := epochTwoEven v n k (false::(rep I a++[true,false,true])) rfl
     have he : true::(rep I a++[true,false,true]) = rep I (a+1)++[false,true] :=
       pushTrue a [false,true]
-    change Positive v _ (section (n+1) (false::(rep I (k+1)++false::true::(rep I a++[true,false,true])))) at h
+    change Positive v _ (frame (n+1) (false::(rep I (k+1)++false::true::(rep I a++[true,false,true])))) at h
     rw [he] at h
     exact ⟨_,Good.specialEven a k,h⟩
 
-theorem first (v : Variant) : run0 (table v) 7 ⟨0,[],[]⟩ = some (section 0 []) := by cases v <;> rfl
+theorem first (v : Variant) : run0 (table v) 7 ⟨0,[],[]⟩ = some (frame 0 []) := by cases v <;> rfl
 
 theorem never (v : Variant) (m : Machine) (hm : compatible (table v) m) : NeverHalts m := by
   have arbitrary : ∀ n : Nat, ∃ t V, n ≤ t ∧ Good V ∧
-      run0 (table v) t ⟨0,[],[]⟩ = some (section n V) := by
+      run0 (table v) t ⟨0,[],[]⟩ = some (frame n V) := by
     intro n
     induction n with
     | zero => exact ⟨7,[],by omega,Good.empty,first v⟩
@@ -342,7 +342,7 @@ theorem never (v : Variant) (m : Machine) (hm : compatible (table v) m) : NeverH
   intro n
   obtain ⟨t,V,ht,_,hr⟩ := arbitrary n
   have hz : (BB6Coverage.Agent50Zipper.zrun (table v) t start).map project =
-      some (section n V) := (run_project (table v) t start).trans hr
+      some (frame n V) := (run_project (table v) t start).trans hr
   cases h : BB6Coverage.Agent50Zipper.zrun (table v) t start with
   | none => simp [h] at hz
   | some z =>
