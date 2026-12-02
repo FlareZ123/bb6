@@ -4,7 +4,7 @@ set -euo pipefail
 label=${1:?branch label}
 case "$label" in
   ZeroREZeroLD) root="1RB---1RC---0RD0RE1LB---0LD---------"; nodes=762889; open=34539; ng=32337; runs=2176 ;;
-  ZeroREZeroLF) root="1RB---1RC---0RD0RE1LB---0LF---------"; nodes=731785; open=33389; ng=32228; runs=1137 ;;
+  ZeroREZeroLF) root="1RB---1RC---0RD0RE1LB---0LF---------"; nodes=731809; open=33407; ng=32247; runs=1137 ;;
   ZeroLAZeroLE) root="1RB0LE1RC---0RD0LA1LB---------------"; nodes=684313; open=10853; ng=9573; runs=1269 ;;
   ZeroLAZeroRE) root="1RB0RE1RC---0RD0LA1LB---------------"; nodes=337633; open=5366; ng=4998; runs=363 ;;
   ZeroLAOneLE) root="1RB1LE1RC---0RD0LA1LB---------------"; nodes=1211017; open=25307; ng=22238; runs=2994 ;;
@@ -65,6 +65,12 @@ if [[ "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF ]]; then bound=20000;
 if [[ "$label" == ZeroLAOneLA || "$label" == ZeroLAOneLE ]]; then bound=20000; fi
 if [[ "$label" == OneLCOneLE ]]; then bound=150000000000; fi
 if [[ "$label" == OneLCOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB || "$label" == OneLCOneLA || "$label" == OneLCOneRD ]]; then bound=20000; fi
+if [[ "$label" == ZeroREZeroLF ]]; then
+  late_split="1RB0LA1RC---0RD0RE1LB1RB0LF1RA1LA---"
+  ./discover "$late_split" 20000 8 "$prefix-splice"
+  test "$(wc -l < "$prefix-splice.tsv")" = 25
+  python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$late_split"
+fi
 if [[ "$label" == ZeroLDOneLA ]]; then
   bound=20000
   late_split="1RB0LA1RC1RE0RD0LD1LB1LA1RF---0RB---"

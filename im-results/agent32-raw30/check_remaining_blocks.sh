@@ -43,7 +43,7 @@ EOF
 1RB1LE1RC0LF0RD0RE1LB0RA0LF---1RD1LF 2 0:3:1:3 0:3:1:3
 1RB0LF1RC0LF0RD0RE1LB0RA0LF---1RD1LF 2 0:3:2:2 0:3:2:2
 EOF
-    late_count=12 ;;
+    late_count=11 ;;
   ZeroLAZeroLE)
     "$LEAN" -o SweepPumping.olean SweepPumping.lean
     "$LEAN" -o Raw30ZeroLAZeroLECounter.olean Raw30ZeroLAZeroLECounter.lean
