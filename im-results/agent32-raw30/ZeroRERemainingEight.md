@@ -1,0 +1,34 @@
+# ZeroRE: remaining eight children, exact candidate discovery
+
+Discovery source 3ed63415ce9fa9d70a6c590b7760bb946319f0c6, run [46865799811](https://github.com/FlareZ123/bb6/actions/runs/46865799811), all eight jobs successful. Imported candidate JSON under [discovery-46865799811](discovery-46865799811/). These are **untrusted search outputs**, not accepted Covers; the original Lean semantics must check the final partitions.
+
+| E0 | nodes | open | NGram | run | hard | late | block | late multi-hole | unresolved |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1LC | 392761 | 12438 | 12077 | 350 | 11 | 4 | 7 | 0 | 0 |
+| 1LD | 1173961 | 50911 | 47946 | 2644 | 321 | 156 | 140 | 6 | 25 |
+| 1RD | 719593 | 28835 | 27231 | 1511 | 93 | 39 | 45 | 0 | 9 |
+| 0LE | 430249 | 7648 | 7154 | 488 | 6 | 0 | 5 | 0 | 1 |
+| 1LE | 822433 | 23427 | 21738 | 1638 | 51 | 18 | 29 | 0 | 4 |
+| 0RF | 304273 | 10279 | 9855 | 405 | 19 | 8 | 11 | 0 | 0 |
+| 1LF | 1320721 | 61162 | 59095 | 1900 | 167 | 69 | 82 | 1 | 16 |
+| 1RF | 567025 | 27035 | 26024 | 939 | 72 | 37 | 32 | 0 | 3 |
+
+1LC and 0RF have all candidate witnesses; original-source builds 46866955674 and corrected 46867553764. Initial 0RF 46866965112 failed due to a missing routing clause; repaired in e0ddac3d412fa8f7a0c43e57694a4f61792f124c.
+
+0LE's sole unresolved leaf is `1RB---1RC0LD0RD0RE1LB0LB0LE1RF1RD1RA`. At step 2219 the nearest-first zipper is A, L=01101111, R=P++T where P=000000000000000000000000000000000000100000, T=0010010001001. An exact 2084-step segment gives A, L unchanged, R=P++W++T where W=00100000000000000000000000000000010001. The same segment works for every arbitrary suffix R in place of T, moving the head 38 cells left; the maximum rightward excursion is 42 cells from the starting head. Therefore P++W^n++T is a positive-cost pump. Candidate proof Raw30ZeroREZeroLEPump.lean (source f6f9556cb19b2b54f71f0008810785f3dbbcb65a), focused check 46867535307, complete child assembly 46867543566, both pending at 11:06. All six hard leaf candidates now accounted for if the proof passes.
+
+## Additional late first queries
+
+A direct simulator of all 57 unresolved leaves other than 0LE, up to 10,000,000 transitions, found eight first-query candidates:
+| E0 | JSON row | first query | table |
+|---|---:|---:|---|
+| 1LD | 84 | 25454 | `1RB1RD1RC0LB0RD0RE1LB0LF1LD1RA---0RD` |
+| 1LD | 90 | 25388 | `1RB1RD1RC0LB0RD0RE1LB1LF1LD1RA---1RC` |
+| 1LD | 130 | 25321 | `1RB1RF1RC0LB0RD0RE1LB---1LD1RA1LB0RE` |
+| 1LD | 137 | 58462 | `1RB1RA1RC0LB0RD0RE1LB1RF1LD1RC---0RA` |
+| 1LF | 22 | 111310 | `1RB0LF1RC---0RD0RE1LB1RC1LF1RB0LA0LC` |
+| 1LF | 75 | 40816 | `1RB---1RC0LE0RD0RE1LB0RB1LF0RE0LB0LA` |
+| 1LF | 76 | 321813 | `1RB---1RC0LE0RD0RE1LB0RB1LF0RE0LB1LA` |
+| 1LF | 106 | 25321 | `1RB1RF1RC0LB0RD0RE1LB---1LF1RA1LB0RE` |
+
+This lowers the unresolved list to 49 (plus the 0LE pump pending). The 1LD and 1LF multi-hole late leaves still require exact child expansion; do not turn a late multi-hole query into a close. Seven slow narrow-span candidates were additionally checked to 20M transitions, with no exact repeat at 256-step checkpoints; this is not evidence of nonhalting. Focus next on the shared 1LD/1LE E0-equivalent growth group (1LD indices 158,159,170,173,190; 1LE 45,47,48,49), then the other unresolved groups. No global decrement claimed.
