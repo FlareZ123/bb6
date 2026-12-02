@@ -30,7 +30,7 @@ theorem compose {a b c} (h : Live a b) (g : Live b c) : Live a c := by
 
 theorem appendO (m n : Nat) : O m ++ O n = O (m+n) := by
   induction m with
-  | zero => rfl
+  | zero => simp [O,rep]
   | succ m ih =>
     rw [Nat.succ_add]
     change true::(O m ++ O n) = true::O (m+n)
@@ -82,7 +82,7 @@ theorem finish (k r : Nat) : Live (E 2 k (r+1)) (E (k+r+4) 1 0) := by
   have e : run0 table 1 ⟨4,true::(O (k+3+r) ++ [false,true]),[]⟩ =
       some (E (k+3+r+1) 1 0) := rfl
   have h := join0 (join0 (join0 (join0 a b') c) d') e
-  exact ⟨_,by omega,by simpa only [show k+3+r+1=k+r+4 by omega] using h⟩
+  exact ⟨9+5*(k+3)+4+(k+3+r)+1,by omega,by simpa only [show k+3+r+1=k+r+4 by omega] using h⟩
 
 theorem reduce (n k r : Nat) :
     Live (E (2*n+4) k r) (E 2 (k+n+1) (r+n+1)) := by
