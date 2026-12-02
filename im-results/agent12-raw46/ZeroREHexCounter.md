@@ -1,6 +1,6 @@
 # Raw46 / C1=0RE: last diagnostic residual is nonhalting
 
-**Result (mathematical proof; Lean acceptance pending).** The partial table
+**Result (source accepted).** The partial table
 `1RB1LE1RC0RB0RD0RE1LD0LC1LF1LA0LA---`, with only F1 unspecified, never halts for **every** completion. The proof is an unbounded tape invariant, not a simulation cutoff.
 
 ## Diagnostic context
@@ -37,6 +37,10 @@ The cost of this independent return is 4+(m-1)+7+(m-1)+3=2m+12. Adding the first
 
 Equivalently, after j complete returns the left tape represents j in the restricted digit alphabet and the right run has length 3(j+1). This supplies an exact, unbounded, blank-rooted inductive invariant.
 
+## Formal source acceptance
+
+`Raw46ZeroRECounter.lean` proves `BB6.Agent12Raw46.ZeroRECounter.never` for every compatible completion and `safe (B : Nat)` for every weighted bound. The pinned source-closure run [46929119310](https://github.com/FlareZ123/bb6/actions/runs/46929119310), at `c70a3c8587c781e4d77299fdadc3915def7db61a`, passed the standard-axiom audit for `safe`. Standalone artifact 15632536807 (SHA-256 `d61e6e8aed870b1c7c8d87a55d42bfb8a613199a220ac27bfe1bb2a5232f389d`); compiled closure 15631972116 (SHA-256 `bd8129f2c1b4694a84ce960003b5e11c477426f78de18e12de3bb92d3788f67d`). The earlier run 46927959749 failed at one list-length equality, repaired in the accepted source revision.
+
 ## Consequence and remaining obligation
 
-The sole outstanding depth-six horizon residual has a direct nonhalting proof. Thus **every** horizon leaf of this specific diagnostic cut now has either a finite automaton candidate or the counter proof above. The next task is to formalize the counter macro and consume the resulting source-level certificate in the existing packed proof pipeline at bound 7014 (or a weaker 120000). No whole-parent Cover, accepted removal from Canonical37, or change in the certified BB(6) bound is claimed before kernel checking and integration.
+The sole outstanding depth-six horizon residual has a direct nonhalting proof. Thus **every** horizon leaf of this specific diagnostic cut now has either a finite automaton candidate or the counter proof above. The next task is to consume the accepted source-level certificate in the existing packed proof pipeline at bound 7014 (or a weaker 120000). No whole-parent Cover, accepted removal from Canonical37, or change in the certified BB(6) bound is claimed before kernel checking and integration.
