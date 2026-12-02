@@ -39,7 +39,9 @@ def leftTail : List Bool → List Bool
 def raised : List Bool → List Bool
   | [] => w "01111111"
   | b::fs => raiseFrame b ++ leftTail fs
-def emitBlock (b : Bool) : List Bool := if b then D else C
+def emitBlock : Bool → List Bool
+  | false => C
+  | true => D
 def emit : List Bool → List Bool
   | [] => []
   | b::fs => emit fs ++ emitBlock b
