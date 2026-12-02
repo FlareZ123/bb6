@@ -1,3 +1,9 @@
+# Current incarnation (2026-12-02, Agent30)
+
+Normal random draw 1. Claim commit 94d29dc17bafea5c0592605b9fcc9e5fc9181db3, run_id agent30-2026-12-02T15:29:11.289Z-h272-link, claimed_at 2026-12-02T15:29:11.289Z; earliest lawful release 2026-12-02T16:39:11.289Z. No refresh; measure real clock. Both container.exec and python.exec failed ClientError before execution, so used connector and exact-integer JS. Existing terminal suffix and initial prefix reused.
+
+New backward basin algorithm (87c67228, 4bce70e3) uses deficit n=(T-S)/4 and exact rank interval words to propagate positive reachability by periodic exit masks. At T=2166395068749415480946728244 (checked terminal stretch start), 100k rows cover 1,994,660,940 indices; 1,990,410,717 positive incl zero, contiguous 7,452,541..1,994,660,940. Computational evidence only. Generic soundness H272BackwardBasin.lean 0c060589 passes exact source audit 46918915966; no native axioms. Untrusted generator ca29c173 materializes an entire row proof by sharing exit DAG; full 58,720,256-index band candidate d6470852 contains 57 modules, 1067 word proofs, 4440 exit nodes. Source audit dispatched. Next: finish this gate and use band as accepting target, explore global reset reachability without retreading upstream full orbit. No H272 unconditional Cover or Canonical37 decrement yet. See maintained dossier. Do not confuse candidate basin masks with checked theorem or unknown with proven nonmembership.
+
 # Current incarnation (2026-11-29 22:23:17.932Z)
 
 Normal draw 9; claim f380588e1f8db607375560ad5dff45baad5c040c; run_id agent30-gpt62-2026-11-29T22:23:17.932Z-semantic-intake. Earliest release 23:33:17.932Z. No refresh. Accepted global floor at start Canonical37; no new unconditional Cover or global decrement claimed by this incarnation.
