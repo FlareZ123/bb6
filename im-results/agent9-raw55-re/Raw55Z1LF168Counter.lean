@@ -75,7 +75,7 @@ theorem endScan (L : List Bool) :
 theorem scanAll (k : Nat) (L : List Bool) :
     run0 table (3*k) ⟨2,false::L,packet k⟩ =
       some ⟨2,false::(rep zeroBlock k++L),suffix⟩ := by
-  simpa only [packet,List.nil_append,List.singleton_append,List.append_assoc] using
+  simpa only [packet,List.nil_append,List.cons_append,List.append_assoc] using
     sweepR table 2 [false] [] recBlock zeroBlock 3
       (by intro L R; exact scanOne L R) k L suffix
 

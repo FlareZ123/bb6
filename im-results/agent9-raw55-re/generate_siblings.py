@@ -134,6 +134,12 @@ def generate():
                 cert[i] = f".proven {ns}.{kind}.table {ns}.{kind}.never"
                 modules[i] = PREFIX+kind if i in (149,380,610) else PREFIX+"Counter"
                 continue
+            if TAG == "Z1LF":
+                assert (i,kind,table)==(168,"Counter168","1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB")
+                ns = "BB6.Agent9Raw55Z1LF168"
+                cert[i] = f".proven {ns}.table {ns}.never"
+                modules[i] = "Raw55Z1LF168Counter"
+                continue
             if TAG == "LF1LB":
                 assert (i,kind,table) in (
                     (156,"Epoch156","1RB0RF1RC0LB0RD1RA1LD0RE---1LF1LB1RA"),

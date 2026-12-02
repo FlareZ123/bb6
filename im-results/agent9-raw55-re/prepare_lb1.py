@@ -9,7 +9,7 @@ batch=Path(sys.argv[1]).stem
 # from their frozen artifact filenames rather than rerunning candidate search.
 def auto_batch(ids):
     is_olf=batch=="Raw55OLFBatchNew"
-    is_z=batch=="Raw55ZeroRCFull"
+    is_z=batch in ("Raw55ZeroRCFull","Raw55Z1LFFinal")
     roster=(root.parent/"agent25-raw55/Raw55-open.txt").read_text().splitlines()
     swept="1RB---_1RC---_0RD0RC_1LD0RE_---1LB_------"
     previous=(set(json.loads((root.parent/"agent25-raw55/olf_subparents.json").read_text())) if is_olf else {tag for tag,_ in json.loads((root/"lb1_discovery_runs.json").read_text())["Raw55LB1BatchA"]})
@@ -17,6 +17,7 @@ def auto_batch(ids):
     seen=set()
     if is_z:
         previous=set()
+    if batch=="Raw55ZeroRCFull":
         for tag,spec in sorted(json.loads((root/"zero_rc_subparents.json").read_text()).items()):
             c=spec["c1"]
             parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---0RC_------"
@@ -50,6 +51,12 @@ def auto_batch(ids):
             assert spec["bound"]==55000
             seen.add(tag)
             missing=spec.pop("missing",[])
+            if batch=="Raw55Z1LFFinal":
+                assert tag=="Z1LF" and rid==46849265353
+                literal="1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB"
+                assert missing==[[168,literal]] and "168" not in spec["counters"]
+                spec["counters"]["168"]=[literal,"Counter168"]
+                missing=[]
             if missing:
                 print("INCOMPLETE",tag,rid,json.dumps(missing),flush=True)
                 continue
@@ -114,7 +121,7 @@ def auto_batch(ids):
     (root/(batch+"Generated.lean")).write_text("\n".join(lines)+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
-if batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55ZeroRCFull"):
+if batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55ZeroRCFull","Raw55Z1LFFinal"):
     auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
     sys.exit(0)
 
