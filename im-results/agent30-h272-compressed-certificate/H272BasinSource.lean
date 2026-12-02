@@ -41,6 +41,7 @@ theorem band6 {s : Int} (hl : L-281≤s) (hh : s≤H-281) (hm : s%4=3) :
     Rch (resetPoint 6 s) (resetPoint 22 T) := by
   have hdom : sixSweep.Dom s := by
     unfold sixSweep ResetSummary.Dom
+    dsimp
     unfold L H at *
     omega
   have h₁ := sixSweep_sound s hdom
