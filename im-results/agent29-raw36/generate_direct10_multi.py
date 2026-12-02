@@ -42,7 +42,11 @@ def generate_batched(rows,out,stem,ns,batch_size=4):
             modules[t]=(name,f'{ns}.M{i}')
             print(i,v[0],n,shape,flush=True)
         lines.append(f'end {ns}')
-        (out/(name+'.lean')).write_text('\\n'.join(lines)+'\\n')
+        source_text='\n'.join(lines)+'\n'
+        assert source_text.count(f'namespace {ns}') == 1
+        assert source_text.count(f'end {ns}') == 1
+        assert source_text.count('theorem never') == len(xs[j:j+batch_size])
+        (out/(name+'.lean')).write_text(source_text)
     assert len(modules)==len(xs)
     return modules
 def parse(s):return tuple(s.replace('_','')[i:i+3] for i in range(0,36,3))
