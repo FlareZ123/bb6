@@ -1,0 +1,118 @@
+name: H272 exact finite rank-cut Cover
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  shard:
+    name: H272 cut eps=${{ matrix.eps }} group=${{ matrix.group }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        eps: [1, 3, 5, 7, 9, 11, 13]
+        group: [0, 1, 2, 3]
+    env:
+      EPS: ${{ matrix.eps }}
+      GROUP: ${{ matrix.group }}
+      BASE: im-results/agent30-h272-compressed-certificate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate exact source and hydrate pinned coverage modules
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python "$BASE/generate_rank_cut_shards.py"
+      - name: Kernel-check disjoint shard and record closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$BASE/cut-shards-generated/H272CutShardE${EPS}G${GROUP}.lean"
+          mkdir -p /tmp/h272-proof/compiled
+          python tools/lean_compile_closure.py --jobs 2 \
+            --workdir /tmp/h272-proof/compiled \
+            --manifest /tmp/h272-proof/manifest.json \
+            --provenance-input "$BASE/generate_rank_cut_shards.py" \
+            --theorem "H272CutShardE${EPS}G${GROUP}.shard" "$root" \
+            2>&1 | tee /tmp/h272-proof/compile.log
+          python - "$EPS" "$GROUP" <<'PY'
+          import re, sys, pathlib
+          name = f"H272CutShardE{sys.argv[1]}G{sys.argv[2]}.shard"
+          log = pathlib.Path("/tmp/h272-proof/compile.log").read_text()
+          matches = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",log)
+          allowed = {"propext","Classical.choice","Quot.sound"}
+          axioms = [set(x.strip() for x in a.split(",") if x.strip()) for n,a in matches if n == name]
+          assert len(axioms)==1 and axioms[0] <= allowed, (name,axioms)
+          print(name, "kernel checked; axioms", sorted(axioms[0]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h272-shard-e${{ matrix.eps }}-g${{ matrix.group }}
+          path: /tmp/h272-proof/
+          retention-days: 14
+  join:
+    name: Join all 28 kernel-checked shards and prove Cover
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BASE: im-results/agent30-h272-compressed-certificate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: h272-shard-e*-g*
+          path: /tmp/h272-shards
+      - name: Recreate exact sources and merge authenticated closures
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python "$BASE/generate_rank_cut_shards.py"
+          python "$BASE/merge_rank_cut_shards.py" /tmp/h272-shards /tmp/h272-merged
+      - name: Kernel-check unconditional source-level Cover
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/h272-full/compiled
+          python tools/lean_compile_closure.py --jobs 2 \
+            --workdir /tmp/h272-full/compiled \
+            --precompiled-manifest /tmp/h272-merged/manifest.json \
+            --precompiled-dir /tmp/h272-merged/compiled \
+            --manifest /tmp/h272-full/manifest.json \
+            --provenance-input "$BASE/generate_rank_cut_shards.py" \
+            --provenance-input "$BASE/merge_rank_cut_shards.py" \
+            --theorem H272CutFull.cover \
+            "$BASE/cut-shards-generated/H272CutFull.lean" \
+            2>&1 | tee /tmp/h272-full/compile.log
+          python - <<'PY'
+          import json, pathlib, re
+          base = pathlib.Path("/tmp/h272-full")
+          m=json.loads((base/"manifest.json").read_text())
+          reused=set(m.get("precompiled_core",{}).get("reused_modules",[]))
+          expected={f"H272CutShardE{e}G{g}" for e in range(1,14,2) for g in range(4)}
+          assert expected<=reused, ("missing checked shards",expected-reused)
+          matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",(base/"compile.log").read_text())
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for name in ("all_checks","windows","weighted","cover"):
+              full="H272CutFull."+name
+              ax=[set(x.strip() for x in a.split(",") if x.strip()) for n,a in matches if n==full]
+              assert len(ax)==1 and ax[0]<=allowed,(full,ax)
+              print(full,"kernel checked; axioms",sorted(ax[0]))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h272-unconditional-cover
+          path: /tmp/h272-full/
+          retention-days: 14
