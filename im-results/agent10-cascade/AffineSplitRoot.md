@@ -1,6 +1,6 @@
 # Exact divide-and-conquer root simulation of #746
 
-**Status:** new exact algorithm and reproducible finite computational result. [AffineSplitCore.lean](AffineSplitCore.lean) kernel-checks eight central modular, affine and enclosure arithmetic lemmas locally in Lean 4.36.0-rc2, all standard axioms. The C++ implementation and finite output are not a kernel-certified trace. Original-source leaf bridge, recursive certificate theorem and proof-carrying executable are accepted in pinned CI. The accepted high-only sharded proof excludes every source fatal index through 407,208 (524,288 resets). Concrete million-reset kernel evaluation remains unresolved.
+**Status:** new exact algorithm and reproducible finite computational result. [AffineSplitCore.lean](AffineSplitCore.lean) kernel-checks eight central modular, affine and enclosure arithmetic lemmas locally in Lean 4.36.0-rc2, all standard axioms. The C++ implementation and finite output are not a kernel-certified trace. Original-source leaf bridge, recursive certificate theorem and proof-carrying executable are accepted in pinned CI. The accepted endpoint-stitched sharded proof excludes every source fatal index through 776,018 (1,000,000 resets); it removes the global affine-merge bottleneck.
 
 ## Algorithm
 
@@ -83,7 +83,7 @@ The [HighSharded.lean](HighSharded.lean) checker independently certifies every s
 
 **Observed bottleneck:** [four-job run 46647555846](https://github.com/FlareZ123/bb6/actions/runs/46647555846) successfully generated all shards and kernel-checked all four disjoint groups, but the root job timed out after ten minutes in its single giant affine merge. Merely rerunning that job would not resolve the scaling bottleneck.
 
-### Endpoint stitching (new candidate; CI pending)
+### Endpoint stitching (accepted)
 
 The new `endpoint_path_cert` theorem checks a shard's exact start and finish heights h,u, its initial high enclosure, and the shifted integer equation
 
@@ -91,5 +91,5 @@ The new `endpoint_path_cert` theorem checks a shard's exact start and finish hei
 
 The existing universal `Claim` produces a source reset path because 2*u+5 is odd. The final shard also proves the strict comparison between its end height and the fatal height at the final level. The root module imports only opaque path theorems and joins them in a balanced tree, with adjacent exact endpoint definitions definitionally equal. It performs no large affine multiplication or global congruence. This trades quadratic-in-number-of-shards boundary storage for independent arithmetic; choose longer shards to control that cost. All generated arithmetic is checked by Lean; C++ is not a trusted premise.
 
-Use the existing manual Agent7 #746 workflow with `affine_chunk=parallel:512:32768` for endpoint mode (third number is resets per independent shard); plain `parallel:512` retains the old high-only global join. The initial proposed test is 1,000,000 resets with expected level 776,018. The new mode has not yet been accepted; the 407,208 cutoff remains the strongest accepted result.
+Use the existing manual Agent7 #746 workflow with `affine_chunk=parallel:512:32768` for endpoint mode (third number is resets per independent shard); plain `parallel:512` retains the old high-only global join. **Accepted:** [CI 46843859535](https://github.com/FlareZ123/bb6/actions/runs/46843859535), source 06d359420d8234cb5f6222cf459f9f8be7c3654d, 1,000,000 resets, endpoint level 776,018, 31 independent modules plus root, 3,937 nodes, chunk 512, shard 32,768. Root theorem `BB6.Agent10.AffineSplit.Generated.sharded_root_cutoff_cert` uses only propext, Classical.choice, Quot.sound. [Proof artifact 15585927686](https://github.com/FlareZ123/bb6/actions/runs/46843859535/artifacts/15585927686), SHA256 fc2ad5127da5d8501bfe058e453bda5690ddb9e55e1ef5eb0ee020ff5bcfbc5b. Total workflow elapsed 5m16s; final join (including Lean setup) took 16s. Thus all fatal indices j≤776018 are excluded, improving 407208. The infinite j>776018, j mod 6∈{4,5} sectors remain open. A ten-million-reset test with 65,536-reset shards has been dispatched to measure scalability; no additional result claimed until accepted.
 
