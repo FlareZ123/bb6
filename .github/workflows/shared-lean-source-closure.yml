@@ -1171,6 +1171,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent42-raw40-crossing-splice/merge_e1_accepted.sh
+      - name: Recover compiled Raw55 LB1A after reporting-threshold failure
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55RecoveredLB1A.lean' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46845697768
+          name: compiled-lean-source-closure
+          path: /tmp/raw55-lb1a-recovery
       - name: Merge accepted Raw55 54-child closures
         if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Accepted54.lean' }}
         env:
@@ -2547,6 +2555,12 @@ jobs:
               provenance+=(--provenance-input im-results/agent13-block-far/generate.py)
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55RecoveredLB1A.lean" ]]; then
+            overrides+=(--source-root /tmp/raw55-lb1a-recovery/compiled)
+            overrides+=(--override FastBiDFA=/tmp/raw55-lb1a-recovery/compiled/FastBiDFA.lean)
+            precompiled+=(--precompiled-manifest /tmp/raw55-lb1a-recovery/manifest.json --precompiled-dir /tmp/raw55-lb1a-recovery/compiled)
+            provenance+=(--provenance-input /tmp/raw55-lb1a-recovery/manifest.json)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Accepted46.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Accepted54.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-accepted-merged/compiled)
