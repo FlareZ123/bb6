@@ -1,3 +1,4 @@
+import Raw133Base
 import Raw131Adapter
 import FARCheck
 
@@ -5,7 +6,7 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 namespace BB6.Agent34F344Canonical
-open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent50TNFPilot
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent50TNFPilot BB6.Agent1Raw133
 
 /-- Exact Raw0 table, with only A0 and B0 assigned. -/
 def p0 : PartialMachine := FAR.fromCodes [7,24,0,24,24,24,24,24,24,24,24,24]

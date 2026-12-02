@@ -1,9 +1,10 @@
+import Raw133Base
 import Raw131Adapter
 import FARCheck
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 namespace BB6.Agent34E0ZRE
-open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent50TNFPilot
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent50TNFPilot BB6.Agent1Raw133
 
 def parent : PartialMachine := FAR.fromCodes [7,9,0,24,14,24,18,24,17,24,24,24]
 def child (c : Nat) : PartialMachine := FAR.fromCodes [7,9,0,24,14,24,18,24,17,c,24,24]

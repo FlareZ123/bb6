@@ -2,6 +2,10 @@ name: Agent 34 F344 upstream E0=0RE complete sibling cuts
 on:
   workflow_dispatch:
     inputs:
+      recover_parent:
+        description: Recover pinned compiled artifacts from the prior manifest-only failure and join E0=0RE
+        type: boolean
+        default: false
       moves:
         description: "JSON array of sibling move/name objects"
         required: true
@@ -12,6 +16,7 @@ permissions:
   actions: read
 jobs:
   e1_siblings:
+    if: inputs.recover_parent != true
     runs-on: ubuntu-latest
     timeout-minutes: 80
     strategy:
@@ -73,7 +78,7 @@ jobs:
             --manifest "$root/manifest.json" --label f344-e0zerore-e1-${{ matrix.move }} \
             --theorem "BB6.Agent34E0ZRE.$NAME.E0ZREE1$NAME.closed" \
             --parent-table "1RB0RC_0LA---_1LD---_1LE---_0RE${MOVE}_------" --weighted-bound "$BOUND" \
-            --artifact-name f344-e0zerore-e1-${{ matrix.move }} --provenance-input im-results/agent34-f344-f1rd/build_e0zeroRE.py --provenance-input "$d/emit.py" --provenance-input im-results/agent34-f344-f1rd/emit_late.py --provenance-input "$root/data/$MOVE.json" \
+            --artifact-name f344-e0zerore-e1-${{ matrix.move }} --provenance-input im-results/agent34-f344-f1rd/build_e0zeroRE.py --provenance-input im-results/agent34-f344-f1rd/emit_late.py --provenance-input "$root/data/$MOVE.json" \
             --provenance-input "$root/data/$MOVE.tsv" --provenance-input "$root/data/ngram.tsv" \
             --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
             --provenance-input "$root/tools/ngram" --provenance-input "$root/tools/minimize132.py" --provenance-input "$root/tools/run42.py" --provenance-input "$root/tools/emit_packed132.py" "$root/generated/E0ZREE1$NAME.lean" 2>&1 | tee "$root/audit.log"
@@ -87,5 +92,52 @@ jobs:
             /tmp/a50-sibling/audit.log
             /tmp/a50-sibling/compiled/
             /tmp/a50-sibling/data/
+          retention-days: 60
+          if-no-files-found: warn
+  recover_parent:
+    if: inputs.recover_parent == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore immutable source-compiled closures by artifact ID and ZIP hash
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-e0zre-recovery
+          mkdir -p "$root/inputs" "$root/output"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46326823561" --jq .head_sha)" = 913db5df932f54bceaf7eec4d102a81f7bd12f75
+          jq -r '.[] | [.move,.id,.sha] | @tsv' im-results/agent50-f344-e0zerore-e1-siblings/artifacts.json | while IFS=$'\t' read -r move id sha; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq .digest)" = "sha256:$sha"
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq .workflow_run.id)" = 46326823561
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$root/$move.zip"
+            echo "$sha  $root/$move.zip" | sha256sum -c
+            mkdir -p "$root/inputs/$move"
+            unzip -q "$root/$move.zip" -d "$root/inputs/$move"
+            rm "$root/$move.zip"
+          done
+      - name: Recover manifests and source-check the complete parent
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-e0zre-recovery
+          python3 im-results/agent50-f344-e0zerore-e1-siblings/recover_and_join.py "$root/inputs" "$root/output" 2>&1 | tee "$root/output/audit.log"
+          for t in hard complete; do
+            python3 im-results/agent4-raw109/audit_axioms.py "$root/output/audit.log" "BB6.Agent50E0ZREComplete.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f344-e0zerore-complete-closure
+          path: |
+            /tmp/a50-e0zre-recovery/output/manifest.json
+            /tmp/a50-e0zre-recovery/output/audit.log
+            /tmp/a50-e0zre-recovery/output/compiled/
           retention-days: 60
           if-no-files-found: warn
