@@ -53,7 +53,7 @@ theorem last_charge_lower (w : List Nat) (d : Nat)
       have hu : u≠6 := by
         intro h
         exact hs ⟨d,by simp [he,h]⟩
-      have hx := virgin_final_pos u us hw hu
+      have hx := virgin_final_pos u us (by simpa only [he] using hw) hu
       unfold oneCharge
       omega
   rw [weighted_split d 1 w]
