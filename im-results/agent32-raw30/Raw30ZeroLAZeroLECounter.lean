@@ -121,7 +121,7 @@ theorem back3All (v : Bool) (n k : Nat) (R : List Bool) :
   | succ k ih =>
     obtain ⟨t,ht⟩ := ih (D1++R)
     have H := join0 (back3 v n k R) ht
-    refine ⟨_,?_⟩
+    refine ⟨(if v then 9 else 7)+t,?_⟩
     rw [← List.append_assoc, rep_snoc] at H
     exact H
 
@@ -133,7 +133,7 @@ theorem back4All (v : Bool) (n : Nat) (R : List Bool) :
   | succ n ih =>
     obtain ⟨t,ht⟩ := ih (R4++R)
     have H := join0 (back4 v n R) ht
-    refine ⟨_,?_⟩
+    refine ⟨(if v then 10 else 8)+t,?_⟩
     rw [← List.append_assoc, rep_snoc] at H
     exact H
 
