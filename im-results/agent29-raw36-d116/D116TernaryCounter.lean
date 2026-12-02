@@ -24,6 +24,18 @@ def table : PartialMachine := fun s => match s.1.val, s.2 with
 
 def zeros (n : Nat) : List Bool := rep [false] n
 
+theorem zeros_four (a : Nat) :
+    zeros (4 + a) = [false, false, false, false] ++ zeros a := by
+  rfl
+
+theorem zeros_two (a : Nat) :
+    zeros (2 + a) = [false, false] ++ zeros a := by
+  rfl
+
+theorem zeros_one (a : Nat) :
+    zeros (1 + a) = [false] ++ zeros a := by
+  rfl
+
 /-- Encode a list of zero-run lengths between successive one markers. -/
 def gapWord : List Nat → List Bool
   | [] => []
@@ -50,13 +62,17 @@ def child2 (g : List Nat) : List Nat :=
 theorem child01 (a : Nat) (tail : List Nat) :
     run0 table 10 (counterConfig (child0 (a :: tail))) =
       some (counterConfig (child1 (a :: tail))) := by
-  rfl
+  simp [run0, step0, table, move0, counterConfig, child0, child1,
+    gapWord, zeros, rep, zeros_four, zeros_two, zeros_one,
+    List.append_assoc]
 
 /-- Second local digit transition in the ternary gap counter. -/
 theorem child12 (a : Nat) (tail : List Nat) :
     run0 table 12 (counterConfig (child1 (a :: tail))) =
       some (counterConfig (child2 (a :: tail))) := by
-  rfl
+  simp [run0, step0, table, move0, counterConfig, child1, child2,
+    gapWord, zeros, rep, zeros_four, zeros_two, zeros_one,
+    List.append_assoc]
 
 /-- The two fixed-cost child transitions, uniformly in the untouched suffix. -/
 theorem childTransitions (a : Nat) (tail : List Nat) :
