@@ -67,16 +67,32 @@ function generate(){
   for(let i=0;i<records.length;i++)lines.push("def c"+i+" : RZ := "+state(records[i].z));
   lines.push("theorem entry_checked : run0 table 12 (expand initial) = some (expand c0) := by",
     "  simpa only [expand,initial,c0,decode,List.append_nil] using entry "+(PAD-2)+" "+(PAD-3));
-  let names=["entry_checked"];
+  let leaves=[{name:"entry_checked",cost:12n,start:"initial",end:"c0"}];
   for(let i=1;i<records.length;i++){
     const {k,cost}=records[i];
     lines.push("theorem h"+i+" : run0 table "+cost+" (expand c"+(i-1)+") = some (expand c"+i+") :=",
       "  runR_sound "+k+" c"+(i-1)+" c"+i+" "+cost+" (by decide +kernel)");
-    names.push("h"+i);
+    leaves.push({name:"h"+i,cost,start:"c"+(i-1),end:"c"+i});
   }
+  // Explicit typed internal joins prevent elaboration from attempting to
+  // unfold run0 at a 148-billion-step index while comparing nested sums.
+  lines.push("theorem joinFixed {n k t : Nat} {a b c : Z0} (hc : n+k=t)",
+    "    (h : run0 table n a=some b) (g : run0 table k b=some c) :",
+    "    run0 table t a=some c := by rw [← hc]; exact join0 h g");
+  let j=0;
+  function compose(xs){
+    if(xs.length===1)return xs[0];
+    const m=Math.floor(xs.length/2),a=compose(xs.slice(0,m)),b=compose(xs.slice(m));
+    if(a.end!==b.start)throw Error("disconnected chunks");
+    const c={name:"j"+(++j),cost:a.cost+b.cost,start:a.start,end:b.end};
+    lines.push("theorem "+c.name+" : run0 table "+c.cost+" (expand "+c.start+") = some (expand "+c.end+") :=",
+      "  @joinFixed "+a.cost+" "+b.cost+" "+c.cost+" (expand "+a.start+") (expand "+a.end+") (expand "+b.end+") (by decide +kernel) "+a.name+" "+b.name);
+    return c;
+  }
+  const root=compose(leaves);
   lines.push("def final : RZ := c"+N,
     "theorem compressed : run0 table "+count+" (expand initial) = some (expand final) := ",
-    "  "+join(names),
+    "  "+root.name,
     "theorem final_slot : ((expand final).q,(expand final).l.headD false) = ((5 : Fin 6),false) := by rfl",
     "#print axioms compressed",
     "#print axioms final_slot",
