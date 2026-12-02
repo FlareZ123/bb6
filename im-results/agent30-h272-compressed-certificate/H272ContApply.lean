@@ -31,7 +31,7 @@ theorem letter_at_sound {r : Poly} {l : Line} {off n : Nat} {a : Letter}
     obtain ⟨hs',hb'⟩ := line_mod l off
     have hc := cong_transfer (hs'.trans hs) (hb'.trans hb)
       (cong_check_sound (List.all_eq_true.mp hm g hg))
-    cases g <;> simpa [Cong.Holds,Cong.check,shift] using hc
+    cases g <;> simpa [Cong.Holds,Cong.check,shift,decide_eq_true_eq] using hc
 
 def imageAtCheck (r t : Poly) (off : Nat) (tr : Tr) : Bool :=
   let z := tr.app r.residue
@@ -49,7 +49,7 @@ theorem image_at_sound {r t : Poly} {l : Line} {off : Nat} {tr : Tr}
   refine ⟨hq,hS.trans hs,hB.trans hb,?_⟩
   intro f hf
   have hp := entails_sound (List.all_eq_true.mp h1 f hf) hr
-  rwa [pull_shift_val,pull_val] at hp
+  rwa [pull_shift_val,H272Guard3.pull_val] at hp
 
 theorem detour_shift_optional {z B ds res A a : Int} {off : Nat}
     (hd : Detour z B ds res A) (ha : a<0 ∨ 4*(off:Int)+a≤A) :
