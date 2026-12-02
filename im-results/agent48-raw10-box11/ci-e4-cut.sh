@@ -101,6 +101,10 @@ if [[ "${E4_EXTENSION:-0}" == 1 ]]; then
   export LEAN_PATH="$WORK:$WORK/tree:$WORK/deps/tmp/a49-raw10-box6-probe:$WORK/deps/tmp/a49-box6-proof:$WORK/hosted/B1:$WORK/hosted/B3:$WORK/hosted/B10:$WORK/hosted/B13:$WORK/hosted/B14:$WORK/hosted/B15:$WORK/hosted/B16:$WORK/hosted/B17:$WORK/hosted/B12:$WORK/hosted/B19:$WORK/hosted/B20:$WORK/hosted/B23"
   cd "$WORK"
   lean --version
+  if [[ "${E4_COUNTER_EXTEND:-0}" == 1 ]]; then
+    source "$D/recover-e4-counter-extend.sh"
+    exit 0
+  fi
   if [[ "${E4_REPLACE:-0}" == 1 ]]; then
     gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15420084032/zip" > "$Z/e4-ext.zip"
     printf '%s  %s\n' 'a6d4c0daa82d62d91ba5512b5c1f43a7631ed7f750e36a9bba135f6212eb8c20' "$Z/e4-ext.zip" | sha256sum -c -
