@@ -47,10 +47,10 @@ def leaf (eps A : Int) : Bool :=
   if A<12 ∨ cut+eps+5<A ∨ A%2≠0 then true else
   finish 108 (A-6) (cut+eps-A+6)
 
-theorem leaf_sound {eps A : Int} (hi : Inv (A-6) (cut+eps-A+6))
+theorem leaf_sound {eps A : Int} (hi : H272RankBound.Inv (A-6) (cut+eps-A+6))
     (h : leaf eps A=true) : Safe (A-6) (cut+eps-A+6) := by
   unfold leaf at h
-  have hn : ¬(A<12 ∨ cut+eps+5<A ∨ A%2≠0) := by unfold Inv at hi; omega
+  have hn : ¬(A<12 ∨ cut+eps+5<A ∨ A%2≠0) := by unfold H272RankBound.Inv at hi; omega
   rw [if_neg hn] at h
   exact finish_sound h
 
