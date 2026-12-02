@@ -4,7 +4,7 @@ on:
     inputs:
       task:
         type: choice
-        options: [affine, f126-orbit]
+        options: [affine, f126-orbit, f126-frontier]
         default: affine
       sections:
         description: Exact F126 normalized-section budget (only for f126-orbit)
@@ -119,6 +119,77 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add "$OUT"
           git commit -m "Agent 26: preserve exact F126 recursive orbit experiment ${GITHUB_RUN_ID}"
+          for delay in 1 2 4 8 16; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$delay"
+          done
+          exit 1
+
+  f126-frontier:
+    if: inputs.task == 'f126-frontier'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions:
+      contents: write
+    env:
+      SECTIONS: ${{ inputs.sections }}
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify checkpoint resumption and run exact critical-head search
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=im-results/agent26-f126/experiments
+          mkdir -p "$D"
+          export OUTPUT="$D/frontier-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          export CHECKPOINT="$RUNNER_TEMP/f126-frontier.bin"
+          node - <<'JS'
+          const fs=require('fs');
+          const {run}=require('./im-results/agent26-f126/frontier_orbit.cjs');
+          const old=require('./im-results/agent26-f126/recursive_orbit.cjs');
+          const n=Number(process.env.SECTIONS);
+          if(!Number.isSafeInteger(n)||n<400000000||n>1800000000)throw Error('invalid frontier section budget');
+          const temp=process.env.CHECKPOINT+'.test';
+          run(1000,64,128,{checkpoint:temp});
+          const a=run(2000,128,1024,{resume:temp}),b=old.run(2000,512,8192);
+          fs.unlinkSync(temp);
+          for(const k of ['i','resets','direct','pairs','length','checksum','prefix','mode','bits','low','u','maxDebt','maxCross','fail'])
+            if(JSON.stringify(a[k])!==JSON.stringify(b[k]))throw Error('checkpoint mismatch '+k);
+          const data={source_revision:process.env.GITHUB_SHA,run_id:process.env.GITHUB_RUN_ID,requested:n,
+            result:run(n,512,16777216,{auditAt:400000000,checkpoint:process.env.CHECKPOINT})};
+          const prior=require('./im-results/agent26-f126/experiments/recursive-46762760167-1.json').result;
+          const audit=data.result.audit;
+          if(data.result.i>=400000000){
+            for(const k of ['i','resets','direct','pairs','length','checksum','mode','low','maxGap','maxRun'])
+              if(JSON.stringify(audit[k])!==JSON.stringify(prior[k]))throw Error('400M independent checkpoint mismatch '+k);
+          }
+          fs.writeFileSync(process.env.OUTPUT,JSON.stringify(data,null,2)+'\n');
+          console.log(JSON.stringify({i:data.result.i,fail:data.result.fail,riskCount:data.result.riskCount,riskMatch:data.result.riskMatch,bits:data.result.bits,elapsedMs:data.result.elapsedMs}));
+          JS
+          sha256sum "$CHECKPOINT" > "$CHECKPOINT.sha256"
+          gzip -1 "$CHECKPOINT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: f126-resumable-frontier
+          path: |
+            ${{ runner.temp }}/f126-frontier.bin.gz
+            ${{ runner.temp }}/f126-frontier.bin.sha256
+            im-results/agent26-f126/experiments/frontier-*.json
+          compression-level: 0
+          if-no-files-found: warn
+      - name: Preserve exact risk diagnostics without storing huge tape
+        shell: bash
+        run: |
+          set -euo pipefail
+          OUT="im-results/agent26-f126/experiments/frontier-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Agent 26: preserve F126 critical-head search ${GITHUB_RUN_ID}"
           for delay in 1 2 4 8 16; do
             git fetch origin main
             git rebase origin/main
