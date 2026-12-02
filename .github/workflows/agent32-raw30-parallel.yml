@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREOneLASweep, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -29,7 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter'
+    if: inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -305,7 +305,7 @@ jobs:
           retention-days: 30
 
   counter:
-    if: inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter'
+    if: inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || inputs.branch == 'ZeroREOneLASweep'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -329,6 +329,14 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-counter/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+          if [[ "${{ inputs.branch }}" == ZeroREOneLASweep ]]; then
+            cp "$d/Raw30ZeroREOneLASweep.lean" "$w/"
+            lean -o SweepPumping.olean SweepPumping.lean
+            lean -o Raw30ZeroREOneLASweep.olean Raw30ZeroREOneLASweep.lean 2>&1 | tee check.log
+            for i in 21 22 24; do grep -F "'BB6.Agent32Raw30ZeroREOneLASweep.V$i.never' depends on axioms:" check.log; done
+            ! grep -Eq 'sorryAx|native_decide' check.log
+            exit 0
+          fi
           if [[ "${{ inputs.branch }}" == ZeroREZeroLDCounter ]]; then
             cp "$d/Raw30ZeroREZeroLDCounter.lean" "$w/"
             cd "$w"
