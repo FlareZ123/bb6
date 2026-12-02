@@ -74,11 +74,12 @@ theorem domainSparse_row_sound {d edges incoming fin rows links}
       | some next =>
         rcases next with ⟨u,ss⟩
         simp only [hnext,Bool.and_eq_true,beq_iff_eq] at hn
+        rcases hn with ⟨hu,hpred⟩
         subst u
         refine ⟨ss,Array.mem_def.mp (Array.mem_iff_getElem?.mpr
           ⟨if b then l.2 else l.1,hnext⟩),?_⟩
         intro u hu
-        exact predecessor_sound (List.all_eq_true.mp hn.2 u hu)
+        exact predecessor_sound (List.all_eq_true.mp hpred u hu)
 
 theorem domainSparse_from {d edges incoming fin rows links last}
     (ok : domainSparseOK d edges incoming fin rows links = true)
