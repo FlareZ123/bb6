@@ -1,0 +1,52 @@
+{
+  "status": "exact computational candidate, not kernel-certified source horizon",
+  "method": "normalized head-sum tail DAG and backward rank select",
+  "rows": [
+    {
+      "depth": 60,
+      "upper": "1152921504606846976",
+      "firstLive": "397086068107004744",
+      "sourceRows": "3176688544856037959",
+      "head": "4999696178413100631",
+      "peakTails": 38294,
+      "transfers": 284802,
+      "totalTails": 284680,
+      "wallSeconds": 1.34,
+      "rssKiB": 337004
+    },
+    {
+      "depth": 72,
+      "upper": "4722366482869645213696",
+      "firstLive": "1581216436671174806800",
+      "sourceRows": "12649731493369398454407",
+      "head": "25769427885355147909074",
+      "peakTails": 106116,
+      "transfers": 1304654,
+      "totalTails": 1296919,
+      "wallSeconds": 7.63,
+      "rssKiB": 1263512
+    },
+    {
+      "depth": 80,
+      "upper": "1208925819614629174706176",
+      "firstLive": "64831307043025009112072",
+      "sourceRows": "518650456344200072896583",
+      "head": "395673394733020594513778",
+      "peakTails": 231124,
+      "transfers": 3135738,
+      "totalTails": 3086703,
+      "wallSeconds": 19.51,
+      "rssKiB": 2456148,
+      "independentAdjacentCheck": {
+        "shorter": "64831307043025009112071",
+        "emptyDepth": 79,
+        "liveHead": "395673394733020594513778",
+        "transfers": 2034925,
+        "peakWordNodes": 248290,
+        "totalWordNodes": 3009066,
+        "wallSeconds": 18.76,
+        "rssKiB": 850048
+      }
+    }
+  ]
+}
