@@ -55,7 +55,7 @@ def make_conditional(prefix,B,residuals):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[1,2,3,4,10,12,13,14,15,16,17,19,20,22,23,24],default=16)
+    ap.add_argument('--branch',type=int,choices=[1,2,3,4,8,10,12,13,14,15,16,17,19,20,22,23,24],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     ap.add_argument('--stop-after-hard',action='store_true',help='Compile common dependencies and the entire independent hard bank, then emit the prepared shard DAG')
@@ -65,7 +65,7 @@ def main():
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={22:(10548,138337,8809,8355,75,29,350),24:(5807,150385,8290,7600,122,55,477),2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={8:(759,29233,1612,1561,3,2,46),22:(10548,138337,8809,8355,75,29,350),24:(5807,150385,8290,7600,122,55,477),2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
@@ -119,13 +119,13 @@ def main():
         raw=json.dumps([(t,compact['recipes'][i]) for t,i in zip(rows,codes)])
         if args.compile and b in (1,3,12,20):
             run('lean','-j1','-o',prefix+'Sweep.olean',prefix+'Sweep.lean')
-    elif b==22:
+    elif b in (8,22):
         base={tuple(t):w for t,w in json.loads((HERE/(stem+'-witnesses.json')).read_text())}
         repair=json.loads((HERE/(stem+'-repair.json')).read_text())['rows']
         special={tuple(r['table']) for r in repair if r['kind']=='special'}
         missing={tuple(r['table']) for r in repair if r['kind']=='open'}
         assert special=={t for t,w in base.items() if w[0]=='ngramx'}
-        assert len(special)==68 and len(missing)==54 and not missing & base.keys()
+        assert (len(special),len(missing))=={8:(2,15),22:(68,54)}[b] and not missing & base.keys()
         assert missing==set(map(tuple,json.loads((HERE/(stem+'-unresolved.json')).read_text())))
         base.update((tuple(r['table']),r['recipe']) for r in repair)
         raw=json.dumps(list(base.items()))
@@ -144,6 +144,11 @@ def main():
         }
         assert all(recipe[t][0]=='far' for t in replacements)
         recipe.update(replacements)
+    if b==22:
+        # Avoid the runner-exhausting non-reflected Hard119 witness.
+        hard119=(8,3,11,22,17,13,11,20,4,25,8,22)
+        assert recipe[hard119]==['far',2,2,2,3,False]
+        recipe[hard119]=['far',2,1,1,1,True]  # 3 states, 24 nodes, 84 events
     if b==23:
         # The previous non-reflected FAR witness at Hard100 exhausted a runner.
         # The exact same partial table admits a 5-state/26-node reflected
