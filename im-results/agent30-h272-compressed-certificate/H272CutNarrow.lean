@@ -74,7 +74,8 @@ theorem narrow_sound {fs : List Bool} {a t b eps k : Int}
   rw [List.take_append_drop,hlo] at hsplit
   have hpow : pow4 30=1152921504606846976 := by decide
   rw [hhi,p_eq] at hprefix
-  rw [hlo,hpow] at hE hEl hEh hr hsplit
+  rw [hlo,hpow] at hE hEl hEh hr
+  rw [hpow] at hsplit
   have hdec : decode 14 (cantor (fs.drop 30))=fs.drop 30 := by
     rw [←hhi,decode_cantor]
   have hU := path_rank hp
