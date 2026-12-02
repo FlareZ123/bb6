@@ -36,7 +36,7 @@ theorem repeat_cont {r : Poly} {z B c ds res A a : Int}
       (resetPoint z (B+4*((off+q*j:Nat):Int))) := by
   have hs : ∀ k, shift (shift l off) k = shift l (off+k) := by
     intro k
-    unfold shift
+    change Line.mk ((shift l off).at k) l.slope = Line.mk (l.at (off+k)) l.slope
     rw [shift_at]
   have hend : r.Holds (shift (shift l off) ((q-1)*j)) := by rwa [hs]
   have round (i : Nat) (hi : i<q) :
@@ -45,8 +45,11 @@ theorem repeat_cont {r : Poly} {z B c ds res A a : Int}
     have him := Nat.mul_le_mul_right j (show i≤q-1 by omega)
     have hreg := poly_shift_between h0 hend him
     rw [hs] at hreg
-    have ht := cont_at (off:=off+i*j) h hc hreg hp hd
-      (by omega) (by rcases ha with h | h <;> [exact Or.inl h; exact Or.inr (by omega)])
+    have hdet : a<0 ∨ 4*((off+i*j:Nat):Int)+a≤A := by
+      rcases ha with ha' | ha'
+      · exact Or.inl ha'
+      · exact Or.inr (by omega)
+    have ht := cont_at (off:=off+i*j) h hc hreg hp hd (by omega) hdet
     simpa [Nat.add_mul,Nat.add_assoc] using ht
   have all (i : Nat) (hi : i≤q) :
       Rch (resetPoint z (B+4*(off:Int)))
