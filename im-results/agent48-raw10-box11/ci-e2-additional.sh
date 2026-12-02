@@ -56,14 +56,14 @@ if [[ "${TARGET:-}" == "e2cut" ]]; then
 fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
 P="E${E}B$B"
-if [[ "$E" == 4 && "$B" == 22 ]]; then
+if [[ "$E" == 4 && ( "$B" == 22 || "$B" == 21 ) ]]; then
   tar xzf "$ROOT/im-results/agent48-generic-block/source.tar.gz" -C "$WORK"
   sed -i '/^import FastThreeHoleAudit$/d' GenericSparseBlock.lean
   for m in GenericBlock GenericSparseBlock; do
     lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
   done
 fi
-if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 || "$B" == 4 || "$B" == 24 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 || "$B" == 4 || "$B" == 21 || "$B" == 24 ) ]]; then
   for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
     m="$(basename "$src" .lean)"
     cp "$src" "$m.lean"
@@ -99,6 +99,8 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
     mkdir -p /tmp/box11-e2-output
     cp E4B4Nested.{lean,olean,log} /tmp/box11-e2-output/
     exit 0
+  elif [[ "$B" == 21 ]]; then
+    : # Nested source bank is unpacked and compiled by the fixed recipe generator.
   elif [[ "$B" == 14 ]]; then
     cp "$D/E4B14Sweep.lean" .
     python3 "$D/emit-multisweep.py" "$D/e4b14-multisweep.json" E4B14MultiSweep.lean
@@ -107,7 +109,7 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
     python3 "$D/emit-multisweep.py" "$D/e4b${B}-multisweep.json" "${P}Sweep.lean" --branch "$B"
   fi
 fi
-if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 22 || "$B" == 8 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 || "$B" == 4 || "$B" == 2 || "$B" == 24 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 22 || "$B" == 21 || "$B" == 8 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 || "$B" == 4 || "$B" == 2 || "$B" == 24 ) ]]; then
   if [[ "${TARGET:-}" == "e4b24split" ]]; then
     [[ "$B" == 24 ]]
     python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile --stop-after-hard | tee "${P}Prepare.log"
@@ -133,10 +135,10 @@ if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" || "${TA
   tar czf "/tmp/box11-e2-output/${P}-conditional-deps.tar.gz" Box11Conditional.{lean,olean,log}
 fi
 
-if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 || "$B" == 4 || "$B" == 24 ) ]]; then
+if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 14 || "$B" == 4 || "$B" == 21 || "$B" == 24 ) ]]; then
   tar czf "/tmp/box11-e2-output/${P}-sweep-deps.tar.gz" RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log}
 fi
 
-if [[ "$E" == 4 && "$B" == 22 ]]; then
+if [[ "$E" == 4 && ( "$B" == 22 || "$B" == 21 ) ]]; then
   tar czf "/tmp/box11-e2-output/${P}-generic-deps.tar.gz" Generic{Block,SparseBlock}.{lean,olean,log}
 fi
