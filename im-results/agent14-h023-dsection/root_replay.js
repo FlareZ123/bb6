@@ -54,14 +54,22 @@ function advance(l,a,r){
   let n=r.clone().pop(3n).prefix(1,1,true)/4n;
   if(n>0n){r.pop(3n+4n*n).pre(chunk(1,1,3n));l.pre(chunk(0,1,4n*n));return {l,a:0,r,t:14n*n,rule:"transferD0"}}
  }
- const u=unary(r);
+ let u=unary(r), tail=null;
+  if(!u&&r.first()){
+    const n=r.prefix(1,1);
+    if(n%2n===1n){
+      const p=(n-1n)/2n,w=r.clone().pop(2n*p),m=w.prefix(1,0);
+      if(m>=3n){u=[p,m];tail=w.pop(m)}
+    }
+  }
+  const front=(p,m)=>tail?tail.clone().pre(chunk(1,1,2n*p),chunk(1,0,m)):U(p,m);
   if(u){
    let [p,m]=u;
    if(m>=3n){
     let z=l.prefix(0,0);let n=min(z/2n,(m-1n)/2n);
-    if(n>0n){l.pop(2n*n);return {l,a:0,r:U(p+2n*n,m-2n*n),t:n*(6n*p+10n)+6n*n*(n-1n),rule:"zeroBatch"}}
+    if(n>0n){l.pop(2n*n);return {l,a:0,r:front(p+2n*n,m-2n*n),t:n*(6n*p+10n)+6n*n*(n-1n),rule:"zeroBatch"}}
     n=min(l.prefix(1,1,true)/4n,(m-1n)/2n);
-    if(n>0n){l.pop(4n*n);return {l,a:0,r:U(p+3n*n,m-2n*n),t:n*(6n*p+18n)+9n*n*(n-1n),rule:"altBatch"}}
+    if(n>0n){l.pop(4n*n);return {l,a:0,r:front(p+3n*n,m-2n*n),t:n*(6n*p+18n)+9n*n*(n-1n),rule:"altBatch"}}
    }else if(m===1n&&l.first()===1&&l.bit(1n)===0){
     l.pop(2n);return {l,a:0,r:U(1n,2n*p+3n),t:4n*p+12n,rule:"reset"}
    }
