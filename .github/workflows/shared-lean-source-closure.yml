@@ -1217,10 +1217,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent9-raw55-re/merge_accepted.sh 46401727508 46399953951 46403991007 46403299577 46404007845 46404016578
       - name: Merge accepted Raw55 LA and OLF child closures
-        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55LAOLFUnion.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean' }}
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55LAOLFUnion.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55Union172.lean' }}
         env:
           GH_TOKEN: ${{ github.token }}
-          RAW55_ROOT: ${{ inputs.root }}
+          RAW55_ROOT: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Union172.lean' && 'im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean' || inputs.root }}
         run: |
           if [[ "$RAW55_ROOT" == *Raw55LAOLFLFUnion.lean ]]; then
             bash im-results/agent9-raw55-re/merge_laolf.sh lf
@@ -1228,7 +1228,7 @@ jobs:
             bash im-results/agent9-raw55-re/merge_laolf.sh
           fi
       - name: Merge accepted Raw55 0LF exact child closures
-        if: ${{ inputs.root == 'im-results/agent25-raw55/Raw55OLFUnion.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55Union172.lean' }}
+        if: ${{ inputs.root == 'im-results/agent25-raw55/Raw55OLFUnion.lean' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -1268,7 +1268,7 @@ jobs:
           python im-results/agent25-raw55/generate.py
           python im-results/agent9-raw55-re/generate_siblings.py OLF0LF
       - name: Generate exact Raw55 0LF F0=0LC Cover
-        if: ${{ inputs.preparation_profile == 'coverage-generators' && (inputs.root == 'im-results/agent25-raw55/Raw55OLFExtraC.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55Union172.lean') }}
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && inputs.root == 'im-results/agent25-raw55/Raw55OLFExtraC.lean' }}
         run: |
           set -euo pipefail
           python im-results/agent25-raw55/generate.py
@@ -2637,13 +2637,13 @@ jobs:
             precompiled+=(--precompiled-manifest /tmp/raw55-accepted-merged/manifest.json --precompiled-dir /tmp/raw55-accepted-merged/compiled)
             provenance+=(--provenance-input /tmp/raw55-accepted-merged/manifest.json)
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LAOLFUnion.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LAOLFUnion.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union172.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-laolf-merged/compiled)
             overrides+=(--override FastBiDFA=/tmp/raw55-laolf-merged/compiled/FastBiDFA.lean)
             precompiled+=(--precompiled-manifest /tmp/raw55-laolf-merged/manifest.json --precompiled-dir /tmp/raw55-laolf-merged/compiled)
             provenance+=(--provenance-input /tmp/raw55-laolf-merged/manifest.json)
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFUnion.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union172.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFUnion.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-olf-merged/compiled)
             precompiled+=(--precompiled-manifest /tmp/raw55-olf-merged/manifest.json --precompiled-dir /tmp/raw55-olf-merged/compiled)
             provenance+=(--provenance-input /tmp/raw55-olf-merged/manifest.json)
@@ -2658,7 +2658,7 @@ jobs:
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraC.lean" || "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraD.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union172.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraC.lean" || "$PROOF_ROOT" == "im-results/agent25-raw55/Raw55OLFExtraD.lean" ]]; then
             provenance+=(--provenance-input im-results/agent25-raw55/olf_subparents.json)
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
@@ -2715,9 +2715,12 @@ jobs:
             provenance+=(--provenance-input im-results/agent9-raw55-re/merge_union170.sh)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union172.lean" ]]; then
-            provenance+=(--provenance-input im-results/agent25-raw55/Raw55OLFUnion.lean)
-            provenance+=(--provenance-input im-results/agent25-raw55/Raw55OLFExtraC.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/merge_laolf.sh)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55OLFExtraD.lean)
+            provenance+=(--provenance-input im-results/agent25-raw55/olf_subparents.json)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_siblings.py)
+            provenance+=(--provenance-input im-results/agent25-raw55/generate.py)
           fi
           if [[ "$PROOF_ROOT" =~ Raw55(LF0LA|LF0LB|LF1LA|LF1LB)Complete\.lean$ ]]; then
             tag="${BASH_REMATCH[1]}"
