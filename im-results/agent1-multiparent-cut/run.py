@@ -18,6 +18,8 @@ def generate_certified_sources(cfg, out):
                 str(cfg.get("bound", 1000))], check=True)
     if cfg.get("raw133_one_rf_macro"):
         subprocess.run([sys.executable, str(HERE/"generate_raw133_one_rf_macro.py"), str(out/"generated")], check=True)
+    if cfg.get("generate_e0re1rf_runblock"):
+        subprocess.run([sys.executable, str(HERE.parent/"agent17-raw133-e0re"/"generate_1rf.py"), str(out/"generated")], check=True)
     if cfg.get("generate_runblock"):
         subprocess.run([sys.executable, str(HERE/"generate_runblock.py"), str(out/"generated")], check=True)
     for target in cfg.get("certified", []):
