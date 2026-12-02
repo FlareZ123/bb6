@@ -18,6 +18,7 @@ SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).rea
         else json.loads((ROOT/"la11lf_candidate.json").read_text()) if TAG == "LA11LF"
         else c if COMPACT is not None
         else json.loads((ROOT/"la1_subparents.json").read_text())[TAG] if TAG.startswith("LA1")
+        else json.loads((ROOT/(TAG.lower()+"_complete.json")).read_text()) if TAG in ("Z0LF","Z1LF")
         else json.loads((ROOT/"zero_rc_subparents.json").read_text())[TAG] if TAG.startswith("Z")
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
@@ -98,7 +99,7 @@ def generate():
             assert tree[:3]==["split",*SPEC.get("root",[12 if TAG=="LC" else 8,8])]
         else:
             # An automaton can prove the parent itself before the first split.
-            assert TAG.startswith(("LB1C","OLF")) and tree == ["open",PARENT_TEXT] and SPEC["root"] == tree[1:3]
+            assert TAG.startswith(("LB1C","OLF","Z")) and tree == ["open",PARENT_TEXT] and SPEC["root"] == tree[1:3]
         if COMPACT is not None:
             for key in ("ngrams","late","lateCycles"):
                 SPEC[key] = {i:[rows[int(i)].replace("_",""),*v] for i,v in SPEC[key].items()}
@@ -225,7 +226,7 @@ def generate():
             assert int(found)==i and list(map(int,proof.split()[:2]))==[width,count]
             mod=f"{PREFIX}NGram{i}"
             namespace=NS+f"NGram{i}"
-            if (TAG in ("LA","RB1") or TAG.startswith("LB1C") or F0 is not None or B1 is not None) and count >= 3000:
+            if (TAG in ("LA","RB1") or TAG.startswith(("LB1C","Z")) or F0 is not None or B1 is not None) and count >= 3000:
                 # Large state sets are kernel-checked one state/symbol row at a time.
                 data_mod, data_ns = mod+"Data", namespace+"Data"
                 data = emit_ngram(str(i),rows[i],proof).split(f"\ntheorem ok{i} :",1)[0]

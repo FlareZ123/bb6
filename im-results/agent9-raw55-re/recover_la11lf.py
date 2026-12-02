@@ -67,6 +67,7 @@ def seed_pool():
     visit(read(IM/"agent25-raw55"/"ra_candidate.json"))
     visit(read(IM/"agent25-raw55"/"rb_candidate.json"))
     visit(read(IM/"agent25-raw55"/"olf_subparents.json"))
+    visit(read(ROOT/"zero_rc_subparents.json"))
     seeds = sorted(s for s in seeds if s.isdigit() and len(s)%2==1 and len(s)<=21 and s[0] in "01")
     return seeds, list(params.values())
 

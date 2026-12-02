@@ -13,6 +13,14 @@ if tag in ("LF0LA","LF0LB","LF1LA","LF1LB"):
     parent=f"1RB---_1RC---_0RD---_1LD0RE_---1LF_{tag[2:]}---"
     move="1LF"
     key={"f0":tag[2:]}
+elif tag in ("Z0LF","Z1LF"):
+    c=tag[1:]
+    parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---0RC_------"
+    roster=set((IM/"agent25-raw55/Raw55-open.txt").read_text().splitlines())
+    previous=json.loads((ROOT/"zero_rc_subparents.json").read_text())
+    assert parent in roster and tag not in previous,(tag,parent)
+    move="0RC"
+    key={"c1":c}
 elif tag.startswith("OLF"):
     f=tag[3:]
     parent=f"1RB---_1RC---_0RD---_1LD0RE_---0LF_{f}---"

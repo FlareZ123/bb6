@@ -1,9 +1,10 @@
 name: Raw55 exact subparent witness discovery
+run-name: Raw55 discovery ${{ inputs.tag }}
 on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Exact unclassified canonical child (LF... or LB1C...)
+        description: Exact unclassified canonical child (LF, OLF, LB1C, or Z)
         required: true
         type: string
 jobs:
