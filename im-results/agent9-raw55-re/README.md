@@ -20,16 +20,16 @@ Both reporting-count failures printed the exact refined theorem with only propex
 | 0LB | 8 |
 | 0LE | 14 |
 | 0LF | 7 |
-| 0RC | 1 |
+| 0RC | 0 |
 | 0RD | 6 |
 | 1LB | 10 |
 | 1LE | 16 |
 | 1RA | 13 |
 | 1RE | 10 |
 | 1RF | 17 |
-| **Total** | **102** |
+| **Total** | **101** |
 
-Z1LF/168 (`1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB`) is now solved by [an unbounded binary counter theorem](Raw55Z1LF168Counter.lean), source gate [46966791731](https://github.com/FlareZ123/bb6/actions/runs/46966791731). Its complete frozen child partition from 46849265353 passed [46966804338](https://github.com/FlareZ123/bb6/actions/runs/46966804338). The [170-child composition](Raw55Union170.lean) targets 101 residuals and exhaustion of E1=0RC; await its exact source gate. The other almost-complete child, OLF1RA/874 (`1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`), remains open from frozen run 46846668610. Do not repeat its discovery partition.
+Z1LF/168 (`1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB`) is now solved by [an unbounded binary counter theorem](Raw55Z1LF168Counter.lean), source gate [46966791731](https://github.com/FlareZ123/bb6/actions/runs/46966791731). Its complete frozen child partition from 46849265353 passed [46966804338](https://github.com/FlareZ123/bb6/actions/runs/46966804338). The [170-child composition](Raw55Union170.lean) passed [46970335232](https://github.com/FlareZ123/bb6/actions/runs/46970335232): 101 residuals, and kernel-checked exhaustion of E1=0RC. Six E1=0RD exact children now have complete frozen discovery banks (905 FAR, 3 ngram, 10 BiDFA; all candidates covered) and are undergoing [Raw55ZeroRDFull](Raw55ZeroRDFull.lean) source replay. The other almost-complete child, OLF1RA/874 (`1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`), remains open from frozen run 46846668610. Do not repeat its discovery partition.
 
 The previous 46-child result, complete LF1LB affine/counter proofs, and all prior discovery witnesses remain unchanged; see the historical ledger below. The join uses a single manual shared dispatcher and six pinned artifacts via [merge_union169.sh](merge_union169.sh). No local Lean executable was available in this invocation (container and Python returned ClientError before execution), so source acceptance was performed in remote CI. No Raw55 Cover or universal BB(6) bound is claimed.
 

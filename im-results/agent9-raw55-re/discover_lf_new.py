@@ -29,6 +29,13 @@ elif tag.startswith("OLF"):
     assert parent in roster and tag not in accepted_or_inflight,(tag,parent)
     move="0LF"
     key={"f0":f}
+elif tag.startswith("RE1E"):
+    e=tag[4:]
+    parent=f"1RB---_1RC---_0RD---_1LD0RE_{e}1RE_------"
+    roster=set((IM/"agent25-raw55/Raw55-open.txt").read_text().splitlines())
+    assert parent in roster,(tag,parent)
+    move="1RE"
+    key={"e0":e}
 elif tag.startswith("RD0E"):
     e=tag[4:]
     parent=f"1RB---_1RC---_0RD---_1LD0RE_{e}0RD_------"
