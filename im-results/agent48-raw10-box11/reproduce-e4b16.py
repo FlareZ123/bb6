@@ -55,7 +55,7 @@ def make_conditional(prefix,B,residuals):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--branch',type=int,choices=[1,2,3,4,8,10,12,13,14,15,16,17,19,20,21,22,23,24],default=16)
+    ap.add_argument('--branch',type=int,choices=[1,2,3,4,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24],default=16)
     ap.add_argument('--oneRA-zip',required=True)
     ap.add_argument('--compile',action='store_true')
     ap.add_argument('--stop-after-hard',action='store_true',help='Compile common dependencies and the entire independent hard bank, then emit the prepared shard DAG')
@@ -65,7 +65,7 @@ def main():
     b=args.branch
     prefix=f'E4B{b}'
     stem=f'e4b{b}'
-    B,nleaf,nopen,nng,nlast,nray,nfar={21:(712,66409,3615,3524,15,3,71),8:(759,29233,1612,1561,3,2,46),22:(10548,138337,8809,8355,75,29,350),24:(5807,150385,8290,7600,122,55,477),2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
+    B,nleaf,nopen,nng,nlast,nray,nfar={18:(32888,100753,8372,7732,119,55,464),21:(712,66409,3615,3524,15,3,71),8:(759,29233,1612,1561,3,2,46),22:(10548,138337,8809,8355,75,29,350),24:(5807,150385,8290,7600,122,55,477),2:(19716,40657,7270,6820,175,18,253),4:(9935,58417,5431,4759,75,42,539),20:(3341,95185,5002,3915,111,63,906),19:(15305,60625,2792,2593,22,6,171),12:(2757,63601,2654,2535,4,1,113),23:(2926,75073,4406,4275,9,9,113),1:(544,38545,1675,1579,6,2,87),3:(557,38809,1909,1819,3,1,84),10:(514,34273,1570,1446,8,8,108),13:(402,26785,1040,1006,7,6,21),14:(878,59257,2087,1971,15,1,76),15:(586,37489,999,968,8,1,22),16:(4256,33529,1277,1244,8,5,20),17:(705,40873,1673,1592,5,2,74)}[b]
     shared=load('e2_reproduce',HERE/'reproduce-e2-additional.py')
     if args.compile: shared.setup_sparse(args.oneRA_zip)
     run(sys.executable,'scan.py',4,200,b)
@@ -119,6 +119,31 @@ def main():
         raw=json.dumps([(t,compact['recipes'][i]) for t,i in zip(rows,codes)])
         if args.compile and b in (1,3,12,20):
             run('lean','-j1','-o',prefix+'Sweep.olean',prefix+'Sweep.lean')
+    elif b==18:
+        base={tuple(t):w for t,w in json.loads((HERE/(stem+'-witnesses.json')).read_text())}
+        repair=json.loads((HERE/(stem+'-repair.json')).read_text())
+        late_splits={tuple(t):slot for t,slot in repair['late_splits']}
+        assert len(late_splits)==2
+        before={tuple(t):w for t,w in leaves}
+        children=set()
+        for t,slot in late_splits.items():
+            assert before.pop(t)[0]=='open' and t[slot]==25
+            for v in range(25):
+                child=t[:slot]+(v,)+t[slot+1:]
+                assert child not in before
+                before[child]=['open',200]
+                children.add(child)
+        leaves=list(before.items())
+        P(stem+'.json').write_text(json.dumps(leaves,separators=(',',':')))
+        rows=repair['rows']
+        special={tuple(r['table']) for r in rows if r['kind']=='special'}
+        missing={tuple(r['table']) for r in rows if r['kind']=='open'}
+        assert len(special)==37 and special=={t for t,w in base.items() if w[0]=='ngramx'}
+        assert len(missing)==73 and missing | late_splits.keys()==set(map(tuple,json.loads((HERE/(stem+'-unresolved.json')).read_text())))
+        assert children=={tuple(r['table']) for r in rows if r['kind']=='late-child'}
+        assert not (missing | children) & base.keys()
+        base.update((tuple(r['table']),r['recipe']) for r in rows)
+        raw=json.dumps(list(base.items()))
     elif b in (8,21,22):
         base={tuple(t):w for t,w in json.loads((HERE/(stem+'-witnesses.json')).read_text())}
         repair=json.loads((HERE/(stem+'-repair.json')).read_text())['rows']
@@ -179,7 +204,7 @@ def main():
     assert len(leaves)==nleaf and len(recipe)==nopen
     assert opened==recipe.keys(), (len(opened),len(opened-recipe.keys()),len(recipe.keys()-opened))
     counts=Counter(w[0] for w in recipe.values())
-    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar,**({'sweep':{1:1,3:2,4:16,12:1,14:24,20:6,21:2,24:26}[b]} if b in (1,3,4,12,14,20,21,24) else {}),**({'halt':1} if b==20 else {}),**({'residual':{2:4,24:10}[b]} if b in (2,24) else {})},counts
+    assert counts=={'ngram':nng,'last':nlast,'ray':nray,'far':nfar,**({'sweep':{1:1,3:2,4:16,12:1,14:24,20:6,21:2,24:26}[b]} if b in (1,3,4,12,14,20,21,24) else {}),**({'halt':{18:2,20:1}[b]} if b in (18,20) else {}),**({'residual':{2:4,24:10}[b]} if b in (2,24) else {})},counts
     wide=load('e4wide',P('e2-wide.py'))
     solved=[];left=[]
     for t,w in leaves:
@@ -193,7 +218,7 @@ def main():
         elif w[0]=='far':
             _,k,ncap,nmod,depth,*flags=w
             rev=bool(flags and flags[0])
-            assert k in (2,3,4) or (b==22 and k==6) or (b==21 and k==5)
+            assert k in (2,3,4) or (b==22 and k==6) or (b in (18,21) and k==5)
             i=len(left);left.append(t);name=f'{prefix}Hard{i}'
             s,d,n=wide.wide_cert(t,name,k,rev,nmod,ncap,depth)
             if k in (2,3,4):
