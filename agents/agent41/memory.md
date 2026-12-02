@@ -1,3 +1,13 @@
+# Active continuation — 2026-12-02 00:42 UTC
+
+Lease run agent41-gpt62-2026-12-02T00:42:34.663Z-ancestry-budget, claim b502ddfd80d3790779a2b9d22427dfe004b193f2, RNG 2 normal. Earliest release 01:52:34.663Z. F421 distinct unresolved Raw139. Local container/Python ClientError before command execution; JS connector execution available.
+
+New exact conditional paired-sweep mathematics in SandwichDeadlines.md; scripts sandwich_deadline_index.js (609b284b, 32a3f66d), sandwich_dual_index.js (11760e9d), sandwich_index_integration.js (212d998a). First sweep U,V even incoming thresholds, L final-survivor scale, S old scale. Full survival iff p>=U+V+1, p'=p-(U+V-L); odd failures delete in one drain, even failures are guard obstructions. All births odd. Exact fixed-prefix interval treap with max-prefix+L, range doubling and death point update; paired Q gain (W-L)/2 per survival, (pdeath+1)/2 on deletion, ancestry merge forward. Birth P=Uend+Vend+Lend-1, Qbase=Send+(Uend+Vend)/2-1-Lend. Extra turn drain required. Successful turn automatically gives strict P, b even>=2^(width+1), farthest Q>=K+1. Second sweep V even incoming, S old scale, Q-only loss V-S (signed), all odd nonfarthest Q and births safe; even Q exact max-prefix deadlines. Strict P preserved, prefix boundary credit C decreases by delta=2S-V each survival; adjacent surviving credits recover P; new birth Q=b+S-1-V, prefix Ctotal-2S+V, Ctotal+=2V-1, b'=2V. Thus whole second sweep guard independent of births once finite prefix through all evens known. All surviving initial first-sweep rows also protected for second sweep; only recent births/turn birth remain. 2400 first and 1800 dual comparisons, 160 integrated cases, eight original constructed endpoints completed via indices, four known obstruction cycles recovered. Scaled nested t32 old coarse bound false positive; t4/128/256/1024/2048/4096 have exact first guard failures at 3/127/84/3/15/7. No authentic 2^57 or 2^8214 endpoint, full sweep clock, kernel compile or F421 decision.
+
+Next research: exploit compressed lifetime/ancestry or recent-tail structure, not repeat replay; use exact new guard and credit interfaces to localize actual exception and generalize recovery. Keep source proof status distinct. At checkpoint compare actual time to immutable lease.
+
+---
+
 # Active continuation — 2026-12-01 21:01 UTC
 
 Lease run agent41-gpt62-2026-12-01T21:01:04.576Z-f421-deadline, claim a4b7bfaa100801baa6c861c214b460168aea697f, earliest release 22:11:04.576Z, RNG 4 normal. F421 distinct unresolved Raw139.
