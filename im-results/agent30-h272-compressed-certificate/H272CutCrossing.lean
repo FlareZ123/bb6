@@ -210,11 +210,19 @@ theorem Walk.split {es : List Bool} {a b c d : Int} (h : Walk es a b c d)
       obtain ⟨u,v,hp',ht⟩ := ih hp (by simp at hn; omega)
       exact ⟨u,v,by simpa using hp',by simpa using Walk.snoc ht he hr⟩
 
+/-- Abstract the finite computation from the deterministic cut proof. -/
+def WindowSafe : Prop :=
+  ∀ {eps a s0 a0 t b : Int} {es fs : List Bool},
+    (1≤eps ∧ eps≤13 ∧ eps%2=1) → a%2=0 → a0%2=0 →
+    (12≤b ∧ b≤t+5) →
+    PairPath es s0 a0 (cut+eps) a →
+    PairPath fs (cut+eps) a t b →
+    es.length=44 → fs.length=44 → leaf eps a=true
+
 /-- Only seven finite carry checks remain. No actual forward orbit of
     the enormous middle interval is required by this theorem. -/
-theorem terminal_bound
-    (checks : ∀ eps : Int, 1≤eps → eps≤13 → eps%2=1 →
-      checkOffset eps (leaf eps)=true)
+theorem terminal_bound_of_windows
+    (checks : WindowSafe)
     {c d n r : Int} (h : Reach 6 1 c d n r) (ht : aStep c d=none) : c+d≤M := by
   apply Classical.byContradiction
   intro hn
@@ -266,13 +274,21 @@ theorem terminal_bound
     rw [show x+6-6=x by omega, show x+y-(x+6)+6=y by omega]
     exact hxinv
   have hgood : leaf eps (x+6)=true := by
-    apply offset_sound (s0 := a0+b0) (a0 := a0+6) (t := a1+b1) (b := a1+6) (es := fs.take 44) (fs := gs.drop (gs.length-44)) ⟨heps.1,heps.2.1⟩ (by unfold H272RankBound.Inv at hxinv; omega)
+    apply checks (s0 := a0+b0) (a0 := a0+6) (t := a1+b1) (b := a1+6) (es := fs.take 44) (fs := gs.drop (gs.length-44)) heps (by unfold H272RankBound.Inv at hxinv; omega)
       (by unfold H272RankBound.Inv at ha0; omega) (by unfold H272RankBound.Inv at ha1; omega)
       (by rw [←hx]; exact hback) (by rw [←hx]; exact hfor) hbacklen hforlen
-    exact checks eps heps.1 heps.2.1 heps.2.2
   have hs := leaf_sound hiA hgood
   have hs' : Safe x y := by rw [←hx,show x+6-6=x by omega,show x+y-(x+6)+6=y by omega] at hs; exact hs
   exact safe_not_large hs' hxlarge
+
+theorem terminal_bound
+    (checks : ∀ eps : Int, 1≤eps → eps≤13 → eps%2=1 →
+      checkOffset eps (leaf eps)=true)
+    {c d n r : Int} (h : Reach 6 1 c d n r) (ht : aStep c d=none) : c+d≤M := by
+  apply terminal_bound_of_windows (h := h) (ht := ht)
+  intro eps a s0 a0 t b es fs he ha ha0 hb hback hfor hes hfs
+  exact offset_sound ⟨he.1,he.2.1⟩ ha ha0 hb hback hfor hes hfs
+    (checks eps he.1 he.2.1 he.2.2)
 
 #print axioms sixOddSweep_sound
 #print axioms terminal_bound
