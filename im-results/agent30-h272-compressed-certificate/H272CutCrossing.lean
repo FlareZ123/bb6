@@ -22,12 +22,12 @@ theorem large_next {a b : Int} (hl : Large a b) (hm : a+b≤M) :
   | refl => omega
   | step hs ht => exact ⟨_,_,_,hs,⟨_,_,_,_,ht,hh,hm'⟩⟩
 
-theorem reach_inv {a b c d n r : Int} (h : Reach a b c d n r) (hi : Inv a b) :
-    Inv c d := H272MapSound.reach_inv h hi
+theorem reach_inv {a b c d n r : Int} (h : Reach a b c d n r) (hi : H272RankBound.Inv a b) :
+    H272RankBound.Inv c d := H272MapSound.reach_inv h hi
 
 theorem reach_first_cross {a b c d n r x : Int} (h : Reach a b c d n r)
-    (hi : Inv a b) (hs : a+b<x) (ht : x≤c+d) :
-    ∃ u v k t : Int, Reach u v c d k t ∧ Inv u v ∧ x≤u+v ∧ u+v<x+20 := by
+    (hi : H272RankBound.Inv a b) (hs : a+b<x) (ht : x≤c+d) :
+    ∃ u v k t : Int, Reach u v c d k t ∧ H272RankBound.Inv u v ∧ x≤u+v ∧ u+v<x+20 := by
   induction h with
   | refl => omega
   | @step a b a' b' r c d n s hs' ht' ih =>
@@ -144,8 +144,8 @@ theorem Walk.reach {es : List Bool} {a b c d : Int} (h : Walk es a b c d) :
     obtain ⟨n,r,h⟩ := ih
     exact ⟨_,_,H272Region.reach_trans h hr⟩
 
-theorem Walk.inv {es : List Bool} {a b c d : Int} (h : Walk es a b c d) (hi : Inv a b) :
-    Inv c d := by
+theorem Walk.inv {es : List Bool} {a b c d : Int} (h : Walk es a b c d) (hi : H272RankBound.Inv a b) :
+    H272RankBound.Inv c d := by
   obtain ⟨n,r,hr⟩ := h.reach
   exact reach_inv hr hi
 
@@ -154,7 +154,7 @@ theorem Walk.large {es : List Bool} {a b c d : Int} (h : Walk es a b c d) (hl : 
   obtain ⟨n,r,hr⟩ := h.reach
   exact large_prepend hr hl
 
-theorem bad_pairs (n : Nat) {a b : Int} (hi : Inv a b) (hl : Large a b)
+theorem bad_pairs (n : Nat) {a b : Int} (hi : H272RankBound.Inv a b) (hl : Large a b)
     (ho : (a+b)%2=1) (hlo : lower≤a+b) (hhi : a+b+40*(n:Int)≤innerUpper) :
     ∃ es c d, es.length=n ∧ Walk es a b c d ∧ Large c d := by
   induction n with
@@ -212,11 +212,11 @@ theorem terminal_bound
     {c d n r : Int} (h : Reach 6 1 c d n r) (ht : aStep c d=none) : c+d≤M := by
   by_contra hn
   have hm : M<c+d := by omega
-  have hroot : Inv 6 1 := by decide
+  have hroot : H272RankBound.Inv 6 1 := by decide
   obtain ⟨a,b,k,t,hr,hi,hlo,hhi⟩ := reach_first_cross h hroot
     (x := cut-1000) (by decide) (by unfold cut M at *; omega)
   have hl : Large a b := ⟨c,d,k,t,hr,ht,hm⟩
-  have hodd : ∃ u v, Inv u v ∧ Large u v ∧ (u+v)%2=1 ∧
+  have hodd : ∃ u v, H272RankBound.Inv u v ∧ Large u v ∧ (u+v)%2=1 ∧
       cut-1000≤u+v ∧ u+v<cut-960 := by
     by_cases he : (a+b)%2=1
     · exact ⟨a,b,hi,hl,he,hlo,by omega⟩
@@ -253,12 +253,12 @@ theorem terminal_bound
     dsimp [eps]
     omega
   have hx : x+y=cut+eps := by dsimp [eps]; omega
-  have hiA : Inv (x+6-6) (cut+eps-(x+6)+6) := by
+  have hiA : H272RankBound.Inv (x+6-6) (cut+eps-(x+6)+6) := by
     rw [←hx]
     simpa using hxinv
   have hgood : leaf eps (x+6)=true := by
-    apply offset_sound ⟨heps.1,heps.2.1⟩ (by unfold Inv at hxinv; omega)
-      (by unfold Inv at ha0; omega) (by unfold Inv at ha1; omega)
+    apply offset_sound ⟨heps.1,heps.2.1⟩ (by unfold H272RankBound.Inv at hxinv; omega)
+      (by unfold H272RankBound.Inv at ha0; omega) (by unfold H272RankBound.Inv at ha1; omega)
       (by rw [←hx]; exact hback) (by rw [←hx]; exact hfor) hbacklen hforlen
     exact checks eps heps.1 heps.2.1 heps.2.2
   have hs := leaf_sound hiA hgood
