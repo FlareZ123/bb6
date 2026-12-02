@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay frozen complete E1=1LB subparent discoveries; no new search."""
+"""Replay frozen exact LB1 or OLF subparent discoveries; no new search."""
 import json, subprocess, sys, tempfile
 from pathlib import Path
 root=Path(__file__).resolve().parent
@@ -8,24 +8,30 @@ batch=Path(sys.argv[1]).stem
 # The six later discovery runs are already finished. Recover the exact tags
 # from their frozen artifact filenames rather than rerunning candidate search.
 def auto_batch(ids):
+    is_olf=batch=="Raw55OLFBatchNew"
     roster=(root.parent/"agent25-raw55/Raw55-open.txt").read_text().splitlines()
     swept="1RB---_1RC---_0RD0RC_1LD0RE_---1LB_------"
-    previous={tag for tag,_ in json.loads((root/"lb1_discovery_runs.json").read_text())["Raw55LB1BatchA"]}
+    previous=(set(json.loads((root.parent/"agent25-raw55/olf_subparents.json").read_text())) if is_olf else {tag for tag,_ in json.loads((root/"lb1_discovery_runs.json").read_text())["Raw55LB1BatchA"]})
     complete={}
     seen=set()
     with tempfile.TemporaryDirectory(prefix="raw55-lb1-b-") as tmp:
         for rid in ids:
             d=Path(tmp)/str(rid)
             subprocess.run(["gh","run","download",str(rid),"--repo","FlareZ123/bb6","--name","raw55-lf-discovery","--dir",str(d)],check=True)
-            bank=list(d.rglob("lb1c*_discovery.json"))
+            bank=list(d.rglob("olf*_discovery.json" if is_olf else "lb1c*_discovery.json"))
             assert len(bank)==1,(rid,bank)
             spec=json.loads(bank[0].read_text())
-            c=spec["c1"]
-            tag="LB1C"+c
-            parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---1LB_------"
+            if is_olf:
+                c=spec["f0"]
+                tag="OLF"+c
+                parent=f"1RB---_1RC---_0RD---_1LD0RE_---0LF_{c}---"
+            else:
+                c=spec["c1"]
+                tag="LB1C"+c
+                parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---1LB_------"
             assert bank[0].name==tag.lower()+"_discovery.json"
             assert tag not in seen and tag not in previous and parent!=swept
-            assert spec["move"]=="1LB" and spec["parent"]==parent and roster.count(parent)==1
+            assert spec["move"]==("0LF" if is_olf else "1LB") and spec["parent"]==parent and roster.count(parent)==1
             assert spec["bound"]==55000
             seen.add(tag)
             missing=spec.pop("missing",[])
@@ -42,7 +48,7 @@ def auto_batch(ids):
     tags=sorted(complete)
     lines=["import Raw55"+tag+"Data" for tag in tags]
     lines += ["set_option maxRecDepth 100000","set_option maxHeartbeats 0",
-              "namespace BB6.Agent9Raw55LB1BatchB",
+              "namespace BB6.Agent9"+batch,
               "open BB6Coverage BB6.Agent13BlankDelay BB6.Agent19CanonicalPartial BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot",
               "open BB6.Agent25Raw55Progress (equalTable equalTable_sound)"]
     for i,tag in enumerate(tags):
@@ -87,11 +93,11 @@ def auto_batch(ids):
               "    | false => exact Or.inr ⟨e,List.mem_filter.mpr ⟨he,by simp [hh]⟩,hq⟩",
               "    | true => exact Or.inl (selected_sound e.2 hh m hq)"]
     lines += [f"#print axioms literal{i}" for i in range(len(tags))]
-    lines += ["#print axioms selected_sound","#print axioms removed_count","#print axioms remaining_count","#print axioms refined","end BB6.Agent9Raw55LB1BatchB"]
-    (root/"Raw55LB1BatchBGenerated.lean").write_text("\n".join(lines)+"\n")
+    lines += ["#print axioms selected_sound","#print axioms removed_count","#print axioms remaining_count","#print axioms refined","end BB6.Agent9"+batch]
+    (root/(batch+"Generated.lean")).write_text("\n".join(lines)+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
-if batch=="Raw55LB1BatchB":
+if batch in ("Raw55LB1BatchB","Raw55OLFBatchNew"):
     auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
     sys.exit(0)
 

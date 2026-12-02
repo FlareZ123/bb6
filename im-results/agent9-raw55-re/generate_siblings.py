@@ -22,7 +22,7 @@ SPEC = (json.loads(gzip.decompress((ROOT/(TAG.lower()+"_candidate.json.gz")).rea
         else json.loads((IM/"agent25-raw55/rb_candidate.json").read_text()) if TAG == "RB"
         else json.loads((IM/"agent25-raw55/ra_candidate.json").read_text()) if TAG == "RA"
         else json.loads((ROOT/"rc_candidate.json").read_text()) if TAG == "RC"
-        else json.loads((ROOT/(TAG.lower()+"_complete.json")).read_text()) if TAG in ("LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") or TAG.startswith("LB1C")
+        else json.loads((ROOT/(TAG.lower()+"_complete.json")).read_text()) if TAG in ("LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") or TAG.startswith("LB1C") or (TAG.startswith("OLF") and (ROOT/(TAG.lower()+"_complete.json")).exists())
         else json.loads((ROOT/"lf_more_subparents.json").read_text())[TAG] if TAG in ("LF0LC","LF1LC","LF0RF","LF1RD")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_extra.json.gz.b64").read_text())))[TAG] if TAG in ("LF0LF","LF0RB","LF0RC","LF1LE","LF1LF","LF1RB","LF1RC","LF1RF")
         else json.loads(gzip.decompress(base64.b64decode((ROOT/"lf_remaining.json.gz.b64").read_text())))[TAG] if TAG in ("LF0RA","LF1RA","LF1RE")
@@ -98,7 +98,7 @@ def generate():
             assert tree[:3]==["split",*SPEC.get("root",[12 if TAG=="LC" else 8,8])]
         else:
             # An automaton can prove the parent itself before the first split.
-            assert TAG.startswith("LB1C") and tree == ["open",PARENT_TEXT] and SPEC["root"] == tree[1:3]
+            assert TAG.startswith(("LB1C","OLF")) and tree == ["open",PARENT_TEXT] and SPEC["root"] == tree[1:3]
         if COMPACT is not None:
             for key in ("ngrams","late","lateCycles"):
                 SPEC[key] = {i:[rows[int(i)].replace("_",""),*v] for i,v in SPEC[key].items()}
@@ -280,7 +280,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
                 ns = NS+f"BiDFA{i}"
                 if TAG == "RB" and i in (158,160):
                     emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit)
-                elif (TAG in ("LA11LF","LA11RA","LA11RF","LF0RA","LF1RA","LF1RE","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") or TAG.startswith("LB1C")) and expected[0]>=1000:
+                elif (TAG in ("LA11LF","LA11RA","LA11RF","LF0RA","LF1RA","LF1RE","LF0LE","LF0LA","LF0LB","LF1LA","LF1LB") or TAG.startswith(("LB1C","OLF"))) and expected[0]>=1000:
                     emit_bidfa_sharded(i,table,dl,dr,expected,PREFIX,NS,emit,sparse=True)
                 else:
                     emit(mod,["FastBiDFA"],emit_bidfa(i,table,dl,dr,expected),ns,

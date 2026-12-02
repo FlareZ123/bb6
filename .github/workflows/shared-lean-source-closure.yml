@@ -1283,7 +1283,7 @@ jobs:
             python im-results/agent9-raw55-re/generate_siblings.py "$tag"
           done
       - name: Prepare complete Raw55 E1=1LB exact subparents
-        if: ${{ inputs.preparation_profile == 'coverage-generators' && startsWith(inputs.root, 'im-results/agent9-raw55-re/Raw55LB1Batch') }}
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && (startsWith(inputs.root, 'im-results/agent9-raw55-re/Raw55LB1Batch') || inputs.root == 'im-results/agent9-raw55-re/Raw55OLFBatchNew.lean') }}
         env:
           GH_TOKEN: ${{ github.token }}
           LB1_ROOT: ${{ inputs.root }}
@@ -2617,10 +2617,11 @@ jobs:
             provenance+=(--provenance-input im-results/agent9-raw55-re/compile_lf1lb156_raw.js)
             provenance+=(--provenance-input im-results/agent9-raw55-re/emit_lf1lb156_lean.js)
           fi
-          if [[ "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55LB1Batch*.lean ]]; then
+          if [[ "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55LB1Batch*.lean || "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55OLFBatchNew.lean ]]; then
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
             provenance+=(--provenance-input im-results/agent9-raw55-re/prepare_lb1.py --provenance-input im-results/agent9-raw55-re/lb1_discovery_runs.json --provenance-input im-results/agent9-raw55-re/generate_siblings.py)
-            for bank in im-results/agent9-raw55-re/lb1c*_complete.json; do
+            for bank in im-results/agent9-raw55-re/lb1c*_complete.json im-results/agent9-raw55-re/olf*_complete.json; do
+              [[ -f "$bank" ]] || continue
               provenance+=(--provenance-input "$bank")
             done
           fi
