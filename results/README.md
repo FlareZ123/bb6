@@ -2,6 +2,8 @@
 
 **Reviewed boundary, 30 November 2026: BB(6) remains unknown.** There is an exact source-certified halting witness for the published champion and an original-source Lean conditional maximality theorem with **37** remaining Cover hypotheses after the accepted Raw39, Raw112, then Raw47 global eliminations. Five seven-hole parent Covers relevant to the Canonical37 frontier are now source accepted: Raw42 at weighted bound **100,006**, Raw43 at **11,292**, Raw49 at **7,014**, the Raw36 D122 subcylinder at **42,175**, and the Raw36 D112 subcylinder at **2,600**. Raw42/Raw43 exact parent-membership preflight succeeded; Raw49's path-based membership theorem is prepared but still awaits the authenticated Canonical37 closure. None of these local Covers has yet been consumed from the global roster; the universal upper bound remains missing.
 
+**New 2 December result:** [H272/#429 unconditional two-sided rank-cut bound](2026-12-02-h272-two-sided-rank-cut-agent30.md) proves the exact one-hole cylinder Cover at (2^{280}), independently of the external exact-count trace. It supplies a local Raw133 leaf; the global Canonical37 frontier has not been reduced by this result alone.
+
 ## Exact attainment and global maximality
 
 | Established result | Scope and next proof edge |
