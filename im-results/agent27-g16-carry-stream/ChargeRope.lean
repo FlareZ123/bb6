@@ -24,13 +24,13 @@ inductive SingleCharge : Nat → Word → Nat → Prop
 
 theorem SingleCharge.sound {d : Nat} {w : Word} {A : Nat}
     (h : SingleCharge d w A) :
-    liftN d (list w)=[] ∧ weighted (charges d (list w))=A := by
+    liftN d (list w)=[] ∧ AppendCharge.weighted (charges d (list w))=A := by
   induction h with
   | done => exact ⟨rfl,rfl⟩
   | step he ht hQ ih =>
     have hn := massNext_eval he.sound
     have hc := checked_charge he
-    simp only [liftN,charges,weighted,hn,hc,ih.1,ih.2]
+    simp only [liftN,charges,AppendCharge.weighted,hn,hc,ih.1,ih.2]
     omega
 
 /-- Both adjacent charges from only the shorter-prefix transfer DAG.
@@ -58,8 +58,8 @@ theorem PairCharge.sound {d : Nat} {w : Word} {a A L : Nat}
     (h : PairCharge d w a A L) :
     liftN d (list w)=[] ∧
     liftN d (list w++[a+2])=[] ∧
-    weighted (charges d (list w))=A ∧
-    weighted (charges d (list w++[a+2]))=L := by
+    AppendCharge.weighted (charges d (list w))=A ∧
+    AppendCharge.weighted (charges d (list w++[a+2]))=L := by
   induction h with
   | @even d w v x b a a' A L Q R he hp ha ht hQ hR ih =>
     have hn := massNext_eval he.sound
@@ -69,8 +69,8 @@ theorem PairCharge.sound {d : Nat} {w : Word} {a A L : Nat}
     rw [if_pos hpar,hc,hn,←ha] at hnext
     have hce := append_charge_even (list w) a hpar
     rw [checked_run he] at hce
-    simp only at hce
-    simp only [liftN,charges,weighted,hn,hc,hnext,ih.1,ih.2.1,ih.2.2.1,ih.2.2.2]
+    simp only [Prod.fst] at hce
+    simp only [liftN,charges,AppendCharge.weighted,hn,hc,hnext,ih.1,ih.2.1,ih.2.2.1,ih.2.2.2]
     omega
   | @odd d w v x b a A Q R he hp ha ht hQ hR =>
     have hn := massNext_eval he.sound
@@ -80,9 +80,9 @@ theorem PairCharge.sound {d : Nat} {w : Word} {a A L : Nat}
     rw [if_neg hpar,hn] at hnext
     have hco := append_charge_odd (list w) a ha hpar
     rw [hc,checked_run he] at hco
-    simp only at hco
+    simp only [Prod.fst] at hco
     have hs := ht.sound
-    simp only [liftN,charges,weighted,hn,hc,hnext,hs.1,hs.2]
+    simp only [liftN,charges,AppendCharge.weighted,hn,hc,hnext,hs.1,hs.2]
     omega
 
 theorem root_pair_charges {k d A L : Nat} {w : Word}

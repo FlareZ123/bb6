@@ -181,11 +181,11 @@ def towerQuery : List Tree → Nat → Nat
 
 theorem TowerValid.prefix_charge {ts : List Tree} {w : List Nat}
     (h : TowerValid ts w) (n : Nat) :
-    towerQuery ts n=weighted (charges ts.length (w.take n)) := by
+    towerQuery ts n=AppendCharge.weighted (charges ts.length (w.take n)) := by
   induction h generalizing n with
   | nil => rfl
   | @cons t ts w ht hx hw hn ih =>
-    simp only [towerQuery,query_correct ht n,hx,hw,ih,List.length_cons,charges,weighted]
+    simp only [towerQuery,query_correct ht n,hx,hw,ih,List.length_cons,charges,AppendCharge.weighted]
     rw [←next_take]
     unfold measure oneCharge
     rcases G16MassWords.run 0 0 (w.take n) with ⟨x,b,vs⟩
