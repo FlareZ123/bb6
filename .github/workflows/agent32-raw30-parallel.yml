@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
