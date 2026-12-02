@@ -89,36 +89,36 @@ function advance(l,a,r){
  r.pop(1n);let k=r.prefix(1,0);r.pop(k+1n).pre(chunk(1,0,1n));l.pre(chunk(0,0,k+1n));return {l,a:1,r,t:3n*(k+1n),rule:"zeroCross"}
 }
 const episodeCache=new Map();
-const cacheStats={hit:0,miss:0,skipped:0,ops:0};
+const cacheStats={hit:0,miss:0,skipped:0,ops:0,levels:[]};
 function wordKey(ch){return ch.map(c=>[c.b,c.s,c.n].join(':')).join(',')}
-function episode(l,a,r,limit=10000){
+function episode(l,a,r,depth,limit=10000){
  let t=0n,ops=0;
  while(ops<limit&&!l.empty()){
   let prevL=l.clone(),prevR=r.clone(),prevA=a;
   let s;
-  try{s=advance(l,a,r)}catch(e){if(e!==BOUNDARY)throw e;return {l:prevL.ch,a:prevA,r:prevR.ch,t,ops}}
+  try{s=depth>0?cachedAdvance(l,a,r,depth):advance(l,a,r)}catch(e){if(e!==BOUNDARY)throw e;return {l:prevL.ch,a:prevA,r:prevR.ch,t,ops}}
   t+=s.t;ops++;
   if(s.halt)return {halt:true,t,ops};
   ({l,a,r}=s);
  }
  return {l:l.ch,a,r:r.ch,t,ops};
 }
-function cachedAdvance(l,a,r){
- if(l.ch.length>=2&&r.len()<=100000n){
+function cachedAdvance(l,a,r,depth=4){
+ if(l.ch.length>=2&&r.len()<=1000000n){
   let n=0n,k=0;
-  while(k<Math.min(7,l.ch.length-1)&&n+l.ch[k].n<=1000000n){n+=l.ch[k].n;k++}
+  while(k<Math.min(3+depth*3,l.ch.length-1)&&n+l.ch[k].n<=10n**BigInt(3+depth*3)){n+=l.ch[k].n;k++}
   if(k){
-   let ch=l.ch.slice(0,k),tail=l.ch.slice(k),key=a+'|'+wordKey(ch)+'|'+wordKey(r.ch),ep=episodeCache.get(key);
+   let ch=l.ch.slice(0,k),tail=l.ch.slice(k),key=depth+'|'+a+'|'+wordKey(ch)+'|'+wordKey(r.ch),ep=episodeCache.get(key);
    if(ep)cacheStats.hit++;else{
     cacheStats.miss++;
-    ep=episode(new Word(ch,true),a,r.clone());
+    ep=episode(new Word(ch,true),a,r.clone(),depth-1);
     if(episodeCache.size<200000)episodeCache.set(key,ep);
    }
    if(ep.ops){
     cacheStats.ops+=ep.ops;
     cacheStats.skipped+=ep.ops-1;
     if(ep.halt)return {halt:true,t:ep.t,rule:"episode",ops:ep.ops};
-    return {l:new Word([...ep.l,...tail]),a:ep.a,r:new Word(ep.r),t:ep.t,rule:"episode",ops:ep.ops};
+    return {l:new Word([...ep.l,...tail],l.open),a:ep.a,r:new Word(ep.r),t:ep.t,rule:"episode",ops:ep.ops};
    }
   }
  }
