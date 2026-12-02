@@ -50,6 +50,20 @@ class ExportCanonical37Tests(unittest.TestCase):
                              "import Canonical46Ready106R79R83R85R69R73R78")
             self.assertIn("namespace BB6.Agent31Canonical41Extra63R61R67R59R122",
                           extra.read_text())
+            # Compare the real producer's files with the *next* consumer,
+            # not just the exporter. A stale duplicated name previously
+            # passed this test and blocked the export checkpoint.
+            checkpoint_path = exporter.REPO / "tools" / "canonical37_export_checkpoint.py"
+            checkpoint_spec = importlib.util.spec_from_file_location(
+                "canonical37_export_checkpoint_contract", checkpoint_path)
+            assert checkpoint_spec and checkpoint_spec.loader
+            checkpoint = importlib.util.module_from_spec(checkpoint_spec)
+            checkpoint_spec.loader.exec_module(checkpoint)
+            required_pair = {
+                name for name in checkpoint.REQUIRED_GENERATED
+                if name.startswith(("Canonical46Ready", "Canonical41Extra"))
+            }
+            self.assertEqual(required_pair, {ready.stem, extra.stem})
 
     def test_manifest_helper_resolves_synthetic_replay_imports(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

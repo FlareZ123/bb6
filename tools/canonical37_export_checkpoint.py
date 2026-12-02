@@ -48,7 +48,7 @@ REQUIRED_GENERATED = (
     "Raw112Data",
     "FourHoleData",
     "Canonical40Extra57",
-    "Canonical46ReadyR106R79R83R85R69R73R78",
+    "Canonical46Ready106R79R83R85R69R73R78",
     "Canonical41Extra63R61R67R59R122",
     "Raw39Canonical40Bridge",
     "Raw47KernelBridge",

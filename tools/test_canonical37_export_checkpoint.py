@@ -40,7 +40,7 @@ class Canonical37ExportCheckpointTests(unittest.TestCase):
             "Raw39LAComplete", "Raw39LBComplete", "Raw391LAComplete",
             "Raw391REComplete", "Raw390LEComplete", "Raw391LEComplete",
             "Raw112Data", "FourHoleData", "Canonical40Extra57",
-            "Canonical46ReadyR106R79R83R85R69R73R78",
+            "Canonical46Ready106R79R83R85R69R73R78",
             "Canonical41Extra63R61R67R59R122",
             "Raw57LA1Data", "Raw57LB0Data", "Raw57LB1Data", "Raw57LC0Data",
             "Raw57LC1Data", "Raw57LD0Data", "Raw57LE1Data", "Raw57LF0Data",
