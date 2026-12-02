@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE]
+        options: [OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -29,6 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
+    if: inputs.branch != 'OneLCOneLEHalter'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -235,4 +236,50 @@ jobs:
             /tmp/raw30/*.run
             /tmp/raw30/check.log
             /tmp/raw30/resume.json
+          retention-days: 30
+  halter:
+    if: inputs.branch == 'OneLCOneLEHalter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check compressed first-hole source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30-halter
+          d=im-results/agent32-raw30
+          mkdir -p "$w/deps"
+          gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > "$w/deps.zip"
+          echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-halter/deps.zip' | sha256sum -c -
+          unzip -q "$w/deps.zip" -d "$w/deps"
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+          cp "$d"/OneLCOneLEHalter*.lean "$w/"
+          cd "$w"
+          export LEAN_PATH=.:deps
+          lean -o SweepPumping.olean SweepPumping.lean
+          lean -o OneLCOneLEHalterCore.olean OneLCOneLEHalterCore.lean 2>&1 | tee check.log
+          if [[ -f OneLCOneLEHalterChecker.lean ]]; then
+            lean -o OneLCOneLEHalterChecker.olean OneLCOneLEHalterChecker.lean 2>&1 | tee -a check.log
+          fi
+          if [[ -f OneLCOneLEHalterTrace.lean ]]; then
+            lean -o OneLCOneLEHalterTrace.olean OneLCOneLEHalterTrace.lean 2>&1 | tee -a check.log
+          fi
+          if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-oneLC-oneLE-halter-source
+          path: |
+            /tmp/raw30-halter/*.lean
+            /tmp/raw30-halter/*.olean
+            /tmp/raw30-halter/check.log
           retention-days: 30
