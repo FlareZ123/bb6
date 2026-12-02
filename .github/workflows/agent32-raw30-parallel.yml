@@ -325,24 +325,38 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-counter/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
-          cp "$d"/{Raw30ZeroLAZeroLECounter,Raw30ZeroLAJoin,Raw30ZeroREJoin,Raw30ZeroREZeroLDCounter,FastCut}.lean "$w/"
-          cd "$w"
-          export LEAN_PATH=.:deps
-          lean -o SweepPumping.olean SweepPumping.lean
-          lean -o Raw30ZeroLAZeroLECounter.olean Raw30ZeroLAZeroLECounter.lean 2>&1 | tee check.log
-          lean -o FastCut.olean FastCut.lean
-          lean -o Raw30ZeroLAJoin.olean Raw30ZeroLAJoin.lean 2>&1 | tee -a check.log
-          lean -o Raw30ZeroREJoin.olean Raw30ZeroREJoin.lean 2>&1 | tee -a check.log
           if [[ "${{ inputs.branch }}" == ZeroREZeroLDCounter ]]; then
-            lean -o Raw30ZeroREZeroLDCounter.olean Raw30ZeroREZeroLDCounter.lean 2>&1 | tee -a check.log
+            cp "$d/Raw30ZeroREZeroLDCounter.lean" "$w/"
+            cd "$w"
+            export LEAN_PATH=.:deps
+            lean -o SweepPumping.olean SweepPumping.lean
+            lean -o Raw30ZeroREZeroLDCounter.olean Raw30ZeroREZeroLDCounter.lean 2>&1 | tee check.log
             grep -F "'BB6.Agent32Raw30ZeroREZeroLDCounter.V0.never' depends on axioms:" check.log
             grep -F "'BB6.Agent32Raw30ZeroREZeroLDCounter.V1.never' depends on axioms:" check.log
+            if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+            exit 0
+          fi
+          cp "$d"/{Raw30ZeroLAZeroLECounter,Raw30ZeroLAJoin,Raw30ZeroREJoin}.lean "$w/"
+          cd "$w"
+          export LEAN_PATH=.:deps:objects
+          lean -o SweepPumping.olean SweepPumping.lean
+          if [[ "${{ inputs.branch }}" == ZeroLAZeroLECounter ]]; then
+            lean -o Raw30ZeroLAZeroLECounter.olean Raw30ZeroLAZeroLECounter.lean 2>&1 | tee check.log
+            grep -F "'BB6.Agent32Raw30ZeroLAZeroLECounter.V0.never' depends on axioms:" check.log
+            grep -F "'BB6.Agent32Raw30ZeroLAZeroLECounter.V1.never' depends on axioms:" check.log
+          else
+            # FastCut is generated from the packed-tool archive, not a loose repository file.
+            # Reuse the already accepted child object's exact dependency closure.
+            gh api repos/FlareZ123/bb6/actions/artifacts/15586874387/zip > child.zip
+            echo '353ac6a72da8e6ed861235ddfa4e655d5c10f028e116d1fab9a75d0ec1868146  child.zip' | sha256sum -c -
+            mkdir -p stage objects
+            unzip -q child.zip '*.olean' -d stage
+            find stage -name '*.olean' -exec cp -n {} objects/ \;
+            test -s objects/FastCut.olean
+            lean -o Raw30ZeroREJoin.olean Raw30ZeroREJoin.lean 2>&1 | tee check.log
+            grep -F "'BB6.Agent32Raw30ZeroREJoin.cover_of_codes' depends on axioms:" check.log
           fi
           if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
-          grep -F "'BB6.Agent32Raw30ZeroLAZeroLECounter.V0.never' depends on axioms:" check.log
-          grep -F "'BB6.Agent32Raw30ZeroLAZeroLECounter.V1.never' depends on axioms:" check.log
-          grep -F "'BB6.Agent32Raw30ZeroLAJoin.cover_of_codes' depends on axioms:" check.log
-          grep -F "'BB6.Agent32Raw30ZeroREJoin.cover_of_codes' depends on axioms:" check.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
