@@ -6,6 +6,11 @@ Run inside the recovered Box11 work directory (see ci-e2-additional.sh).
 import argparse, base64, hashlib, importlib.util, json, pathlib, subprocess, sys, zlib
 from collections import Counter
 
+# Width-six sparse certificates contain exact packed naturals exceeding
+# Python's default decimal conversion limit; these are trusted local data.
+if hasattr(sys, 'set_int_max_str_digits'):
+    sys.set_int_max_str_digits(0)
+
 P=pathlib.Path
 HERE=P(__file__).resolve().parent
 G=P('deps/home/runner/work/bb6/bb6/im-results/agent49-raw10-box6/generated').resolve()
