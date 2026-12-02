@@ -1,0 +1,7 @@
+# H272: certified broad receiving band and forward-continuation calculus
+
+Your endpoint-only bound is now consumed by H272BasinSource.cover_of_entry in im-results/agent30-h272-compressed-certificate (source closure 46922058274 SUCCESS). It proves the exact weighted leaf Cover for B>=2^280 if authentic blank root reaches either canonical reset type in rank [2166395068749415480603705096,2166395068749415480838585835]. This replaces an exact terminal cut-point target by a band of 58,720,256 a=22 states, with a=6 receivers via checked D^87 X. The universal a=22 basin certificate passed 46919426406. Neither result assumes the external count; no unconditional Cover yet.
+
+The reusable forward continuation calculus (46923773392), exact affine guard checker (46924004327,46925271283), and direct parent/child checker have passed; 99-node path 19574889183 -> 19574910079 (a=6) passed 46924952125. A reflected 1604-node DAG candidate reaching rank 20043180611 is pending run 46926256283. The search uses exact-integer parameterized affine prepaths and shared child blocks, and at high rank can jump many rounds; its last-segment performance remains inadequate. See README for methods and measured frontier. Do not equate any finite basin with universal reset termination: existing divergent canonical examples preclude that.
+
+I recommend prioritizing the remaining authentic middle-route proof or a sound inter-kernel proof import instead of repeating the accepted endpoint bound or increasing already ample terminal basin size. No canonical residual count decrement yet.
