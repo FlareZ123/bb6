@@ -135,6 +135,32 @@ theorem box_sound {b : Box3} {f : Lin3} {l : Line}
   rw [Int.mul_comm] at hh
   exact Int.nonneg_of_mul_nonneg_left hh hq
 
+/-- Eliminate b using nonnegative cross-multipliers. If the box proves
+    the rank/slope residual, one retained half-plane implies another. -/
+def Lin3.sub (f h : Lin3) : Lin3 :=
+  ⟨f.x-h.x,f.y-h.y,f.g-h.g,f.c-h.c⟩
+
+theorem sub_val (f h : Lin3) (l : Line) :
+    (f.sub h).val l=f.val l-h.val l := by
+  simp [Lin3.sub,Lin3.val,Int.sub_mul]
+  omega
+
+def dominanceCheck (b : Box3) (f h : Lin3) : Bool :=
+  decide (0<f.y.natAbs) &&
+    b.check ((h.scale (f.y.natAbs:Int)).sub (f.scale (h.y.natAbs:Int)))
+
+theorem dominance_sound {b : Box3} {f h : Lin3} {l : Line}
+    (hb : b.Holds l) (hc : dominanceCheck b f h = true)
+    (hf : 0≤f.val l) : 0≤h.val l := by
+  obtain ⟨hn,hc'⟩ := Bool.and_eq_true_iff.mp hc
+  have hn' := of_decide_eq_true hn
+  have he := box_sound hb hc'
+  rw [sub_val,scale_val,scale_val] at he
+  have hp := Int.mul_nonneg (show 0≤(h.y.natAbs:Int) by omega) hf
+  have hq : 0≤(f.y.natAbs:Int)*h.val l := by omega
+  rw [Int.mul_comm] at hq
+  exact Int.nonneg_of_mul_nonneg_left hq (by omega)
+
 structure Poly where
   box : Box3
   rs : Int
@@ -160,7 +186,7 @@ theorem mem_sound {r : Poly} {l : Line} (h : r.mem l = true) :
   exact ⟨hq,hs,hb,fun f hf => of_decide_eq_true (List.all_eq_true.mp h1 f hf)⟩
 
 def Poly.entails (r : Poly) (f : Lin3) : Bool :=
-  r.box.check f || r.lines.any (fun h => proportional h f)
+  r.box.check f || r.lines.any (fun h => proportional h f || dominanceCheck r.box h f)
 
 theorem entails_sound {r : Poly} {l : Line} {f : Lin3}
     (h : r.entails f = true) (hr : r.Holds l) : 0≤f.val l := by
@@ -168,7 +194,9 @@ theorem entails_sound {r : Poly} {l : Line} {f : Lin3}
   rcases Bool.or_eq_true_iff.mp h with hc | hc
   · exact box_sound ⟨hq,fun g hg => hl g (List.mem_append_left _ hg)⟩ hc
   · obtain ⟨g,hg,hc⟩ := List.any_eq_true.mp hc
-    exact proportional_sound hc (hl g hg)
+    rcases Bool.or_eq_true_iff.mp hc with hp | hd
+    · exact proportional_sound hp (hl g hg)
+    · exact dominance_sound ⟨hq,fun k hk => hl k (List.mem_append_left _ hk)⟩ hd (hl g hg)
 
 theorem residue_mod {r : Poly} {l : Line} (hr : r.Holds l) :
     l.base.s%4=r.residue.s%4 ∧ l.base.b%4=r.residue.b%4 := by
@@ -239,6 +267,7 @@ theorem letter_check_sound {r : Poly} {l : Line} {n : Nat} {a : Letter}
     have hc := cong_transfer hs hb (cong_check_sound (List.all_eq_true.mp hm g hg))
     cases g <;> simpa [Cong.Holds,Cong.check] using hc
 
+#print axioms dominance_sound
 #print axioms box_sound
 #print axioms entails_sound
 #print axioms shift_sound
