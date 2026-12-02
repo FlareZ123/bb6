@@ -29,6 +29,13 @@ elif tag.startswith("OLF"):
     assert parent in roster and tag not in accepted_or_inflight,(tag,parent)
     move="0LF"
     key={"f0":f}
+elif tag.startswith("RD0E"):
+    e=tag[4:]
+    parent=f"1RB---_1RC---_0RD---_1LD0RE_{e}0RD_------"
+    roster=set((IM/"agent25-raw55/Raw55-open.txt").read_text().splitlines())
+    assert parent in roster,(tag,parent)
+    move="0RD"
+    key={"e0":e}
 elif tag.startswith("LB1C"):
     # Exact C1 canonical residuals of E1=1LB, distinct from E1=0LB.
     c=tag[4:]
