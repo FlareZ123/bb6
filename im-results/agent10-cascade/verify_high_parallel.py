@@ -22,7 +22,8 @@ def run(cmd,env=None):
 
 def manifest():
     info=dict(line.split('=',1) for line in (GEN/'manifest.txt').read_text().splitlines())
-    if info.get('mode')!='high-only':raise RuntimeError('wrong certificate mode')
+    if info.get('mode') not in ('high-only','endpoint-stitched'):
+        raise RuntimeError('wrong certificate mode')
     return info
 
 def modules():
@@ -34,9 +35,16 @@ def modules():
     if len(names)!=int(manifest()['modules']):raise RuntimeError('module count mismatch')
     return names
 
-def prepare(steps,chunk,expected):
-    if not 1<=steps<=10000000 or not 1<=chunk<=8192:
-        raise ValueError('invalid root step/chunk bound')
+def prepare(steps,chunk_arg,expected):
+    parts=str(chunk_arg).split(':')
+    if len(parts) not in (1,2):raise ValueError('chunk must be CHUNK or CHUNK:ENDPOINT_SHARD')
+    chunk=int(parts[0])
+    endpoint=len(parts)==2
+    shard=int(parts[1]) if endpoint else max(8192,chunk)
+    if not 1<=steps<=10000000 or not 1<=chunk<=8192 or not chunk<=shard<=65536:
+        raise ValueError('invalid root step/chunk/shard bound')
+    if endpoint and (steps+shard-1)//shard<4:
+        raise ValueError('endpoint mode requires at least four shards for four-job workflow')
     GEN.mkdir(parents=True,exist_ok=True)
     DEP.mkdir(parents=True,exist_ok=True)
     done=set();active=set()
@@ -63,7 +71,7 @@ def prepare(steps,chunk,expected):
     exe=BASE/'generator'
     run(['g++','-O3','-std=c++20',ROOTS[0]/'generate_high_sharded.cpp',
          '-lgmpxx','-lgmp','-o',exe])
-    run([exe,steps,chunk,max(8192,chunk),GEN])
+    run([exe,steps,chunk,shard,GEN]+(['endpoint'] if endpoint else []))
     exe.unlink()
     info=manifest()
     if int(info['steps'])!=steps or (expected and int(info['level'])!=expected):
@@ -98,14 +106,14 @@ def finish():
     lines=[line for line in s.splitlines() if line.startswith(tag) and line.endswith(']')]
     if len(lines)!=1 or set(x.strip() for x in lines[0][len(tag):-1].split(',') if x.strip())-ALLOWED:
         raise RuntimeError('root axiom audit failed')
-    print('PASS: independently checked high-only root cutoff',json.dumps(manifest(),sort_keys=True),flush=True)
+    print('PASS: independently checked root cutoff',json.dumps(manifest(),sort_keys=True),flush=True)
 
 def main():
     p=argparse.ArgumentParser()
     sub=p.add_subparsers(dest='mode',required=True)
     prep=sub.add_parser('prepare')
     prep.add_argument('--steps',type=int,required=True)
-    prep.add_argument('--chunk',type=int,required=True)
+    prep.add_argument('--chunk',required=True)
     prep.add_argument('--expected',type=int,default=0)
     ck=sub.add_parser('check')
     ck.add_argument('--group',type=int,required=True)

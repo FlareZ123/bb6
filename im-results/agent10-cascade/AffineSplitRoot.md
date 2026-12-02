@@ -1,6 +1,6 @@
 # Exact divide-and-conquer root simulation of #746
 
-**Status:** new exact algorithm and reproducible finite computational result. [AffineSplitCore.lean](AffineSplitCore.lean) kernel-checks eight central modular, affine and enclosure arithmetic lemmas locally in Lean 4.36.0-rc2, all standard axioms. The C++ implementation and finite output are not a kernel-certified trace. Original-source leaf bridge, recursive certificate theorem and proof-carrying executable are accepted in pinned CI. Concrete million-reset kernel evaluation remains unresolved.
+**Status:** new exact algorithm and reproducible finite computational result. [AffineSplitCore.lean](AffineSplitCore.lean) kernel-checks eight central modular, affine and enclosure arithmetic lemmas locally in Lean 4.36.0-rc2, all standard axioms. The C++ implementation and finite output are not a kernel-certified trace. Original-source leaf bridge, recursive certificate theorem and proof-carrying executable are accepted in pinned CI. The accepted high-only sharded proof excludes every source fatal index through 407,208 (524,288 resets). Concrete million-reset kernel evaluation remains unresolved.
 
 ## Algorithm
 
@@ -51,7 +51,7 @@ Exact reference equality at 10,000 transitions. Earlier 100k reference count and
 | 10,000,000 | 7,779,353 | 7,779,357 | 4,995,848 | 3 | 21 | 19,992,232 | 72811620b9f2c58f | 5.962 |
 | 100,000,000 | 77,843,256 | 77,843,260 | 49,993,701 | 3 | 26 | 199,980,825 | 1de9a64eaaa98a11 | 62.243 |
 
-These first four runs used the identical arithmetic with the final nonfatal endpoint check inferred from its exact reconstructed low64 (it differs from the exact gate's low64); the committed revision adds an explicit endpoint rejection and a pre-shift level-advance guard. The observed three even level exits are all the known initial exits. Since no future reset height or level can decrease, the exact run gives computational fatal-index exclusion below its final level; the existing separately kernel-certified 250,000 cutoff is unchanged. No claim of all-time nonhalt, no Cover, no canonical decrement. The 500m run below completed successfully.
+These first four runs used the identical arithmetic with the final nonfatal endpoint check inferred from its exact reconstructed low64 (it differs from the exact gate's low64); the committed revision adds an explicit endpoint rejection and a pre-shift level-advance guard. The observed three even level exits are all the known initial exits. Since no future reset height or level can decrease, the exact run gives computational fatal-index exclusion below its final level; this external computation alone does not increase the separately kernel-certified cutoff. No claim of all-time nonhalt, no Cover, no canonical decrement. The 500m run below completed successfully.
 
 ## Next useful direction
 
@@ -75,6 +75,21 @@ The finite computation still sees only the three initial even level exits. No al
 
 [AffineExecutable.lean](AffineExecutable.lean) implements a proof-carrying evaluator with truncated high-seam coefficients, scaled rounding, bounded low valuation search and logarithmic recursion depth. Its original-source theorems `rootLevel_sound` and `rootLevel_fatal_exclusion` passed pinned CI [46550585774](https://github.com/FlareZ123/bb6/actions/runs/46550585774) at a03a943ef0d2e4c05ec8650c793cb9e155a5a39d, with only propext, Classical.choice and Quot.sound. A concrete kernel equality is still required: the initial million-reset attempt [46550966482](https://github.com/FlareZ123/bb6/actions/runs/46550966482) failed at the concrete evaluation stage. The workflow now emits the actual Lean diagnostics and audits both concrete declarations. The 500m scan is reproducible exact external computation, not a formal update to the kernel-certified cutoff.
 
-## Independent affine shards (1 December)
+## Independent high-only shards: accepted cutoff and remaining bottleneck
 
-[AffineSharded.lean](AffineSharded.lean) adds independent kernel-checked segment summaries, fast midpoint transport, exact merge and source root-cutoff theorem. Pinned run [46642140985](https://github.com/FlareZ123/bb6/actions/runs/46642140985) compiled all four helper theorems and all generated 16,384-reset modules, including `sharded_root_cutoff_cert` at level 12,705 with only standard axioms. The job itself failed **after** the printed root theorem because of an overescaped Python audit regex, so no successful workflow/artifact is claimed. Commit dd99d2d82263389474148bdc6d59a455422bbbd8 replaces that regex with exact line parsing and runs independent shard modules concurrently. [generate_affine_sharded.cpp](generate_affine_sharded.cpp) uses the same exact arithmetic and never materializes full tape-height integers at shard boundaries. A one-million-reset test, expected level 776,018, is dispatched through the existing Agent7 #746 workflow. The accepted 250,000 fatal-index cutoff remains unchanged pending the completed root audit.
+The [HighSharded.lean](HighSharded.lean) checker independently certifies every segment using an outward-rounded interval and an exact affine summary. One global odd-integrality congruence realizes the reset path, as in [BalancedAffineCertificate.md](BalancedAffineCertificate.md). This superseded the earlier low-residue-heavy sharding approach in [AffineSharded.lean](AffineSharded.lean), whose concrete 16,384-reset smoke test printed the correct theorem but failed its obsolete regex audit.
+
+**Accepted certificate:** [CI 46646408894](https://github.com/FlareZ123/bb6/actions/runs/46646408894), source revision 74d9b0cd88128f1cf95751e50e71e8b2322cdcf4, manifest mode high-only, 524,288 resets, endpoint level 407,208, 64 shards plus root, 2,047 nodes, chunk 512, shard 8,192. The kernel accepted `BB6.Agent10.AffineSplit.Generated.sharded_root_cutoff_cert` with exactly propext, Classical.choice, Quot.sound. [Artifact 15487254731](https://github.com/FlareZ123/bb6/actions/runs/46646408894/artifacts/15487254731), SHA256 6ecc3385dce66b9b0fe2bf527c854f62f320eca23752b606bc29d5e1733e0228. The theorem excludes `CascadeSweep.ReachC (2,0) (4*2^j-j-4,0)` for every j≤407208. Combining it with the already proved [original-machine criterion](HighBound250000.md) leaves only j>407208 in the residue classes 4 and 5 modulo 6. No new Cover or all-time nonhalting conclusion follows.
+
+**Observed bottleneck:** [four-job run 46647555846](https://github.com/FlareZ123/bb6/actions/runs/46647555846) successfully generated all shards and kernel-checked all four disjoint groups, but the root job timed out after ten minutes in its single giant affine merge. Merely rerunning that job would not resolve the scaling bottleneck.
+
+### Endpoint stitching (new candidate; CI pending)
+
+The new `endpoint_path_cert` theorem checks a shard's exact start and finish heights h,u, its initial high enclosure, and the shifted integer equation
+
+    (2*u+5) << A = R*(2*h+5) + (S << k) + T.
+
+The existing universal `Claim` produces a source reset path because 2*u+5 is odd. The final shard also proves the strict comparison between its end height and the fatal height at the final level. The root module imports only opaque path theorems and joins them in a balanced tree, with adjacent exact endpoint definitions definitionally equal. It performs no large affine multiplication or global congruence. This trades quadratic-in-number-of-shards boundary storage for independent arithmetic; choose longer shards to control that cost. All generated arithmetic is checked by Lean; C++ is not a trusted premise.
+
+Use the existing manual Agent7 #746 workflow with `affine_chunk=parallel:512:32768` for endpoint mode (third number is resets per independent shard); plain `parallel:512` retains the old high-only global join. The initial proposed test is 1,000,000 resets with expected level 776,018. The new mode has not yet been accepted; the 407,208 cutoff remains the strongest accepted result.
+

@@ -132,4 +132,44 @@ theorem root_high_cutoff_cert (p : Segment) (hc : p.Good)
 #print axioms merge_claim_cert
 #print axioms root_odd_integral_cert
 #print axioms root_high_cutoff_cert
+
+/-- A local exact-height checkpoint: the large affine equation and initial
+    enclosure are checked independently, using shifts rather than constructing
+    powers. The resulting path has no exposed affine summary. -/
+def EndpointOK (p : Segment) (h u : Nat) : Prop :=
+  (p.start.lo <<< p.start.k) ≤ ((2*h+5) <<< 64) ∧
+  ((2*h+5) <<< 64) ≤ (p.start.hi <<< p.start.k) ∧
+  ((2*u+5) <<< p.summary.a) =
+    p.summary.r*(2*h+5)+(p.summary.s <<< p.start.k)+p.summary.t
+
+instance (p : Segment) (h u : Nat) : Decidable (EndpointOK p h u) := by
+  unfold EndpointOK
+  infer_instance
+
+theorem endpoint_path_cert (p : Segment) (h u : Nat)
+    (hc : p.Good) (he : EndpointOK p h u) :
+    CascadeResetShield.Path CascadeResetShield.Edge h u := by
+  unfold EndpointOK at he
+  obtain ⟨hl,hu,ha⟩ := he
+  have hi : Encloses (2*h+5) p.start.k scale p.start.lo p.start.hi := by
+    unfold Encloses scale
+    simpa only [Nat.shiftLeft_eq] using And.intro hl hu
+  have ha' : 2^p.summary.a*(2*u+5) =
+      p.summary.r*(2*h+5)+p.summary.s*2^p.start.k+p.summary.t := by
+    simpa only [Nat.shiftLeft_eq,Nat.mul_comm] using ha
+  unfold Segment.Good Claim at hc
+  obtain ⟨v,hv,hp,_,_⟩ := hc.2 h (2*u+5) (by omega) hi ha'
+  have hv' : v=u := by omega
+  subst v
+  exact hp.toShield
+
+/-- Prove the final height comparison inside the last independent shard,
+    so the root module never has to compute large powers or affine products. -/
+theorem endpoint_bound_sound (h k : Nat) (he : (4 <<< k)-k-4<h) :
+    CascadeResetShield.fatal k < h := by
+  simpa only [CascadeResetShield.fatal,Nat.shiftLeft_eq] using he
+
+#print axioms endpoint_path_cert
+#print axioms endpoint_bound_sound
+
 end CascadePeriodic.HighSharded

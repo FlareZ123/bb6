@@ -47,7 +47,7 @@ on:
         default: "0"
         type: string
       affine_chunk:
-        description: "Resets per equality; high: for high-only, parallel: for four-job high-only"
+        description: "Resets per equality; high: for high-only; parallel:CHUNK or parallel:CHUNK:ENDPOINT_SHARD"
         required: false
         default: "256"
         type: string

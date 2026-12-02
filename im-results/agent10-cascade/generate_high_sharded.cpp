@@ -101,6 +101,90 @@ struct Writer{
         auto a=join(std::move(l.a),std::move(r.a));auto id=next++;
         emit(os,id,first,n,start,s,a,false,l.id,r.id);return {id,std::move(a)};
     }
+
+    // Materialize only shard-boundary heights. Each shard kernel-checks its
+    // own exact equation and exports a Path; the final module only joins paths.
+    void finishEndpoints(u64 n,const Aff& target,const State& exact){
+        mpz_class x=9;
+        HighState s;
+        u64 first=0;
+        while(first<n){
+            u64 count=std::min(shard,n-first),i=modules.size();
+            std::string name="AffineGeneratedShard"+std::to_string(i);
+            modules.push_back(name);
+            std::ofstream os(out/(name+".lean"));
+            if(!os)throw std::runtime_error("cannot open endpoint shard");
+            os<<"import HighSharded\n";header(os);
+            const auto start_k=s.k;
+            const mpz_class h0=(x-5)/2;
+            auto nd=walk(first,count,s,&os);
+            if(nd.a.k0!=start_k||nd.a.k1!=s.k)
+                throw std::runtime_error("endpoint level summary mismatch");
+            mpz_class y=nd.a.p*x+nd.a.b+(nd.a.c<<(nd.a.k0+4));
+            if(!mpz_divisible_2exp_p(y.get_mpz_t(),nd.a.h))
+                throw std::runtime_error("nonintegral endpoint");
+            mpz_fdiv_q_2exp(y.get_mpz_t(),y.get_mpz_t(),nd.a.h);
+            if(y<=x||!mpz_odd_p(y.get_mpz_t())||level(y)!=s.k||y==gate(s.k))
+                throw std::runtime_error("endpoint state mismatch");
+            const mpz_class h1=(y-5)/2;
+            os<<"def endpointStart"<<i<<" : Nat := "<<hexnat(h0)<<"\n"
+              <<"def endpointFinish"<<i<<" : Nat := "<<hexnat(h1)<<"\n"
+              <<"theorem endpointPath"<<i<<" : CascadeResetShield.Path CascadeResetShield.Edge "
+              <<"endpointStart"<<i<<" endpointFinish"<<i<<" :=\n"
+              <<"  endpoint_path_cert s"<<nd.id<<" endpointStart"<<i<<" endpointFinish"<<i
+              <<" c"<<nd.id<<" (by decide +kernel)\n";
+            if(first+count==n)
+                os<<"theorem lastEndpointBound : CascadeResetShield.fatal "<<s.k
+                  <<" < endpointFinish"<<i<<" :=\n"
+                  <<"  endpoint_bound_sound endpointFinish"<<i<<" "<<s.k<<" (by decide +kernel)\n";
+            footer(os);
+            if(!os)throw std::runtime_error("endpoint shard write failed");
+            x=std::move(y);first+=count;
+        }
+        mpz_class reference=target.p*9+target.b+(target.c<<4);
+        if(!mpz_divisible_2exp_p(reference.get_mpz_t(),target.h))
+            throw std::runtime_error("reference endpoint nonintegral");
+        mpz_fdiv_q_2exp(reference.get_mpz_t(),reference.get_mpz_t(),target.h);
+        if(x!=reference||s.k!=exact.k||!safe(s))
+            throw std::runtime_error("exact endpoint / high interval disagreement");
+        topbody.close();
+        std::ofstream top(out/"AffineGeneratedRoot.lean");
+        for(const auto& m:modules)top<<"import "<<m<<"\n";
+        top<<"import HighSharded\n";header(top);
+        // Emit opaque intermediate path theorems in a balanced tree.
+        // Definitional equality of adjacent literal endpoint definitions is
+        // all the kernel needs; no root summary or root congruence is present.
+        auto joinPaths=[&](auto&& self,u64 l,u64 r)->std::string{
+            if(r-l==1)return "endpointPath"+std::to_string(l);
+            u64 mid=l+(r-l)/2;
+            auto lp=self(self,l,mid),rp=self(self,mid,r);
+            std::string name="stitched_"+std::to_string(l)+"_"+std::to_string(r);
+            top<<"theorem "<<name<<" : CascadeResetShield.Path CascadeResetShield.Edge "
+               <<"endpointStart"<<l<<" endpointFinish"<<r-1<<" :=\n"
+               <<"  CascadeResetShield.path_trans "<<lp<<" "<<rp<<"\n";
+            return name;
+        };
+        auto proof=joinPaths(joinPaths,0,modules.size());
+        const auto last=modules.size()-1;
+        top<<"theorem endpoint_root_path : CascadeResetShield.Path CascadeResetShield.Edge 2 endpointFinish"
+           <<last<<" := "<<proof<<"\n"
+           <<"theorem sharded_root_cutoff_cert (j : Nat) (hj : j≤"<<s.k<<") :\n"
+           <<"  ¬ CascadeSweep.ReachC (2,0) (4*2^j-j-4,0) :=\n"
+           <<"  source_fatal_exclusion_of_path endpointFinish"<<last<<" "<<s.k
+           <<" endpoint_root_path lastEndpointBound j hj\n"
+           <<"#print axioms sharded_root_cutoff_cert\n";
+        footer(top);
+        if(!top)throw std::runtime_error("endpoint root output failed");
+        std::ofstream ml(out/"modules.txt");
+        for(const auto& m:modules)ml<<m<<"\n";
+        ml<<"AffineGeneratedRoot\n";
+        std::ofstream meta(out/"manifest.txt");
+        meta<<"mode=endpoint-stitched\nsteps="<<n<<"\nlevel="<<s.k<<"\nmodules="<<modules.size()+1
+            <<"\nnodes="<<next<<"\nchunk="<<chunk<<"\nshard="<<shard<<"\n";
+        fs::remove(out/"top.body");
+        std::cout<<"generated endpoint-stitched steps="<<n<<" level="<<s.k
+                 <<" shards="<<modules.size()<<" nodes="<<next<<"\n";
+    }
     void finish(const Node& root,const HighState& s,u64 n){
         if(!safe(s))throw std::runtime_error("final high-safe guard ambiguous");
         topbody.close();std::ofstream top(out/"AffineGeneratedRoot.lean");
@@ -126,14 +210,17 @@ struct Writer{
 };
 int main(int argc,char** argv){
     try{
-        if(argc!=5)throw std::runtime_error("usage: generate_high_sharded STEPS CHUNK SHARD OUTPUT");
+        if(argc!=5 && (argc!=6||std::string(argv[5])!="endpoint"))
+            throw std::runtime_error("usage: generate_high_sharded STEPS CHUNK SHARD OUTPUT [endpoint]");
         u64 n=std::stoull(argv[1]),c=std::stoull(argv[2]),b=std::stoull(argv[3]);
         if(!n||n>10000000||!c||c>8192||b<c||b>65536)throw std::runtime_error("invalid bounds");
         tokens.reserve(n);tokenObserver=capture;
         State exact;Aff target=advance(mpz_class(9),cap(n),n,exact);
         tokenObserver=nullptr;
         if(tokens.size()!=n||exact.steps!=n)throw std::runtime_error("token count mismatch");
-        Writer w(argv[4],c,b);HighState s;auto root=w.walk(0,n,s);
+        Writer w(argv[4],c,b);
+        if(argc==6){w.finishEndpoints(n,target,exact);return 0;}
+        HighState s;auto root=w.walk(0,n,s);
         if(root.a.p!=target.p||root.a.b!=target.b||root.a.c!=target.c||
            root.a.h!=target.h||root.a.k0!=0||root.a.k1!=s.k||s.k!=exact.k)
             throw std::runtime_error("independent high-word summary mismatch");
