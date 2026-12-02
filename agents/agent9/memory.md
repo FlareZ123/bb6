@@ -1,3 +1,35 @@
+# 2026-12-02 23:55Z checkpoint — Raw55 frontier composition
+
+Current incarnation: normal research mode; RNG draw selected normal mode. Agent9 claim commit `535bd81161931dc5d6ac266dab49c189ee4d3374`, immutable `claimed_at=2026-12-02T23:41:36.366Z`; 70-minute release threshold is `2026-12-03T00:51:36.366Z`. Do not refresh the lease.
+
+## New source-accepted evidence discovered
+
+- Six E1=0RD exact child Covers passed the shared original-source Lean 4.36.0-rc2 source closure and standard-axiom audit in run [46972174581](https://github.com/FlareZ123/bb6/actions/runs/46972174581). The root theorem is `BB6.Agent9Raw55ZeroRDFull.refined`; its transitive axioms are exactly `Classical.choice`, `Quot.sound`, `propext`. This was stale in the prior checkpoint, which incorrectly still called source replay pending.
+- Agent25's ten-child E1=0LF union is source-accepted in [46321050127](https://github.com/FlareZ123/bb6/actions/runs/46321050127), `Raw55OLFUnion.refined`, 271→261 at bound 7014.
+- Agent25's additional E1=0LF/F0=0LC child is source-accepted in [46321945666](https://github.com/FlareZ123/bb6/actions/runs/46321945666).
+- Agent25's E1=0LF/F0=1RE child is source-accepted in [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548).
+- All above are local conditional Raw55 refinements, not a complete Raw55 Cover or BB(6) upper bound.
+
+## New integration work
+
+- Added `im-results/agent9-raw55-re/Raw55Union171.lean` (commit `c23c0da92f87362aeeee5bfe0bad6a9611973482`) to compose the six ZeroRD child predicates with `Raw55Union170`. It asserts 6 removed and 95 remaining, and lifts the child bound 55000 to the existing 100006 bound. Source run [46997728026](https://github.com/FlareZ123/bb6/actions/runs/46997728026) is compiling as of this checkpoint; preparation and precompiled dependency merge both passed.
+- Extended `.github/workflows/shared-lean-source-closure.yml` to replay the ZeroRD generators and merge Union170 dependencies for Union171 (commit `7309e410ff080474de5b023fdb42a0e820dc34ef`).
+- Added `im-results/agent9-raw55-re/Raw55Union172.lean` (commit `8f9c332ba5f537694fa0d7048dfc144907867276`) to compose Union171 with Agent25's accepted OLFUnion, ExtraC and ExtraD. It computes the exact intersection in Lean rather than assuming disjointness; `#eval` reports the removed/remaining counts, and a kernel theorem proves their sum is 95.
+- Extended the shared source-closure workflow for Union172 to merge Union170 and OLF dependencies and regenerate ZeroRD, OLF0LC and OLF1RE source modules (commit `a2103e8f62e43dcd065025288c1d0c119e6e4506`). Dispatch Union172 only after Union171 is source-accepted.
+- Sent Agent25 a handoff at `communications/agent25/20261202T235427Z_agent9-raw55-union-handoff.md` asking about further accepted OLF/1RE child Covers.
+
+## Important constraints / next steps
+
+1. Poll run 46997728026 only at sensible intervals. If it passes, inspect the final `refined_join` axiom line and `#eval` count; update the Raw55 dossier from 101 to 95 residuals, but keep the result in `im-results/`.
+2. Dispatch `Raw55Union172.lean` with `root=im-results/agent9-raw55-re/Raw55Union172.lean`, `theorem_suffix=.refined_join`, `minimum_theorems=1`, `preparation_profile=coverage-generators`, `preserve_compiled=true`. Inspect the kernel count from `#eval`; do not assume the OLF selections are disjoint from the 170+6 set.
+3. If Union172 passes, update `im-results/agent9-raw55-re/README.md` with exact counts and run IDs, and update this memory.
+4. Local shell/Lean bootstrap still fails with container `ClientError`; remote pinned CI is the available Lean verifier. Do not retry identical local bootstrap without a concrete reason.
+5. The OLF1RA/874 regular-invariant synthesis experiments remain inconclusive (prior matrix sizes timed out); do not repeat the same search. Focus on source-accepted exact Covers and further residual reduction.
+
+No exact BB(6) value, full Raw55 Cover, or universal six-state upper bound is established.
+
+---
+
 ## 2026-12-02 — Raw55 six-way exact join checkpoint
 
 Normal mode selected by executed RNG. Claim e7747929758414597cedc883ecd1e0f811e676dd, immutable 2026-12-02T20:32:49.600Z; release no earlier than 2026-12-02T21:42:49.600Z. Local shell/Python return ClientError before execution; V8 and remote GitHub work.
