@@ -28,20 +28,21 @@ theorem zeros_four (a : Nat) :
     zeros (4 + a) = [false, false, false, false] ++ zeros a := by
   rfl
 
+theorem zeros_three (a : Nat) :
+    zeros (3 + a) = [false, false, false] ++ zeros a := by
+  rfl
+
 theorem zeros_two (a : Nat) :
     zeros (2 + a) = [false, false] ++ zeros a := by
   rfl
 
-theorem zeros_one (a : Nat) :
-    zeros (1 + a) = [false] ++ zeros a := by
-  rfl
-
-/-- Encode a list of zero-run lengths between successive one markers. -/
+/-- Encode zero-run lengths between successive one markers. -/
 def gapWord : List Nat → List Bool
   | [] => []
   | a :: tail => zeros a ++ (true :: gapWord tail)
 
-def counterConfig (g : List Nat) : Z0 := ⟨0, [true], gapWord g⟩
+/-- A-state counter configuration: scanned blank, one immediately to the left. -/
+def counterConfig (g : List Nat) : Z0 := ⟨0, [false, true], gapWord g⟩
 
 def child0 (g : List Nat) : List Nat :=
   match g with
@@ -51,19 +52,35 @@ def child0 (g : List Nat) : List Nat :=
 def child1 (g : List Nat) : List Nat :=
   match g with
   | [] => []
-  | a :: tail => 1 :: (2 + a) :: tail
+  | a :: tail => 0 :: (3 + a) :: tail
 
 def child2 (g : List Nat) : List Nat :=
   match g with
   | [] => []
-  | a :: tail => 2 :: (1 + a) :: tail
+  | a :: tail => 1 :: (2 + a) :: tail
+
+def digitCode0 : List Bool := [false, false, false, false]
+def digitCode1 : List Bool := [true, false, false, false]
+def digitCode2 : List Bool := [false, true, false, false]
+
+theorem gapWord_child0 (a : Nat) (tail : List Nat) :
+    gapWord (child0 (a :: tail)) = digitCode0 ++ gapWord (a :: tail) := by
+  simp [gapWord, child0, digitCode0, zeros, rep, zeros_four, List.append_assoc]
+
+theorem gapWord_child1 (a : Nat) (tail : List Nat) :
+    gapWord (child1 (a :: tail)) = digitCode1 ++ gapWord (a :: tail) := by
+  simp [gapWord, child1, digitCode1, zeros, rep, zeros_three, List.append_assoc]
+
+theorem gapWord_child2 (a : Nat) (tail : List Nat) :
+    gapWord (child2 (a :: tail)) = digitCode2 ++ gapWord (a :: tail) := by
+  simp [gapWord, child2, digitCode2, zeros, rep, zeros_two, List.append_assoc]
 
 /-- First local digit transition in the ternary gap counter. -/
 theorem child01 (a : Nat) (tail : List Nat) :
     run0 table 10 (counterConfig (child0 (a :: tail))) =
       some (counterConfig (child1 (a :: tail))) := by
   simp [run0, step0, table, move0, counterConfig, child0, child1,
-    gapWord, zeros, rep, zeros_four, zeros_two, zeros_one,
+    gapWord, zeros, rep, zeros_four, zeros_three, zeros_two,
     List.append_assoc]
 
 /-- Second local digit transition in the ternary gap counter. -/
@@ -71,7 +88,7 @@ theorem child12 (a : Nat) (tail : List Nat) :
     run0 table 12 (counterConfig (child1 (a :: tail))) =
       some (counterConfig (child2 (a :: tail))) := by
   simp [run0, step0, table, move0, counterConfig, child1, child2,
-    gapWord, zeros, rep, zeros_four, zeros_two, zeros_one,
+    gapWord, zeros, rep, zeros_four, zeros_three, zeros_two,
     List.append_assoc]
 
 /-- The two fixed-cost child transitions, uniformly in the untouched suffix. -/
