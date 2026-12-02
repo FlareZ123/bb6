@@ -144,7 +144,7 @@ theorem reduce (v : Bool) (n : Nat) (L R : List Bool) :
     Reach v (cfg (3*n+2) (false::L) R)
       (cfg 2 (false::(O (2*n) ++ L)) (O n ++ R)) := by
   induction n generalizing L R with
-  | zero => exact reach rfl
+  | zero => exact ⟨0,rfl⟩
   | succ n ih =>
     have a := descend v n L R
     have b := ih (true::true::L) (true::R)
@@ -188,7 +188,10 @@ theorem finishOdd (v : Bool) (s : Nat) (L : List Bool) :
   have b' : run0 (table v) (4*s)
       ⟨4,true::false::true::true::true::L,O (2*s+1)⟩ =
       some ⟨4,true::false::(O (2*s) ++ true::true::true::L),[true]⟩ := by
-    simpa only [List.nil_append,List.cons_append,twoO,show [true]=O 1 by rfl,appendO] using b
+    simp only [List.nil_append,List.cons_append,twoO] at b
+    have h : O (2*s) ++ [true] = O (2*s+1) := appendO (2*s) 1
+    rw [h] at b
+    exact b
   have c : run0 (table v) 4
       ⟨4,true::false::(O (2*s) ++ true::true::true::L),[true]⟩ =
       some ⟨4,false::false::true::true::(O (2*s) ++ true::true::true::L),[]⟩ := by cases v <;> rfl
@@ -240,7 +243,7 @@ theorem entry1 (v : Bool) (n : Nat) :
   rw [show [false,false,true] = false::false::true::[] by rfl,er] at c
   have d := cScan v n [false,true] []
   have a' : Live v (cfg (3*n+4) [] []) ⟨4,[],rep P (n+1) ++ [false,false,true]⟩ := by
-    simpa only [show 3*(n+1)+0+1=3*n+4 by omega] using a
+    simpa only [show O 0 ++ [] = [] by rfl,show 3*(n+1)+0+1=3*n+4 by omega] using a
   exact extend (extend (extend a' (reach b)) (reach c)) d
 
 theorem entry2 (v : Bool) (n : Nat) :
@@ -249,7 +252,7 @@ theorem entry2 (v : Bool) (n : Nat) :
   have b := enterCblank v n []
   have c := cScan v n [true] []
   have a' : Live v (cfg (3*n+5) [] []) ⟨4,[true],rep P (n+1) ++ [false,false,true]⟩ := by
-    simpa only [show 3*(n+1)+1+1=3*n+5 by omega] using a
+    simpa only [show O 1 ++ [] = [true] by rfl,show 3*(n+1)+1+1=3*n+5 by omega] using a
   exact extend (extend a' b) c
 
 theorem entry3 (v : Bool) (n : Nat) :
@@ -262,7 +265,7 @@ theorem entry3 (v : Bool) (n : Nat) :
   have d := enterC v n [true,true,false,true] []
   have e := cScan v n [true,true,true,false,true] []
   have a' : Live v (cfg (3*n+6) [] []) ⟨4,[true,true],rep P (n+1) ++ [false,false,true]⟩ := by
-    simpa only [show 3*(n+1)+2+1=3*n+6 by omega] using a
+    simpa only [show O 2 ++ [] = [true,true] by rfl,show O 2 ++ [false,true] = [true,true,false,true] by rfl,show 3*(n+1)+2+1=3*n+6 by omega] using a
   exact extend (extend (extend (extend a' (reach b)) (reach c)) d) e
 
 theorem entry3Tail (v : Bool) (n : Nat) :
@@ -277,7 +280,7 @@ theorem entry3Tail (v : Bool) (n : Nat) :
   have d := enterC v n [true,true,true] []
   have e := cScan v n [true,true,true,true] []
   have a' : Live v (cfg (3*n+6) [false,true] []) ⟨4,[true,true,false,true],rep P (n+1) ++ [false,false,true]⟩ := by
-    simpa only [show 3*(n+1)+2+1=3*n+6 by omega] using a
+    simpa only [show O 2 ++ [] = [true,true] by rfl,show O 2 ++ [false,true] = [true,true,false,true] by rfl,show 3*(n+1)+2+1=3*n+6 by omega] using a
   exact extend (extend (extend (extend a' (reach b)) (reach c)) d) e
 
 -- A complete 30-one increment consists of seven return phases.
@@ -286,7 +289,7 @@ def family (j : Nat) := cfg (30*j+8) [false,true] []
 theorem growthReach (v : Bool) (j : Nat) : Reach v (family j) (family (j+1)) := by
   have a := closeEven v (10*j+2) 1 0 (5*j+1) [] (by omega)
   have a' : Reach v (family j) (cfg (30*j+13) [] []) := by
-    simpa only [family,show 3*(10*j+2)+2=30*j+8 by omega,
+    simpa only [family,show O 1 ++ [] = [true] by rfl,show O 0=[] by rfl,show 3*(10*j+2)+2=30*j+8 by omega,
       show 2*(10*j+2)+1+2*(5*j+1)+6=30*j+13 by omega] using a
   have b := entry1 v (10*j+3)
   have c := closeEven v (10*j+3) 1 1 (5*j+2) [false,true] (by omega)
@@ -298,7 +301,7 @@ theorem growthReach (v : Bool) (j : Nat) : Reach v (family j) (family (j+1)) := 
       show 2*(10*j+3)+1+2*(5*j+2)+6=30*j+17 by omega] using bc
   have d := closeOdd v (10*j+5) 1 0 (5*j+2) [] (by omega)
   have d' : Reach v (cfg (30*j+17) [false,true] []) (cfg (30*j+20) [] []) := by
-    simpa only [show 3*(10*j+5)+2=30*j+17 by omega,
+    simpa only [show O 1 ++ [] = [true] by rfl,show O 0=[] by rfl,show 3*(10*j+5)+2=30*j+17 by omega,
       show 2*(10*j+5)+1+2*(5*j+2)+5=30*j+20 by omega] using d
   have e := entry2 v (10*j+5)
   have f := closeEven v (10*j+5) 2 1 (5*j+3) [] (by omega)
