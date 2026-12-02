@@ -2182,6 +2182,17 @@ jobs:
           claims=()
           provenance=()
           jobs=2
+          if [[ "$PROOF_ROOT" =~ ^im-results/agent30-raw133-0la-neighbor/Raw133A30Ancestor([456])\.lean$ ]]; then
+            n="${BASH_REMATCH[1]}"
+            base=im-results/agent30-raw133-0la-neighbor
+            node "$base/emit_ancestor.cjs" "$n"
+            overrides+=(--source-root "$base/generated-ancestor$n")
+            provenance+=(--provenance-input "$base/emit_ancestor.cjs")
+            provenance+=(--provenance-input "$base/discover.cjs")
+            provenance+=(--provenance-input "$base/ancestor$n-tree.json")
+            provenance+=(--provenance-input "$base/ancestor$n-far.json")
+            jobs=4
+          fi
           if [[ "$PREPARATION_PROFILE" == "g16-counted-rules" ]]; then
             for n in $(seq 2 16); do
               printf -v id '%02d' "$n"
