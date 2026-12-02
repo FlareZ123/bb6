@@ -93,7 +93,7 @@ theorem scan (k : Nat) (L R : List Bool) :
       some (A (false::(Z k ++ false::(O 4 ++ L))) (true::false::R)) := rfl
   have H := join0 (join0 a b) c
   rw [zs] at H
-  simpa only [show 3+k+4 = k+7 by omega] using H
+  simpa only [show 3+k+4 = k+7 by omega,Z,rep,List.append_assoc,List.cons_append,List.nil_append] using H
 
 theorem carry (L : List Bool) (h0 : L.headD false = false)
     (h1 : L.tail.headD false = false) :
@@ -158,7 +158,9 @@ theorem sweepMacro (k n : Nat) (L : List Bool) (b : Bool)
     have e := peel (Z (k+2) ++ O 4 ++ L.tail.tail) (false::(O 3 ++ Q n ++ pad b)) rfl
     have f := blockTransfer n (Z k ++ O 4 ++ L.tail.tail) (pad b)
     have g := blockFinish (Q n ++ Z k ++ O 4 ++ L.tail.tail) b
-    exact compose (compose (compose ad (reach e)) (reach f)) (reach g)
+    exact compose (compose (compose ad (reach e)) (reach f)) (by
+      refine ⟨30,?_⟩
+      simpa only [Q,rep,List.append_assoc] using g)
 
 theorem popFour (w n : Nat) (L : List Bool) (b : Bool) :
     Live (A (false::(O w ++ L)) (right 4 n b))
@@ -200,11 +202,7 @@ theorem largeStack (k : Nat) {L : List Bool} (h : Stack false L) :
   | empty => exact ⟨rfl,rfl,Stack.s4 k [] (Stack.empty true)⟩
   | pair j L h =>
     refine ⟨rfl,rfl,?_⟩
-    change Stack false (Z (4*k+3) ++ O 4 ++ O (4*j+3) ++ L)
-    rw [← List.append_assoc (O 4) (O (4*j+3)) L]
-    change Stack false (Z (4*k+3) ++ (rep [true] 4 ++ rep [true] (4*j+3)) ++ L)
-    rw [rep_cat,show 4+(4*j+3)=4*j+7 by omega]
-    exact Stack.sBig k j L h
+    simpa only [Z,O,rep,List.append_assoc,List.cons_append,List.nil_append,List.tail_cons] using Stack.sBig k j L h
   | s4 j L h =>
     exact ⟨rfl,rfl,Stack.s4 k _ (Stack.f4 j L h)⟩
   | sBig j t L h =>
@@ -230,11 +228,10 @@ theorem threeNext {L : List Bool} (h : Stack false L) :
     have s := sweepA (4*k+3) L (right 4 0 true)
     have H := join0 c s
     have hr : O (4*k+3) ++ right 4 0 true = right (4*k+7) 0 true := by
-      change O (4*k+3) ++ (O 4 ++ pad true) = O (4*k+7) ++ pad true
-      rw [← List.append_assoc]
+      simp only [right,Q,rep,List.nil_append,List.append_assoc]
+      rw [← List.append_assoc (O (4*k+3)) (O 4) (pad true)]
       change (rep [true] (4*k+3) ++ rep [true] 4) ++ pad true = rep [true] (4*k+7) ++ pad true
       rw [rep_cat]
-      rfl
     rw [hr] at H
     exact ⟨_,⟨20+(4*k+3),by omega,H⟩,Inv.large L k 0 true h⟩
   | s4 j L h =>
@@ -257,10 +254,12 @@ theorem expandFour (L : List Bool) (n : Nat) (b : Bool)
     have h' := blocks n (Stack.pair 1 L.tail.tail h)
     have he : Q (n+1) ++ Z 0 ++ O 4 ++ L.tail.tail =
         Q n ++ (Z 2 ++ O 7 ++ L.tail.tail) := by
-      change rep P (n+1) ++ O 4 ++ L.tail.tail =
-        rep P n ++ (Z 2 ++ O 7 ++ L.tail.tail)
-      rw [rep,← rep_snoc P n,List.append_assoc]
-      rfl
+      calc
+        _ = (rep P n ++ P) ++ O 4 ++ L.tail.tail := by
+          simp only [Q,Z,rep,List.append_nil,rep_snoc]
+        _ = _ := by
+          simp only [List.append_assoc]
+          rfl
     rw [he] at H
     exact ⟨_,H,Inv.three _ h'⟩
 
@@ -284,7 +283,7 @@ theorem fourNext {L : List Bool} (h : Stack true L) (n : Nat) (b : Bool) :
 theorem largeNext {L : List Bool} (h : Stack false L) (k n : Nat) (b : Bool) :
     Continue (A L (right (4*k+7) n b)) := by
   obtain ⟨h0,h1,hs⟩ := largeStack k h
-  exact ⟨_,sweepMacro (4*k+3) n L b h0 h1,Inv.three _ (blocks n hs)⟩
+  exact ⟨_,sweepMacro (4*k+3) n L b h0 h1,Inv.three _ (by simpa only [List.append_assoc] using blocks n hs)⟩
 
 theorem invNext {z : Z0} (h : Inv z) : Continue z := by
   cases h with
