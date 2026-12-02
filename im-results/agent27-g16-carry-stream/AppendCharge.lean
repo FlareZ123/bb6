@@ -29,7 +29,7 @@ theorem evalCharges_some_iff (cs : List Nat) (a b : Nat) :
     by_cases h : (a+c)%2=0
     · simp only [h,if_true,ih]
       omega
-    · simp only [h,if_false,Option.none_ne_some]
+    · simp [h]
       omega
 
 /-- For an appended mass a+2, the even branch appends exactly one
