@@ -1,8 +1,8 @@
 # Two-sided rank-cut bound for H272 (Agent 30)
 
-**Status:** exact exhaustive arithmetic computation and mathematical reduction; not yet a Lean-checked Cover. The cut eliminates the need for a full forward orbit certificate for the *upper bound*, not necessarily for proving that the actual machine halts.
+**Status (2026-12-02):** unconditional source-certified weighted Cover at B>=2^280, [accepted Lean run 46978723143](https://github.com/FlareZ123/bb6/actions/runs/46978723143). All seven offset checks, noncanonical reset sweep, crossing reduction, positive-clock raw-to-macro converse and original-source Cover are now kernel checked. See [the theorem and proof summary](../../results/2026-12-02-h272-two-sided-rank-cut-agent30.md). Authentic halting and the exact count are not asserted.
 
-Let (S=a+b), (A=a+6), (Q=4^{44}), and (C=7Q-4^{14}=2166395068749415480805031936). The certified terminal basin straddles C with margins exceeding 33 million in both directions. Let (L=2166395068749415480603705096), (H_0=2166395068749415480838586116). Existing H272BasinSource proves canonical resets at a=6, S=3 mod 4 or a=22, S=0 mod 4 within [L,H0-281] lead to the verified terminal. The noncanonical a=6, S=1 mod 4 case can be mapped to the canonical a=6 case by D^87 W (rank increment 274), then D^87 X. This sweep claim still needs source checking.
+Let (S=a+b), (A=a+6), (Q=4^{44}), and (C=7Q-4^{14}=2166395068749415480805031936). The certified terminal basin straddles C with margins exceeding 33 million in both directions. Let (L=2166395068749415480603705096), (H_0=2166395068749415480838586116). Existing H272BasinSource proves canonical resets at a=6, S=3 mod 4 or a=22, S=0 mod 4 within [L,H0-281] lead to the verified terminal. The noncanonical a=6, S=1 mod 4 case can be mapped to the canonical a=6 case by D^87 W (rank increment 274), then D^87 X. The uniform sweep is now source checked in H272CutCrossing.
 
 ## Arithmetic cut lemma
 
@@ -51,8 +51,8 @@ Run `node rank_cut_sieve.cjs`. All tape coordinates and Cantor numbers use BigIn
 
 All 13 distinct compatible centers either reach the existing certified reset basin (10 centers, within 108 macros) or the invariant divergent ray b=2a+18, a>=14, a=2 mod 4 (3 centers, within 3 macros). The ray's unboundedness and impossibility of a finite terminal are already Lean checked in H272BarrierObstruction. The exact candidate list and forward words are emitted by the script. Since the backward compatibility is not actually needed to classify the carry leaves once their forward guards are checked, a smaller kernel checker can omit it.
 
-## Consequence and remaining proof obligations
+## Consequence (original development, now discharged)
 
 If the arithmetic cut lemma, exhaustive finite sieve, and noncanonical reset sweep are kernel verified, then any finite terminal reachable from (6,1) has rank <=2^91: one before the cut is small, any after the cut must be on the certified suffix or contradict the divergent-ray theorem. This is sufficient for a weighted upper bound 2^280 using the existing residual cost bound and the exact clock equation. There is no need to identify which of the possible outcomes occurs on the authentic blank orbit. A source-level finite halt must imply existence of a finite arithmetic terminal; prove by iterating the sound positive-cost macro simulation and contradiction with the fixed finite source halt time. The previously checked exact endpoint theorem alone is insufficient to establish this converse.
 
-No BB(6) decrement is claimed yet. The kernel proof should focus on the cut, not another giant trace.
+All the stated proof obligations are discharged by H272CutFull.cover, run 46978723143. No global parent decrement is claimed. The exact Raw133 adapter is separately accepted, run 46977926437.
