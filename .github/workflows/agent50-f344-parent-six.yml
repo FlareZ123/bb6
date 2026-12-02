@@ -5,7 +5,7 @@ on:
       target:
         description: Join six earlier children or close the entire F1 cylinder
         type: choice
-        options: [six, complete]
+        options: [six, complete, e0]
         default: six
       last_run_id:
         description: Successful final 1RA and 1RB source gates (complete only)
@@ -24,7 +24,7 @@ permissions:
   actions: read
 jobs:
   source:
-    if: (github.event_name == 'workflow_dispatch' && inputs.target != 'complete') || (github.event.workflow_run.id == 46314120339 && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main')
+    if: (github.event_name == 'workflow_dispatch' && inputs.target == 'six') || (github.event.workflow_run.id == 46314120339 && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
@@ -157,3 +157,43 @@ jobs:
             /tmp/a50-parent-complete/output/compiled/
           retention-days: 60
           if-no-files-found: warn
+
+  canonical_e0:
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'e0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore accepted E0 proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-canonical-e0
+          mkdir -p "$root/input" "$root/output"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46925250060" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15630192710" --jq .digest)" = sha256:7576c106a96fa565749a9d098d9ffa17e6d4fc6186f9ca35fedda32eabbb5ff5
+          gh run download 46925250060 --repo "$GITHUB_REPOSITORY" --name f344-e0zerore-complete-closure --dir "$root/input"
+      - name: Source-check canonical Raw0 E0 refinement
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-canonical-e0
+          python3 im-results/agent50-f344-e0zerore-e1-siblings/compile_canonical_e0.py "$root/input" "$root/output" 2>&1 | tee "$root/output/audit.log"
+          for t in open_checked open_count open_sound closed_checked closed_count closed_sound; do
+            python3 im-results/agent4-raw109/audit_axioms.py "$root/output/audit.log" "BB6.Agent50Raw0CanonicalE0.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw0-canonical-e0-closure
+          path: |
+            /tmp/a50-canonical-e0/output/manifest.json
+            /tmp/a50-canonical-e0/output/audit.log
+            /tmp/a50-canonical-e0/output/compiled/
+          retention-days: 60
