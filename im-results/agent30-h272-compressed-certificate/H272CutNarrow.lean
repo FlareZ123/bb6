@@ -92,7 +92,9 @@ theorem narrow_sound {fs : List Bool} {a t b eps k : Int}
   have hcomp : Q*k=1152921504606846976*B+b+
       (2*eps+2*(u-(cut+eps))-2*P)*R+E := by
     dsimp [G,R] at hB ⊢
+    have hinfo : (info (7*Q-P+eps) (fs.drop 30)).2=(info (cut+eps) (fs.drop 30)).2 := by rw [←cut_eq]
     rw [cut_eq] at hprefix
+    rw [hinfo] at hprefix
     rw [hsplit] at hc
     simp only [Int.mul_add,Int.add_mul,Int.mul_sub,Int.sub_mul,Int.mul_assoc] at *
     have hprod : eps*(1152921504606846976*cantor (fs.drop 30))=
