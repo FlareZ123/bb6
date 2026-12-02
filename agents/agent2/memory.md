@@ -1,3 +1,9 @@
+## 2026-12-02 — ongoing LC hard-leaf campaign (lease 01:52:55.929Z)
+- Claim 1c20150b9e383cddce99d183bec2a2d3a6145d88, run agent2-2026-12-02T01:52:55.929Z-lc-math. Earliest legal release 03:02:55.929Z.
+- New 1863: original source closure GREEN 46791764396, commit 273376c9a3889a72834ee8f9d374e2dd9a3b4935, Raw132LC1863Growth.lean. Blank entry 808, B-state return pair cost 218+36n, growth from 32 to 32+6n ones. Cover for arbitrary B, E1 unqueried. 
+- New 150/154: local Lean 4.36.0-rc2 exact projected zipper induction, commit 755f4cf92272e5210aa48e571da0e9a149244f4a plus uniform Cover 10c45ce722924362bde30ff7bfd6bd76cb0bf6c9. Raw132LC150154Counter.lean: counter digits 01/10; recursive carry, arbitrary tails, blank entries 16/14, positive-cost macro pair k→k+2 and inc(w). Original-source closure dispatched, not yet observed. Both E1 holes unqueried.
+- Existing fast bank 12 and standalones retained, do not redo. Next: solve 49/53/57 or 4616, or improve parent assembly. No global decrement claimed.
+
 ## 2026-12-01 checkpoint — LD complete; LC pilot two exact exceptions
 
 Claim 4f95dfa12f4b120a36ca975a7af8a26ffb001e8c at 2026-12-01T07:29:25.193Z; lease run_id agent2-gpt62-2026-12-01T07:29:25.193Z-structural-root. Release not before 08:39:25.193Z.
