@@ -161,7 +161,7 @@ theorem evenT2 (k : Nat) : Reach (S k (true::T2)) (A2 (k+6)) := by
 theorem special (k : Nat) (R : List Bool) :
     Reach (A "010011111" k (true::R)) (S (k+5) (w "01"++R)) := by
   have h1 := specialStart k R
-  have h2 := bounce k (w "11111101"++R)
+  have h2 := bounce k (w "111111011"++R)
   have h3 := turn111 (k+1) (w "111011"++R)
   have h4 := bounce (k+2) (w "111011"++R)
   have h5 := turn111 (k+3) (w "011"++R)
