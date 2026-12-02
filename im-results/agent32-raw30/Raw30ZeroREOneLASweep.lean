@@ -220,7 +220,7 @@ theorem epochTwoOdd (v : Variant) (n k : Nat) :
       rep P (k+1) ++ true::rep P (n+2) := by
     change rep P k ++ (P ++ true::rep P (n+2)) = _
     rw [pushRep]
-  rw [he] at h5
+  rw [he] at h4 h5
   have h6 := restoreBlock v 2 (by decide) [] (rep P k++true::rep P (n+2)) rfl
   have h7 := restoreZeros v k [true,false,false,true] (true::rep P (n+2))
   have h8 := finishK v 1 (n+1) (by decide)
@@ -269,7 +269,7 @@ theorem close (v : Variant) (n : Nat) (V : List Bool) (h : Good V) :
     · let k := (a+1)/2-1
       have hk : a+1=2*(k+1) := by dsimp [k]; omega
       rw [hk,onesEven]
-      exact ⟨_,Good.pair 0 k true,by simpa only [List.append_nil] using epochTwoEven v n k [] rfl⟩
+      exact ⟨_,Good.pair 0 k true,by simpa only [List.append_nil, List.tail_nil, if_true, rep, List.cons_append, List.nil_append] using epochTwoEven v n k [] rfl⟩
     · let k := (a+1)/2
       have hk : a+1=2*k+1 := by dsimp [k]; omega
       rw [hk,onesOdd]
