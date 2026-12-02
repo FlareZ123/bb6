@@ -18,7 +18,7 @@ function recursiveBlocks(startZ,startS,target,opts={}){
   function gcd(a,b){if(a<0n)a=-a;if(b<0n)b=-b;while(b)[a,b]=[b,a%b];return a}
   function norm(f){let k=f.reduce((a,b)=>gcd(a,b),0n);return k>1n?f.map(x=>x/k):f}
   const Q=256n;
-  function box(p){let w=p.s*Q/p.g,bits=w.toString(2).length,unit=1n<<BigInt(Math.max(0,bits-12));let wl=w-w%unit,wh=wl+unit;let gm=1n<<BigInt(p.g.toString(2).length-1);return {wl,wh,gm};}
+  function box(p){let w=p.s*Q/p.g,bits=w.toString(2).length,unit=1n<<BigInt(Math.max(0,bits-(opts.wide?6:12)));let wl=w-w%unit,wh=wl+unit;let gm=1n<<BigInt(p.g.toString(2).length-1);return {wl,wh,gm};}
   // A rectangular normalized (S/g,b/g) box, with an explicit positive
   // g interval, implies most pulled guards by exact corner arithmetic.
   // Residual guards are retained verbatim; singleton fallback is exact.
@@ -39,6 +39,50 @@ function recursiveBlocks(startZ,startS,target,opts={}){
     }
     if(best.residual.length>32){
       // Exact-ratio singleton: no discarded condition can become false.
+      let bx={q:p.g,wl:p.s,wh:p.s,bl:p.b,bh:p.b,gm:p.g,gx:p.g};
+      if(unique.some(f=>!implies(f,bx)))throw Error("invalid singleton box");
+      best={bx,residual:[]};stats.singleton=(stats.singleton??0)+1;
+    }
+    const b=best.bx;
+    let out=best.residual.concat([[b.q,0n,-b.wl,0n],[-b.q,0n,b.wh,0n],
+      [0n,b.q,-b.bl,0n],[0n,-b.q,b.bh,0n],[0n,0n,1n,-b.gm],[0n,0n,-1n,b.gx]].map(norm));
+    stats.prunes+=unique.length-best.residual.length;stats.guards+=out.length;stats.peakGuards=Math.max(stats.peakGuards,out.length);return {lines:out,box:b,extra:best.residual};
+  }
+  // Wide, skew-preserving region: the normalized rectangle proves the
+  // rank/slope residual of a same-sign half-plane comparison.  Keep the
+  // tightest bounds at the sample, then only discard directly dominated
+  // guards (no unrecorded implication chain).
+  function pruneWide(lines,p){
+    const unique=[],seen=new Set();
+    for(let f0 of lines){let f=norm(f0),k=f.join(",");if(seen.has(k))continue;seen.add(k);if(lval(f,p)<0n)throw Error("unsound pulled guard");unique.push(f)}
+    const abs=x=>x<0n?-x:x;
+    let gm=1n<<BigInt(p.g.toString(2).length-1),gx=2n*gm-1n,best=null;
+    function implies(f,bx){
+      let [a,b,g,k]=f, v=a*(a>=0n?bx.wl:bx.wh)+b*(b>=0n?bx.bl:bx.bh)+g*bx.q;
+      return v*(v>=0n?bx.gm:bx.gx)+k*bx.q>=0n;
+    }
+    function dom(h,f,bx){
+      if(h[1]*f[1]<=0n)return false;
+      let u=abs(h[1]),v=abs(f[1]);
+      return implies([u*f[0]-v*h[0],0n,u*f[2]-v*h[2],u*f[3]-v*h[3]],bx);
+    }
+    const ratioBits=Math.max(1,(p.s/p.g).toString(2).length);
+    for(let bits of [4,8,12,16,20,24,32,48,64]){
+      let q=1n<<BigInt(Math.max(0,bits-ratioBits)), ws=p.s*q/p.g, bs=p.b*q/p.g;
+      let wunit=1n<<BigInt(Math.max(0,ws.toString(2).length-bits)),
+          bunit=1n<<BigInt(Math.max(0,bs.toString(2).length-bits));
+      let wl=ws-ws%wunit,bl=bs-bs%bunit;
+      let bx={q,wl,wh:wl+wunit,bl,bh:bl+bunit,gm,gx};
+      let residual=unique.filter(f=>!implies(f,bx));
+      const yy=residual.filter(f=>f[1]!==0n),out=residual.filter(f=>f[1]===0n);
+      yy.sort((f,h)=>{let a=lval(f,p)*abs(h[1]),b=lval(h,p)*abs(f[1]);return a<b?-1:a>b?1:0});
+      let keep=[];
+      for(let f of yy)if(!keep.some(h=>dom(h,f,bx)))keep.push(f);
+      residual=out.concat(keep);
+      if(!best||residual.length<best.residual.length)best={bx,residual};
+      if(residual.length<=10)break;
+    }
+    if(best.residual.length>100){
       let bx={q:p.g,wl:p.s,wh:p.s,bl:p.b,bh:p.b,gm:p.g,gx:p.g};
       if(unique.some(f=>!implies(f,bx)))throw Error("invalid singleton box");
       best={bx,residual:[]};stats.singleton=(stats.singleton??0)+1;
@@ -94,11 +138,11 @@ function recursiveBlocks(startZ,startS,target,opts={}){
       // Retain every original obligation until the final prune, so direct parent-to-child checks suffice.
     }
     if(!offset)return null;
-    const reg=prune(lines,p);
+    const reg=opts.wide?pruneWide(lines,p):prune(lines,p);
     let r={id:seq++,z,c:p.c,rs:mod(p.s,4n),rb:mod(p.b,4n),d:offset,need,detlo,dethi,ds:env?.d??0n,res:z===22n?3n:1n,...reg,actions};
     if(!valid(r,p,cap,env))throw Error("invalid block");
     records.push(r);
-    if(stats.cacheEntries<maxCache&&r.d>=16n){old.push(r);old.sort((a,b)=>a.d>b.d?-1:a.d<b.d?1:0);if(old.length>12)old.pop();cache.set(k,old);stats.cacheEntries++}
+    if(stats.cacheEntries<maxCache&&r.d>=16n){old.push(r);old.sort((a,b)=>a.d>b.d?-1:a.d<b.d?1:0);if(old.length>(opts.wide?32:12))old.pop();cache.set(k,old);stats.cacheEntries++}
     return r;
   }
   let z=startZ,s=startS,route=[];
@@ -115,4 +159,4 @@ function recursiveBlocks(startZ,startS,target,opts={}){
   return {stats:{...stats,z,s,startS,target,records:records.length,route:route.length},records,route};
 }
 module.exports={recursiveBlocks};
-if(require.main===module){let t=Date.now();let r=recursiveBlocks(BigInt(process.argv[2]??'6'),BigInt(process.argv[3]??'19574889183'),BigInt(process.argv[4]??'1000000000000'),{maxNodes:Number(process.argv[5]??'3000')});const ser=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v,2);console.log(ser({...r.stats,ms:Date.now()-t}));if(process.argv[6])require('node:fs').writeFileSync(process.argv[6],ser(r));}
+if(require.main===module){let t=Date.now();let r=recursiveBlocks(BigInt(process.argv[2]??'6'),BigInt(process.argv[3]??'19574889183'),BigInt(process.argv[4]??'1000000000000'),{maxNodes:Number(process.argv[5]??'3000'),wide:process.env.WIDE==='1'});const ser=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v,2);console.log(ser({...r.stats,ms:Date.now()-t}));if(process.argv[6])require('node:fs').writeFileSync(process.argv[6],ser(r));}
