@@ -49,6 +49,13 @@ The untrusted [generate-compressed-cert.cjs](generate-compressed-cert.cjs) build
 
 [FiniteEvenJump.md](FiniteEvenJump.md) gives the exact triangular all-even jump algorithm, with a bound of at most the initial word length on mixed lifts and an inverse pair obstruction. The one-layer equivalence and inverse pair identities are source-accepted ([run 46751566637](https://github.com/FlareZ123/bb6/actions/runs/46751566637)). The full binomial jump is a paper proof with deterministic differential tests, not yet a kernel implementation.
 
+
+### Rank-one adjacent prefix certificate
+
+For a shorter finite word A and one extra final group u, evaluate only A with boundary state y, trailing pending mass b and output O. The next output of A++[u] is exactly O if the extra phase is odd, or O++[b+(y+u+2)/2] if it is even. Thus adjacent prefixes at every depth either coalesce forever or differ by one appended group, never by an internal edit. If the selected pair is empty/live at depth D, it must differ by one group at every preceding depth. This gives a lossless certificate storing one rope and one scalar per depth; the check on the longer head is inherited unless the shorter rope is empty. The standalone exact arithmetic proof of append propagation and irreversible coalescence compiled locally with Lean 4.36.0-rc2 (standard axioms only); the original-source [G16MassAdjacentSingle.lean](G16MassAdjacentSingle.lean) adapter and generated chain await CI acceptance.
+
+The local one-prefix transfer implementation reached the authentic depth-60 adjacent pair K=397086068107004743 without exceeding the previous 300k node cap: peak **50,132** word nodes in one layer, **225,747** transfers total, **334,979** words across all layers, empty shorter word and longer word [4999696178413100631]. This is a new certificate-generation feasibility result, not a new formal horizon. The corresponding source-row candidate remains 3,176,688,544,856,037,959. The updated [finite rope generator](generate-finite-rope.cjs) emits a single AdjacentChain and uses exact singleton step receipts; it no longer constructs or evaluates a second rope or tries to kernel-reduce an astronomical rootPrefix successor. The [differential test](test-adjacent-single.cjs) includes the known depth-32 and candidate depth-60 adjacent endpoints. The existing manual finite-mode workflow is the acceptance gate.
+
 ## Computational search, beyond the previous frontier
 
 The earlier native event-53 search (run 46335012421) ended at macro time 204640800777807909076459407982096, fixed anchor depth 71, period length 14757395258967641292800000000, 7,211,131 carry records. Do not rediscover this prefix.
