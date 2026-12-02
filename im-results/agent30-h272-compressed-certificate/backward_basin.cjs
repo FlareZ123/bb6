@@ -36,8 +36,11 @@ function basin(T,maxDef=1000000000n,maxRows=10000,maxSweep=10000) {
   let best=covered;while(best>0n&&!get(best))best--;
   return {rows,stats:{T,covered,rows:rows.length,good,longest,maxStride,maxLen,stop,best,pathLength:path(best).length},path};
 }
+module.exports={basin};
+if(require.main===module){
 const target=BigInt(process.argv[2]??'2166395068749415480946728244');
 const r=basin(target,BigInt(process.argv[3]??'1000000000'),Number(process.argv[4]??'20000'));
 const ser=x=>JSON.stringify(x,(_,v)=>typeof v==='bigint'?v.toString():v,2);
 console.log(ser(r.stats));
 if(process.argv[5]){const fs=require('node:fs');const n=process.argv[6]?BigInt(process.argv[6]):r.stats.best;fs.writeFileSync(process.argv[5],ser({stats:r.stats,path:r.path(n)}));}
+}
