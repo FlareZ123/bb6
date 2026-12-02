@@ -226,6 +226,11 @@ theorem growth (v : Bool) (n : Nat) : run0 (table v) (cost v n) (family n) = som
   rw [show 2*n+2=2*(n+1) by omega] at h
   exact h
 
+theorem cover (v : Bool) (B : Nat) : Cover (WeightedBound B) (table v) := by
+  apply Cover.leaf
+  intro m hm
+  exact weighted_of_never B m (never_of_growth (table v) family (entry v) (cost v) (first v) (positive v) (growth v) m hm)
+
 theorem cover150 (B : Nat) : Cover (WeightedBound B) (FAR.fromCodes [7,22,11,0,13,5,17,2,10,24,0,15]) := by
   apply Cover.leaf
   intro m hm
@@ -238,6 +243,7 @@ theorem cover154 (B : Nat) : Cover (WeightedBound B) (FAR.fromCodes [7,22,11,0,1
 
 #print axioms first
 #print axioms growth
+#print axioms cover
 #print axioms cover150
 #print axioms cover154
 end BB6.Agent2Raw132LC150154
