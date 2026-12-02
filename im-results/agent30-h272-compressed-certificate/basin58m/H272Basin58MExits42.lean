@@ -1,0 +1,207 @@
+import H272Basin58MExits41
+import H272Basin58MWords10
+namespace H272Basin58M
+open H272Region H272BackwardBasin
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+theorem g8685407 : Good 2166395068749415480946728244 8685407 :=
+  repeated_exit (lo := 7767948) (hi := 8685451) (d := 194) (q := 4730) sw7767948 (by decide +kernel) g7767787
+theorem g8685408 : Good 2166395068749415480946728244 8685408 :=
+  repeated_exit (lo := 7767948) (hi := 8685451) (d := 194) (q := 4730) sw7767948 (by decide +kernel) g7767788
+theorem g8685409 : Good 2166395068749415480946728244 8685409 :=
+  repeated_exit (lo := 7767948) (hi := 8685451) (d := 194) (q := 4730) sw7767948 (by decide +kernel) g7767789
+theorem g8685410 : Good 2166395068749415480946728244 8685410 :=
+  repeated_exit (lo := 7767948) (hi := 8685451) (d := 194) (q := 4730) sw7767948 (by decide +kernel) g7767790
+theorem g8685411 : Good 2166395068749415480946728244 8685411 :=
+  repeated_exit (lo := 7767948) (hi := 8685451) (d := 194) (q := 4730) sw7767948 (by decide +kernel) g7767791
+theorem g8685412 : Good 2166395068749415480946728244 8685412 :=
+  repeated_exit (lo := 7767948) (hi := 8685451) (d := 194) (q := 4730) sw7767948 (by decide +kernel) g7767792
+theorem g12355280 : Good 2166395068749415480946728244 12355280 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685329
+theorem g12355281 : Good 2166395068749415480946728244 12355281 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685330
+theorem g12355282 : Good 2166395068749415480946728244 12355282 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685331
+theorem g12355283 : Good 2166395068749415480946728244 12355283 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685332
+theorem g12355284 : Good 2166395068749415480946728244 12355284 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685333
+theorem g12355285 : Good 2166395068749415480946728244 12355285 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685334
+theorem g12355286 : Good 2166395068749415480946728244 12355286 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685335
+theorem g12355287 : Good 2166395068749415480946728244 12355287 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685336
+theorem g12355288 : Good 2166395068749415480946728244 12355288 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685337
+theorem g12355289 : Good 2166395068749415480946728244 12355289 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685338
+theorem g12355290 : Good 2166395068749415480946728244 12355290 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685339
+theorem g12355291 : Good 2166395068749415480946728244 12355291 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685340
+theorem g12355292 : Good 2166395068749415480946728244 12355292 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685341
+theorem g12355293 : Good 2166395068749415480946728244 12355293 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685342
+theorem g12355294 : Good 2166395068749415480946728244 12355294 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685343
+theorem g12355295 : Good 2166395068749415480946728244 12355295 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685344
+theorem g12355296 : Good 2166395068749415480946728244 12355296 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685345
+theorem g12355297 : Good 2166395068749415480946728244 12355297 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685346
+theorem g12355298 : Good 2166395068749415480946728244 12355298 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685347
+theorem g12355299 : Good 2166395068749415480946728244 12355299 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685348
+theorem g12355300 : Good 2166395068749415480946728244 12355300 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685349
+theorem g12355301 : Good 2166395068749415480946728244 12355301 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685350
+theorem g12355302 : Good 2166395068749415480946728244 12355302 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685351
+theorem g12355303 : Good 2166395068749415480946728244 12355303 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685352
+theorem g12355304 : Good 2166395068749415480946728244 12355304 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685353
+theorem g12355305 : Good 2166395068749415480946728244 12355305 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685354
+theorem g12355306 : Good 2166395068749415480946728244 12355306 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685355
+theorem g12355307 : Good 2166395068749415480946728244 12355307 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685356
+theorem g12355308 : Good 2166395068749415480946728244 12355308 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685357
+theorem g12355309 : Good 2166395068749415480946728244 12355309 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685358
+theorem g12355310 : Good 2166395068749415480946728244 12355310 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685359
+theorem g12355311 : Good 2166395068749415480946728244 12355311 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685360
+theorem g12355312 : Good 2166395068749415480946728244 12355312 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685361
+theorem g12355313 : Good 2166395068749415480946728244 12355313 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685362
+theorem g12355314 : Good 2166395068749415480946728244 12355314 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685363
+theorem g12355315 : Good 2166395068749415480946728244 12355315 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685364
+theorem g12355316 : Good 2166395068749415480946728244 12355316 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685365
+theorem g12355317 : Good 2166395068749415480946728244 12355317 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685366
+theorem g12355318 : Good 2166395068749415480946728244 12355318 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685367
+theorem g12355319 : Good 2166395068749415480946728244 12355319 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685368
+theorem g12355320 : Good 2166395068749415480946728244 12355320 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685369
+theorem g12355321 : Good 2166395068749415480946728244 12355321 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685370
+theorem g12355322 : Good 2166395068749415480946728244 12355322 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685371
+theorem g12355323 : Good 2166395068749415480946728244 12355323 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685372
+theorem g12355324 : Good 2166395068749415480946728244 12355324 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685373
+theorem g12355325 : Good 2166395068749415480946728244 12355325 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685374
+theorem g12355326 : Good 2166395068749415480946728244 12355326 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685375
+theorem g12355327 : Good 2166395068749415480946728244 12355327 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685376
+theorem g12355328 : Good 2166395068749415480946728244 12355328 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685377
+theorem g12355329 : Good 2166395068749415480946728244 12355329 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685378
+theorem g12355330 : Good 2166395068749415480946728244 12355330 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685379
+theorem g12355331 : Good 2166395068749415480946728244 12355331 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685380
+theorem g12355332 : Good 2166395068749415480946728244 12355332 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685381
+theorem g12355333 : Good 2166395068749415480946728244 12355333 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685382
+theorem g12355334 : Good 2166395068749415480946728244 12355334 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685383
+theorem g12355335 : Good 2166395068749415480946728244 12355335 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685384
+theorem g12355336 : Good 2166395068749415480946728244 12355336 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685385
+theorem g12355337 : Good 2166395068749415480946728244 12355337 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685386
+theorem g12355338 : Good 2166395068749415480946728244 12355338 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685387
+theorem g12355339 : Good 2166395068749415480946728244 12355339 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685388
+theorem g12355340 : Good 2166395068749415480946728244 12355340 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685389
+theorem g12355341 : Good 2166395068749415480946728244 12355341 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685390
+theorem g12355342 : Good 2166395068749415480946728244 12355342 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685391
+theorem g12355343 : Good 2166395068749415480946728244 12355343 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685392
+theorem g12355344 : Good 2166395068749415480946728244 12355344 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685393
+theorem g12355345 : Good 2166395068749415480946728244 12355345 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685394
+theorem g12355346 : Good 2166395068749415480946728244 12355346 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685395
+theorem g12355347 : Good 2166395068749415480946728244 12355347 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685396
+theorem g12355348 : Good 2166395068749415480946728244 12355348 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685397
+theorem g12355349 : Good 2166395068749415480946728244 12355349 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685398
+theorem g12355350 : Good 2166395068749415480946728244 12355350 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685399
+theorem g12355351 : Good 2166395068749415480946728244 12355351 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685400
+theorem g12355352 : Good 2166395068749415480946728244 12355352 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685401
+theorem g12355353 : Good 2166395068749415480946728244 12355353 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685402
+theorem g12355354 : Good 2166395068749415480946728244 12355354 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685403
+theorem g12355355 : Good 2166395068749415480946728244 12355355 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685404
+theorem g12355356 : Good 2166395068749415480946728244 12355356 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685405
+theorem g12355357 : Good 2166395068749415480946728244 12355357 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685406
+theorem g12355358 : Good 2166395068749415480946728244 12355358 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685407
+theorem g12355359 : Good 2166395068749415480946728244 12355359 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685408
+theorem g12355360 : Good 2166395068749415480946728244 12355360 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685409
+theorem g12355361 : Good 2166395068749415480946728244 12355361 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685410
+theorem g12355362 : Good 2166395068749415480946728244 12355362 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685411
+theorem g12355363 : Good 2166395068749415480946728244 12355363 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29837) sw8685452 (by decide +kernel) g8685412
+theorem g12355435 : Good 2166395068749415480946728244 12355435 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685361
+theorem g12355436 : Good 2166395068749415480946728244 12355436 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685362
+theorem g12355437 : Good 2166395068749415480946728244 12355437 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685363
+theorem g12355438 : Good 2166395068749415480946728244 12355438 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685364
+theorem g12355439 : Good 2166395068749415480946728244 12355439 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685365
+theorem g12355440 : Good 2166395068749415480946728244 12355440 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685366
+theorem g12355441 : Good 2166395068749415480946728244 12355441 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685367
+theorem g12355442 : Good 2166395068749415480946728244 12355442 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685368
+theorem g12355443 : Good 2166395068749415480946728244 12355443 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685369
+theorem g12355444 : Good 2166395068749415480946728244 12355444 :=
+  repeated_exit (lo := 8685452) (hi := 12355467) (d := 123) (q := 29838) sw8685452 (by decide +kernel) g8685370
+end H272Basin58M
