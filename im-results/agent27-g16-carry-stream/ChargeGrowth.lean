@@ -82,11 +82,11 @@ theorem relaxed_empty (f : Nat) (w : List Nat) (hw : MinThree w)
 
 /-- This charge is defined and finite for all words in the relaxed
 domain; no safety hypothesis is needed to evaluate it. -/
-def totalCharge (w : List Nat) : Nat := weighted (charges w.sum w)
+def totalCharge (w : List Nat) : Nat := AppendCharge.weighted (charges w.sum w)
 
 theorem totalCharge_at_empty (w : List Nat) (d : Nat)
     (hw : MinThree w) (he : liftN d w=[]) :
-    totalCharge w=weighted (charges d w) := by
+    totalCharge w=AppendCharge.weighted (charges d w) := by
   by_cases hd : d≤w.sum
   · exact weighted_stops w d w.sum he hd
   · exact (weighted_stops w w.sum d (relaxed_empty _ w hw (by omega)) (by omega)).symm
@@ -138,13 +138,13 @@ theorem append_charge_odd (w : List Nat) (a : Nat)
 which extinguishes the longer word, even if an earlier head was six. -/
 theorem charge_growth_at_empty (d : Nat) (w : List Nat) (a : Nat)
     (ha : 1≤a) (he : liftN d (w++[a+2])=[]) :
-    2*weighted (charges d w)+3*a+3 ≤
-      2*weighted (charges d (w++[a+2])) := by
+    2*AppendCharge.weighted (charges d w)+3*a+3 ≤
+      2*AppendCharge.weighted (charges d (w++[a+2])) := by
   induction d generalizing w a with
   | zero => simp [liftN] at he
   | succ d ih =>
     simp only [liftN] at he
-    simp only [charges,weighted]
+    simp only [charges,AppendCharge.weighted]
     by_cases hp : (a+oneCharge w)%2=0
     · have hs := append_charge_even w a hp
       have hn := massNext_append_centered w a
@@ -164,7 +164,7 @@ theorem total_charge_growth (w : List Nat) (a : Nat) (hw : MinThree w)
     (ha : 1≤a) : 2*totalCharge w+3*a+3≤2*totalCharge (w++[a+2]) := by
   let d := (w++[a+2]).sum
   have hv := minThree_append w a hw ha
-  have he := relaxed_empty d _ hv (by rfl)
+  have he := relaxed_empty d _ hv (Nat.le_refl _)
   have he' := relaxed_empty d w hw (by dsimp [d]; simp [List.sum_append])
   rw [totalCharge_at_empty w d hw he',totalCharge_at_empty _ d hv he]
   exact charge_growth_at_empty d w a ha he
@@ -194,14 +194,18 @@ theorem rootCharge_step (k : Nat) : rootCharge k+95≤rootCharge (k+1) := by
   change 2*rootCharge k+3*62+3≤2*rootCharge (k+1) at h
   omega
 
-theorem rootCharge_zero : rootCharge 0=302 := by decide
+theorem rootCharge_zero : rootCharge 0=302 := by
+  unfold rootCharge
+  rw [totalCharge_at_empty (rootPrefix 0) 3 (good_minThree _ (rootPrefix_good 0)) (by decide)]
+  decide
 
 theorem rootCharge_gap (k n : Nat) : rootCharge k+95*n≤rootCharge (k+n) := by
   induction n with
   | zero => simp
   | succ n ih =>
     have h := rootCharge_step (k+n)
-    simp only [Nat.mul_succ,Nat.add_succ]
+    change rootCharge k+95*(n+1)≤rootCharge (k+n+1)
+    rw [Nat.mul_succ]
     omega
 
 theorem rootCharge_lower (k : Nat) : 302+95*k≤rootCharge k := by
@@ -210,6 +214,7 @@ theorem rootCharge_lower (k : Nat) : 302+95*k≤rootCharge k := by
 theorem rootCharge_strict (k l : Nat) (h : k<l) : rootCharge k<rootCharge l := by
   obtain ⟨n,hn⟩ := Nat.exists_eq_add_of_le (show k≤l by omega)
   have hp := rootCharge_gap k n
+  rw [hn]
   omega
 
 /-- Removes the safety-premise dependency of the charge test. An abstract
