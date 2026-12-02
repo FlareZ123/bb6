@@ -5,7 +5,7 @@ on:
     inputs:
       parent:
         type: choice
-        options: [OneLB, ZeroLD, OneLC]
+        options: [OneLB, ZeroLD, OneLC, ZeroLA]
         default: OneLB
       source_ref:
         type: string

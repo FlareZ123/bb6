@@ -3,6 +3,8 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
+  ZeroLAZeroLD) root="1RB0LD1RC---0RD0LA1LB---------------"; nodes=127661; open=683; ng=575; runs=108 ;;
+  ZeroLAOneLC) root="1RB1LC1RC---0RD0LA1LB---------------"; nodes=110837; open=2256; ng=2056; runs=200 ;;
   OneLCOneLE) root="1RB---1RC---0RD1LC1LB1LE------------"; nodes=358393; open=26162; ng=24869; runs=1278 ;;
   OneLCOneRE) root="1RB---1RC---0RD1LC1LB1RE------------"; nodes=679081; open=47933; ng=43810; runs=4060 ;;
   OneLCZeroLE) root="1RB---1RC---0RD1LC1LB0LE------------"; nodes=316825; open=19540; ng=18853; runs=675 ;;
