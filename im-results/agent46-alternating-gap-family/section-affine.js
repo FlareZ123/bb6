@@ -15,7 +15,7 @@ class Guard{
 }
 
 function sectionAffine(f,G,guard){
- let i=0,rem=G.length?G[0][1]:A(0),V=[],vl=A(0),cost=A(0),a,delta=0,pre=[],gate=null;
+ let i=0,rem=G.length?G[0][1]:A(0),V=[],vl=A(0),cost=A(0),a,delta=0,pre=[],gate=null,gates={};
  function push(O,s,n=A(1)){if(!guard.positive(n))return;let z=O[O.length-1];if(z&&z[0]===s)z[1]=add(z[1],n);else O.push([s,n])}
  function peek(){return i<G.length?G[i][0]:undefined}
  function pop(){const g=peek();if(g!==undefined){rem=minus(rem,1);if(!guard.positive(rem)){i++;rem=i<G.length?G[i][1]:A(0)}}return g}
@@ -36,7 +36,7 @@ function sectionAffine(f,G,guard){
   if(g===undefined||g>=4){if(g!==undefined)pre.push(g-4);v(1,A(2));a=1;charge(4);break}
   if(g!==1)throw Error("invalid gap");
   gate=t===undefined?-1:t;
-  if(t===0)return {G:null,cost:add(cost,A(3)),gate};
+  if(t===0)return {G:null,cost:add(cost,A(3)),gate,gates};gates[gate]=(gates[gate]||0n)+1n;
   if(f==="0RB"){delta=1;a=2;charge(7);break}
   if(f==="0RE"||f==="1LB"){if(f==="1LB"&&t===1){pop();delta=3;a=2;charge(9);break}delta=-1;v(1);a=2;charge(f==="0RE"?5:7);break}
   if(f==="1LA"){v(1,A(2));charge(4);if(t===1){pop();continue}delta=-2;a=1;break}
@@ -59,7 +59,7 @@ function sectionAffine(f,G,guard){
  for(const s of pre)push(O,s);
  if(delta&&peek()!==undefined)push(O,pop()+delta);
  if(i<G.length){push(O,G[i][0],rem);for(let j=i+1;j<G.length;j++)push(O,...G[j])}
- return {G:O,cost,gate};
+ return {G:O,cost,gate,gates};
 }
 
 function evaluate(G,t){t=BigInt(t);return G&&G.map(([s,[c,d]])=>[s,c+d*t])}
@@ -68,7 +68,7 @@ function ray(f,base,d,period){
  let G=base.map(([s,c],i)=>[s,A(c,d[i])]),guard=new Guard,cost=A(0),gates={};
  for(let k=0;k<period;k++){
   const r=sectionAffine(f,G,guard);if(!r.G||guard.max===0n)return {ok:false,max:guard.max,reason:guard.reason,at:k};
-  G=r.G;cost=add(cost,r.cost);if(r.gate!==null)gates[r.gate]=(gates[r.gate]||0)+1;
+  G=r.G;cost=add(cost,r.cost);for(const [x,v] of Object.entries(r.gates))gates[x]=(gates[x]||0n)+v;
  }
  const match=G.length===base.length&&G.every(([s,[c,v]],i)=>s===base[i][0]&&c===base[i][1]+d[i]&&v===d[i]);
  return {ok:match,max:guard.max,cost,gates,reason:guard.reason,output:G};
@@ -76,9 +76,9 @@ function ray(f,base,d,period){
 
 function plain(f,G,numberStep){
  if(numberStep&&G.every(x=>x[1]<1000000000000n)){
-  const r=numberStep(f,G.map(([s,n])=>[s,Number(n)]));return {G:r.G&&r.G.map(([s,n])=>[s,BigInt(n)]),cost:BigInt(r.cost),gate:r.gate}
+  const r=numberStep(f,G.map(([s,n])=>[s,Number(n)]));return {G:r.G&&r.G.map(([s,n])=>[s,BigInt(n)]),cost:BigInt(r.cost),gate:r.gate,gates:Object.fromEntries(Object.entries(r.gates).map(([k,v])=>[k,BigInt(v)]))}
  }
- const r=sectionAffine(f,G.map(([s,n])=>[s,A(n)]),new Guard);return {G:evaluate(r.G,0),cost:r.cost[0],gate:r.gate};
+ const r=sectionAffine(f,G.map(([s,n])=>[s,A(n)]),new Guard);return {G:evaluate(r.G,0),cost:r.cost[0],gate:r.gate,gates:r.gates};
 }
 
 function drive(f,target,maxEvents,numberStep,maxPeriod=256){
@@ -104,7 +104,7 @@ function drive(f,target,maxEvents,numberStep,maxPeriod=256){
    }else{infinite={base:prev.G,at:prev.n,period:Number(n-prev.n),d,cost:null,gates:null};break}
   }
   seen.set(shape,{n,G});
-  const r=plain(f,G,numberStep);steps+=r.cost;if(r.gate!==null)gates[r.gate]=(gates[r.gate]||0n)+1n;
+  const r=plain(f,G,numberStep);steps+=r.cost;for(const [x,v] of Object.entries(r.gates))gates[x]=(gates[x]||0n)+v;
   if(!r.G){G=null;break}G=r.G;n++;
  }
  return {f,n,steps,events,skips,skipped,largest,tests,rayOk,gates,examples,infinite,G};
