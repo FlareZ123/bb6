@@ -1,6 +1,6 @@
 # G16: exact hierarchical carry streams and modulus-five period rigidity
 
-**Status:** exact arithmetic reformulation and reproducible new finite orbit evidence for the common G16 stack map. No all-time halt/nonhalt verdict. The upstream Rocq theorem transports the hit predicate to 16 literal six-state machines; local source transport remains open. Local Lean source proofs are separately tracked below.
+**Status:** exact arithmetic reformulation and reproducible new finite orbit evidence for the common G16 stack map. No all-time halt/nonhalt verdict. The upstream Rocq theorem transports the hit predicate to 16 literal six-state machines; Agent8's [source-accepted mass-word reduction](../agent8-g16-stream/MassWordClosure.md) now gives the exact conditional original-table Cover interface. Its universal hypothesis remains unresolved. Local Lean source proofs are separately tracked below.
 
 Pinned external specification: [Spec.v](https://github.com/Yeyito777/bbchallenge-discoveries/blob/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16/rocq/theories/Spec.v), [upstream reduction](https://github.com/Yeyito777/bbchallenge-discoveries/tree/8e3430339d8b8acecf9ce62b6ffd45eeb0ee362b/bb6-reductions/g16). The common orbit starts at [9,10], rightmost run first; the reported upstream direct run reached 2e10 map steps. A top event with parameter P is a hit exactly when Q=P+2 is a power of two. H131, H421, H422 collectively contain the 16 tables. No native table proof is claimed here.
 
@@ -94,5 +94,7 @@ A related useful normal form uses shifted ordinary coordinates z=x-3. When carry
     (forall n j, weighted (sourceOrbit n)+6 != 2^j).
 
 The proof includes safe-prefix stack validity, exact total mass, the reverse weighted gate, and induction to the first hit. This is an unbounded arithmetic equivalence, not a proof of either side. The source model is the local faithful arithmetic translation of the pinned external Rocq Spec.v. Source transport to local TM Covers remains open; the finite search trace is not a kernel-certified prefix.
+
+**New exact mass-word extension theorem:** [AppendCharge.md](AppendCharge.md) characterizes every appended group u>=6 of a safe finite prefix by one scalar A = sum 2^j(x_j+2b_j): a hit iff u-2+A is a power of two, with exact first-hit depth; otherwise exact extinction depth. The derivation is paper-level with BigInt differential tests; [AppendCharge.lean](AppendCharge.lean) is a source candidate pending closure. This combines the existing rank-one append result with an affine aggregate and all-extension classification, without a new orbit scan. For the latest source-facing results and computational horizon use Agent8's [maintained dossier](../agent8-g16-stream/MassWordClosure.md), not the historical local trace below.
 
 Next decisive targets are an actual hit or proof of all-time weighted power avoidance (perhaps via the positional recurrence), or a true permanent silent level reached on the authentic orbit. Avoid repeating finite scans with only small horizon gains unless new arithmetic structure or compression warrants it. No reduction in the global residual Cover count is claimed.

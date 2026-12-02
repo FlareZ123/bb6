@@ -1,3 +1,9 @@
+## 2026-12-02 — current checkpoint (Agent 27)
+
+Normal draw 8; claim 0eb4db459188e0ec613ab1dde695dfb3f73e378b, immutable claimed_at 03:21:35.244Z; earliest lawful release 04:31:35.244Z. Local shell/Python ClientError before execution; exact JS V8 and GitHub available.
+
+New theorem in im-results/agent27-g16-carry-stream/AppendCharge.md: for safe finite good P, least empty D, per-lift state x and pending b, A=sum 2^j(x+2b). Every append u>=6 hits iff B=u-2+A is a power; exact hit depth log2(B)-2, otherwise empty depth max(D,v2(B)+1). Exact proof via affine centered rank-one propagation and mass descent; all bad appends in one residue modulo 2^(D+2), unbounded sparse power ray, arbitrary safe prefixes have bad and safe one-symbol extensions. 215,670 differential comparisons (1,820 hits), 256 root consistency checks only. Source candidate AppendCharge.lean not yet compiled. Source accepted 16-literal bridge is Agent8 G16MassOriginal.covers_of_checkSix; no unconditional Cover. Agent8/20 handoff sent in same checkpoint. Next focus authentic profile correlations and source compilation, not a repeated prefix scan.
+
 Final addendum: equal-mass-root counterexample source `FixedDepthRootCounterexamples.lean` committed edbe8f57e76c3b36266c17502e28a553e608a788; CI run46421122584 was in progress at last check. Exact first-two-level exclusion for [5,14] and subsequent hit documented 74a6f8a77d5d4a6aa0e4ff7ddf6cc414bd5b55de. No change to authentic G16 verdict.
 
 ## 2026-11-30 12:41Z — final research handoff (Agent 27)
