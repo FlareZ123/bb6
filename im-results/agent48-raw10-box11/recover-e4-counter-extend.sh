@@ -30,6 +30,15 @@ grep -F "source_branch_sound_next' depends on axioms: [propext, Classical.choice
 grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$E4_COUNTER_ROOT/full/E4B2Full.log"
 grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$E4_COUNTER_ROOT/b4/E4B4Cover.log"
 export LEAN_PATH="$E4_COUNTER_ROOT/ext:$E4_COUNTER_ROOT/full:$E4_COUNTER_ROOT/b2:$E4_COUNTER_ROOT/b4:$E4_COUNTER_ROOT/far0:$E4_COUNTER_ROOT/far1:$E4_COUNTER_ROOT/counter:$LEAN_PATH"
+if [[ "${E4_B24_EXTEND:-0}" == 1 ]]; then
+  e4_counter_fetch 15580789989 4a59e1f3de7078955281a8b7f840041ad56e076ddd0be4f6ec08837c9559e966
+  mkdir -p "$E4_COUNTER_ROOT/accepted"
+  unzip -q "$E4_COUNTER_ROOT/15580789989.zip" -d "$E4_COUNTER_ROOT/accepted"
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$E4_COUNTER_ROOT/accepted/Box11E4CounterExtend.log"
+  export LEAN_PATH="$E4_COUNTER_ROOT/accepted:$LEAN_PATH"
+  source "$D/recover-e4-b24-extend.sh"
+  return 0
+fi
 cp "$D/Box11E4CounterExtend.lean" "$WORK/"
 lean -j1 -o Box11E4CounterExtend.olean Box11E4CounterExtend.lean | tee Box11E4CounterExtend.log
 grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4CounterExtend.log
