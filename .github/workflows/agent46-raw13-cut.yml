@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed]
+        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed, raw133REDiscovery]
         default: core
       branches:
         description: Catalogue keys for branchBatch (max 4); oneLA selects the Raw19 0LA/1LA mixedCut
@@ -19,7 +19,7 @@ on:
       parent:
         description: Retained parent for the parameterized first-hole cut
         type: choice
-        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw46_1le, raw46_1re, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1rd, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw133_0re_1rf, raw133_0re_0lf, raw134rf, raw134rf_1le, raw134rf_0lf]
+        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw46_1le, raw46_1re, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1rd, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw133_0re_1rf, raw133_0re_0lf, raw133_0re_1la, raw133_0re_1lb, raw133_0re_1ld, raw133_0re_1lf, raw134rf, raw134rf_1le, raw134rf_0lf]
         default: raw15
       canonical37_run_id:
         description: Successful run carrying canonical37-kernel-closure for multiParentMembership
@@ -36,7 +36,7 @@ permissions:
   contents: write
 jobs:
   check:
-    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed'
+    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed' && inputs.target != 'raw133REDiscovery'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -157,7 +157,7 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           D=im-results/agent46-raw13-cut
           if [ "$TARGET" = multiParentCut ]; then
-            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0re|raw17_0lc_1ld_1rc|raw17_0lc_1ld_0lc|raw17_0lc_1ld_0rd|raw17_0lc_1ld_1rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_1le|raw17_0lc_0rd_0le|raw17_0lc_0rd_1lc|raw17_0lc_0rd_1ra|raw17_0lc_0rd_1re|raw17_0lc_0rd_1rd|raw17_0lc_0rd_0ra|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw46_0le|raw46_0ra|raw46_0re|raw46_1ra|raw46_1rb|raw46_1la|raw21|raw133|raw133_0rd_0ld|raw133_0rd_0lf|raw133_0rd_1lb|raw133_0rd_1la|raw133_0rd_1lf|raw133_0rd_1rf|raw133_0rd_1rd|raw133_0rd_1ld|raw133_0re_1rd|raw133_0re_0rf|raw133_0re_0ld|raw133_0re_1lc|raw133_0re_1rf|raw133_0re_0lf|raw134rf|raw134rf_1le|raw134rf_0lf) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
+            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0re|raw17_0lc_1ld_1rc|raw17_0lc_1ld_0lc|raw17_0lc_1ld_0rd|raw17_0lc_1ld_1rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_1le|raw17_0lc_0rd_0le|raw17_0lc_0rd_1lc|raw17_0lc_0rd_1ra|raw17_0lc_0rd_1re|raw17_0lc_0rd_1rd|raw17_0lc_0rd_0ra|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw46_0le|raw46_0ra|raw46_0re|raw46_1ra|raw46_1rb|raw46_1la|raw21|raw133|raw133_0rd_0ld|raw133_0rd_0lf|raw133_0rd_1lb|raw133_0rd_1la|raw133_0rd_1lf|raw133_0rd_1rf|raw133_0rd_1rd|raw133_0rd_1ld|raw133_0re_1rd|raw133_0re_0rf|raw133_0re_0ld|raw133_0re_1lc|raw133_0re_1rf|raw133_0re_0lf|raw133_0re_1la|raw133_0re_1lb|raw133_0re_1ld|raw133_0re_1lf|raw134rf|raw134rf_1le|raw134rf_0lf) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
             A1=im-results/agent1-multiparent-cut
             OUT="$A1/run-$PARENT"
             rm -rf "$OUT"
@@ -214,6 +214,10 @@ jobs:
               raw133_0re_1lc) ROOT="$OUT/generated/Raw133_0Re_1Lc.lean" ;;
               raw133_0re_1rf) ROOT="$OUT/generated/Raw133_0Re_1Rf.lean" ;;
               raw133_0re_0lf) ROOT="$OUT/generated/Raw133_0Re_0Lf.lean" ;;
+              raw133_0re_1la) ROOT="$OUT/generated/Raw133_0Re_1La.lean" ;;
+              raw133_0re_1lb) ROOT="$OUT/generated/Raw133_0Re_1Lb.lean" ;;
+              raw133_0re_1ld) ROOT="$OUT/generated/Raw133_0Re_1Ld.lean" ;;
+              raw133_0re_1lf) ROOT="$OUT/generated/Raw133_0Re_1Lf.lean" ;;
               raw134rf) ROOT="$OUT/generated/Raw134Rf.lean" ;;
               raw134rf_1le) ROOT="$OUT/generated/Raw134Rf_1Le.lean" ;;
               raw134rf_0lf) ROOT="$OUT/generated/Raw134Rf_0Lf.lean" ;;
@@ -1304,3 +1308,34 @@ jobs:
             /tmp/r46-work/new/
           retention-days: 30
           if-no-files-found: error
+
+  raw133-re-discover:
+    if: inputs.target == 'raw133REDiscovery'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        parent: [raw133_0re_1la, raw133_0re_1lb, raw133_0re_1ld, raw133_0re_1lf]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+      - name: Discover and classify open leaves
+        env:
+          PARENT: ${{ matrix.parent }}
+        run: |
+          set -euo pipefail
+          python im-results/agent1-multiparent-cut/run.py "$PARENT" "/tmp/$PARENT" --discovery-only
+          cat "/tmp/$PARENT/late_state_far_summary.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw133-re-discovery-${{ matrix.parent }}
+          path: |
+            /tmp/${{ matrix.parent }}/root.open
+            /tmp/${{ matrix.parent }}/root.diagnostics.tsv
+            /tmp/${{ matrix.parent }}/late_state_far_summary.json
+            /tmp/${{ matrix.parent }}/late_targets.json
+          retention-days: 7

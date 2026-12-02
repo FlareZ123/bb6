@@ -85,7 +85,8 @@ def generate_certified_sources(cfg, out):
                 f"#print axioms safe\nend BB6Generated.{mod}\n")
 
 def main():
-    if len(sys.argv) != 3 or sys.argv[1] not in CONFIG:
+    discovery_only = len(sys.argv) == 4 and sys.argv[3] == "--discovery-only"
+    if (len(sys.argv) != 3 and not discovery_only) or sys.argv[1] not in CONFIG:
         raise SystemExit("usage: run.py raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0re|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw19|raw19_0la|raw19_0lb|raw46_0le|raw46_0re|raw46_1ra|raw21|raw26|raw133|raw134rf OUTPUT_DIR")
     name, out = sys.argv[1], Path(sys.argv[2]).resolve()
     cfg = CONFIG[name]
@@ -131,7 +132,8 @@ def main():
         if targets:
             run_discover()
     else:
-        generate_certified_sources(cfg, out)
+        if not discovery_only:
+            generate_certified_sources(cfg, out)
         targets_file.write_text("".join(t["table"] + "\n" for t in cfg.get("certified", [])))
         run_discover()
         if cfg.get("auto_late_state_far"):
@@ -139,7 +141,9 @@ def main():
                 str(prefix)+".open", str(out), name, str(cfg["limit"]), str(cfg.get("bound", 1000)),
                 ",".join(mode for flag,mode in (("extra_far_block_rle","block-rle"),
                     ("extra_far_phase_rle","phase-rle"),
-                    ("extra_far_context_quotient","context-quotient")) if cfg.get(flag))], check=True)
+                    ("extra_far_context_quotient","context-quotient")) if cfg.get(flag) and not (discovery_only and flag == "extra_far_context_quotient"))], check=True)
+            if discovery_only:
+                return
             generated_targets = json.loads((out/"late_targets.json").read_text())
             targets = cfg.get("certified", []) + generated_targets
             (out/"targets.json").write_text(json.dumps(targets,indent=2)+"\n")
