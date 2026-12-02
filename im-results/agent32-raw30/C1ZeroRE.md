@@ -18,12 +18,16 @@ Exact candidate enumeration at horizon 500: 762889 tree nodes, 34539 open, 32337
 | 22 | 3 | 1 | 1 | 46 |
 | 23 | 3 | 1 | 1 | 46 |
 
-Indices 11 and 12 are now kernel-accepted nonhalters, together with the redirected 0LF variant (index 8). See [binary-counter proof](ZeroREZeroLDCounter.md) and [Lean source](Raw30ZeroREZeroLDCounter.lean). All 26 hard candidates have witnesses; full child assembly run 46859913762 is pending.
+Indices 11 and 12 are now kernel-accepted nonhalters, together with the redirected 0LF variant (index 8). See [binary-counter proof](ZeroREZeroLDCounter.md) and [Lean source](Raw30ZeroREZeroLDCounter.lean). All 26 hard candidates have witnesses. The initial assembly 46859913762 was interrupted; the replacement [46863383301](https://github.com/FlareZ123/bb6/actions/runs/46863383301) is pending.
 
 ## E0=0LF
 
-731785 nodes, 33389 open, 32228 NGram, 1137 symmetric run, 24 hard. Twelve finite first-query witnesses, eleven block certificates in `zerore-zerolf-candidates.json`, one new exact nonhalting theorem V2. Full child assembly run 46859922698 is pending.
+Initial cut: 731785 nodes, 33389 open, 32228 NGram, 1137 symmetric run, 24 hard. The initial assembly 46859922698 identified a late two-hole split at step 603 in literal 1RB0LA1RC---0RD0RE1LB1RB0LF1RA1LA---. Its 25-node replacement contains 3 one-hole query leaves, 2 cycles, 19 NGram candidates and 1 split. Spliced cut: 731809 nodes, 33407 open, 32247 NGram, 1137 symmetric, 23 hard (11 late, 11 aligned-block candidates, 1 kernel theorem V2). Corrected build [46863391738](https://github.com/FlareZ123/bb6/actions/runs/46863391738) pending.
 
 ## E0=1LA
 
-New candidate enumeration: 576961 nodes (150186 bounded first-hole leaves, 369209 translated cycles, 10840 closed-state leaves, 24040 internal, 22686 open), 21156 NGram, 1472 symmetric, 58 hard. Of the 58, 24 reach a first query within 20000 raw steps, 30 have aligned-block candidate witnesses, four remain (indices 21,22,24,46). See `zerore-onela-hard.tsv` and `zerore-onela-candidates.json`. The first three share a rightward expanding alternating-run sweep and must avoid F0; the fourth grows a period-three leftward run. These are currently research observations, not proofs.
+New candidate enumeration: 576961 nodes (150186 bounded first-hole leaves, 369209 translated cycles, 10840 closed-state leaves, 24040 internal, 22686 open), 21156 NGram, 1472 symmetric, 58 hard. Of the 58, 24 reach a first query within 20000 raw steps, 30 have aligned-block candidate witnesses, four remain (indices 21,22,24,46). See `zerore-onela-hard.tsv` and `zerore-onela-candidates.json`. All four are now source-kernel accepted, see [four new exact theorems](../../results/2026-12-02-raw30-onela-sweep-and-period-three-agent32.md). First three accepted run 46863694469, fourth 46865558465. Full child build [46865566967](https://github.com/FlareZ123/bb6/actions/runs/46865566967) pending.
+
+## Remaining eight branches
+
+Compiled frontier discovery, [run 46865799811](https://github.com/FlareZ123/bb6/actions/runs/46865799811), for E0=1LC,1LD,1RD,0LE,1LE,0RF,1LF,1RF. Source commit 3ed63415ce9fa9d70a6c590b7760bb946319f0c6. No classification claimed until outputs are retrieved; aligned-block search is candidate-only.
