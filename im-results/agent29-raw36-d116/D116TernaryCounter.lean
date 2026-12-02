@@ -79,6 +79,10 @@ theorem gapWord_child2 (a : Nat) (tail : List Nat) :
 #eval counterConfig [0, 7]
 #eval run0 table 12 (counterConfig [0, 7])
 #eval counterConfig [1, 6]
+def counterConfigWith (L g : List _) := counterConfig g
+
+#eval run0 table 10 (⟨0, [false, true, true], gapWord [8]⟩ : Z0)
+#eval run0 table 12 (⟨0, [false, true, true], gapWord [0, 7]⟩ : Z0)
 
 /-- First local digit transition in the ternary gap counter. -/
 theorem child01 (a : Nat) (tail : List Nat) :
