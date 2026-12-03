@@ -14,7 +14,50 @@ const generate=new Function("specs",src.slice(src.indexOf("function generate"),s
 const id=process.argv[2],out=process.argv[3],name="Raw30ZeroRELD"+id,ns="BB6.Agent32"+name;
 if(!out)throw Error("usage: node LD66Sweep.js 66D0LA OUTDIR");
 let proof;
-if(id==="66D1LC"){
+if(id==="66D0RC"){
+  const t=root.replace("---","0RC").match(/.../g),entry=8802,clock=5654;
+  function step([q,l,r],opaque=false){
+    if(opaque&&!l.length)throw Error("opaque left tail touched");
+    const a=t[2*q+(l[0]==="1"?1:0)];if(!a||a==="---")throw Error("unassigned transition");
+    const [b,d,n]=a,k=n.charCodeAt(0)-65;
+    return d==="R"?[k,(r[0]||"0")+b+l.slice(1),r.slice(1)]:[k,l.slice(1),b+r];
+  }
+  const eq=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+  const w=x=>"w \""+x+"\"";
+  const z=(c,opaque=false)=>"⟨"+c[0]+","+w(c[1])+(opaque?" ++ L":"")+","+w(c[2])+"⟩";
+  const lines=["import SweepPumping","set_option maxRecDepth 100000","set_option maxHeartbeats 0","namespace "+ns,"open BB6Coverage BB6Coverage.Agent31Pump","def w (s : String) : List Bool := s.toList.map (· == '1')","def table : PartialMachine := fun s => match s.1.val,s.2 with"];
+  for(let i=0;i<12;i++){
+    const a=t[i];if(a==="---")continue;
+    lines.push("  | "+(i>>1)+","+(i%2===1?"true":"false")+" => some (some ⟨"+(a[0]==="1"?"true":"false")+","+(a[1]==="R"?"true":"false")+","+(a.charCodeAt(2)-65)+"⟩)");
+  }
+  lines.push("  | _,_ => none");
+  const join=a=>{if(a.length===1)return a[0];const j=Math.floor(a.length/2);return "(join0 "+join(a.slice(0,j))+" "+join(a.slice(j))+")"};
+  function chain(label,start,k,opaque){
+    let c=start,names=[],min=c[1].length;
+    for(let i=0;i<k;){let begin=c,n=Math.min(40,k-i),h=label+names.length;
+      for(let j=0;j<n;j++){c=step(c,opaque);min=Math.min(min,c[1].length)}
+      lines.push("theorem "+h+(opaque?" (L : List Bool)":"")+" : run0 table "+n+" "+z(begin,opaque)+" = some "+z(c,opaque)+" := rfl");
+      names.push(opaque?"("+h+" L)":h);i+=n;
+    }
+    lines.push("theorem "+label+(opaque?" (L : List Bool)":"")+" : run0 table "+k+" "+z(start,opaque)+" = some "+z(c,opaque)+" := by","  exact "+join(names));
+    return {c,min};
+  }
+  const seed=chain("seed",[0,"",""],entry,false);
+  const [q,l,r]=seed.c,p=l.slice(0,116),s=l.slice(116);
+  if(q!==3||s.length!==67||r.length!==32)throw Error("wrong seed");
+  const cycle=chain("cycle",[q,p,r],clock,true), I=cycle.c[1].slice(p.length);
+  if(!eq(cycle.c,[q,p+I,r])||I.length!==110||cycle.min!==53)throw Error("incorrect exact pump");
+  console.log(JSON.stringify({entry,clock,p,I,s,r,min:cycle.min}));
+  lines.push("def family (n : Nat) : Z0 := ⟨3,"+w(p)+" ++ (rep ("+w(I)+") n ++ "+w(s)+"),"+w(r)+"⟩",
+    "theorem first : run0 table "+entry+" ⟨0,[],[]⟩ = some (family 0) := seed",
+    "theorem growth (n : Nat) : run0 table "+clock+" (family n) = some (family (n+1)) := by",
+    "  have H := cycle (rep ("+w(I)+") n ++ "+w(s)+")",
+    "  simpa only [family,rep,List.append_assoc,show "+w(p+I)+" = "+w(p)+" ++ "+w(I)+" by rfl] using H",
+    "theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=",
+    "  never_of_growth table family "+entry+" (fun _ => "+clock+") first (by intro; decide) growth m hm",
+    "#print axioms never","end "+ns);
+  proof=lines.join("\n")+"\n";
+}else if(id==="66D1LC"){
   const t=root.replace("---","1LC").match(/.../g);
   function step([q,l,r]){let a=t[q*2+(l[0]==="1"?1:0)];if(a==="---")throw Error("hole");let[b,d,n]=a,k=n.charCodeAt(0)-65;return d==="R"?[k,(r[0]||"0")+b+l.slice(1),r.slice(1)]:[k,l.slice(1),b+r]}
   let lines=["import SweepPumping","set_option maxRecDepth 100000","set_option maxHeartbeats 0","namespace "+ns,"open BB6Coverage BB6Coverage.Agent31Pump","def w (s : String) : List Bool := s.toList.map (· == '1')","def table : PartialMachine := fun s => match s.1.val,s.2 with"];
