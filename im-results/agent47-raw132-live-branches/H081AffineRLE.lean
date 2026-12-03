@@ -77,6 +77,7 @@ theorem normalizePush_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
         exact word_refl _
     | cons p V =>
       rcases p with ⟨b,j⟩
+      dsimp only
       by_cases hm : a=b ∧ ge cs k=true ∧ ge cs j=true
       · rw [if_pos hm]
         obtain ⟨hab,hk,hj⟩ := hm
