@@ -127,3 +127,16 @@ theorem blank_fatal_bound (n : Nat) (hh : HaltsAfter machine n) :
 ```
 
 This is checked by Lean 4.36.0-rc2 with propext, Classical.choice, Quot.sound only, against the locally reconstructed exact relevant Frontier definitions, not an unrestricted new Cover. In particular no simulation extrapolation or claim of nonhalting is used. Next integrate the unmodified Frontier module and weighted interface; exclude the remaining late fatal tail to obtain a genuine Cover.
+
+
+## 8. Two-sided score bound and conditional Cover
+
+The complete original Frontier.lean (Git blob 115438c4f244b5416a91be4dd7a3f12103d5448d) was copied verbatim, blob hash matched, then rebuilt with the four preceding modules. [PrimitiveClockThreshold.lean](PrimitiveClockThreshold.lean) and [PrimitiveClockTwoSided.lean](PrimitiveClockTwoSided.lean) compile against that original source closure, only standard axioms. The former gives a conditional Cover (DecidedBelow B) for the actual one-hole D0 cylinder from LateFatalExcluded K and scoreEnvelope K<=B, including all 24 nonhalting ordinary D0 completions. It also checks the symbolic champion-stage threshold 2^a-1-(a+8)/2 for a>=3, without evaluating any towers. The latter proves exact finite reachability sufficiency and the lower bound:
+
+```lean
+theorem blank_fatal_two_sided (n : Nat) (hh : HaltsAfter machine n) :
+    ∃ H N, Reach 2 H ∧ Band H N ∧ Fatal H N ∧
+      16*4^N≤n+1 ∧ n+2≤scoreEnvelope N
+```
+
+Thus any genuinely reachable fatal index N with 16*4^N>B is an actual counterexample to the proposed upper score B, not a prepared-state simulation. This closes the converse source bridge. The conditional one-hole Cover has an explicit, still-unproved arithmetic reachability premise and is not an accepted closure of Raw10/H484. The actual weighted blank-delay and precise full champion-score sandwich are next.
