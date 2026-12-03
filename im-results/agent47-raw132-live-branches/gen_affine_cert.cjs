@@ -20,7 +20,7 @@ function rule(r){
 function declaration(cell,index){
  const r=affineCoverage(0,600,cell);if(r.kind!=="return")throw Error("not a return "+cell);
  return "def cert_"+index+" : Certificate := ⟨⟨"+cell.join(",")+"⟩,"+form(r.R[0])+","+form(r.R[1])+",[\n  "+r.rules.map(rule).join(",\n  ")+"\n]⟩\n\n"+
- "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 20000000 in\ntheorem cert_"+index+"_checked : cert_"+index+".check=true := by decide\n";
+ "set_option maxRecDepth 100000 in\nset_option maxHeartbeats 20000000 in\ntheorem cert_"+index+"_checked : cert_"+index+".check=true := by\n  apply certificate_check_of_parts\n  · rfl\n  · unfold cert_"+index+"\n    "+"refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_\n    ".repeat(r.rules.length)+"rfl\n  · rfl\n\n#print axioms cert_"+index+"_checked\n";
 }
 function header(){return "import H081AffineTrace\n\nnamespace BB6Coverage.Agent47H081.Affine\n\n"}
 function footer(){return "\nend BB6Coverage.Agent47H081.Affine\n"}

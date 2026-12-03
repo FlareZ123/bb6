@@ -86,6 +86,7 @@ theorem example_0_return (x y : Nat)
   checked_cell_return cert_0 cert_0_checked x y hb
 
 
+#print axioms example_0_return
 #print axioms cert_0_checked
 #print axioms checked_cell_return
 
