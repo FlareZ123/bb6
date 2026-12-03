@@ -51,6 +51,10 @@ If a is always 0 or 1, the strict slope band forces delta=a. A mixed valuation w
 
 [PeriodicValuationGaps.md](PeriodicValuationGaps.md) identifies the second-coordinate map exactly with a grouped rational Collatz map and proves the ordered slope-gap cycle theorem. In particular all constant-valuation periods are impossible without any D bound; a primitive valuation cycle with precisely two positive entries cannot repeat nontrivially in the full token period, by [the effective gcd bound](TwoPositiveRepeat.md) and [third-coordinate theorem](TwoPositiveDouble.md) (paper proofs and exact integer censuses). For positive integral beta/2, published Collatz verification through 2^71 plus a kernel-checked rational Farey bound excludes D<42150895613. These results are separate from the general finite enumeration.
 
+## Third affine coordinate for repeated words
+
+[RepeatedGammaDenominator.md](RepeatedGammaDenominator.md) gives a new necessary gamma-difference denominator for every primitive valuation word repeated b>=2, with arbitrarily many split phases. From the counts of high increments at each phase, compute the weighted J and require |P^b-R^b|/gcd(|P^b-R^b|,J) to divide lcm(q,r) and bDH. The reusable module period_gamma_filter.mjs computes this condition without enumerating full token order or rational gamma values. This is a paper theorem and exact arithmetic regression, not a sufficient periodicity or rooted decision test.
+
 ## Remaining problem
 
 No finite-D cutoff follows from these arguments. The authentic orbit may be nonperiodic and the exact fatal-index frontier is unchanged. Future effort should prioritize an unbounded or rooted certificate, rather than extrapolating this finite scan.
