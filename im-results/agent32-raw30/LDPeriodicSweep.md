@@ -1,6 +1,6 @@
 # Affine sweep returns for Raw30/ZeroRE/1LD
 
-**Status:** rows 17 and 313 are original-source Lean accepted, with standard axiom profile, in [run 47143081276](https://github.com/FlareZ123/bb6/actions/runs/47143081276), source `60dbf2ded17eb83b2e6fe7ef4c576ccd0078605d`. Rows 135, 217 and 290 are new exact symbolic candidates, not yet kernel accepted. No full 1LD or Raw30 Cover and no global roster decrement.
+**Status:** rows 17 and 313 are original-source Lean accepted, with standard axiom profile, in [run 47143081276](https://github.com/FlareZ123/bb6/actions/runs/47143081276), source `60dbf2ded17eb83b2e6fe7ef4c576ccd0078605d`. Rows 135, 217 and 290 are likewise original-source Lean accepted, via runs 47146531860 and 47147049526, respectively. No full 1LD or Raw30 Cover and no global roster decrement.
 
 Use the source-pinned literal tables below, with A-state and empty left/current zipper word. Let R=P I^k T (nearest cell first), k≥0. Both satisfy the all-parameter candidate return A([],P I^k T) → A([],P I^(k+1) T), using only assigned instructions. The first visit is from the blank source machine.
 
@@ -28,11 +28,11 @@ Generate with `node LDPeriodicSweep.js /tmp/Raw30ZeroRELD17.lean 17` or row 313 
 |17|15746150310|07a9183c877468437a54abf9a5aa8d8d40c77c11d5c4c79380454cce63663487|
 |313|15744688850|085a571de975c93d31b3e197bd37d7808485b6354f2c89952205399f7dc05b8b|
 
-These cover 50 disjoint literal completions; neither is a global representative removal.
+These two cover 50 disjoint literal completions; neither is a global representative removal.
 
 ## Row 135: eighteen-sweep return
 
-Exact table `1RB---1RC0LB0RD0RE1LB0LF1LD0RC0LF1LA` (A1 hole). Let `I=100110011001100110011001`, `R_k=I^(k+2) 0110010`, and `C_k=B(01,R_k)`. Blank reaches C_0 at 9718 primitive steps. The candidate exact return C_k → C_(k+1) costs **5616k+13450**: nine 552-step sweep kernels alternate with nine 72-step sweep kernels, plus fixed steps and tape reframings. The variable kernels are independently checked by opaque-tail primitive replay in the discovery generator. The improved indexed algorithm finds the entire 13450+5616k symbolic path without the earlier unproductive exhaustive sweep search. The blank prefix is chunked into at most 80 literal steps per theorem. The generated Lean theorem is `BB6.Agent32Raw30ZeroRELD135.never`; run the same split generator with row 135. The source gate must still accept the exact table and theorem. Do not rerun rows 17/313.
+Exact table `1RB---1RC0LB0RD0RE1LB0LF1LD0RC0LF1LA` (A1 hole). Let `I=100110011001100110011001`, `R_k=I^(k+2) 0110010`, and `C_k=B(01,R_k)`. Blank reaches C_0 at 9718 primitive steps. The candidate exact return C_k → C_(k+1) costs **5616k+13450**: nine 552-step sweep kernels alternate with nine 72-step sweep kernels, plus fixed steps and tape reframings. The variable kernels are independently checked by opaque-tail primitive replay in the discovery generator. The improved indexed algorithm finds the entire 13450+5616k symbolic path without the earlier unproductive exhaustive sweep search. The blank prefix is chunked into at most 80 literal steps per theorem. The generated Lean theorem is `BB6.Agent32Raw30ZeroRELD135.never`; run the same split generator with row 135. The source gate accepted the exact table and theorem in [run 47146531860](https://github.com/FlareZ123/bb6/actions/runs/47146531860), source `31aa0e43a61701b676acad708d99bd7a923d23bd`. Do not rerun accepted rows.
 
 ## Two additional synchronized two-period families
 
@@ -40,4 +40,14 @@ Exact table `1RB---1RC0LB0RD0RE1LB0LF1LD0RC0LF1LA` (A1 hole). Let `I=10011001100
 
 **Row 290**, literal `1RB0LC1RC0RF0RD0RE1LB0RA1LD0LB---0LE`, F0 hole. Blank reaches A(L_0,[]) at 991. Put `L_k = 10011011011 (11111111011011011)^k 11 (01111)^(3+5k)`. Exact candidate return A(L_k,[]) → A(L_(k+1),[]) costs **4600k+5330**. Ten cycles of four opaque-tail kernels (133,185,75,67) account for every variable-cost sweep. Actual endpoint counts at 991,6321,16251 match the first two epochs. The indexed multi-period symbolic alignment provides the full parametric witness rather than inferring a formula from those counts.
 
-Both generated proof targets (`BB6.Agent32Raw30ZeroRELD217.never`, `BB6.Agent32Raw30ZeroRELD290.never`) are currently pending original-source Lean acceptance. Use the existing manual `ZeroRELDPeriodic` gate with `periodic_rows=[217,290]` and the exact source pin. No rediscovery of previously accepted leaves is required. The five rows together account for 125 local literal completions only if all three pending modules pass.
+Both generated proof targets (`BB6.Agent32Raw30ZeroRELD217.never`, `BB6.Agent32Raw30ZeroRELD290.never`) are original-source Lean accepted in [run 47147049526](https://github.com/FlareZ123/bb6/actions/runs/47147049526), source `95d65f67e6416f3d91753e887bea5db5c13f296b`. Use the existing manual `ZeroRELDPeriodic` gate with `periodic_rows=[217,290]` and the exact source pin. No rediscovery of previously accepted leaves is required. The five rows together account for 125 local literal completions as all five modules have passed.
+
+## Additional exact source receipts
+
+| row | artifact | SHA-256 |
+|---|---:|---|
+|135|15747761002|0f1226b887769cf61eb58ddee7955d7f76f04a959b7e733532bf0549e2b14acb|
+|217|15747836314|81376588b9911bdab81d8e9f2efd47e8a5b8cde88860f2a0bbbc435bb7d1d74b|
+|290|15746941807|0ccb986e4f3be8d0e6be2442d11e1c398f8b5b500d45697ccda5a9eee8575108|
+
+**Total:** five disjoint one-hole cylinders, 125 literal completions. All original-source gate checks enforce the standard axiom profile and reject `sorryAx` and `native_decide`. Parent integration is separate.
