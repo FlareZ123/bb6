@@ -1,0 +1,62 @@
+name: Raw30 row69 second-level source proofs
+run-name: "Raw30 row69 second source=${{ inputs.source_ref }}"
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        group: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile independent late D1 certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_NUM_THREADS: 1
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30-ld-late
+          d=im-results/agent32-raw30
+          mkdir -p "$w/deps" "$w/accepted"
+          gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > "$w/deps.zip"
+          echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-ld-late/deps.zip' | sha256sum -c -
+          unzip -q "$w/deps.zip" -d "$w/deps"
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean im-results/agent46-raw13-cut/Agent46AutoPump.lean "$w/"
+          node "$d/LD69Second.js" "$GROUP" "$w"
+          cp "$w/discovery.json" "$w/accepted/"
+          cd "$w"
+          export LEAN_PATH=.:deps
+          lean -o SweepPumping.olean SweepPumping.lean
+          lean -o Agent46AutoPump.olean Agent46AutoPump.lean
+          while read -r mod theorem; do
+            test -n "$mod" || continue
+            lean -o "$mod.olean" "$mod.lean" 2>&1 | tee "$mod.log"
+            grep -F "'$theorem' depends on axioms:" "$mod.log"
+            grep -E "depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" "$mod.log"
+            if grep -Eq 'sorryAx|native_decide|error:' "$mod.log"; then exit 1; fi
+            cp "$mod.lean" "$mod.olean" "$mod.log" accepted/
+          done < modules.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-ld69-second-${{ matrix.group }}
+          path: /tmp/raw30-ld-late/accepted/
+          if-no-files-found: warn
