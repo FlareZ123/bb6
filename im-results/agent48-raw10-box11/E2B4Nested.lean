@@ -72,8 +72,7 @@ theorem inner (j b : Nat) : run0 table (4*j+19) (A j (b+3)) =
     some (A (j+3) b) := by
   have h0 : run0 table 2 (A j (b+3)) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,true] ++ rep [true] (b) ++ [false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,true] ++ rep [true] (b) ++ [false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,true,true,true] ++ rep [true] (b) ++ [false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -95,8 +94,7 @@ theorem inner (j b : Nat) : run0 table (4*j+19) (A j (b+3)) =
     unfold A
     simp only [rep,List.append_assoc,List.cons_append]
     rw [show false :: (rep [true,false] j ++ (false :: (rep [true] b ++ [false]))) =
-      (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr]
-    simp only [List.append_assoc,List.cons_append,List.nil_append]
+      (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr] <;> simp only [List.append_assoc,List.cons_append,List.nil_append]
   rw [he] at H
   rwa [show 2+2*j+8+2*j+9=4*j+19 by omega] at H
 
@@ -104,8 +102,7 @@ theorem zero (j : Nat) : run0 table (4*j+14) (A j 0) =
     some (O (2*j+6)) := by
   have h0 : run0 table 2 (A j 0) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -124,8 +121,7 @@ theorem zero (j : Nat) : run0 table (4*j+14) (A j 0) =
   have he : (⟨0,[false,true,true,true,true,true,true] ++ rep [true,true] (j) ++ [false],[]⟩ : Z0) = O (2*j+6) := by
     unfold O
     rw [pair_ones]
-    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   rw [he] at H
   rwa [show 2+2*j+6+2*j+6=4*j+14 by omega] at H
 
@@ -133,8 +129,7 @@ theorem two (j : Nat) : run0 table (4*j+22) (A j 2) =
     some (O (2*j+10)) := by
   have h0 : run0 table 2 (A j 2) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,true,true,false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -153,8 +148,7 @@ theorem two (j : Nat) : run0 table (4*j+22) (A j 2) =
   have he : (⟨0,[false,true,true,true,true,true,true,true,true,true,true] ++ rep [true,true] (j) ++ [false],[]⟩ : Z0) = O (2*j+10) := by
     unfold O
     rw [pair_ones]
-    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   rw [he] at H
   rwa [show 2+2*j+10+2*j+10=4*j+22 by omega] at H
 
@@ -241,8 +235,7 @@ theorem inner (j b : Nat) : run0 table (4*j+21) (A j (b+3)) =
     some (A (j+3) b) := by
   have h0 : run0 table 2 (A j (b+3)) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,true] ++ rep [true] (b) ++ [false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,true] ++ rep [true] (b) ++ [false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,true,true,true] ++ rep [true] (b) ++ [false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -264,8 +257,7 @@ theorem inner (j b : Nat) : run0 table (4*j+21) (A j (b+3)) =
     unfold A
     simp only [rep,List.append_assoc,List.cons_append]
     rw [show false :: (rep [true,false] j ++ (false :: (rep [true] b ++ [false]))) =
-      (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr]
-    simp only [List.append_assoc,List.cons_append,List.nil_append]
+      (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr] <;> simp only [List.append_assoc,List.cons_append,List.nil_append]
   rw [he] at H
   rwa [show 2+2*j+10+2*j+9=4*j+21 by omega] at H
 
@@ -273,8 +265,7 @@ theorem zero (j : Nat) : run0 table (4*j+14) (A j 0) =
     some (O (2*j+6)) := by
   have h0 : run0 table 2 (A j 0) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -293,8 +284,7 @@ theorem zero (j : Nat) : run0 table (4*j+14) (A j 0) =
   have he : (⟨0,[false,true,true,true,true,true,true] ++ rep [true,true] (j) ++ [false],[]⟩ : Z0) = O (2*j+6) := by
     unfold O
     rw [pair_ones]
-    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   rw [he] at H
   rwa [show 2+2*j+6+2*j+6=4*j+14 by omega] at H
 
@@ -302,8 +292,7 @@ theorem two (j : Nat) : run0 table (4*j+24) (A j 2) =
     some (O (2*j+10)) := by
   have h0 : run0 table 2 (A j 2) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,true,true,false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -322,8 +311,7 @@ theorem two (j : Nat) : run0 table (4*j+24) (A j 2) =
   have he : (⟨0,[false,true,true,true,true,true,true,true,true,true,true] ++ rep [true,true] (j) ++ [false],[]⟩ : Z0) = O (2*j+10) := by
     unfold O
     rw [pair_ones]
-    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   rw [he] at H
   rwa [show 2+2*j+12+2*j+10=4*j+24 by omega] at H
 
@@ -410,8 +398,7 @@ theorem inner (j b : Nat) : run0 table (4*j+21) (A j (b+3)) =
     some (A (j+3) b) := by
   have h0 : run0 table 2 (A j (b+3)) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,true] ++ rep [true] (b) ++ [false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,true] ++ rep [true] (b) ++ [false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,true,true,true] ++ rep [true] (b) ++ [false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -433,8 +420,7 @@ theorem inner (j b : Nat) : run0 table (4*j+21) (A j (b+3)) =
     unfold A
     simp only [rep,List.append_assoc,List.cons_append]
     rw [show false :: (rep [true,false] j ++ (false :: (rep [true] b ++ [false]))) =
-      (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr]
-    simp only [List.append_assoc,List.cons_append,List.nil_append]
+      (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr] <;> simp only [List.append_assoc,List.cons_append,List.nil_append]
   rw [he] at H
   rwa [show 2+2*j+10+2*j+9=4*j+21 by omega] at H
 
@@ -442,8 +428,7 @@ theorem zero (j : Nat) : run0 table (4*j+14) (A j 0) =
     some (O (2*j+6)) := by
   have h0 : run0 table 2 (A j 0) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -462,8 +447,7 @@ theorem zero (j : Nat) : run0 table (4*j+14) (A j 0) =
   have he : (⟨0,[false,true,true,true,true,true,true] ++ rep [true,true] (j) ++ [false],[]⟩ : Z0) = O (2*j+6) := by
     unfold O
     rw [pair_ones]
-    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   rw [he] at H
   rwa [show 2+2*j+6+2*j+6=4*j+14 by omega] at H
 
@@ -471,8 +455,7 @@ theorem two (j : Nat) : run0 table (4*j+24) (A j 2) =
     some (O (2*j+10)) := by
   have h0 : run0 table 2 (A j 2) =
       some ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,false],[true]⟩ := by
-    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [A,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   have h1 : run0 table (2*j) ⟨2,[true,false,true] ++ rep [false,true] (j) ++ [false,false,true,true,false],[true]⟩ =
       some ⟨2,[true,false,true,false,false,true,true,false],rep [true,false] (j) ++ [true]⟩ := by
     simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using
@@ -491,8 +474,7 @@ theorem two (j : Nat) : run0 table (4*j+24) (A j 2) =
   have he : (⟨0,[false,true,true,true,true,true,true,true,true,true,true] ++ rep [true,true] (j) ++ [false],[]⟩ : Z0) = O (2*j+10) := by
     unfold O
     rw [pair_ones]
-    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
-    rfl
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   rw [he] at H
   rwa [show 2+2*j+12+2*j+10=4*j+24 by omega] at H
 
