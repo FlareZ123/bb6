@@ -5,7 +5,7 @@
 * the total positive valuation s=u+v is less than 8514 (arbitrary zero runs), or
 * 50 |m-n| <= s (arbitrary positive valuations and zero-run sizes).
 
-The earlier [repetition exclusions](TwoPositiveDouble.md) reduce every two-positive primitive valuation word to b=1; the one-positive case is already excluded. Thus a surviving two-positive word must have s>=8514 and 50 |m-n|>s. The key new general-purpose sieve reduces the aggregate search to (A,D), independent of the total length L, for any number of positive phases. No actual blank-root decision, Cover, or new fatal-index cutoff is claimed.
+The earlier [repetition exclusions](TwoPositiveDouble.md) reduce every two-positive primitive valuation word to b=1; the one-positive case is already excluded. The stronger [absolute third-coordinate theorem](TwoPositiveAbsoluteGamma.md) now excludes the remaining imbalanced family too; the length-free finite certificate here remains its final exhaustion. The key new general-purpose sieve reduces the aggregate search to (A,D), independent of the total length L, for any number of positive phases. No actual blank-root decision, Cover, or new fatal-index cutoff is claimed.
 
 ## 1. Order-gcd sieve: remove the length variable
 
@@ -112,4 +112,4 @@ After 1770 Z checks, exactly one aggregate remains, (s,D,Z,qMax,rMax)=(12,9,13,3
 
 This proves the finite-range exclusion independently of (4), for arbitrary zero-run imbalance. Combining with (4) excludes every near-balanced family as stated. Reproduce with `node two_positive_near_balanced.mjs`; the script prints stage counts and order-filter survivors. The execution used exact BigInt modular powers and gcds, not floating-point logarithms. The analytic/source-to-rational implications are written proofs, not new Lean acceptance. Local shell/Python returned ClientError before execution in this invocation; the JavaScript tool was used for the integer computations.
 
-**Remaining mathematical target:** a genuinely two-positive primitive valuation word must have b=1, s>=8514 and 50|m-n|>s. Equation (1) applies even to words with more positive phases and is a substantially cheaper aggregate test than a full length census. Aperiodic root trajectories remain untouched.
+**Current status:** the [absolute third-coordinate theorem](TwoPositiveAbsoluteGamma.md) removes the balance restriction, using this finite certificate unchanged. Equation (1) applies even to words with more positive phases and is a substantially cheaper aggregate test than a full length census. Aperiodic root trajectories remain untouched.

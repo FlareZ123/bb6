@@ -2,7 +2,7 @@
 
 **Theorem (paper + exact integer census, 3 December 2026).** There is no infinite successful periodic full-token itinerary of #746 whose primitive valuation word is cyclically (0^w,u,0^w,v), with w>=0 and u,v>0. All three parameters are unrestricted, including the length of the zero runs. If u=v the primitive word has one positive phase, already excluded in [GroupedPositiveGaps.md](GroupedPositiveGaps.md); if u!=v we may assume u<v by rotation. The nontrivial repetition factors b>=2 are excluded in [TwoPositiveRepeat.md](TwoPositiveRepeat.md) and [TwoPositiveDouble.md](TwoPositiveDouble.md), so it suffices to treat b=1.
 
-The remaining primitive two-positive family now must have *unequal* intervening zero-run lengths. This result, like the two repetition exclusions, is paper mathematics plus exact integer calculations, not a Lean theorem, blank-root verdict, or Cover.
+The stronger [absolute third-coordinate theorem](TwoPositiveAbsoluteGamma.md) now excludes unequal intervening zero runs as well. This result, like the two repetition exclusions, is paper mathematics plus exact integer calculations, not a Lean theorem, blank-root verdict, or Cover.
 
 ## 1. Uniform beta cancellation bound
 
@@ -81,4 +81,4 @@ Three exact lower bounds on q are necessary:
 
 Since q|cap, any possible period requires cap to satisfy all three strict inequalities. The exact BigInt script [two_positive_equal_zeros.mjs](two_positive_equal_zeros.mjs) checks **1,683,286** aggregates and none satisfy the three inequalities. No enumeration of u,v, increments or starting levels is needed. Expected output is [two_positive_equal_zeros.json](two_positive_equal_zeros.json).
 
-Together with the previous b>=2 exclusions, this closes every equal-zero-run two-positive primitive valuation family. The analytic estimate and rational reductions remain written proofs; the integer census is not kernel-checked. No claim is made about arbitrary unequal zero runs, aperiodic trajectories, or the actual blank-root orbit.
+Together with the previous b>=2 exclusions, this closes every equal-zero-run two-positive primitive valuation family. The analytic estimate and rational reductions remain written proofs; the integer census is not kernel-checked. The new absolute gamma theorem handles arbitrary unequal zero runs separately. No claim is made about aperiodic trajectories or the actual blank-root orbit.
