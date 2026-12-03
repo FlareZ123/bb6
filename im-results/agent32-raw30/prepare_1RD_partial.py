@@ -3,8 +3,8 @@
 
 Run from im-results/agent32-raw30 (or provide the discovery JSON and output
 directory). This deliberately DOES NOT claim that candidate block/late rows
-are accepted Covers. Five named original-source theorems are kernel-accepted;
-four original hard literals still need proofs. The files are inputs to the
+are accepted Covers. Seven named original-source theorems are kernel-accepted;
+two original hard literals still need proofs. The files are inputs to the
 existing block-pair / late-query / packed-cut import pipeline.
 """
 import json
@@ -24,6 +24,8 @@ proved = {
     37: ("Raw30ZeroREOneRD37", "BB6.Agent32Raw30ZeroREOneRD37", 47050612400),
     45: ("Raw30ZeroREOneRD45", "BB6.Agent32Raw30ZeroREOneRD45", 47036803050),
     74: ("Raw30ZeroREOneRD74", "BB6.Agent32Raw30ZeroREOneRD74", 47016366895),
+    77: ("Raw30ZeroREOneRD77", "BB6.Agent32Raw30ZeroREOneRD77", 47054895171),
+    79: ("Raw30ZeroREOneRD79", "BB6.Agent32Raw30ZeroREOneRD79", 47054531046),
     90: ("Raw30ZeroREOneRD90", "BB6.Agent32Raw30ZeroREOneRD90", 47014839093),
 }
 def depth(x):
@@ -47,8 +49,8 @@ for r in rows:
         block.append(f"{t} {c['w']} {depth(c['ld'])} {depth(c['rd'])}")
     else:
         open_rows.append(f"{i}\t{t}")
-assert (len(extra),len(block),len(late),len(open_rows))==(5,45,39,4)
-assert [int(x.split("\t")[0]) for x in open_rows]==[31,33,77,79]
+assert (len(extra),len(block),len(late),len(open_rows))==(7,45,39,2)
+assert [int(x.split("\t")[0]) for x in open_rows]==[31,33]
 for name,lines in [
     ("extra-child.manifest",extra),("block-hard.manifest",block),
     ("late-candidates.tsv",late),("open-hard.tsv",open_rows),
@@ -56,12 +58,12 @@ for name,lines in [
     (out/name).write_text("\n".join(lines)+"\n")
 (out/"README.md").write_text(
     "# Exact hard-cut continuation (not a Cover)\n\n"
-    "93 original hard literals = 5 accepted manual proofs + 45 block candidates "
-    "+ 39 late single-hole first-query candidates + 4 unresolved.\n\n"
-    "Compile SweepPumping and the five source modules (45Core before 45); "
+    "93 original hard literals = 7 accepted manual proofs + 45 block candidates "
+    "+ 39 late single-hole first-query candidates + 2 unresolved.\n\n"
+    "Compile SweepPumping and the seven source modules (45Core before 45, 79Core before 79); "
     "import exact tables through extra-child.manifest. Replay block and late "
     "candidates through the original Lean checkers; do not treat these "
     "discovery records as accepted proofs. Never use a placeholder axiom "
     "for an open-hard.tsv row. Full child and parent integration remain open.\n"
 )
-print("93 = 5 accepted source proofs + 45 block candidates + 39 late candidates + 4 unresolved")
+print("93 = 7 accepted source proofs + 45 block candidates + 39 late candidates + 2 unresolved")

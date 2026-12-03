@@ -52,3 +52,7 @@ Consequently:
 These cases exhaust the stated family, each with a positive finite defined path back into the family. All finite kernels avoid the A1 query. Induction gives arbitrarily long fully defined prefixes of the literal blank-start run. By compatibility and determinism, every completion is nonhalting.
 
 This closes one isolated hard literal, not the full 1RD Cover or BB(6). The crucial improvement over primitive n-gram or run-pair search is the invariant at *normal sections*: allowing arbitrary unary packet sizes, and tracking a single distinguished extra zero while permitting arbitrary finite internal left-return transients. The latter must not be forced into the section language.
+
+## Acceptance
+
+Lean core and closure accepted in [47054531046](https://github.com/FlareZ123/bb6/actions/runs/47054531046) at source 9a4cca5edb6269000a5bd9fe64baa9ef2e0dedf5, with only standard axioms. The exact theorem is `BB6.Agent32Raw30ZeroREOneRD79.never`. Parent Cover integration is not yet complete.

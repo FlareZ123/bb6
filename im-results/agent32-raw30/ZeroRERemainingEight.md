@@ -51,3 +51,10 @@ Row 17: [parity and odd-gap invariant](ZeroREOneRD17.md), [literal kernels](Zero
 ## Row 37: exact five-phase packet growth
 
 [Paper proof](ZeroREOneRD37.md), [literal kernel checker](ZeroREOneRD37.js), [Lean source](Raw30ZeroREOneRD37.lean). Focused build [47050612400](https://github.com/FlareZ123/bb6/actions/runs/47050612400) succeeded at source 39fd74eb975f82bae5547d391e85cf6b6a8bc79e. The exact all-time recurrence is C(n,U14) -> C(n+5,U14) in 230n+1294 moves, with blank seed n=5 at 1586. The four unresolved hard rows are 31,33,77,79; parent integration remains pending.
+
+## Rows 79 and 77: two additional accepted all-time nonhalting proofs
+
+- Row 79: [marked-token packet invariant](ZeroREOneRD79.md), [core](Raw30ZeroREOneRD79Core.lean), [closure](Raw30ZeroREOneRD79.lean). Focused build [47054531046](https://github.com/FlareZ123/bb6/actions/runs/47054531046), source 9a4cca5edb6269000a5bd9fe64baa9ef2e0dedf5, success. Arbitrary unary packets and a distinguished separator; positive returns preserve the invariant.
+- Row 77: [fixed-block growth](ZeroREOneRD77.md), [Lean source](Raw30ZeroREOneRD77.lean). Focused build [47054895171](https://github.com/FlareZ123/bb6/actions/runs/47054895171), source d24340b6ed5c98b9eb651d0f38a1d7721ba47fc2, success. Blank seed 27745, arbitrary-tail pump 16070, block 110 cells.
+
+The 93 hard rows now partition as 7 accepted manual nonhalters, 45 block candidates, 39 single-hole late-query candidates, and 2 unresolved literals (31,33). No complete 1RD Cover or parent decrement yet.

@@ -51,4 +51,4 @@ depth.
 
 Row 37 has a different return map, but empirical traces suggest
 packets with six ones and separators 0 or 0100; right gaps are almost
-all 0/1 beyond the initial gap 2 or 3. It remains unresolved.
+all 0/1 beyond the initial gap 2 or 3. Row 37 has since been solved by the exact five-phase recurrence documented in ZeroREOneRD37.md and accepted in run 47050612400.
