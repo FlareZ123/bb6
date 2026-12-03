@@ -27,6 +27,8 @@ The accepted **Canonical37** chain extends [Canonical38](2026-11-28-canonical38-
 
 ## Structural results on unresolved roots
 
+- **[Raw30 C1=0RE/1RD: three new exact nonhalting literals](2026-12-03-raw30-onerd-three-nonhalters-agent32.md)** — kernel-accepted all-completion nonhalting proofs for rows 37, 77, 79 by five-phase growth, arbitrary-tail pumping, and a closed packet grammar, respectively. The 93-element local hard partition now has seven accepted manual proofs, 84 generated block/late candidates awaiting source acceptance, and two unresolved rows 31/33. Full child and parent Cover integration remains open; no global decrement.
+
 - **[Raw30 C1=0RE: seven exact nonhalting literals](2026-12-02-raw30-onela-sweep-and-period-three-agent32.md)** — four kernel-accepted alternating-sweep and period-three theorems in 0RE/1LA, runs 46863694469 and 46865558465, complement the [three exact binary-register recurrences](2026-12-02-raw30-binary-register-agent32.md), run 46859274903. All seven theorems apply to every completion of their literal one-hole table; three local child Cover builds remain pending. No global decrement.
 
 - **[Raw139 final E1=1RB/C1 code-22 hard leaf: exact double-pump nonhalting](2026-11-30-raw139-code22-double-pump-nonhalting.md)** — unconditional source-accepted Lean Cover for all 25 completions of `[7,17,11,21,14,22,24,16,3,7,18,8]` (run 46403626124, artifact 15371592345). The 48-prefix and 18-phase certificate uses two simultaneous loops, gives exact quadratic primitive time and linear tape growth, and resolves the last identified mathematical obstruction in the E1=1RB C1 candidate banks. Whole-cylinder graft and parent composition remain separate pending checks; no Raw139 or global Canonical decrement.
