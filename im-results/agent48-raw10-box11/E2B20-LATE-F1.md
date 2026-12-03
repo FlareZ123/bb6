@@ -2,7 +2,7 @@
 
 Table codes: `[8,21,11,20,17,13,11,13,2,22,20,25]`. The only unspecified slot is F1; all assigned slots move. This is the last B20 row in Box11E2ReducedCounter.
 
-**Status:** exact first-hole theorem accepted by Lean gate [47173112102](https://github.com/FlareZ123/bb6/actions/runs/47173112102), source commit 9d78dd371048ba447392ce45ec3f7738ddf9861d, artifact 15757739074 SHA256 b5b218edecd3c0e33e070e18df07bef4b74009326ae264cfbe3bce70b096669e. The weighted leaf and receiving root are still pending; no accepted residual count change claimed by this document.
+**Status:** exact first-hole theorem accepted by Lean gate [47173112102](https://github.com/FlareZ123/bb6/actions/runs/47173112102), source commit 9d78dd371048ba447392ce45ec3f7738ddf9861d, artifact 15757739074 SHA256 b5b218edecd3c0e33e070e18df07bef4b74009326ae264cfbe3bce70b096669e. The weighted leaf and receiving root are now accepted in [gate 47181163313](https://github.com/FlareZ123/bb6/actions/runs/47181163313), source commit 2f2268434b566f374bd52f14759d71c84352c0f9, artifact 15763630305 SHA256 de08d7010208a737def2758bbab65221da496181debe0105ca3c72e71f1bc3cd. `Box11E2ReducedLate.source_weighted` has five residual rows at B ≥ 580812725.
 
 ## Derivation
 
@@ -27,4 +27,4 @@ Run `node e2b20-late-f1.cjs`. There are 19,048 successful resets. The last reset
 
 **First hole: 580,812,719 ordinary steps.** Assigning HALT at F1 yields 580,812,720 steps inclusive; other completions have no halting transition. A source theorem must connect this observation to the repository's weighted accounting, rather than silently retain the earlier cap 27053.
 
-Aligned triple run-length encoding has at most 27 chunks per reset, 388709 total chunks. This suggests an efficient verified compressed transducer rather than expanding 580 million ordinary moves. The generic scan and compressed evaluator soundness are now proved in E2B20LateF1.lean and E2B20LateF1Compressed.lean. E2B20LateF1Witness.lean verifies 38 500-reset segments and 49 final resets with decide +kernel; e2b20-late-f1-checkpoints.cjs regenerates it. The next step is the weighted bridge and receiving root; keep the six-row accepted roster until then.
+Aligned triple run-length encoding has at most 27 chunks per reset, 388709 total chunks. This suggests an efficient verified compressed transducer rather than expanding 580 million ordinary moves. The generic scan and compressed evaluator soundness are now proved in E2B20LateF1.lean and E2B20LateF1Compressed.lean. E2B20LateF1Witness.lean verifies 38 500-reset segments and 49 final resets with decide +kernel; e2b20-late-f1-checkpoints.cjs regenerates it. The weighted bridge and receiving root are accepted, as above. The five-row roster supersedes the earlier six-row roster at the increased bound.

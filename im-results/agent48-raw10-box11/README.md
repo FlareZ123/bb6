@@ -1,5 +1,7 @@
 # Raw10 base34 rectangle 11
 
+**Latest E0=2 source-accepted root (2026-12-03 19:08Z): five one-hole cylinders / 125 literal completions remain at any weighted bound B ≥ 580,812,725.** [`Box11E2ReducedLate.lean`](Box11E2ReducedLate.lean) consumes the exact 580,812,719-step F1 witness via `E2B20LateF1Weighted.weighted`. [Source gate 47181163313](https://github.com/FlareZ123/bb6/actions/runs/47181163313), artifact 15763630305, sha256 de08d7010208a737def2758bbab65221da496181debe0105ca3c72e71f1bc3cd. The halt completion runs 580,812,720 steps inclusive; the other 24 are total machines without a halt transition. The new cap includes five blank-delay moves. No global decrement or whole-box closure. The older E0=2 counts below are historical.
+
 The exact source domain is matched by [Box11Core.lean](Box11Core.lean), checked locally in Lean 4.36.0-rc2 with the accepted Box6 dependency artifact and the Agent48 packed certificate infrastructure.
 
 Fixed codes: [8,25,11,25,17,13,11,25,25,25,25,25], with holes denoted by 25. B1 has the 20 values [0,1,2,3,4,8,10,12,13,14,15,16,17,18,19,20,21,22,23,24]; E0 has 11 values [0,2,3,4,12,18,20,21,22,23,24]. All other holes have 25 choices. Total mass 20*11*25^5 = 2,148,437,500.
