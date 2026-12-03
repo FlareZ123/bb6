@@ -17,7 +17,7 @@ fetch() {
 fetch 15673717609 33e23ad7fb719e4e57a2ce3e79cf305b1180292da3ee09f4a3e34c9825dc061f "$P"
 if [[ "${1:?part|join}" != join ]]; then
   export RESCUE_PART="$1" SHARD_THREADS=1
-  if [[ "$1" == shard377 || "$1" == shard382 ]]; then
+  if [[ "$1" == shard377 ]]; then
     j="${1#shard}"
     tar xOf "$P/prepared.tar.gz" "./E4B22Shard$j.lean" | awk 'NR<=6{print} END{print "source lines:",NR}'
   fi
@@ -43,7 +43,7 @@ end=$((n*3/8))
 out="$A/box11-e4-b22-shard-2"
 mkdir -p "$out" /tmp/b22-rescue-merge
 cursor="$start"
-for part in low shard377 middle shard382 high; do
+for part in low0 low1 low2 low3 shard377 high; do
   a="/tmp/b22-rescue-parts/box11-e4-b22-rescue-$part"
   mapfile -t r < "$a/RECEIPT"
   [[ "${#r[@]}" == 5 && "${r[0]}" == 2 && "${r[1]}" == "$cursor" && "${r[3]}" == "$(cat "$P/PACKAGE.sha256")" ]]

@@ -61,6 +61,17 @@ if [[ "$stage" == shard ]]; then
     a="${RESCUE_HEAVY_A:-131}"
     b2="${RESCUE_HEAVY_B:-138}"
     echo "Rescue group=$i range=[$start,$end) heavy=$a,$b2"
+    if [[ "$b" == 22 ]]; then
+      [[ "$i" == 2 && "$start" -lt 377 && "$end" -gt 377 ]]
+      case "$RESCUE_PART" in
+        low0|low1|low2|low3)
+          k="${RESCUE_PART#low}"; lo="$start"; len=$((377-lo))
+          start=$((lo+len*k/4)); end=$((lo+len*(k+1)/4));;
+        shard377) start=377; end=378;;
+        high) start=378;;
+        *) exit 2;;
+      esac
+    else
     [[ "$i" == "$g" && "$start" -le "$a" && "$end" -ge "$((b2+1))" && "$a" -lt "$b2" ]]
     case "$RESCUE_PART" in
       low) end="$a";;
@@ -70,6 +81,7 @@ if [[ "$stage" == shard ]]; then
       high) start=$((b2+1));;
       *) exit 2;;
     esac
+    fi
   fi
   export start end
   python3 - <<'PY'

@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        part: [low, shard377, middle, shard382, high]
+        part: [low0, low1, low2, low3, shard377, high]
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
