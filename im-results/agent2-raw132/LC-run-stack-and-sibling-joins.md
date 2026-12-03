@@ -25,6 +25,10 @@ Source: gen_lc_run_cert.js, Raw132LCRunKernel.lean, Raw132LCRunCert.lean, Raw132
 
 [PairCounter.md](PairCounter.md) proves on paper that 2551 (D1=0LE) and 7170 (D1=1LE) are nonhalting for every completion of their exact one-hole literals, by a shared regular language and exact positive-cost return map. The original-source Lean draft is [Raw132LCPairCounter.lean](Raw132LCPairCounter.lean); compiler acceptance is pending. These must be grafted into the exact receiving D1 siblings after source acceptance. No whole-child Cover follows yet.
 
+## Exact ternary-counter invariant for 2485 and 2552
+
+[TernaryCounter.md](TernaryCounter.md) proves both D1=0LE literals nonhalting on paper using the common invariant `(dd|cd|bb)*(epsilon|cc|b|dcc|ccc|bac)` on paired digits. The exact primitive return rules yield exponential clocks 27(3^n-1)+4n and 33(3^n-1)+4n-9. All 7,502 primitive diagnostic comparisons passed; no Lean acceptance or whole-child Cover claimed. This leaves 923 and 1106 as the remaining unproved D1=0LE hard leaves in the prior ledger; 2551 remains pending source acceptance.
+
 ## Next assembly
 
 The exact D1=0RF candidate generation artifact 15464149047 is reused without repeating discovery. The hard roster is Raw132E01LCD10RF.hard.tsv. The generic packed emitter verifies that the accepted literal proofs match each outstanding table, rejects any unproved or stale leaf, and generates the entire cut proof at weighted bound 100000. The other nine D1 children were dispatched using the same gate at 08:12Z. A completed six-hole Cover requires success of each actual root theorem, not just scanner success. No decrement of Raw132 or Canonical37 claimed.
