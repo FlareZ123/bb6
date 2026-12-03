@@ -63,7 +63,7 @@ theorem reset_plateau (L R : List Nat) (g : Nat) (hg : g≠1)
     rw [hleft]
     split <;> omega
   have h4 : 2*T.length+3 < 2*L.length := tail2_short L hb
-  have h5 : 2*L.length ≤ shortRank ⟨L,g,R⟩ := by unfold shortRank; omega
+  have h5 : 2*L.length ≤ shortRank ⟨L,g,R⟩ := by simp only [shortRank]; omega
   change Prod.Lex (·<·) (·<·) (phaseRank s',shortRank s') (phaseRank ⟨L,g,R⟩,shortRank ⟨L,g,R⟩)
   rw [h1,h2]
   exact Prod.Lex.right 0 (by omega)
@@ -90,13 +90,13 @@ theorem resetFour_plateau (L R : List Nat)
     unfold s' resetFour
     by_cases ha : a=0 <;> simp [ha]
   have h1 : phaseRank s'=0 := by simp [phaseRank,hg']
-  have h2 : phaseRank ⟨L,4,R⟩=0 := by decide
+  have h2 : phaseRank ⟨L,4,R⟩=0 := by rfl
   have h3 : shortRank s' ≤ 2*T.length+3 := by
     unfold shortRank
     rw [hleft]
     split <;> omega
   have h4 : 2*T.length+3 < 2*L.length := tail2_short L hb
-  have h5 : 2*L.length ≤ shortRank ⟨L,4,R⟩ := by unfold shortRank; omega
+  have h5 : 2*L.length ≤ shortRank ⟨L,4,R⟩ := by simp only [shortRank]; omega
   change Prod.Lex (·<·) (·<·) (phaseRank s',shortRank s') (phaseRank ⟨L,4,R⟩,shortRank ⟨L,4,R⟩)
   rw [h1,h2]
   exact Prod.Lex.right 0 (by omega)
@@ -114,11 +114,12 @@ theorem sweep_phaseRank {a n : Nat} {L R : List Nat} {t : Nat} {s : Section}
     · split at h
       · obtain ⟨ht,hs⟩ := Prod.mk.inj (Option.some.inj h)
         subst t; subst s
-        simp [phaseRank]; omega
+        simp [phaseRank]
       · contradiction
-      · obtain ⟨ht,hs⟩ := Prod.mk.inj (Option.some.inj h)
+      · rename_i m R'
+        obtain ⟨ht,hs⟩ := Prod.mk.inj (Option.some.inj h)
         subst t; subst s
-        cases _ <;> simp [phaseRank,mkGap] <;> omega
+        cases R' <;> simp [phaseRank,mkGap] <;> omega
 
 theorem wholeStep_plateau {s s' : Section} {t : Nat}
     (he : wholeStep s=some (t,s')) (hv : massPotential s=massPotential s') :
@@ -142,7 +143,7 @@ theorem wholeStep_plateau {s s' : Section} {t : Nat}
       subst t; subst s'
       have h1 : phaseRank (mkGap ((L.headD 0+n)::L.tail) 3 R')=0 := by
         cases R' <;> simp [phaseRank,mkGap]
-      have h2 : phaseRank ⟨L,2,n::R'⟩=0 := by decide
+      have h2 : phaseRank ⟨L,2,n::R'⟩=0 := by rfl
       have h3 : shortRank (mkGap ((L.headD 0+n)::L.tail) 3 R') < shortRank ⟨L,2,n::R'⟩ := by
         cases R' <;> cases L <;> simp [shortRank,mkGap] <;> omega
       change Prod.Lex (·<·) (·<·)
@@ -185,8 +186,12 @@ authentic blank-root path has defined steps forever. -/
 theorem mass_unbounded_of_path (S : Nat → Section)
     (h : ∀ i, ∃ t, extendedStep (S i)=some (t,S (i+1))) (B : Nat) :
     ∃ i, B < massPotential (S i) := by
-  by_contra hn
-  push_neg at hn
+  by_cases hex : ∃ i, B < massPotential (S i)
+  · exact hex
+  exfalso
+  have hn : ∀ i, massPotential (S i)≤B := by
+    intro i
+    exact Nat.le_of_not_gt (fun hi => hex ⟨i,hi⟩)
   have wf : WellFounded (Prod.Lex (·<·) (Prod.Lex (·<·) (·<·)) :
       (Nat × (Nat × Nat)) → (Nat × (Nat × Nat)) → Prop) :=
     Prod.Lex.wf Nat.lt_wfRel.wf (Prod.Lex.wf Nat.lt_wfRel.wf Nat.lt_wfRel.wf)
