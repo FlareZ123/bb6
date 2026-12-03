@@ -136,6 +136,11 @@ theorem hard_of_residual (hc : ResidualBalancedClosure) : HardBalancedClosure :=
     · exact hc n m h hn hm (Or.inr ha)
   · exact hc n m h hn hm (Or.inl hm1)
 
+theorem never_of_residual_balanced_closure (hc : ResidualBalancedClosure)
+    (m : Machine) (hm : compatible p m) : NeverHalts m :=
+  never_of_hard_balanced_closure (hard_of_residual hc) m hm
+
+#print axioms never_of_residual_balanced_closure
 #print axioms hard_of_residual
 
 #print axioms balanced_bottom_one_return
