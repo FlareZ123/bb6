@@ -1,0 +1,19 @@
+{
+  "f1": 6,
+  "root": "1RB0LF1RC---0RD---1LE---0LA------0RA",
+  "firstQuery": [
+    "hole",
+    9,
+    5
+  ],
+  "stats": {
+    "cycle": 29288,
+    "split": 1646,
+    "last": 8033,
+    "far": 561
+  },
+  "residual": [],
+  "maxQuery": 228,
+  "extraSpecCount": 200,
+  "extraStateLimit": 12000
+}
