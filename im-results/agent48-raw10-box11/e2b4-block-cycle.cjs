@@ -80,8 +80,8 @@ def Q (p k : Nat) : Z0 := base (rep X p ++ rep Bword k ++ Cword)
    for(let alt of ["false","true"]){
    let st=cfg(desiredA??a),target=cfg(desiredB??b),working=cfg(a),events=[],t=0,blockStart=st;
    function flush(){if(t){events.push({type:"local",t,from:blockStart,to:st});t=0}blockStart=st}
-   function rotateEvent(side,info){flush();let before=st;st=st.slice();st[side]=info.to;events.push({type:"rotate",t:0,from:before,to:st,side,...info});blockStart=st}
-   function equivalentTo(goal){assert(same(st,goal),"not algebraically equal");for(let side of [1,2]){let c=canon(st[side]),d=canon(goal[side]);for(let info of c.steps)rotateEvent(side,info);for(let info of d.steps.slice().reverse())rotateEvent(side,{...info,to:info.from,reverse:!info.reverse});assert(eq(st[side],goal[side]),"rotation reconstruction")}}
+   function rotateEvent(side,info){flush();let before=st;st=st.slice();st[side]=info.to;events.push({...info,type:"rotate",t:0,from:before,to:st,side});blockStart=st}
+   function equivalentTo(goal){assert(same(st,goal),"not algebraically equal");for(let side of [1,2]){if(eq(st[side],goal[side]))continue;let c=canon(st[side]),d=canon(goal[side]);let cw=[st[side],...c.steps.map(x=>x.to)],dw=[goal[side],...d.steps.map(x=>x.to)],best=[c.steps.length,d.steps.length];for(let i=0;i<cw.length;i++)for(let j=0;j<dw.length;j++)if(i+j<best[0]+best[1]&&eq(cw[i],dw[j]))best=[i,j];for(let info of c.steps.slice(0,best[0]))rotateEvent(side,info);for(let info of d.steps.slice(0,best[1]).reverse())rotateEvent(side,{...info,to:info.from,reverse:!info.reverse});assert(eq(st[side],goal[side]),"rotation reconstruction")}}
    equivalentTo(working);
    for(let i=0;i<2000;i++){
       if(i&&same(st,target)){flush();equivalentTo(target);break}

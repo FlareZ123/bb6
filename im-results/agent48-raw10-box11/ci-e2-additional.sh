@@ -72,6 +72,21 @@ if [[ "${TARGET:-}" == "e2b4eight" ]]; then
   cp E2B4EightSymbols.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
   exit 0
 fi
+if [[ "${TARGET:-}" == "e2b4cycle" ]]; then
+  for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
+    m="$(basename "$src" .lean)"
+    cp "$src" "$m.lean"
+    lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+  done
+  node "$D/e2b4-block-cycle.cjs" > E2B4BlockCycle.inventory.json
+  cmp "$D/E2B4BlockCycle.lean" E2B4BlockCycle.lean
+  lean -j1 -o E2B4BlockCycle.olean E2B4BlockCycle.lean | tee E2B4BlockCycle.log
+  grep -E "never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" E2B4BlockCycle.log
+  if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" E2B4BlockCycle.log; then exit 1; fi
+  mkdir -p /tmp/box11-e2-output
+  cp E2B4BlockCycle.inventory.json E2B4BlockCycle.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
+  exit 0
+fi
 if [[ "${TARGET:-}" == "e2b4pair" ]]; then
   for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
     m="$(basename "$src" .lean)"
