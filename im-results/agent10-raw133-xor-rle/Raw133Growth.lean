@@ -79,7 +79,7 @@ theorem double_sweep (alt : Bool) (n : Nat) (L R : List Bool) :
   have h3 : run0 (table alt) (2*(n+1))
       ⟨3,true::false::true::L,ones (2*n+3) ++ false::true::R⟩ =
       some ⟨3,true::(ones (2*n+2) ++ false::true::L),true::false::true::R⟩ := by
-    simpa only [ones_snoc] using right_many alt (n+1) (false::true::L) (true::false::true::R)
+    simpa only [ones_snoc, show 2*(n+1) = 2*n+2 by omega] using right_many alt (n+1) (false::true::L) (true::false::true::R)
   have h4 : run0 (table alt) 2
       ⟨3,true::(ones (2*n+2) ++ false::true::L),true::false::true::R⟩ =
       some ⟨3,false::(ones (2*n+4) ++ false::true::L),true::R⟩ := by
