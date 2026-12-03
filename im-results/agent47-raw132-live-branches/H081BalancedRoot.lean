@@ -9,6 +9,8 @@ set_option maxHeartbeats 10000000 in
 theorem balanced_entry_run :
     markedSectionRun 444 initialSection = some (20652,⟨[],1,[84,27]⟩) := by rfl
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
 theorem balanced_entry :
     LiveAt 20653 ⟨0,[],[]⟩ (sect [] 1 [84,27]) :=
   live_join sect_entry (markedSectionRun_live balanced_entry_run)
@@ -36,7 +38,7 @@ theorem balanced_long_prefix (hc : HardBalancedClosure) (k : Nat) :
       LiveAt t ⟨0,[],[]⟩ (sect [] 1 [a,b]) := by
   induction k with
   | zero =>
-    exact ⟨20653,84,27,by decide,by decide,balanced_entry⟩
+    exact ⟨20653,84,27,by decide,by unfold BalancedPair; decide,balanced_entry⟩
   | succ k ih =>
     obtain ⟨t,a,b,ht,hb,hl⟩ := ih
     obtain ⟨d,a',b',hd,hb',hl'⟩ := balanced_return_of_hard hc a b hb
