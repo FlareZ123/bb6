@@ -73,12 +73,13 @@ theorem finish (n : Nat) (R : List Bool) :
   rw [List.append_nil] at h
   have g := boundary (rep P n++R)
   have f := join0 h g
-  simpa only [C,rep,List.append_assoc] using f
+  simpa only [C,rep,List.append_assoc,List.nil_append] using f
 
 theorem rightCount (n : Nat) (R : List Bool) : C n (P++R) = C (n+1) R := by
   unfold C
+  simp only [rep, List.append_assoc]
   rw [← List.append_assoc (rep P n) P R, rep_snoc]
-  simp only [rep,List.append_assoc]
+  simp only [List.append_assoc]
 
 theorem altReturn (n : Nat) (T : List Bool) :
     run0 table (46*(n+1)+58) (C (n+1) (a++T)) =
