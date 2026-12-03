@@ -19,7 +19,7 @@ theorem triple_odd_return_general (v b c : Nat) (hv : v%2=1) (hb : 1<b) :
     have h := live_join h1' (finish_odd m q [c] hm)
     refine ⟨6*(2*q)+6+5*m+(pairCost m q+(9+6*(m+q))+(8+m+q)),by omega,?_⟩
     rw [if_neg (by omega : ¬v%4=3),Nat.add_zero]
-    simpa only [boostRuns,← he,← hq,q,m] using h
+    simpa only [boostRuns,← he,← hq,q,m,Nat.add_zero] using h
   · have hq : v=4*q+3 := by omega
     have h1 := sect_gap1_odd_inner (2*q+1) m 0 [] [c]
     rw [show 2*(2*q+1)+1=4*q+3 by omega,← List.replicate_succ',
