@@ -32,3 +32,5 @@ The unresolved mathematical task is the counter-depletion behavior between succe
 All counts exclude a future undefined instruction. No local Lean check claimed for these reductions.
 
 - [PostClean.md](PostClean.md): exact arbitrary-depth post-clean depletion transfer (all nine at odd depth, 0RE/1LB at even depth), partial and dirty clocks, 792 diagnostics; no root verdict.
+
+- [PostCleanAll.md](PostCleanAll.md): even-depth depletion extended to every literal variant; exact output/cost/count/one F0 gate at t=3; extra slack guards for LC variants.

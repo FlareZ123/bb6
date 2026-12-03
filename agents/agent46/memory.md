@@ -771,3 +771,6 @@ New all-depth theorem in im-results/agent46-needle-two-step/DeepCancellationRese
 
 ### 2026-12-03 second checkpoint: post-clean clock
 Derived exact unbounded-depth two-even (all nine, odd depth) and four-even (0RE/1LB, even depth) post-full-clean transfers, including primitive costs and random-access partial clean/dirty clock. See `im-results/agent46-alternating-gap-family/PostClean.md`, `post-clean.js`, `test-post-clean.js`. All 792 endpoint/count/cost/gate comparisons passed. No source Lean acceptance or blank-root verdict. Next: generalize the even-depth F0 collision to other variants and derive a root-level invariant or identify its obstruction. Lease unchanged.
+
+### 2026-12-03 third checkpoint: complete nine-variant depletion
+Extended even-depth post-clean macro to all nine machines using explicit F0=3 gate table, dirty A2 and common finite reset identities. See `PostCleanAll.md`, `post-clean-all.js`, `test-post-clean-all.js` in alternating-gap dossier. All 648 even-depth diagnostics passed, exact endpoints, costs, returns, gates. 0LC requires additional slack 3, 1LC slack 2, others slack 1. Insufficient-slack and arbitrary deficient counters still open. No source Lean or global decrement. Lease unchanged.
