@@ -6,8 +6,8 @@ Let P(n,m) mean n,m>0, m divisible by 3, n+m>=100, m<=3n+9,
 3n<=13m+9. Define a pair section as sect [] 1 [n,m]. The authentic
 blank input enters P(84,27) after 20,653 primitive transitions (initial
 entry plus 444 exact wholeStep macros). H081BalancedRoot.lean contains
-the exact numerical certificate and a timed LiveAt adapter; consult
-source-closure run status before treating the adapter as accepted.
+the exact numerical certificate and a timed LiveAt adapter, accepted
+in source-closure run 47018476055 at e8b901a108e963df19276f27e24a6f4cd6bfb8dd.
 
 **Conjecture (balanced return):** from every P pair there is a positive
 finite live transition to another P pair. Intermediate blank-left
@@ -44,7 +44,7 @@ the fine-grained spacing invariant in these branches. H081PairReturn.lean
 formalizes the branches; H081BalancedRoot.lean states the sole residual
 obligation, n even and m not divisible by four. Odd-pair source closure
 was accepted at 9bedd7cba436301bc197b412acc29eda62c4125e, run 47017206094;
-double-even and root adapter status to be recorded in final checkpoint.
+double-even and root adapter both accepted in run 47018476055.
 
 ## Further exact reductions for bottom 1 modulo 4
 
@@ -68,15 +68,16 @@ Erasing the separator and finishing gives [4v+3,12v+9], in P.
 If A=2s with s odd and d=5, the separator instead exposes
 left 1^s and right [C,3(C-1)], C=(3s+7)/2.
 This leads to the remaining structured depth-three cases; do not
-assume universal arbitrary-stack closure. H081HardOne.lean contains
-source proof attempts for the prefix and odd triple branches.
+assume universal arbitrary-stack closure. H081HardOne.lean prefix and odd triple transition theorems accepted
+in run 47018490128; their composed P-to-P theorem and refined residual
+adapter were dispatched separately (47018745157 and 47018799699).
 
 ## Positive fold and bounded mass
 
 H081OddBurst.lean formally removes a new 2 inserted by an odd inner
 sweep from phase one with left head 1, in one composed burst, with
 arbitrary remaining left/right suffixes. The exact odd-sweep contraction
-was accepted in run 47016157633. H081PositiveFold.lean implements
+was accepted in run 47016157633. H081PositiveFold.lean (accepted run 47018482847) implements
 the full positive normalizer as a recursive fold on 1/2 flags.
 At a positive reset head A, second digit 1 with third c removes the
 two digits and replaces A by A+c, boosting the right head by 3.
