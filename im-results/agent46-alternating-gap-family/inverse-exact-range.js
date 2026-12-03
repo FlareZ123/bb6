@@ -14,27 +14,27 @@ const empty=D=>!D.acc.some(Boolean);
 function run(D,w,q=0){for(let g of w)q=D.tr[q][g];return q}
 const accepts=(D,w)=>D.acc[run(D,w)];
 function minimize(D){
- const {tr,acc}=D,n=tr.length,cls=new Int32Array(n),yes=[],no=[];
- for(let i=0;i<n;i++)(acc[i]?yes:no).push(i);
+ const {tr,acc}=D,n=tr.length,cls=new Int32Array(n),pos=new Int32Array(n),yes=[],no=[];
+ for(let i=0;i<n;i++){const a=acc[i]?yes:no;pos[i]=a.length;a.push(i)}
  if(!yes.length||!no.length)return {tr:[Array(K).fill(0)],acc:[!!yes.length]};
  const blocks=[no,yes];for(let i of yes)cls[i]=1;
  const head=Array.from({length:K},()=>new Int32Array(n).fill(-1)),next=Array.from({length:K},()=>new Int32Array(n));
  for(let g=0;g<K;g++)for(let i=0;i<n;i++){const j=tr[i][g];next[g][i]=head[g][j];head[g][j]=i;}
  const work=[],queued=new Uint8Array(n),push=b=>{if(!queued[b]){queued[b]=1;work.push(b)}};
  push(no.length<=yes.length?0:1);
- const mark=new Uint32Array(n),count=new Int32Array(n);let stamp=0;
+ const hits=Array(n);
  for(let h=0;h<work.length;h++){
-  const a=work[h],splitter=blocks[a];queued[a]=0;
+  const a=work[h],splitter=blocks[a].slice();queued[a]=0;
   for(let g=0;g<K;g++){
-   stamp++;const touched=[];
+   const touched=[];
    for(let j of splitter)for(let i=head[g][j];i>=0;i=next[g][i]){
-    mark[i]=stamp;const b=cls[i];if(count[b]++===0)touched.push(b);
+    const b=cls[i];if(!hits[b]){hits[b]=[];touched.push(b)}hits[b].push(i);
    }
    for(let b of touched){
-    const c=count[b];count[b]=0;const old=blocks[b];if(c===old.length)continue;
-    const u=[],v=[];for(let i of old)(mark[i]===stamp?u:v).push(i);
-    blocks[b]=u;const z=blocks.length;blocks.push(v);for(let i of v)cls[i]=z;
-    if(queued[b])push(z);else push(u.length<=v.length?b:z);
+    const hit=hits[b];hits[b]=undefined;const old=blocks[b];if(hit.length===old.length)continue;
+    const z=blocks.length,v=[];blocks.push(v);
+    for(let i of hit){const k=pos[i],last=old.pop();if(k<old.length){old[k]=last;pos[last]=k;}cls[i]=z;pos[i]=v.length;v.push(i);}
+    if(queued[b])push(z);else push(old.length<=v.length?b:z);
    }
   }
  }
