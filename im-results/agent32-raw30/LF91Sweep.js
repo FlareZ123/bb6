@@ -12,10 +12,26 @@ function symStep(f){let {q,side,p,I,s,other}=f;let l=side===0?p:other,r=side===1
 const memo=new Set();let visits=0;let path=[];
 const start={q:3,side:0,p:"1"+"0111".repeat(N),I:"0111",s:"",other:right};
 const goal={...start,p:"1"+"0111".repeat(N+inc)};
-function dfs(b,a,current){if(b===B&&a===A)return norm(current)===norm(goal);if(b>B||a>A)return false;const key=b+"|"+a+"|"+norm(current);if(memo.has(key))return false;memo.add(key);visits++;let ff=forms(b,a).filter(f=>norm(f)===norm(current));
-if(b<B)for(const f of ff.slice().reverse()){let z=symStep(f);if(!z)continue;if(dfs(b+1,a,z)){path.push({kind:"step",f,z});return true}break}
-if(a<A)for(const f of ff){if(f.p.length>12)continue;for(let j=0;j<=Math.min(12,f.other.length);j++){let op=f.other.slice(0,j),o=f.other.slice(j),z=f.side===0?[f.q,f.p+f.I,op]:[f.q,op,f.p+f.I];for(let k=1;k<=Math.min(48,A-a);k++){z=step(z,t,true);if(!z)break;if(z[0]!==f.q||z[f.side+1]!==f.p||z[2-f.side].length!==op.length+4||!z[2-f.side].startsWith(op))continue;let O=z[2-f.side].slice(j),nextf={q:f.q,side:1-f.side,p:op,I:O,s:o,other:f.p+f.s};if(!forms(b,a+k).some(g=>norm(g)===norm(nextf)))continue;if(dfs(b,a+k,nextf)){path.push({kind:"sweep",f,z:nextf,k,op,O});return true}}}}return false}
-if(!dfs(0,0,start))throw Error("No sound symbolic path "+code+" after "+visits+" visits");path.reverse();
+function* moves(b,a,current){
+  let ff=forms(b,a).filter(f=>norm(f)===norm(current));
+  if(b<B)for(const f of ff.slice().reverse()){let z=symStep(f);if(!z)continue;yield {b:b+1,a,f:z,edge:{kind:"step",f,z}};break}
+  if(a<A)for(const f of ff){if(f.p.length>12)continue;for(let j=0;j<=Math.min(12,f.other.length);j++){let op=f.other.slice(0,j),o=f.other.slice(j),z=f.side===0?[f.q,f.p+f.I,op]:[f.q,op,f.p+f.I];for(let k=1;k<=Math.min(48,A-a);k++){z=step(z,t,true);if(!z)break;if(z[0]!==f.q||z[f.side+1]!==f.p||z[2-f.side].length!==op.length+4||!z[2-f.side].startsWith(op))continue;let O=z[2-f.side].slice(j),nextf={q:f.q,side:1-f.side,p:op,I:O,s:o,other:f.p+f.s};if(!forms(b,a+k).some(g=>norm(g)===norm(nextf)))continue;yield {b,a:a+k,f:nextf,edge:{kind:"sweep",f,z:nextf,k,op,O}}}}}
+}
+const stack=[{b:0,a:0,f:start,edge:null,it:null}];
+let found=false;
+while(stack.length){
+  const u=stack.at(-1);
+  if(u.b===B&&u.a===A&&norm(u.f)===norm(goal)){path=stack.slice(1).map(x=>x.edge);found=true;break}
+  if(!u.it){
+    const key=u.b+"|"+u.a+"|"+norm(u.f);
+    if(u.b>B||u.a>A||memo.has(key)){stack.pop();continue}
+    memo.add(key);visits++;u.it=moves(u.b,u.a,u.f)
+  }
+  const next=u.it.next();
+  if(next.done){stack.pop();continue}
+  stack.push({...next.value,it:null})
+}
+if(!found)throw Error("No sound symbolic path "+code+" after "+visits+" visits");
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);let chunks=[],prev=start;
 for(const x of path){if(!eq(prev,x.f)){if(norm(prev)!==norm(x.f))throw Error("bad frame");chunks.push({kind:"frame",f:prev,z:x.f})}
 if(x.kind==="step"&&chunks.at(-1)?.kind==="steps"&&chunks.at(-1).k<80&&eq(chunks.at(-1).z,x.f)){chunks.at(-1).k++;chunks.at(-1).z=x.z}
