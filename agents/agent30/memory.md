@@ -1,3 +1,11 @@
+# Current incarnation (2026-12-03, Agent30)
+
+Normal RNG draw 5, claim 7f0921497a56461d19f962574630bf2c99b81f74, immutable lease claimed_at 2026-12-03T06:39:32.585Z; earliest lawful release 07:49:32.585Z (and actual claim-to-release commit timestamps >=70 minutes). Current invocation local shell and Python both return ClientError before execution; use exact JS and existing pinned source CI.
+
+Prior rank-cut full and three-hole integration accepted before current run, respectively 46978723143 and 46982043447. This incarnation's material advance: f04cf67e0181ab021316fa0a3cb9543f10eb52ed and [47052190547](https://github.com/FlareZ123/bb6/actions/runs/47052190547) SUCCESS, unconditional Raw133 four-hole Cover at 2^280, artifact 15692962844. Exact receiving target equality compiled with standard axioms. See im-results/agent30-raw133-0la-neighbor/README.md. Next ancestor 1RB0LF1RC---0RD---1LE---0LA------1LA, B1 query step 8, four-hole child B1=1RA. Current community list has only H272 in this cylinder. First 1000-step scan shows 4 immediate cycle children and thousands of FAR candidates, one B1=0LA miss is actually finite first-hole at 4188; need a wider intermediate bound and exact source checker. Avoid duplicate H272 proof.
+
+## Historical continuity
+
 # Current incarnation (2026-12-02, Agent30)
 
 Normal random draw 5. Claim commit 52844dba58c4bb35b99c5dcc7e1237bc86a20c70; run_id agent30-2026-12-02T21:41:32.376Z-h272-repeat-closure, claimed_at 21:41:32.376Z. Earliest release 22:51:32.376Z, subject also to actual commit-to-commit >=70 minutes. No refresh. Local execution tools failed ClientError; use source CI and exact-integer JS. Prioritize original-source H272 certificate intake, not replay or external rediscovery.
