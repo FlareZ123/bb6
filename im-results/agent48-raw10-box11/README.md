@@ -246,3 +246,9 @@ The receiving gate [47086447085](https://github.com/FlareZ123/bb6/actions/runs/4
 The [paired B4 block-cycle derivation](E2B4-BLOCK-CYCLE.md) gives exact seed 2116 and recurrence p→2p+5, with cost 144p²+1160p+2177. Both original-source nonhalting proofs accepted in [47164732626](https://github.com/FlareZ123/bb6/actions/runs/47164732626). The [receiving root](Box11E2ReducedCycle.lean) passed [47166080620](https://github.com/FlareZ123/bb6/actions/runs/47166080620), reducing the prior eight-symbol receiving roster from 11 to **9** exact one-hole arrays at B≥27053.
 
 The [three-variant nested binary counter argument](E2B20-COUNTER-ROLLOVER.md) proves the D8/D16/D17 original-machine NeverHalts statements via seven exact parametric block rewrites and invariant p+x=2^j−2 (width j). [47168634934](https://github.com/FlareZ123/bb6/actions/runs/47168634934) accepted the source and standard axiom audit. [Box11E2ReducedCounter.lean](Box11E2ReducedCounter.lean) receives these three proofs, leaving six literal cylinders, pending receiving gate. No global decrement.
+
+### 2026-12-03: five additional exact nonhalters; six E2 obligations remain
+
+At cap B >= 27053, `Box11E2ReducedCounter.lean` is the current checked E2 receiving root (run 47169793542, artifact 15756998023). Paired B4 block growth (run 47164732626) and D8/D16/D17 counter rollover (run 47168634934) remove five one-hole cylinders, or 125 completions. See [B4 block-cycle derivation](E2B4-BLOCK-CYCLE.md) and [B20 rollover derivation](E2B20-COUNTER-ROLLOVER.md). The accepted residual is six arrays; no global decrement.
+
+One of these arrays has a reproducible 580,812,719-step first-hole computation, see [late F1](E2B20-LATE-F1.md). Its generic reset and chunk-compressed scan soundness are checked, but concrete checkpoint gate 47173112102 was success at handoff. A candidate weighted bridge (cap 580,812,725) is staged; this row is **not removed** from the accepted roster.
