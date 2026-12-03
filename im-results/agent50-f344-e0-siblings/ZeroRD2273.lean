@@ -90,8 +90,8 @@ theorem popSweep (n : Nat) (L R : List Bool) :
 theorem pop (a : Nat) (L R : List Bool) :
     Step (F (block a L) (false::R)) (F L (Z a++[true,true]++R)) := by
   apply stepOf (k:=7+a) (by omega)
-  exact join0 (popStart (O a++L) R) (popSweep a L ([true,true]++R)) |>.trans
-    (by simp only [List.append_assoc])
+  simpa only [block,List.append_assoc] using
+    join0 (popStart (O a++L) R) (popSweep a L ([true,true]++R))
 
 theorem incBlock (a : Nat) (L R : List Bool) :
     Step (F (block a L) (true::false::R)) (F (block (a+1) L) (true::R)) := by
@@ -144,7 +144,7 @@ theorem scan (t : Tree) (a : Nat) (L : List Bool) :
     have h0' : Step (F (block a L) (true::enc .t0))
       (F (block 2 (block (a+1) L)) [false,true,true]) := by
       simpa only [enc,block,rep,List.singleton_append] using h0
-    exact h0'.trans (h1.trans h2)
+    simpa only [enc,next,List.append_assoc] using h0'.trans (h1.trans h2)
   | t1 =>
     have h0 := trip (O a++L) [true,true,true,true]
     have h1 := pop (a+1) L (O 6)
@@ -161,7 +161,7 @@ theorem scan (t : Tree) (a : Nat) (L : List Bool) :
     have h0' : Step (F (block a L) (true::enc .t2))
       (F (block 2 (block 2 (block (a+1) L))) [false,true,true]) := by
       simpa only [enc,block,rep,List.singleton_append] using h0
-    exact h0'.trans (h1.trans (h2.trans h3))
+    simpa only [enc,next,List.append_assoc] using h0'.trans (h1.trans (h2.trans h3))
   | d0 g t ih =>
     have h0 := trip (O a++L) ([true,true]++Z (g+1)++enc t)
     have h1 := pop (a+1) L (O 4++Z (g+1)++enc t)
