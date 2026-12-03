@@ -44,8 +44,40 @@ theorem cert_0_checked : cert_0.check=true := by
   apply certificate_check_of_parts
   · rfl
   · unfold cert_0
-    repeat' (apply trace_cons_checked <;> try decide)
-  · decide
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    refine trace_cons_checked _ _ _ _ _ (by rfl) (by rfl) ?_
+    rfl
+  · rfl
 
 theorem example_0_return (x y : Nat)
     (hb : BalancedPair (24+64*x) (129+192*y)) :
