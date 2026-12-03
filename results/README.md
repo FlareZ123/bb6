@@ -27,6 +27,8 @@ The accepted **Canonical37** chain extends [Canonical38](2026-11-28-canonical38-
 
 ## Structural results on unresolved roots
 
+- **[Raw30 C1=0RE/1LF row 91: complete two-hole Cover](2026-12-03-raw30-lf91-exact-cover-agent32.md)** — sixteen new exact affine-return nonhalting theorems plus four previous nonhalting cases and finite first-query closure yield the complete 625-completion weighted Cover at **1,460**. Original-source Lean [47125182145](https://github.com/FlareZ123/bb6/actions/runs/47125182145), artifact 15732186881. The enclosing 1LF and Raw30 Covers remain open; no global decrement.
+
 - **[Raw30 C1=0RE/1RD: three new exact nonhalting literals](2026-12-03-raw30-onerd-three-nonhalters-agent32.md)** — kernel-accepted all-completion nonhalting proofs for rows 37, 77, 79 by five-phase growth, arbitrary-tail pumping, and a closed packet grammar, respectively. The 93-element local hard partition now has seven accepted manual proofs, 84 generated block/late candidates awaiting source acceptance, and two unresolved rows 31/33. Full child and parent Cover integration remains open; no global decrement.
 
 - **[Raw30 C1=0RE: seven exact nonhalting literals](2026-12-02-raw30-onela-sweep-and-period-three-agent32.md)** — four kernel-accepted alternating-sweep and period-three theorems in 0RE/1LA, runs 46863694469 and 46865558465, complement the [three exact binary-register recurrences](2026-12-02-raw30-binary-register-agent32.md), run 46859274903. All seven theorems apply to every completion of their literal one-hole table; three local child Cover builds remain pending. No global decrement.
