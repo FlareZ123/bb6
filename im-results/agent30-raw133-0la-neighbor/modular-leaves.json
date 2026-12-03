@@ -1,0 +1,68 @@
+[
+  {
+    "i": 0,
+    "t": "1RB0LF1RC1LA0RD0RE1LE0RB0LA---0LA1LA",
+    "spec": [
+      "modGram",
+      7,
+      2,
+      "3"
+    ],
+    "states": 452
+  },
+  {
+    "i": 1,
+    "t": "1RB0LF1RC1LA0RD0LD1LE0RA0LA---0LC1LA",
+    "spec": [
+      "modGram",
+      8,
+      5,
+      "value"
+    ],
+    "states": 277
+  },
+  {
+    "i": 2,
+    "t": "1RB0LF1RC1LA0RD1RC1LE1RE0LA---0RC1LA",
+    "spec": [
+      "modGram",
+      6,
+      4,
+      "ones"
+    ],
+    "states": 196
+  },
+  {
+    "i": 3,
+    "t": "1RB0LF1RC1LA0RD0RC1LE0LD0LA---1LD1LA",
+    "spec": [
+      "modGram",
+      7,
+      4,
+      "ones"
+    ],
+    "states": 188
+  },
+  {
+    "i": 4,
+    "t": "1RB0LF1RC1LA0RD1RC1LE0RD0LA---1LD1LA",
+    "spec": [
+      "modGram",
+      6,
+      4,
+      "ones"
+    ],
+    "states": 128
+  },
+  {
+    "i": 5,
+    "t": "1RB0LF1RC1LB0RD1RE1LE---0LA1RF0RA1LA",
+    "spec": [
+      "modGram",
+      4,
+      6,
+      "ones"
+    ],
+    "states": 283
+  }
+]

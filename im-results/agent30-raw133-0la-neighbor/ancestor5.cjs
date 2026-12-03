@@ -16,6 +16,22 @@ function phaseBlocks(w,n,c,m){
     return [[0,pushBlock(rs,2*v+b)],...x.slice(0,-1).map(([v,rs])=>[2*v+b,rs])];
   },JSON.stringify];
 }
+// Push-invariant modular statistics of a finite stack (leading blank zeros
+// are invisible). Pair counts use the previous nearby bit from the gram.
+function modGram(k,m,mode){
+  return [[0,0],([g,n],b)=>{
+    const g2=(2*g+b)&((1<<k)-1);
+    const n2=mode==="value"?(2*n+b)%m:
+      (n+(mode==="ones"?b:((g2&3)===Number(mode))))%m;
+    return [g2,n2];
+  },JSON.stringify];
+}
+function modSpecs(){
+  const out=[];
+  for(const mode of ["ones","value","1","2","3"])
+    for(let m=2;m<=9;m++)for(let k=2;k<=8;k++)out.push(["modGram",k,m,mode]);
+  return out;
+}
 function phaseSpecs(){
   const out=[];
   for(let w=2;w<=4;w++)for(let n=1;n<=3;n++)for(let c=1;c<=2;c++)for(let m=1;m<=3;m++)out.push(["phaseBlocks",w,n,c,m]);
@@ -25,7 +41,7 @@ function buildBranch(d,x,opts={},previous=null){
   if(!Number.isInteger(x)||x<0||x>=24)throw Error("bad move");
   const root=d.parse(ROOT), target=TARGET, recipe={}, used=new Set(), far=[], open=[], residual=[], stats={};
   const replay=previous!==null, fallback=opts.fallback??LONG, limit=opts.limit??LIMIT;
-  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks};
+  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram};
   const base=d.baseSpecs(), extra=d.extraSpecs(), phases=phaseSpecs();
   let maxQuery=0, maxStates=0, longScans=0;
   const inc=k=>stats[k]=(stats[k]||0)+1;
@@ -39,11 +55,12 @@ function buildBranch(d,x,opts={},previous=null){
     const v=d.scan(p,fallback);longScans++;
     if(v[0]!=="open")return ["scan",fallback,v];
     if(!opts.fastOnly){
-      const f=d.far(p,extra,limit)||findPhase(p);
+      const f=d.far(p,extra,limit)||findPhase(p)||findMod(p);
       if(f)return ["far",f.spec,limit,f.cert];
     }
     return ["unknown"];
   }
+  function findMod(p){for(const spec of modSpecs()){const cert=d.learn(p,modGram(...spec.slice(1)),limit);if(cert)return {spec,cert}}return null}
   function findPhase(p){for(const spec of phases){let cert=d.learn(p,phaseBlocks(...spec.slice(1)),limit);if(cert)return {spec,cert}}return null}
   function visit(p){
     let t=d.show(p);
@@ -136,7 +153,7 @@ function emitBranch(d,emitter,b){
   out["Raw133A30A5Branch"+id+".lean"]=s;
   return out;
 }
-module.exports={ROOT,TARGET,BOUND,buildBranch,emitBranch,phaseBlocks,phaseSpecs};
+module.exports={ROOT,TARGET,BOUND,buildBranch,emitBranch,phaseBlocks,phaseSpecs,modGram,modSpecs};
 if(require.main===module){
   const fs=require("node:fs"),path=require("node:path"),d=require("./discover.cjs"),emitter=require("./emit_ancestor.cjs");
   const x=Number(process.argv[2]),dir=process.argv[3]||path.join(__dirname,"generated-ancestor5-"+String(x).padStart(2,"0"));

@@ -14,8 +14,27 @@ The three-hole finite checker had one exact H272 residual (25 completions). The 
 
 ## Next receiving boundary
 
-The five-hole table `1RB0LF1RC---0RD---1LE---0LA------1LA` queries B1 at step 8. Its B1=1RA child is exactly the accepted four-hole table. The other children still require a complete checked cut or other typed Cover. The current community 1,094-literal roster contains only H272 in this five-hole cylinder. This is a routing hint, not a proof of the remaining children. Use the existing checked finite-cut and FAR machinery; do not replay H272. The initial 1,000-step scan has several thousand open cylinders; a single late first-hole arrival at step 4,188 shows that an invariant bound of 1,000 for this wider parent is too low. Raise the intermediate checker bound (not the final 2^280) for actual late first-hole paths.
+The five-hole table `1RB0LF1RC---0RD---1LE---0LA------1LA` queries B1 at step 8. B1=1RA (move 18) is exactly the accepted four-hole table. The other 23 move branches have deterministic first-hole cut/FAR recipes under `ancestor5-recipes/`, at intermediate bound 1,000,000. The community 1,094-literal roster contains only H272 in this cylinder; that is a routing hint, not a proof. The first accepted sibling is B1=0LA (move 00), source run [47053443654](https://github.com/FlareZ123/bb6/actions/runs/47053443654). The old nine-child batch [47054239275](https://github.com/FlareZ123/bb6/actions/runs/47054239275) was interrupted by runner shutdown (exit 143), not by a reported Lean diagnostic; individual branches should be checked instead of replaying the same long batch.
+
+### Modular stack abstraction closes two candidate sibling cuts
+
+Use a push abstraction combining the nearest (k) bits with a statistic modulo (m): the number of ones, the integer value of the stack, or occurrences of a nonzero adjacent-bit pattern. Leading blank zeros preserve the initial abstract state. The ordinary two-sided FAR learner constructs the finite push/predecessor graph and its reachable abstract configurations. Its output is untrusted until the existing Lean checker accepts it. This supplies six new candidate infinite nonhalting certificates (not finite simulation bounds):
+
+| Exact partial table | Statistic | (k,m) | Abstract configurations |
+|---|---|---|---:|
+| `1RB0LF1RC1LA0RD0RE1LE0RB0LA---0LA1LA` | adjacent 11 pairs | 7, 2 | 452 |
+| `1RB0LF1RC1LA0RD0LD1LE0RA0LA---0LC1LA` | stack value | 8, 5 | 277 |
+| `1RB0LF1RC1LA0RD1RC1LE1RE0LA---0RC1LA` | ones count | 6, 4 | 196 |
+| `1RB0LF1RC1LA0RD0RC1LE0LD0LA---1LD1LA` | ones count | 7, 4 | 188 |
+| `1RB0LF1RC1LA0RD1RC1LE0RD0LA---1LD1LA` | ones count | 6, 4 | 128 |
+| `1RB0LF1RC1LB0RD1RE1LE---0LA1RF0RA1LA` | ones count | 4, 6 | 283 |
+
+The first five replace every formerly unresolved leaf of move 12 (B1=1LA); the last replaces the sole unresolved leaf of move 13 (B1=1LB). Deterministic recipe replay regenerated both empty-residual branch wrappers: move 12 has 191 splits, 2,836 cycle leaves, 1,112 last-hole leaves and 446 FAR certificates; move 13 has 211 splits, 3,241 cycle leaves, 1,305 last-hole leaves and 308 FAR certificates. Each branch represents 390,625 labelled completions. These are **discovery-complete candidate Covers**, not source-accepted yet. The compact [six-leaf bank](Raw133A30ModularLeaves.lean) is a focused compiler target; the actual receiving targets are [move 12](Raw133A30A5Branch12.lean) and [move 13](Raw133A30A5Branch13.lean). A compiled individual leaf bank alone would not accept the full branch. The remaining five-hole parent still needs every sibling and the exact parent join.
+
+Local shell and Python execution returned ClientError before execution in this invocation. The exact JS learner/replay was run through the available runtime; Lean checking uses the existing manual shared source-closure workflow. No new workflow is needed.
 
 ## Reproduction
 
 The exact three-hole source is checked in. The four-hole tree and FAR bank are in `ancestor4-tree.json` and `ancestor4-far.json`; `node emit_ancestor.cjs 4` regenerates the source, rejecting a root mismatch. The shared manual closure workflow checks `Raw133A30Ancestor4.lean`. The existing manual `h272-rank-cut.yml` mode `integrate4` consumes the authenticated prior closures and verifies `Raw133A30Bounded4.lean`, including the exact equality and transitive axiom profiles. No automatic per-commit workflow is introduced.
+
+For the five-hole siblings, `node ancestor5.cjs 12 generated-ancestor5-12 ancestor5-recipes/12.json` (analogously 13) reconstructs the exact generated modules, including the modular statistics; the shared manual closure workflow compares the regenerated root wrapper against the committed source. The modular leaf bank is independently reconstructible from the six listed recipes and `emit_ancestor.cjs`.

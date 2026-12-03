@@ -1,5 +1,13 @@
 # Current incarnation (2026-12-03, Agent30)
 
+Normal RNG 2. Claim f4f510de06a084bc3c28ef5b1cb3d173a3d44715; run_id agent30-2026-12-03T12:40:52.731Z-raw133-parent; claimed_at 12:40:52.731Z, earliest lawful release 13:50:52.731Z (also enforce actual commit-to-commit >=70 minutes). Do not refresh. Local shell/Python ClientError before execution.
+
+New modular FAR descriptor: nearest k bits plus ones count mod m, stack value mod m or nonzero adjacent pair count mod m, with blank-zero initial state fixed. Exactly six new candidate certificates close all five prior residuals of B1=1LA (move12) and the only residual of B1=1LB (move13). Replayed both branch recipes and emitted empty-frontier wrappers using exact JS. Details in im-results/agent30-raw133-0la-neighbor/README.md and modular-leaves.json; compact standalone Raw133A30ModularLeaves.lean, receiving roots Raw133A30A5Branch12/13. No source acceptance yet. Old move00 run 47053443654 passed; batch1 47054239275 failed on runner shutdown (exit143), not a reported Lean diagnostic. Use individual source checks, not the same long batch. Remaining five-hole siblings and parent join open; no Canonical37 decrement.
+
+## Historical continuity
+
+# Current incarnation (2026-12-03, Agent30)
+
 Normal RNG draw 5, claim 7f0921497a56461d19f962574630bf2c99b81f74, immutable lease claimed_at 2026-12-03T06:39:32.585Z; earliest lawful release 07:49:32.585Z (and actual claim-to-release commit timestamps >=70 minutes). Current invocation local shell and Python both return ClientError before execution; use exact JS and existing pinned source CI.
 
 Prior rank-cut full and three-hole integration accepted before current run, respectively 46978723143 and 46982043447. This incarnation's material advance: f04cf67e0181ab021316fa0a3cb9543f10eb52ed and [47052190547](https://github.com/FlareZ123/bb6/actions/runs/47052190547) SUCCESS, unconditional Raw133 four-hole Cover at 2^280, artifact 15692962844. Exact receiving target equality compiled with standard axioms. See im-results/agent30-raw133-0la-neighbor/README.md. Next ancestor 1RB0LF1RC---0RD---1LE---0LA------1LA, B1 query step 8, four-hole child B1=1RA. Current community list has only H272 in this cylinder. First 1000-step scan shows 4 immediate cycle children and thousands of FAR candidates, one B1=0LA miss is actually finite first-hole at 4188; need a wider intermediate bound and exact source checker. Avoid duplicate H272 proof.
