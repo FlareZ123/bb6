@@ -48,7 +48,7 @@ function classify(i,base,code,step){
   return discover(base,code,step);
 }
 function name(i,code){return "Raw30ZeroRELDLate"+i+"D"+code}
-function ns(i,code){return "BB6.Agent32"+name(i,code).slice(5)}
+function ns(i,code){return "BB6.Agent32"+name(i,code)}
 function generate(i,group,out){
   const base=baseOf(i),e=engine(base);
   const receipts=[];
@@ -72,7 +72,7 @@ function generate(i,group,out){
   }
   fs.writeFileSync(path.join(out,"modules.tsv"),receipts.join("\n")+"\n");
 }
-function tableLit(t){const codes=t.map(a=>a==="---"?24:((a[0]==="1"?1:0)+(a[1]==="R"?2:0)+4*(a.charCodeAt(2)-65)));return "FAR.fromCodes ["+codes.join(",")+"]"}
+function tableLit(t){const codes=t.map(a=>a==="---"?24:((a[0]==="1"?2:0)+(a[1]==="R"?1:0)+4*(a.charCodeAt(2)-65)));return "FAR.fromCodes ["+codes.join(",")+"]"}
 function move(a){return "⟨"+(a[0]==="1"?"true":"false")+","+(a[1]==="R"?"true":"false")+","+(a.charCodeAt(2)-65)+"⟩"}
 function slot(s){return "("+(s>>1)+","+(s%2===1?"true":"false")+")"}
 function z(c){return "⟨"+c[0]+',w "'+c[1]+'",w "'+c[2]+'"⟩'}
