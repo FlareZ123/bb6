@@ -92,5 +92,68 @@ theorem balanced_odd_return (n m : Nat) (h : BalancedPair n m) (ho : n%2=1) :
     obtain ⟨t,ht,hl⟩ := pair_odd_three q c hc
     exact ⟨t,_,_,ht,balanced_odd_three q c h,hl⟩
 
+/-- Even first run and bottom multiple of four: consume both sweeps and
+erase the intervening zero, leaving a positive unary block. -/
+theorem pair_double_even_prefix (h u : Nat) :
+    ∃ t, 0<t ∧ LiveAt t (sect [] 1 [2*h+2,4*u+4])
+      (sect ((4+u)::List.replicate (h+1) 1) 3 [3*(u+1)]) := by
+  let W := List.replicate (h+1) 1
+  have h1 := sect_gap1_even h 0 [] [4*u+4]
+  rw [← List.replicate_succ'] at h1
+  have h1' := live_adjust (zeq_symm (sect_pad_left [] [2*h+2,4*u+4] 1 1)) (zeq_refl _) h1
+  have h2 := sect_gap1_even (2*u+1) 0 (0::W) []
+  rw [show 2*(2*u+1)+2=4*u+4 by omega,← List.cons_append, List.cons_append] at h2
+  have h2' : LiveAt (6*(2*u+1)+5) (sect (0::0::W) 1 [4*u+4])
+      (sect (0::0::1::(List.replicate (2*u+1) 1 ++ 0::W)) 1 []) := by
+    have he : List.replicate (2*u+1) 1 ++ 1::0::W =
+        1::(List.replicate (2*u+1) 1 ++ 0::W) := by
+      rw [← List.cons_append,← List.replicate_succ,← List.replicate_succ']
+      rfl
+    simpa only [he] using sect_gap1_even (2*u+1) 0 (0::W) []
+  have h3 := sect_reset_blank_zero 0 (1::(List.replicate (2*u+1) 1 ++ 0::W))
+  have h3' := live_adjust (zeq_trans (zeq_symm (sect_blank_gap _ 1)) (sect_blank_gap _ 3))
+    (zeq_refl _) h3
+  have h4 := sect_gap2 1 3 (List.replicate (2*u+1) 1 ++ 0::W) []
+  have h5 := sect_reset_pairs_any 4 u (1::0::W) []
+  have h4' : LiveAt 15 (sect (1::(List.replicate (2*u+1) 1 ++ 0::W)) 2 [3])
+      (sect (4::(List.replicate (2*u) 1 ++ 1::0::W)) 3 []) := by
+    rw [List.replicate_succ',List.append_assoc,List.singleton_append] at h4
+    exact h4
+  have h6 := sect_reset_pair_any (4+u) 0 W (boostRuns u [])
+  rw [Nat.add_zero,boostRuns_succ] at h6
+  have h := live_join (live_join (live_join (live_join (live_join h1' h2') h3') h4') h5) h6
+  refine ⟨(6*h+5)+(6*(2*u+1)+5)+8+15+pairCost 4 u+(9+6*(4+u)),by omega,?_⟩
+  simpa only [W,boostRuns,show u+1≠0 by omega,ite_false,Nat.add_zero] using h
+
+theorem balanced_double_even_return (n m : Nat) (h : BalancedPair n m)
+    (hn : n%2=0) (hm : m%4=0) :
+    ∃ t a b, 0<t ∧ BalancedPair a b ∧
+      LiveAt t (sect [] 1 [n,m]) (sect [] 1 [a,b]) := by
+  let k := n/2-1
+  let u := m/4-1
+  have hnk : n=2*k+2 := by unfold BalancedPair at h; omega
+  have hmu : m=4*u+4 := by unfold BalancedPair at h; omega
+  obtain ⟨t,ht,hl⟩ := pair_double_even_prefix k u
+  rw [← hnk,← hmu] at hl
+  let v := (k+1)/2
+  by_cases hk : (k+1)%2=0
+  · have he : k+1=2*v := by omega
+    rw [he] at hl
+    have h2 := finish_even (4+u) v [3*(u+1)] (by omega)
+    have hh := live_join hl h2
+    have hb : BalancedPair (4+u+v) (3*(u+1)+3*(v+1)) := by
+      unfold BalancedPair at *
+      omega
+    exact ⟨_,_,_,by omega,hb,hh⟩
+  · have he : k+1=2*v+1 := by omega
+    rw [he] at hl
+    have h2 := finish_odd (4+u) v [3*(u+1)] (by omega)
+    have hh := live_join hl h2
+    have hb : BalancedPair (4+u+v) (3*(u+1)+3*(v+2)) := by
+      unfold BalancedPair at *
+      omega
+    exact ⟨_,_,_,by omega,hb,hh⟩
+
 #print axioms balanced_odd_return
+#print axioms balanced_double_even_return
 end BB6Coverage.Agent47H081
