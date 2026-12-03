@@ -9,7 +9,7 @@ def BalancedPair (n m : Nat) : Prop :=
 
 theorem finish_single (a : Nat) (R : List Nat) (ha : 0<a) :
     LiveAt (8+a) (sect [a] 3 R) (sect [] 1 (a::boostRuns 1 R)) := by
-  have hp := sect_pad_left [a] R 3 1
+  have hp : ZEq (sect [a] 3 R) (sect [a,0] 3 R) := sect_pad_left [a] R 3 1
   have h := reset_out_live a 0 [] R
   have he : a≠0 := by omega
   have hh : (resetOut a 0 [] R).encode=sect [] 1 (a::boostRuns 1 R) := by
@@ -48,7 +48,7 @@ theorem pair_odd_one (q b : Nat) (hb : 0<b) :
   rw [show 2*(2*q)+1=4*q+1 by omega,← List.replicate_succ'] at h1
   have h1' := live_adjust (zeq_symm (sect_pad_left [] [4*q+1,b+1] 1 1)) (zeq_refl _) h1
   have h := live_join h1' (finish_odd b q [] hb)
-  refine ⟨_,by omega,?_⟩
+  refine ⟨6*(2*q)+6+5*b+(pairCost b q+(9+6*(b+q))+(8+b+q)),by omega,?_⟩
   simpa only [boostRuns,show q+2≠0 by omega,ite_false] using h
 
 theorem pair_odd_three (q b : Nat) (hb : 0<b) :
@@ -59,7 +59,7 @@ theorem pair_odd_three (q b : Nat) (hb : 0<b) :
       show 2*q+1+1=2*(q+1) by omega] at h1
   have h1' := live_adjust (zeq_symm (sect_pad_left [] [4*q+3,b+1] 1 1)) (zeq_refl _) h1
   have h := live_join h1' (finish_even b (q+1) [] hb)
-  refine ⟨_,by omega,?_⟩
+  refine ⟨6*(2*q+1)+6+5*b+(pairCost b (q+1)+(8+b+(q+1))),by omega,?_⟩
   simpa only [boostRuns,show q+1+1≠0 by omega,ite_false,
     show q+1+1=q+2 by omega,Nat.add_assoc] using h
 
