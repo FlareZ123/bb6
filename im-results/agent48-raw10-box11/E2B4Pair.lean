@@ -88,7 +88,9 @@ theorem init (alt : Bool) (a b : Nat) :
   have h0 : run0 (table alt) 7 (cs (a+2) (b+1)) =
       some (C ([true] ++ rep X a ++ O (b+1) ++ [false]) [true,false,false,true,false,true]) := by
     cases alt <;> simp only [cs,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
-  rw [rot1 a (O (b+1) ++ [false])] at h0
+  have hrot : [true] ++ rep X a ++ O (b+1) ++ [false] = rep Y a ++ [true] ++ O (b+1) ++ [false] := by
+    simpa only [List.append_assoc] using rot1 a (O (b+1) ++ [false])
+  rw [hrot] at h0
   have h1 := c_sweep alt a ([true] ++ O (b+1) ++ [false]) [true,false,false,true,false,true]
   have h2 : run0 (table alt) 2
       (C ([true] ++ O (b+1) ++ [false]) (rep Y a ++ [true,false,false,true,false,true])) =
@@ -137,7 +139,7 @@ theorem last (alt : Bool) (a : Nat) (R : List Bool) :
       some (as (a+2) ([false,true] ++ R)) := by
     cases alt <;> simp only [as,rep,Y,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   have H := join0 h0 h1
-  simpa only [fs,Lones,List.append_assoc,show 4*a+7+4=4*a+11 by omega] using H
+  simpa only [fs,Lones,rep,List.append_assoc,List.cons_append,List.nil_append,show 4*a+7+4=4*a+11 by omega] using H
 
 theorem drain (alt : Bool) (a b : Nat) (R : List Bool) :
     Reach alt (fs (b+1) (a+1) ([false] ++ R))
@@ -151,7 +153,8 @@ theorem drain (alt : Bool) (a b : Nat) (R : List Bool) :
     have hr : [false] ++ O (b+1) ++ ([true] ++ R) = [false] ++ O (b+2) ++ R := by
       have hh := congrArg (fun w : List Bool => [false] ++ w ++ R) (rep_snoc [true] (b+1))
       simpa only [rep,List.append_assoc,List.cons_append,List.nil_append] using hh
-    simpa only [List.append_assoc,List.cons_append,List.nil_append,hr] using H
+    rw [hr] at H
+    simpa only [show b+1+1=b+2 by omega] using H
 
 theorem drainWith (alt : Bool) (a b k : Nat) (R : List Bool) :
     Reach alt (fs (b+1) (a+1) ([false] ++ O k ++ R))
@@ -214,7 +217,7 @@ theorem finish (alt : Bool) (j b : Nat) :
   rw [he] at h1
   refine ⟨2*j+4,?_⟩
   simp only [List.append_assoc] at h0 h1
-  exact join0 h0 h1
+  simpa only [cs,List.append_assoc] using join0 h0 h1
 
 def base (n : Nat) : Z0 := cs (2*n+2) (3*n+1)
 
@@ -226,7 +229,7 @@ theorem growth (alt : Bool) (n : Nat) :
   have h0 := init alt (2*n) (3*n)
   have h1 : Reach alt (fs (3*n+1) (2*n+1) [false,true,false,true])
       (as (2*n+2) ([false] ++ O (3*n+2) ++ [false,true])) := by
-    simpa only [show 3*n+1+1=3*n+2 by omega] using drainWith alt (2*n) (3*n) 1 [false,true]
+    simpa only [show O 1 = [true] by rfl,List.append_assoc,List.cons_append,List.nil_append,show 3*n+1+1=3*n+2 by omega] using drainWith alt (2*n) (3*n) 1 [false,true]
   have h2 := prepare alt (2*n+1) (3*n+1) [false,true]
   have h3 : Reach alt (fs (2*(2*n+2)) 0 (O (3*n+3) ++ [false,true]))
       (fs (3*n+3) (2*n+2) [false,true]) := by
@@ -234,7 +237,7 @@ theorem growth (alt : Bool) (n : Nat) :
       show 0+2*(n+1)=2*n+2 by omega,show 3*n+2+1=3*n+3 by omega] using drain3 alt 0 (3*n+2) (n+1) [false,true]
   have h4 : Reach alt (fs (3*n+3) (2*n+2) [false,true])
       (as (2*n+3) ([false] ++ O (3*n+4))) := by
-    simpa only [List.append_nil,show 3*n+2+1=3*n+3 by omega,show 3*n+2+1+1=3*n+4 by omega,
+    simpa only [show O 1 = [true] by rfl,List.append_assoc,List.cons_append,List.nil_append,List.append_nil,show 3*n+2+1=3*n+3 by omega,show 3*n+2+1+1=3*n+4 by omega,
       show 2*n+1+1=2*n+2 by omega,show 2*n+1+2=2*n+3 by omega] using drainWith alt (2*n+1) (3*n+2) 1 []
   have h5 : Reach alt (as (2*n+3) ([false] ++ O (3*n+4)))
       (fs (2*(2*n+3)) 0 (O (3*n+5))) := by
@@ -244,13 +247,16 @@ theorem growth (alt : Bool) (n : Nat) :
       (fs (3*n+5) (2*n+2) [true,true]) := by
     have H := drain3 alt 0 (3*n+4) (n+1) [true,true]
     have hr : O (3*(n+1)) ++ [true,true] = O (3*n+5) := by
+      change rep [true] (3*(n+1)) ++ [true,true] = rep [true] (3*n+5)
       rw [show 3*n+5=3*(n+1)+2 by omega,rep_add]
       rfl
     simpa only [hr,show 3*n+4+(n+1)+1=2*(2*n+3) by omega,
       show 3*n+4+1=3*n+5 by omega,show 0+2*(n+1)=2*n+2 by omega] using H
   have h7 : Reach alt (fs (3*n+5) (2*n+2) [true,true]) (base (n+1)) := by
-    simpa only [base,show 3*n+4+1=3*n+5 by omega,show 2*n+2+2=2*(n+1)+2 by omega,
-      show 3*n+4=3*(n+1)+1 by omega] using finish alt (2*n+2) (3*n+4)
+    have H := finish alt (2*n+2) (3*n+4)
+    rw [show 3*n+4+1=3*n+5 by omega] at H
+    simpa only [base,show 2*n+2+2=2*(n+1)+2 by omega,
+      show 3*n+4=3*(n+1)+1 by omega] using H
   have h2' : Reach alt (as (2*n+2) ([false] ++ O (3*n+2) ++ [false,true]))
       (fs (2*(2*n+2)) 0 (O (3*n+3) ++ [false,true])) := by
     simpa only [show 2*n+1+1=2*n+2 by omega,show 3*n+1+1=3*n+2 by omega,
