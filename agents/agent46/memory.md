@@ -795,3 +795,7 @@ Six standard variants: universal natural bigram rank on leading-3-stripped gap w
 
 ### All-nine odd-phase classification
 Extended streamed token scanner and reverse decoder (synthetic first run at double separator) for 1LC/0LC/0LE; shared integer trigram rank with min decrease 172, all arbitrary naturals via clamping >=12. 30k diagnostics matched independent section implementations. OddRankExtended.md, odd-rank-extended.js. All nine odd-only infinite trajectories eventually enter explicit ray 3^n20. This removes arbitrary odd phase termination as an obstacle; still no blank-root proof or source Lean. Next focus even-return rank relations/terminal reachability, not further phase sampling.
+
+
+### Authentic-root exclusion at even boundaries
+InverseEven.md / inverse-even.js: each successful odd return adds at least one leading3 (all nine). Thus a target even word's first counter bounds prior odd-phase length. Finite abstract transducer preimage on 0..4,H>=5 yields sound previous-even operator for bounded first counter. Common prepared halt B=20 3^12 4 3^2 4 W has D0,D1,D2 first counter bounds 12,4,0 and D3 empty for all nine; authentic root 202 absent at all layers. This is all-time even-boundary exclusion of a genuine prepared halt family, not a full root verdict; deeper lifts and odd encounters open. Next use bounded-counter inverse for other rows and exploit unbounded first-counter lift.

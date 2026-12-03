@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [All-time exclusion of the common (12,2) prepared halt at even boundaries](InverseEven.md): exact previous-even overapproximation on arbitrary-natural-gap words. All nine have predecessor first-counter bounds 12→4→0→empty, with root excluded at each layer. This removes one genuine bad cylinder from every authentic even boundary, but not its deeper lifts or all other halts. [Certificate](inverse-even.js).
+
 - [Universal odd-phase rank for the three LC/defect variants](OddRankExtended.md): shared nonnegative trigram rank, with strict drop >=172, extends the arbitrary natural-word odd-phase classification to all nine machines. [Integer graph certificate](odd-rank-extended.js).
 
 - [Universal odd-phase rank for six variants](OddRank.md): a nonnegative bigram rank strictly decreases at every normalized odd return except the exact infinite-growth ray 3^n20. This gives a linear-in-gap-mass bound on every finite odd phase, for arbitrary natural words and deficits. [Integer graph certificate](odd-rank.js).
