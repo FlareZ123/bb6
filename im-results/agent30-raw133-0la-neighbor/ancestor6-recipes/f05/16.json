@@ -5,8 +5,8 @@
     "split": 160,
     "cycle": 2440,
     "last": 1016,
-    "far": 220,
-    "unresolved": 5,
+    "far": 221,
+    "unresolved": 4,
     "late": 1
   },
   "maxQuery": 481,
@@ -885,7 +885,15 @@
       20000
     ],
     "1RB0LF1RC---0RD0RB1LE1RA0LA0RE1LE0LF": [
-      "unknown"
+      "far",
+      [
+        "blockRle",
+        6,
+        4,
+        2,
+        1
+      ],
+      20000
     ],
     "1RB0LF1RC---0RD0RB1LE1RD0LA0RE1LE0LF": [
       "far",
@@ -1876,7 +1884,6 @@
     "1RB0LF1RC---0RD0RA1LE0LB0LA0LA1LE0LF",
     "1RB0LF1RC---0RD0RA1LE0LB0LA0LF1LE0LF",
     "1RB0LF1RC---0RD0RA1LE0LB0LA0RC1LE0LF",
-    "1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LF",
-    "1RB0LF1RC---0RD0RB1LE1RA0LA0RE1LE0LF"
+    "1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LF"
   ]
 }
