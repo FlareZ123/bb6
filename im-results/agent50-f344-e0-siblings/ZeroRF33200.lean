@@ -58,7 +58,7 @@ theorem finish (R : List Bool) :
 theorem rep_add (b : List Bool) (n k : Nat) :
     rep b n ++ rep b k = rep b (n+k) := by
   induction n with
-  | zero => rfl
+  | zero => simp [rep]
   | succ n ih =>
     rw [show n+1+k=(n+k)+1 by omega]
     simp only [rep,List.append_assoc,ih]
