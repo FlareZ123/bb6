@@ -10,17 +10,25 @@
     "cycle": 53220,
     "split": 3416,
     "last": 23074,
-    "far": 2297,
-    "late": 7,
-    "unresolved": 1
+    "far": 2298,
+    "late": 7
   },
-  "residual": [
-    {
-      "second": 12,
-      "t": "1RB0LF1RC1LD0RD1RA1LE1LA0LA---0LD0RB"
-    }
-  ],
+  "residual": [],
   "maxQuery": 1054,
   "extraSpecCount": 200,
-  "extraStateLimit": 12000
+  "extraStateLimit": 12000,
+  "additionalDiscovery": [
+    {
+      "t": "1RB0LF1RC1LD0RD1RA1LE1LA0LA---0LD0RB",
+      "spec": [
+        "blockRle",
+        7,
+        2,
+        1,
+        1
+      ],
+      "states": 933,
+      "reason": "observed repeated 1101010 sweep blocks"
+    }
+  ]
 }
