@@ -7,6 +7,7 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent19HardRo
 open BB6.Agent46CanonicalCut BB6.Agent31ThreeHole BB6.Agent50TNFPilot
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
+set_option exponentiation.threshold 1024
 
 def parent : PartialMachine := forgetHaltRows (literal [
   some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, none,
@@ -18,10 +19,10 @@ def parentCut (h : ∀ mv : Move, Cover (WeightedBound 1000000) (child mv)) : Cu
   .split 9 (2,true) (fun mv => .bounded (child mv) 1000000 (fun m hm => (h mv).sound m hm))
 
 theorem parent_checked (h : ∀ mv : Move, Cover (WeightedBound 1000000) (child mv)) :
-    check 1000000 parent 6 (parentCut h) = true := by decide +kernel
+    check 1000000 parent 6 (parentCut h) = true := by rfl
 
 theorem frontier_empty (h : ∀ mv : Move, Cover (WeightedBound 1000000) (child mv)) :
-    residuals parent 6 (parentCut h) = [] := by decide +kernel
+    residuals parent 6 (parentCut h) = [] := by rfl
 
 theorem parent_cover_of_children
     (h : ∀ mv : Move, Cover (WeightedBound 1000000) (child mv)) :

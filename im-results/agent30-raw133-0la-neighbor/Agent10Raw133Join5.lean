@@ -29,6 +29,7 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent19HardRo
 open BB6.Agent46CanonicalCut BB6.Agent31ThreeHole BB6.Agent50TNFPilot
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
+set_option exponentiation.threshold 1024
 
 theorem children (mv : Move) : Cover (WeightedBound (2^280)) (child mv) := by
   rcases mv with ⟨w,r,q⟩

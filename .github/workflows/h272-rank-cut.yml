@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest, grouped06, grouped07]
+        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest, grouped06, grouped07, join06]
         default: sweep
 permissions:
   contents: read
@@ -632,5 +632,43 @@ jobs:
         if: success()
         with:
           name: raw133-grouped-${{ env.FAMILY }}-parent
+          path: /tmp/grouped-parent/
+          retention-days: 30
+
+  join06_final:
+    if: inputs.mode == 'join06'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47189137897
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47189137897
+          pattern: raw133-grouped-f06-child-*
+          path: /tmp/grouped-children
+      - name: Join previously accepted 24 exact child Covers
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/grouped_ci.py" parent /tmp/grouped-src /tmp/grouped-children /tmp/grouped-merged /tmp/grouped-parent
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw133-grouped-f06-parent
           path: /tmp/grouped-parent/
           retention-days: 30
