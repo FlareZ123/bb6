@@ -30,7 +30,7 @@ for either sweep is b^n 1T after the entry's scanned 1: the two
 machines reach their shared missing F1 instruction after n cycles and
 one additional step. This reduces an unbounded rightward sweep to
 one word rewrite. Source: Raw30ZeroREOneRD3133Sweep.lean; focused
-dispatch source 3f32fffb9513fc53b7112c26d93aebe69957f9de.
+dispatch source 3f32fffb9513fc53b7112c26d93aebe69957f9de. First build failed on list association; fixed at ba8a596c11bb9ca17c52cea0b31cbcaf76dee1cd. [Focused Lean build 47040278966](https://github.com/FlareZ123/bb6/actions/runs/47040278966) succeeded, without sorryAx or native_decide. Artifact: 15687272760 (sha256:ef88bcbd941f8fd0b7af638e1b573d80dd0e6d8c63933b7516f2f29dfc290c16).
 
 ## Remaining mathematical problem
 
