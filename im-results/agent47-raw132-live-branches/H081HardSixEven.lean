@@ -26,7 +26,7 @@ theorem bottom_six_triple (n m : Nat) (hb : BalancedPair n m)
         (sect (1::List.replicate (2*j) 1) 3 [13*q+6,3*(q+2)])
         (sect [] 1 [v,13*q+6+3*v,3*(q+2)]) := by
       simpa only [boostRuns,show 1+j=v by omega,show j+1=v by omega] using h2
-    exact ⟨_,by omega,by simpa only [hn4,Nat.zero_div,Nat.add_zero,v,q] using live_join hl h2'⟩
+    exact ⟨t+(pairCost 1 j+(8+1+j)),by omega,by simpa only [hn4,Nat.zero_div,Nat.add_zero,v,q] using live_join hl h2'⟩
   · have hh : h=2*j+2 := by omega
     rw [hh,List.replicate_succ] at hl
     have h2 := finish_odd 1 j [13*q+6,3*(q+2)] (by decide)
@@ -34,7 +34,7 @@ theorem bottom_six_triple (n m : Nat) (hb : BalancedPair n m)
         (sect (1::List.replicate (2*j+1) 1) 3 [13*q+6,3*(q+2)])
         (sect [] 1 [v,13*q+6+3*(v+1),3*(q+2)]) := by
       simpa only [boostRuns,show 1+j=v by omega,show j+2=v+1 by omega] using h2
-    exact ⟨_,by omega,by simpa only [show n%4/2=1 by omega,v,q] using live_join hl h2'⟩
+    exact ⟨t+(pairCost 1 j+(9+6*(1+j))+(8+1+j)),by omega,by simpa only [show n%4/2=1 by omega,v,q] using live_join hl h2'⟩
 
 /-- Generic return for an even first run and a middle run congruent to
 one mod four. The arithmetic result is separated from balance. -/
@@ -58,7 +58,7 @@ theorem triple_even_one_return (v b c : Nat) (hv : 0<v) (he : v%2=0)
         (sect ((c-1+q)::List.replicate (2*w) 1) 3 [3*(q+1)])
         (sect [] 1 [c-1+q+w,3*(q+w+2)]) := by
       simpa only [boostRuns,show 3*(q+1)+3*(w+1)=3*(q+w+2) by omega] using h2
-    exact ⟨_,by omega,by simpa only [hv4,Nat.zero_div,Nat.add_zero,q,w] using live_join hl h2'⟩
+    exact ⟨t+(pairCost (c-1+q) w+(8+(c-1+q)+w)),by omega,by simpa only [hv4,Nat.zero_div,Nat.add_zero,q,w] using live_join hl h2'⟩
   · have hh : h+1=2*w+1 := by omega
     rw [hh] at hl
     have h2 := finish_odd (c-1+q) w [3*(q+1)] (by omega)
@@ -66,7 +66,7 @@ theorem triple_even_one_return (v b c : Nat) (hv : 0<v) (he : v%2=0)
         (sect ((c-1+q)::List.replicate (2*w+1) 1) 3 [3*(q+1)])
         (sect [] 1 [c-1+q+w,3*(q+w+2+1)]) := by
       simpa only [boostRuns,show 3*(q+1)+3*(w+2)=3*(q+w+2+1) by omega] using h2
-    exact ⟨_,by omega,by simpa only [show v%4/2=1 by omega,q,w] using live_join hl h2'⟩
+    exact ⟨t+(pairCost (c-1+q) w+(9+6*(c-1+q+w))+(8+(c-1+q)+w)),by omega,by simpa only [show v%4/2=1 by omega,q,w] using live_join hl h2'⟩
 
 theorem balanced_bottom_six_even_one (n m : Nat) (hb : BalancedPair n m)
     (hn : n%2=0) (hm : m%16=6) (hv : (n/4)%2=0)

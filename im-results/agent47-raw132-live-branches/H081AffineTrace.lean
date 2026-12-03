@@ -10,6 +10,13 @@ def traceCheck (cs : List Form) (s : State) : List Rule → State → Bool
   | r::rs,t => r.valid cs && decide (canonical cs s=canonical cs r.src) &&
       traceCheck cs r.dst rs t
 
+theorem trace_cons_checked (cs : List Form) (s t : State) (r : Rule) (rs : List Rule)
+    (hv : r.valid cs=true)
+    (he : decide (canonical cs s=canonical cs r.src)=true)
+    (ht : traceCheck cs r.dst rs t=true) :
+    traceCheck cs s (r::rs) t=true := by
+  simp only [traceCheck,hv,he,ht,Bool.and_self]
+
 theorem trace_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     (s t : State) (rs : List Rule) (h : traceCheck cs s rs t=true) :
     ∃ k, rs.length≤k ∧ LiveAt k (encode x y s) (encode x y t) := by
@@ -123,6 +130,14 @@ def Certificate.check (c : Certificate) : Bool :=
   !c.rules.isEmpty &&
     traceCheck cs (pairState c.cell.n c.cell.m) c.rules (pairState c.outA c.outB) &&
     pairCheck cs c.outA c.outB
+
+theorem certificate_check_of_parts (c : Certificate)
+    (hne : c.rules.isEmpty=false)
+    (ht : traceCheck (cone c.cell.n c.cell.m) (pairState c.cell.n c.cell.m)
+      c.rules (pairState c.outA c.outB)=true)
+    (hp : pairCheck (cone c.cell.n c.cell.m) c.outA c.outB=true) :
+    c.check=true := by
+  simp [Certificate.check,hne,ht,hp]
 
 /-- Universal, original-machine return theorem for an infinite residue
 cylinder. Its proof accepts only the finite, exact certificate above. -/
