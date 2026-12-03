@@ -21,7 +21,7 @@ theorem jumps_sound (n : Nat) (s : Word) (t : Nat)
   | succ n ih =>
     have hs := scanC_sound 500 .a [] s
     cases he : scanC 500 .a [] s with
-    | invalid => simp only [jumps,he,unpack,Means]; trivial
+    | invalid => simp only [jumps,he,unpack,Means]
     | hole k =>
       simp only [jumps,he,unpack,Means]
       simp only [he,unpack,Means] at hs
