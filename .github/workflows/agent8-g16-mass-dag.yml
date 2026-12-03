@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [search, cert, explicit, finite]
+        options: [search, cert, explicit, finite, head]
         default: search
       depth:
         description: Certificate depth
@@ -51,7 +51,7 @@ jobs:
           path: /tmp/g16-mass-dag.jsonl
 
   cert:
-    if: inputs.mode == 'cert' || inputs.mode == 'explicit' || inputs.mode == 'finite'
+    if: inputs.mode == 'cert' || inputs.mode == 'explicit' || inputs.mode == 'finite' || inputs.mode == 'head'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -78,6 +78,10 @@ jobs:
             node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-mass-cert.cjs "$G" "$D" 32 | tee /tmp/result/generate.log
             tail -n1 /tmp/result/generate.log > /tmp/result/receipt.json
             ROOT="$G/G16MassHorizon$D.lean"
+          elif [ "$MODE" = head ]; then
+            node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-head-kernel.cjs "$G" "$D" "$K" "$CAP" | tee /tmp/result/generate.log
+            cp "$G/head-receipt.json" /tmp/result/receipt.json
+            ROOT="$G/G16HeadHorizon.lean"
           elif [ "$MODE" = finite ]; then
             node --max-old-space-size=6144 im-results/agent8-g16-stream/generate-finite-rope.cjs "$G" "$D" "$K" "$CAP" | tee /tmp/result/generate.log
             cp "$G/rope-receipt.json" /tmp/result/receipt.json
@@ -95,6 +99,8 @@ jobs:
               d=os.environ['D']
               n=json.loads(pathlib.Path('/tmp/result/receipt.json').read_text())['sourceRows']
               names=[f'G16MassDepth.root_safe_depth{d}',f'G16MassHorizon.source_safe_{n}']
+          elif os.environ['MODE']=='head':
+              names=['G16HeadGen.'+n for n in ('root_safe_depth','source_safe','first_live')]
           elif os.environ['MODE']=='finite':
               names=['G16RopeGen.'+n for n in ('root_safe_depth','source_safe','first_live')]
           else:
