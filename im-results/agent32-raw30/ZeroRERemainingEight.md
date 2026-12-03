@@ -58,3 +58,17 @@ Row 17: [parity and odd-gap invariant](ZeroREOneRD17.md), [literal kernels](Zero
 - Row 77: [fixed-block growth](ZeroREOneRD77.md), [Lean source](Raw30ZeroREOneRD77.lean). Focused build [47054895171](https://github.com/FlareZ123/bb6/actions/runs/47054895171), source d24340b6ed5c98b9eb651d0f38a1d7721ba47fc2, success. Blank seed 27745, arbitrary-tail pump 16070, block 110 cells.
 
 The 93 hard rows now partition as 7 accepted manual nonhalters, 45 block candidates, 39 single-hole late-query candidates, and 2 unresolved literals (31,33). No complete 1RD Cover or parent decrement yet.
+
+
+## 2026-12-03 — twelve additional original-source nonhalting theorems
+
+All nine manual 1RD proofs now pass Lean (31/33: run 47062866234). Full 1RD cut at source 05150f75121925272521c7300c6686ba89a925a5 prepared in run 47063595126, resumed 47093945083 and 47096230680, then 47100807588. 35 of 48 initially complete; 2 more complete in the last resume, 11 remaining. Checkpoint artifacts persist. No full Cover yet.
+
+| Exact discovery row(s) | Method | Accepted Lean run |
+|---|---|---|
+| 1LF 15,20,127; 1LD 240,251,271 | [Arbitrary-tail fixed pumps](ZeroREAdditionalPumps.md) | [47097143501](https://github.com/FlareZ123/bb6/actions/runs/47097143501), source 1c3b4fc0dca440b3b78f8a7277c88ea76de0d1b2 |
+| 1LF 52,53 | [Paired-word invariant](ZeroREOneLF52_53.md) | [47097152144](https://github.com/FlareZ123/bb6/actions/runs/47097152144), same source |
+| 1LF 59 | [Triple-packet invariant](ZeroREOneLF59.md) | [47097990065](https://github.com/FlareZ123/bb6/actions/runs/47097990065), source 1c10ab35a805dd8eccb43fbab892c9026d804c02 |
+| 1LD 8; 1LF 41,42 | [Shared six-phase packet-gap invariant](ZeroREPacketGap.md) | [47100962801](https://github.com/FlareZ123/bb6/actions/runs/47100962801), source 88f966d64d20171c7774b55a20b20e71f28719be |
+
+All twelve pass original-source Lean, with no sorryAx/native_decide. Eleven single-hole cylinders and one two-hole cylinder, total 900 literal completions of distinct discovery rows. These are local cut leaves, not 900 new canonical representatives. 1LF unresolved nonhalting-vs-late rows are now only 34 and 124, conditional on earlier 65/67 proofs and exact late query replay for 22,75,76,106; the earlier two-hole late row 91 must be expanded. Parent Cover remains open. Do not rediscover the listed twelve rows or confuse the local cylinder count with the global roster.
