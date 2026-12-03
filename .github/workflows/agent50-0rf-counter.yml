@@ -1,6 +1,12 @@
-name: Agent 50 ZeroRF symbolic counter
+name: Agent 50 Raw0 symbolic counters
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Exact one-hole symbolic proof to check
+        type: choice
+        options: [0RF33200, 0RD2273]
+        default: 0RD2273
 permissions:
   contents: read
 jobs:
@@ -17,13 +23,18 @@ jobs:
       - run: |
           set -euo pipefail
           d=im-results/agent50-f344-e0-siblings
-          node "$d/check_0RF.js"
-          python tools/lean_compile_closure.py --workdir /tmp/a50-0rf --jobs 2 --manifest /tmp/a50-0rf-manifest.json --label raw0-e0-0rf-33200 --theorem BB6.Agent50ZeroRF33200.never "$d/ZeroRF33200.lean" 2>&1 | tee /tmp/a50-0rf.log
-          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-0rf.log BB6.Agent50ZeroRF33200.never
+          case "${{ inputs.target }}" in
+            0RF33200) node "$d/check_0RF.js"; mod=ZeroRF33200 ;;
+            0RD2273) node "$d/check2273.mjs"; mod=ZeroRD2273 ;;
+            *) exit 2 ;;
+          esac
+          theorem="BB6.Agent50${mod}.never"
+          python tools/lean_compile_closure.py --workdir /tmp/a50-0rf --jobs 2 --manifest /tmp/a50-0rf-manifest.json --label "raw0-e0-$mod" --theorem "$theorem" "$d/$mod.lean" 2>&1 | tee /tmp/a50-0rf.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-0rf.log "$theorem"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw0-0rf-33200-symbolic
+          name: raw0-${{ inputs.target }}-symbolic
           path: |
             /tmp/a50-0rf/
             /tmp/a50-0rf-manifest.json
