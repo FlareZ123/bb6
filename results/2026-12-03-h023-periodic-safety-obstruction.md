@@ -57,7 +57,7 @@ has p-adic valuation exactly v and is not zero modulo p^a. This proves injectivi
 
 Any infinite ultimately periodic subset A of the natural numbers contains all sufficiently large integers in at least one residue class modulo some M. The family J_s meets that residue infinitely often, so A contains a halting prepared C index. A regular set of configurations restricted to the word family C(J) has an ultimately periodic index set (iterate the finite automaton on the fixed pair 10). Hence no such regular set can be soundly safe on infinitely many distinct C(J).
 
-This excludes a class of proposed nonhalting proof methods for H023; it does **not** show whether the blank orbit is infinite, whether it visits infinitely many distinct C indices, or whether one of these halting indices is actually reached. A finite cyclic orbit or a nonperiodic inductive arithmetic invariant remains logically possible. The global BB(6) upper-bound obligation is untouched.
+This excludes a class of proposed nonhalting proof methods for H023. The companion [two-frontier monotonicity theorem](../im-results/agent14-h023-dsection/FrontierMonotonicity.md) proves that a distinguished counter index strictly increases whenever the run passes through its guaranteed blank-left root and subsequently returns to a distinguished counter. Thus an infinite distinguished-return orbit necessarily has unbounded indices and cannot be covered by a regular safety region or a repeated distinguished-state cycle. It remains unknown whether the authentic run returns indefinitely, enters a nonreturning section, or actually halts. A genuinely nonperiodic invariant remains logically possible. The global BB(6) upper-bound obligation is untouched.
 
 ## Reproduction and scope
 

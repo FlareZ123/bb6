@@ -8,6 +8,8 @@
 
 **New 3 December result:** [Three unconditional five-hole Raw133 Covers and a six-hole receiving cut](2026-12-03-raw133-five-hole-receiving-covers-agent10.md) closes the F1=1LA, 0RA and 1RA subcylinders at bounds 2^280, 10^6 and 10^6. The kernel-accepted exact six-hole receiving cut leaves 19 residual tables and 185,546,875 labelled completions (24% reduction). [CI 47192174676](https://github.com/FlareZ123/bb6/actions/runs/47192174676). The reusable row-choice automata theorem and compositional cut sharding make this closure feasible. Raw133 and the global Canonical37 proof remain open.
 
+**H023 structural obstruction (paper proof, exact primitive certificate):** [Infinitely many prepared halting counters in every residue class](2026-12-03-h023-periodic-safety-obstruction.md) gives the explicit family C(3^(s+2)-s-721), s>=5, with a closed query count and a proof of profinite density. The [companion frontier theorem](../im-results/agent14-h023-dsection/FrontierMonotonicity.md) proves strict growth across successful distinguished returns. Thus neither a periodic safe counter set nor a repeating distinguished counter can certify an infinite return orbit. These are mathematical restrictions on the unresolved H023 problem, not an original-source kernel machine decision or a reduction of the 37 Covers.
+
 ## Exact attainment and global maximality
 
 | Established result | Scope and next proof edge |
