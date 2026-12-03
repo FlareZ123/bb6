@@ -15,13 +15,13 @@ The following elementary identities follow by executing the indicated transition
 | 4: A0 B0 C1 E0 | (A,0L,0PR) | (A,011L,0R) |
 | 2: A0 B0 | (A,0L,00R) | (C,011L,R) |
 | 2: C0 D1 | (C,0L,PR) | (C,0PL,R) |
-| 4: C0 D1 C1 E1 | (C,0L,111R) | (D,0QL,0R) |
-| 2: D0 E1 | (D,0QL,R) | (D,0L,QR) |
-| 3: D0 E1 D1 | (D,011L,0R) | (C,01L,1Q R) |
+| 4: C0 D1 C1 E1 | (C,0L,111R) | (D,0PL,0R) |
+| 2: D0 E1 | (D,0PL,R) | (D,0L,QR) |
+| 3: D0 E1 D1 | (D,011L,0R) | (C,01L,PR) |
 | 2: A1 F0 | (A,1QL,R) | (A,1L,PR) |
 | 4: A1 F1 C1 E0 | (A,111L,PR) | (A,0L,00PR) |
 
-For the third bridge identity (D0 E1 D1), the right input is a leading zero; the output is 101R. It is also valid when R is empty. The two A0 rows above work unchanged with an empty left zipper in place of a single zero (L empty). The A1 F1 C1 E0 identity also works when the right word begins with 1 rather than a full P, yielding two leading zeros followed by the unchanged right word. These are literal finite transitions, and none consults B1.
+For the third bridge identity (D0 E1 D1), the right input is a leading zero; the output is 10R. The two A0 rows above work unchanged with an empty left zipper in place of a single zero (L empty). The A1 F1 C1 E0 identity also works when the right word begins with 1 rather than a full P, yielding two leading zeros followed by the unchanged right word. These are literal finite transitions, and none consults B1.
 
 ## Phase I: preparation
 
@@ -35,7 +35,7 @@ Starting at S(n), use the first identity n times, then the second identity. The 
 Write n=2k+r, r in {0,1}; m=3k+r. For j>=0 and ell>=2, the following transfer has cost 4j+9:
 (C,0 1^ell,P^j 111 W) -> (C,0 1^(ell-1),P^(j+2) W).
 
-Indeed C0/D1 forward pairs transfer P^j to the left (2j steps); C0,D1,C1,E1 adds Q to the left and writes a leading 0 on the right (4 steps). Rewrite the left alternating prefix as Q^(j+1) followed by the remaining ones (the boundary bit rotates). Then D0/E1 reverse pairs transfer it to the right (2j+2 steps); D0,E1,D1 performs the last bridge (3 steps). The exact result is the displayed configuration, with one fewer left one. The repeated local loops are valid for arbitrary untouched W; the rotation uses 1 Q^j = P^j 1.
+Indeed C0/D1 forward pairs transfer P^j to the left (2j steps); C0,D1,C1,E1 adds P to the left and writes a leading 0 on the right (4 steps). D0/E1 reverse pairs transfer the resulting P^(j+1) prefix to the right as Q^(j+1) (2j+2 steps); D0,E1,D1 performs the last bridge (3 steps). The right word is then P 1 Q^j 0 W = P^(j+2) W. The exact result is the displayed configuration, with one fewer left one. The repeated local loops are valid for arbitrary untouched W; the rotation uses 1 Q^j = P^j 1.
 
 Apply this transfer k times with j=2i at iteration i=0,...,k-1. The left length before the i-th transfer is 2n+2-i >= 2. At cost 4k^2+5k the result is (C,0 1^ell,P^(2k) 1^r), ell=2n+2-k.
 
