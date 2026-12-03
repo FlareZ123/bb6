@@ -40,3 +40,10 @@ This lowers the unresolved list to 49 (plus the 0LE pump pending). The 1LD and 1
 ## Row 74 of 1RD: kernel-accepted closed tape language
 
 [Two-token invariant](ZeroREOneRD74.md), Lean theorem `BB6.Agent32Raw30ZeroREOneRD74.never`, source bf26ba7b3b0749d59946bed75277b6b92c4db9e2, run 47016366895, standard axioms only. Seven of the original nine hard 1RD candidates remain without individual proofs in this invocation (other prior work may reduce this). No global decrement.
+
+
+## Rows 45 and 17 of 1RD: new unbounded proofs
+
+Row 45: [packet grammar closure](ZeroREOneRD45.md), [opaque-tail kernels](ZeroREOneRD45.js), original Lean theorem `BB6.Agent32Raw30ZeroREOneRD45.never` in [core](Raw30ZeroREOneRD45Core.lean) and [grammar](Raw30ZeroREOneRD45.lean). Focused build [47036803050](https://github.com/FlareZ123/bb6/actions/runs/47036803050), source bc6048e85f77aab68695c269724a91293b9450f2, artifact 15685549245 (ZIP SHA-256 ddc61435f307e397d5b8d2a39fd27cff36499c9045c4596ecb9bb943bc0e450b), success with no sorryAx/native_decide. The invariant is a stack of 6-modular unary packets paired with a normal/special right language; all compatible completions are nonhalting.
+
+Row 17: [parity and odd-gap invariant](ZeroREOneRD17.md), [literal kernels](ZeroREOneRD17.js), [Lean source](Raw30ZeroREOneRD17.lean). Source bf8657841b40de9cf081c0d7fda71fe1b9030f09 focused build dispatched; acceptance pending. The left parity and terminal-run shape jointly exclude the exceptional solid-left length-three right gap. If accepted, the exact 1RD unresolved literal list becomes 31,33,37,77,79. Parent integration remains pending; no global decrement.
