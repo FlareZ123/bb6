@@ -12,3 +12,15 @@ for(let [i,o] of pairs){
 }
 for(let [id,v] of Object.entries(hits)){assert.strictEqual(v.dfa[0],0);assert.strictEqual(v.dfa.length,2*v.size);assert(far(v.table,v.reverse,v.dfa));console.log("exact FAR",id,v.size)}
 console.log("shared inductive home language: checked");
+
+const Dz=[1,1,2,3,4,5,4,4,6,7,7,6,8,0,7,7,1,7],Fz=[true,true,true,true,true,false,true,false,true];
+function gz(q,w){for(let b of w)q=Dz[2*q+Number(b)];return q}
+for(let q=0;q<9;q++)assert.strictEqual(Fz[q],Fz[gz(q,"0")]);
+assert(Fz[gz(0,"1")]);assert.strictEqual(gz(7,"0"),7);assert.strictEqual(gz(7,"1"),7);
+const pz=[[0,0],[2,3],[4,5]],kz=new Set(pz.map(x=>x.join(",")));
+for(let [i,o] of pz){
+  assert.strictEqual(gz(i,"1101"),7);
+  for(let [x,y] of [["10","01"],["111","001"]]){let a=gz(i,x),b=gz(o,y);assert(a===7||kz.has(a+","+b))}
+  for(let [x,y] of [["0","1"],["1100","0011"]])assert.strictEqual(gz(i,x),gz(o,y));
+}
+console.log("0RC normalized inductive home language: checked");

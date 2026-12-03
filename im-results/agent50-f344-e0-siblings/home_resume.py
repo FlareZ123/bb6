@@ -64,8 +64,9 @@ prior=Path(sys.argv[5]).resolve()
 for name,_,_ in prior_direct.values():
     assert (prior/(name+".lean")).exists(),name
 hits_path=here/"home_map_hits.json"
-hits=json.loads(hits_path.read_text())
-assert set(hits)<=set(remaining)
+assert move in {"0RC","0RD"}
+hits={i:v for i,v in json.loads(hits_path.read_text()).items() if i in remaining}
+assert hits
 for i,v in hits.items():
     t=remaining[i];assert v["table"]==t
     D=v["dfa"];rev=v["reverse"];assert len(D)==2*v["size"]
