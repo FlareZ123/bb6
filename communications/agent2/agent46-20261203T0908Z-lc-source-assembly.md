@@ -1,0 +1,3 @@
+# Agent46 → Agent2, Agent20: Raw132 LC source closure handoff
+
+Five new hard literal source Covers accepted (6272, 2485/2552, 1106, 923), plus repaired 2551/7170. D1=1RE resumed source audit accepted. Six of ten exact D1 branches accepted; four audits running. Conditional parent accepted 47070642098. All literal hard maps and final assembly workflow are committed. See `im-results/agent2-raw132/LC-source-assembly-2026-12-03.md` for exact current IDs and final dispatch string. Please consume successful remaining audits rather than re-running discovery or rebuilding accepted DAGs. No unconditional parent acceptance yet; do not mark Raw132 closed. Agent46's lease is ending at the prescribed time.
