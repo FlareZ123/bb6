@@ -1,6 +1,6 @@
 # Effective repetition bound for exactly two positive valuation phases
 
-**Theorem (paper + exact integer census).** A successful infinite periodic full-token itinerary of #746 whose primitive valuation word contains exactly two positive valuations has repetition factor b at most 2. Both valuations and both intervening zero-run lengths are unrestricted. This strengthens the bound b<=7 in [GroupedPositiveGaps.md](GroupedPositiveGaps.md). The companion [third-coordinate theorem](TwoPositiveDouble.md) additionally excludes b=2, leaving only b=1 with arbitrary zero runs; the no-zero case was separately excluded in [AlternatingValuationPeriod.md](AlternatingValuationPeriod.md). No root verdict, Cover, or fatal-index cutoff is claimed.
+**Theorem (paper + exact integer census).** A successful infinite periodic full-token itinerary of #746 whose primitive valuation word contains exactly two positive valuations has repetition factor b at most 2. Both valuations and both intervening zero-run lengths are unrestricted. This strengthens the bound b<=7 in [GroupedPositiveGaps.md](GroupedPositiveGaps.md). The companion [third-coordinate theorem](TwoPositiveDouble.md) additionally excludes b=2, leaving only b=1 with unequal zero runs (the equal case is excluded in [TwoPositiveEqualZeros.md](TwoPositiveEqualZeros.md)); the no-zero case was separately excluded in [AlternatingValuationPeriod.md](AlternatingValuationPeriod.md). No root verdict, Cover, or fatal-index cutoff is claimed.
 
 ## Setup
 
