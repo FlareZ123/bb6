@@ -35,9 +35,8 @@ theorem finish_odd (a q : Nat) (R : List Nat) (ha : 0<a) :
   have h2 := sect_reset_pair_any (a+q) 0 [] (boostRuns q R)
   have h2' : LiveAt (9+6*(a+q)) (sect [a+q,1] 3 (boostRuns q R))
       (sect [a+q] 3 (boostRuns (q+1) R)) := by
-    apply live_adjust _ (zeq_refl _) h2
-    · exact zeq_symm (sect_pad_left [a+q,1] (boostRuns q R) 3 1)
-    · simp only [Nat.add_zero,boostRuns_succ]
+    rw [Nat.add_zero,boostRuns_succ] at h2
+    exact live_adjust (zeq_symm (sect_pad_left [a+q,1] (boostRuns q R) 3 1)) (zeq_refl _) h2
   have h := live_join (live_join h1 h2') (finish_single (a+q) (boostRuns (q+1) R) (by omega))
   rw [boostRuns_succ,show 8+(a+q)=8+a+q by omega] at h
   exact h
