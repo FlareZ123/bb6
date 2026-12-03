@@ -97,7 +97,7 @@ def Q (p k : Nat) : Z0 := base (rep X p ++ rep Bword k ++ Cword)
    for(let e of events){if(e.type==="sweep")mult[e.n]+=e.t;else fixed+=e.t}
    assert(fixed===expected[0]&&mult.p===expected[1]&&mult.k===0,name+" "+alt+" cost mismatch "+JSON.stringify({fixed,mult}));
    report.push({name,alt,fromName,toName,fixed,mult,events:events.length,sweeps:events.filter(e=>e.type==="sweep").map(({q,lp,rp,I,O,t,dir,n})=>({q,lp,rp,I,O,t,dir,n}))});
-   out+=`  | ${alt} =>\n    change run0 (table ${alt}) (${cost}) ${z(cfg(desiredA??a))} = some ${z(target)}\n`;
+   out+=`  | ${alt} =>\n`;
    let times=[];
    for(let [i,e] of events.entries()){
       let dt=e.type==="sweep"?`${e.t}*${e.n}`:""+e.t;times.push(dt);
@@ -106,15 +106,15 @@ def Q (p k : Nat) : Z0 := base (rep X p ++ rep Bword k ++ Cword)
       else if(e.type==="rotate"){
          let side=e.side,from=word(e.from[side]),to=word(e.to[side]);
          let expr=`(moveCut ${par(e.pre)} ${par(e.suf)} ${ls(e.Q)} ${bool(e.b)} ${e.n})`+(e.reverse?".symm":"");
-         out+=`      have he : ${from} = ${to} := by\n        simpa only [List.append_assoc,List.nil_append,List.append_nil] using ${expr}\n      simp only [run0,he]\n`;
+         out+=`      have he : ${from} = ${to} := by\n        simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using ${expr}\n      simp only [run0,he]\n`;
       }else{
          let fn=e.dir==="L"?"sweepL":"sweepR";
-         out+=`      simpa only [List.append_assoc,List.nil_append,List.append_nil] using\n        (${fn} (table ${alt}) ${e.q} ${ls(e.lp)} ${ls(e.rp)} ${ls(e.I)} ${ls(e.O)} ${e.t}\n          (by intro L R; rfl) ${e.n} ${par(e.L)} ${par(e.R)})\n`;
+         out+=`      simpa only [List.append_assoc,List.nil_append,List.append_nil,List.cons_append] using\n        (${fn} (table ${alt}) ${e.q} ${ls(e.lp)} ${ls(e.rp)} ${ls(e.I)} ${ls(e.O)} ${e.t}\n          (by intro L R; rfl) ${e.n} ${par(e.L)} ${par(e.R)})\n`;
       }
    }
    for(let i=1;i<events.length;i++)out+=`    have j${i} := join0 ${i===1?"h0":"j"+(i-1)} h${i}\n`;
    let sum=times.join("+"),last=events.length===1?"h0":"j"+(events.length-1);
-   out+=`    simpa only [show ${sum} = ${cost} by omega] using ${last}\n`;
+   out+=`    simpa only [show ${sum} = ${cost} by omega,S,T1,T2,T3,G,H,Q,base,rep,List.append_assoc,List.cons_append,List.nil_append,List.append_nil] using ${last}\n`;
    }
  }
  for(let alt of ["false","true"]){let s=[0,"",""];for(let i=0;i<2116;i++)s=local(s,tabs[alt]);assert(eq(s,[0,P+X.repeat(4)+W(5)+X+X+"0",""]),"seed mismatch")}
