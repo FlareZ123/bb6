@@ -14,10 +14,10 @@ function run(L,R,n,leftBlank=false,rightBlank=false){
  }
  let l='',r='';
  for(let k=h-1;k>=lo;k--)l+=t.get(k)??'?';
- for(let k=h;k<=hi;k++)r+=t.get(k)??'?';
+ for(let k=h;k<=hi;k++)r+=t.get(k)??((leftBlank&&k< -L.length)?0:'?');
  if(leftBlank)l=l.replace(/0+$/,'');if(rightBlank)r=r.replace(/0+$/,'');
  // At the left boundary the scanned implicit blank is included in R.
- if(h<lo&&leftBlank)r='0'+r;
+
  return ['ABCDEF'[s],l,r];
 }
 const rows=[
