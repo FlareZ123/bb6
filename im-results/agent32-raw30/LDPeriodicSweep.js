@@ -291,7 +291,7 @@ function render(){
     "    | none => simp [he] at H",
     "    | some c => rfl",
     "#print axioms never","end BB6.Agent32Raw30ZeroRELF34","");
-  return "import PackedZipper\n"+SUPPORT+"\nopen BB6Coverage.Agent13PackedZipper BB6Coverage.Agent50Zipper\n\ndef encode0 (z : Z0) : P := ⟨z.q,pack z.l,pack z.r⟩\n\ntheorem encode0_run (p : PartialMachine) (n : Nat) (z : Z0) :\n    (run0 p n z).map encode0 = runP p n (encode0 z) := by\n  let x : Z := ⟨z.q,0,z.l,z.r⟩\n  have hp := run_project p n x\n  have h := encode_run p n x\n  change (run0 p n (project x)).map encode0 = runP p n (encode x)\n  rw [← hp]\n  cases hx : zrun p n x\n  | none => simpa [hx,encode0,project,encode] using h\n  | some a => simpa [hx,encode0,project,encode] using h\n\n"+lines.join("\n");
+  return "import PackedZipper\n"+SUPPORT+"\nopen BB6Coverage.Agent13PackedZipper BB6Coverage.Agent50Zipper\n\ndef encode0 (z : Z0) : P := ⟨z.q,pack z.l,pack z.r⟩\n\ntheorem encode0_run (p : PartialMachine) (n : Nat) (z : Z0) :\n    (run0 p n z).map encode0 = runP p n (encode0 z) := by\n  let x : Z := ⟨z.q,0,z.l,z.r⟩\n  have hp := run_project p n x\n  have h := encode_run p n x\n  change (run0 p n (project x)).map encode0 = runP p n (encode x)\n  rw [← hp]\n  cases hx : zrun p n x with\n  | none => simpa [hx,encode0,project,encode] using h\n  | some a => simpa [hx,encode0,project,encode] using h\n\n"+lines.join("\n");
   }
   let c=[0,"",""],seeds=[];
   for(let i=0;i<spec.seed;){let begin=c,k=Math.min(80,spec.seed-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : run0 table "+k+" "+z(begin)+" = some "+z(c)+" := by decide");seeds.push(name);i+=k}
