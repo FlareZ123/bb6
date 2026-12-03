@@ -45,7 +45,7 @@ theorem markPos (n : Nat) (L V : List Bool) (hL : Stack L) (hV : Pure V) :
     ∃ L' W, Stack L' ∧ Right W ∧ Live (A L (AA (n+1)++false::V)) (A L' W) := by
   have g := end2 n L (false::V) hL rfl (pureHead V hV)
   exact ⟨inc3 L,AA n++false::V.tail,stackInc3 L hL,
-    Right.pure _ (purePrefix n _ (pureRestore V hV)),g⟩
+    Right.pure _ (purePrefix n _ (pureRestore V hV)),by cases V <;> exact g⟩
 
 theorem markZero (L V : List Bool) (hL : Stack L) (hV : Pure V) :
     ∃ L' W, Stack L' ∧ Right W ∧ Live (A L (false::V)) (A L' W) := by
