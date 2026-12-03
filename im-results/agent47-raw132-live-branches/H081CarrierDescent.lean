@@ -95,7 +95,7 @@ theorem carrier_contract (s : Nat) (K : CarrierKind) (F : List Bool) (hs : 2≤s
     have hE : K.next.e=6 := by cases K <;> rfl
     unfold carrierState
     rw [hQ,hh'] at h2
-    simpa only [hE,Nat.add_comm K.next.d (3*(h/2))] using h2
+    simpa only [hQ,hE,Nat.add_comm K.next.d (3*(h/2))] using h2
   exact ⟨t+u,by omega,live_join h1' h2'⟩
 
 /-- Stable-carrier recurrence decreases the distance from six by 3/4.
