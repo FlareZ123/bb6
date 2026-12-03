@@ -1,4 +1,4 @@
-// Independent physical-tape checker for the five exact arbitrary-tail pumps.
+// Independent physical-tape checker for the six exact arbitrary-tail pumps.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -67,7 +67,20 @@ const rows = [
     "W": "10010010011001100110010001100",
     "T": "",
     "other": "01100"
-  }
+  },
+{
+  "branch": "1LD",
+  "i": 271,
+  "table": "1RB---1RC0LF0RD0RE1LB1LA1LD0RC0LE0LD",
+  "n": 2027,
+  "k": 1593,
+  "s": 1,
+  "side": "R",
+  "P": "1000010011001001001001100000001001",
+  "W": "10010000001001000010011010110100100100110100110001001",
+  "T": "0010011001000010010000100110010000001001000010011",
+  "other": "01001"
+}
 ];
 function trace(row,z,k,chunk=80){
   const table=row.table.match(/.../g);
