@@ -30,3 +30,5 @@ At 10^18 canonical returns all nine finite trajectories remain live. 0RE reached
 The unresolved mathematical task is the counter-depletion behavior between successive clean even outputs and the exclusion of future F1 queries. In particular the prepared prefix 20 3^12 4 3^2 4 W forces F1 in all nine after 35 odd returns, so an invariant allowing arbitrary positive clean vectors is false. Raw and collapsed bounded-window closures and small raw-section affine rays have not yielded an inductive separator; do not mistake these failures for genuine halting evidence. An exact separator at the higher-level map could decide multiple machines together.
 
 All counts exclude a future undefined instruction. No local Lean check claimed for these reductions.
+
+- [PostClean.md](PostClean.md): exact arbitrary-depth post-clean depletion transfer (all nine at odd depth, 0RE/1LB at even depth), partial and dirty clocks, 792 diagnostics; no root verdict.
