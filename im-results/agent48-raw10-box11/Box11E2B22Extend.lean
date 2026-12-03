@@ -25,7 +25,7 @@ theorem source_weighted (B : Nat) (hB : 27053 ≤ B)
     simp only [BB6.Agent48Box11E2Extend.remainingB1, List.mem_cons,
       List.mem_nil_iff, or_false] at hb
     simp only [remainingB1, List.mem_cons, List.mem_nil_iff, or_false]
-    tauto
+    rcases hb with rfl | rfl | rfl | rfl | rfl | rfl <;> simp_all
 
 #print axioms source_weighted
 end BB6.Agent48Box11E2B22Extend

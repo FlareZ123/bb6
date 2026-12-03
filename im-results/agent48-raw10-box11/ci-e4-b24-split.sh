@@ -32,7 +32,7 @@ fi
 : "${GH_TOKEN:?GitHub Actions token}"
 prep=/tmp/box11-b24-prepared
 [[ "$(cat "$prep/BRANCH")" == "$e/$b" ]]
-[[ "$(cat "$prep/SOURCE_REV")" == "$(git -C "$ROOT" rev-parse HEAD)" ]]
+[[ "$(cat "$prep/SOURCE_REV")" == "${EXPECTED_SOURCE_REV:-$(git -C "$ROOT" rev-parse HEAD)}" ]]
 [[ "$(sha256sum "$prep/prepared.tar.gz" | cut -d' ' -f1)" == "$(cat "$prep/PACKAGE.sha256")" ]]
 mkdir -p "$WORK/deps" "$Z"
 for id in 15158192432 15250836225; do
@@ -54,6 +54,17 @@ if [[ "$stage" == shard ]]; then
   [[ "$i" =~ ^[0-7]$ ]]
   start=$((n*i/8))
   end=$((n*(i+1)/8))
+  if [[ -n "${RESCUE_PART:-}" ]]; then
+    [[ "$e" == 4 && "$b" == 18 && "$i" == 1 && "$start" -lt 131 && "$end" -gt 139 ]]
+    case "$RESCUE_PART" in
+      low) end=131;;
+      shard131) start=131; end=132;;
+      middle) start=132; end=138;;
+      shard138) start=138; end=139;;
+      high) start=139;;
+      *) exit 2;;
+    esac
+  fi
   export start end
   python3 - <<'PY'
 import os, pathlib, subprocess
@@ -68,7 +79,7 @@ def compile_one(i):
         print(p.with_suffix('.log').read_text(),flush=True)
         raise RuntimeError(f'{p} failed ({proc.returncode})')
     print(f'{p} checked',flush=True)
-with ThreadPoolExecutor(max_workers=2) as pool:
+with ThreadPoolExecutor(max_workers=int(os.environ.get("SHARD_THREADS","2"))) as pool:
     list(pool.map(compile_one,range(start,end)))
 PY
   out=/tmp/box11-b24-shard
