@@ -79,23 +79,19 @@ theorem popOne (L R : List Bool) :
 
 theorem popSweep (n : Nat) (L R : List Bool) :
     run0 table n (F (O n++L) R) = some (F L (Z n++R)) := by
-  induction n generalizing R with
-  | zero => rfl
-  | succ n ih =>
-    have h := join0 (popOne (O n++L) R) (ih (false::R))
-    rw [show n+1=1+n by omega]
-    simpa only [rep,List.singleton_append,List.append_assoc,
-      ← List.append_assoc (Z n) [false] R,rep_snoc [false] n] using h
+  have H := sweepL table 5 [] [false] [true] [false] 1
+    (fun l r => popOne l r) n L R
+  simpa only [List.cons_append,List.nil_append,Nat.zero_add,Nat.one_mul,List.nil_append,List.singleton_append,List.cons_append] using H
 
 theorem pop (a : Nat) (L R : List Bool) :
     Step (F (block a L) (false::R)) (F L (Z a++[true,true]++R)) := by
   apply stepOf (k:=7+a) (by omega)
-  simpa only [block,List.append_assoc] using
+  simpa only [List.cons_append,List.nil_append,Nat.zero_add,block,List.append_assoc] using
     join0 (popStart (O a++L) R) (popSweep a L ([true,true]++R))
 
 theorem incBlock (a : Nat) (L R : List Bool) :
     Step (F (block a L) (true::false::R)) (F (block (a+1) L) (true::R)) := by
-  simpa only [block,rep,List.singleton_append] using inc0 (O a++L) R
+  simpa only [List.cons_append,List.nil_append,Nat.zero_add,block,rep,List.singleton_append] using inc0 (O a++L) R
 
 /-- Consume an arbitrary zero run after the leading one, pushing its
     length into the top unary block without touching the suffix. -/
@@ -108,7 +104,7 @@ theorem incZeros (g a : Nat) (L R : List Bool) :
     obtain ⟨k,_,h⟩ := incBlock a L (Z g++R)
     obtain ⟨j,hj⟩ := ih (a+1)
     refine ⟨k+j,?_⟩
-    simpa only [rep,List.singleton_append,show a+1+g=a+(g+1) by omega]
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,rep,List.singleton_append,show a+1+g=a+(g+1) by omega]
       using join0 h hj
 
 /-- Gaps use g+1 zeros so positivity is intrinsic. -/
@@ -143,16 +139,16 @@ theorem scan (t : Tree) (a : Nat) (L : List Bool) :
     have h2 := pop (a+1) L [false,true,true,true,true]
     have h0' : Step (F (block a L) (true::enc .t0))
       (F (block 2 (block (a+1) L)) [false,true,true]) := by
-      simpa only [enc,block,rep,List.singleton_append] using h0
-    simpa only [enc,next,List.append_assoc] using h0'.trans (h1.trans h2)
+      simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,block,rep,List.singleton_append] using h0
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,next,rep,List.append_assoc] using h0'.trans (h1.trans h2)
   | t1 =>
     have h0 := trip (O a++L) [true,true,true,true]
     have h1 := pop (a+1) L (O 6)
     have h0' : Step (F (block a L) (true::enc .t1))
       (F (block (a+1) L) (false::O 6)) := by
-      simpa only [enc,block,rep,List.singleton_append] using h0
+      simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,block,rep,List.singleton_append] using h0
     have H := h0'.trans h1
-    simpa only [enc,next,rep,List.singleton_append,List.append_assoc] using H
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,next,rep,List.singleton_append,List.append_assoc] using H
   | t2 =>
     have h0 := term2 (O a++L)
     have h1 := pop 2 (block 2 (block (a+1) L)) [true,true]
@@ -160,31 +156,31 @@ theorem scan (t : Tree) (a : Nat) (L : List Bool) :
     have h3 := pop (a+1) L [false,true,true,false,true,true,true,true]
     have h0' : Step (F (block a L) (true::enc .t2))
       (F (block 2 (block 2 (block (a+1) L))) [false,true,true]) := by
-      simpa only [enc,block,rep,List.singleton_append] using h0
-    simpa only [enc,next,List.append_assoc] using h0'.trans (h1.trans (h2.trans h3))
+      simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,block,rep,List.singleton_append] using h0
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,next,rep,List.append_assoc] using h0'.trans (h1.trans (h2.trans h3))
   | d0 g t ih =>
     have h0 := trip (O a++L) ([true,true]++Z (g+1)++enc t)
     have h1 := pop (a+1) L (O 4++Z (g+1)++enc t)
     have h0' : Step (F (block a L) (true::enc (.d0 g t)))
       (F (block (a+1) L) (false::(O 4++Z (g+1)++enc t))) := by
-      simpa only [enc,block,rep,List.singleton_append,List.append_assoc] using h0
+      simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,block,rep,List.singleton_append,List.append_assoc] using h0
     have H := h0'.trans h1
-    simpa only [enc,next,rep,List.singleton_append,List.append_assoc] using H
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,next,rep,List.singleton_append,List.append_assoc] using H
   | d1 g t ih =>
     have h0 := inc2 (O a++L) (Z g++enc t)
     have h0' : Step (F (block a L) (true::enc (.d1 g t)))
       (F (block 2 (block 2 (block (a+1) L))) (true::(Z g++enc t))) := by
-      simpa only [enc,block,rep,List.singleton_append,List.append_assoc] using h0
+      simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,block,rep,List.singleton_append,List.append_assoc] using h0
     have h1 := incZeros g 2 (block 2 (block (a+1) L)) (enc t)
     have h2 := ih (2+g) (block 2 (block (a+1) L))
     have h3 := pop 2 (block (a+1) L) (Z (g+2)++enc (next t))
     have h2' : Step (F (block (2+g) (block 2 (block (a+1) L))) (true::enc t))
       (F (block 2 (block (a+1) L)) (false::(Z (g+2)++enc (next t)))) := by
       rw [show 2+g+1=(g+2)+1 by omega] at h2
-      simpa only [rep,List.singleton_append,List.append_assoc] using h2
+      simpa only [List.cons_append,List.nil_append,Nat.zero_add,rep,List.singleton_append,List.append_assoc] using h2
     have h4 := pop (a+1) L ([false,true,true]++Z (g+2)++enc (next t))
     have H := (h0'.thenPath h1).trans (h2'.trans (h3.trans h4))
-    simpa only [enc,next,List.append_assoc] using H
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,enc,next,rep,List.append_assoc] using H
 
 def home (n : Nat) (t : Tree) : Z0 :=
   F [] (O 4++Z (n+1)++enc t)
@@ -193,18 +189,18 @@ def home (n : Nat) (t : Tree) : Z0 :=
 theorem advance (n : Nat) (t : Tree) :
     Step (home n t) (home (n+1) (next t)) := by
   have h0 : Step (home n t) (F (block 2 (block 1 [])) (true::(Z n++enc t))) := by
-    simpa only [home,rep,List.singleton_append,List.append_assoc] using
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,home,rep,List.singleton_append,List.append_assoc] using
       initPush (Z n++enc t)
   have h1 := incZeros n 2 (block 1 []) (enc t)
   have h2 := scan t (2+n) (block 1 [])
   have h2' : Step (F (block (2+n) (block 1 [])) (true::enc t))
     (F (block 1 []) (false::(Z (n+2)++enc (next t)))) := by
     rw [show 2+n+1=(n+2)+1 by omega] at h2
-    simpa only [rep,List.singleton_append,List.append_assoc] using h2
+    simpa only [List.cons_append,List.nil_append,Nat.zero_add,rep,List.singleton_append,List.append_assoc] using h2
   have h3 := pop 1 [] (Z (n+2)++enc (next t))
   have h4 := popEmpty ([true,true]++Z (n+2)++enc (next t))
   have H := (h0.thenPath h1).trans (h2'.trans (h3.trans h4))
-  simpa only [home,rep,List.singleton_append,List.append_assoc] using H
+  simpa only [List.cons_append,List.nil_append,Nat.zero_add,home,rep,List.singleton_append,List.append_assoc] using H
 
 theorem first : run0 table 77 ⟨0,[],[]⟩ = some (home 0 .t0) := by decide
 
