@@ -15,7 +15,7 @@ theorem unary_reset_triple (n b c : Nat) (hn : n%2=0) (hpos : 4≤n) :
   · have hh : n/2-1=2*j+1 := by omega
     rw [hh,List.replicate_succ]
     have h2 := finish_even 1 j [b,c] (by decide)
-    refine ⟨_,?_,?_⟩
+    refine ⟨pairCost 1 j+(8+1+j),?_,?_⟩
     · omega
     · simpa only [boostRuns,show 1+j=v by omega,show j+1=v by omega,
         hn4,Nat.zero_div,Nat.add_zero,v] using h2
