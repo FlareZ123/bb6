@@ -4,12 +4,11 @@
   "stats": {
     "split": 198,
     "cycle": 3176,
-    "last": 1247,
+    "last": 1248,
     "far": 131,
-    "late": 1,
-    "unresolved": 1
+    "late": 2
   },
-  "maxQuery": 1164,
+  "maxQuery": 22662,
   "maxStates": 1806,
   "recipe": {
     "1RB0LF1RC0RA0RD0LC1LE1RA0LA---0RB1LA": [
@@ -737,7 +736,8 @@
       20000
     ],
     "1RB0LF1RC0RA0RD1RA1LE1RE0LA---1LB1LA": [
-      "unknown"
+      "scan",
+      30000
     ],
     "1RB0LF1RC0RA0RD1RA1LE---0LA---1LC1LA": [
       "far",
@@ -1071,7 +1071,5 @@
       20000
     ]
   },
-  "residual": [
-    "1RB0LF1RC0RA0RD1RA1LE1RE0LA---1LB1LA"
-  ]
+  "residual": []
 }
