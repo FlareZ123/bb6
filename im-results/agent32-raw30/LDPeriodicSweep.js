@@ -261,8 +261,8 @@ function render(){
   let c=[0,"",""],seeds=[];
   for(let i=0;i<spec.seed;){let begin=c,k=Math.min(250,spec.seed-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : runP table "+k+pp(begin)+" = some"+pp(c)+" := by decide");seeds.push(name);i+=k}
   if(!eq(c,ev(start,spec.entryExponent)))throw Error("bad packed seed");
-  const joinP=a=>a.length===1?a[0]:"(joinP "+joinP(a.slice(0,Math.floor(a.length/2)))+" "+joinP(a.slice(Math.floor(a.length/2)))+")";
-  lines.push("theorem first : runP table @SEED@ startP = some (encode0 (start.eval 19)) := by","  change runP table @SEED@ "+pp([0,"",""])+" = some"+pp(c),"  exact "+joinP(seeds),
+  const joinP=a=>{if(a.length===1)return {e:a[0],n:a[0]===seeds.at(-1)?spec.seed-250*(seeds.length-1):250};let j=Math.floor(a.length/2),x=joinP(a.slice(0,j)),y=joinP(a.slice(j));return {n:x.n+y.n,e:"(@joinPAt table "+(x.n+y.n)+" "+x.n+" "+y.n+" _ _ _ (by decide) "+x.e+" "+y.e+")"}};
+  lines.push("theorem first : runP table @SEED@ startP = some (encode0 (start.eval 19)) := by","  change runP table @SEED@ "+pp([0,"",""])+" = some"+pp(c),"  exact "+joinP(seeds).e,
     "theorem growth (k : Nat) : run0 table (@A@*k+@B@) (start.eval k) = some (start.eval (k+1)) := by",
     "  simpa only [Nat.add_comm 1 k] using advance k",
     "theorem growthP (k : Nat) : runP table (@A@*k+@B@) (encode0 (start.eval k)) = some (encode0 (start.eval (k+1))) := by",
@@ -291,7 +291,7 @@ function render(){
     "    | none => change run m n (emptyAt 0) = none at he; simp [he] at H",
     "    | some c => rfl",
     "#print axioms never","end BB6.Agent32Raw30ZeroRELF34","");
-  return "import PackedZipper\n"+SUPPORT+"\nopen BB6Coverage.Agent13PackedZipper BB6Coverage.Agent50Zipper\n\ndef encode0 (z : Z0) : P := ⟨z.q,pack z.l,pack z.r⟩\n\ntheorem encode0_run (p : PartialMachine) (n : Nat) (z : Z0) :\n    (run0 p n z).map encode0 = runP p n (encode0 z) := by\n  let x : Z := ⟨z.q,0,z.l,z.r⟩\n  have hp := run_project p n x\n  have h := encode_run p n x\n  change (run0 p n (project x)).map encode0 = runP p n (encode x)\n  rw [← hp]\n  cases hx : zrun p n x with\n  | none => simpa [hx,encode0,project,encode] using h\n  | some a => simpa [hx,encode0,project,encode] using h\n\n"+lines.join("\n");
+  return "import PackedZipper\n"+SUPPORT+"\nopen BB6Coverage.Agent13PackedZipper BB6Coverage.Agent50Zipper\n\ntheorem joinPAt (p : PartialMachine) (N n k : Nat) (a b c : P) (h : N = n+k) (f : runP p n a = some b) (g : runP p k b = some c) : runP p N a = some c := by\n  rw [h]\n  exact @joinP p n k a b c f g\n\ndef encode0 (z : Z0) : P := ⟨z.q,pack z.l,pack z.r⟩\n\ntheorem encode0_run (p : PartialMachine) (n : Nat) (z : Z0) :\n    (run0 p n z).map encode0 = runP p n (encode0 z) := by\n  let x : Z := ⟨z.q,0,z.l,z.r⟩\n  have hp := run_project p n x\n  have h := encode_run p n x\n  change (run0 p n (project x)).map encode0 = runP p n (encode x)\n  rw [← hp]\n  cases hx : zrun p n x with\n  | none => simpa [hx,encode0,project,encode] using h\n  | some a => simpa [hx,encode0,project,encode] using h\n\n"+lines.join("\n");
   }
   let c=[0,"",""],seeds=[];
   for(let i=0;i<spec.seed;){let begin=c,k=Math.min(80,spec.seed-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : run0 table "+k+" "+z(begin)+" = some "+z(c)+" := by decide");seeds.push(name);i+=k}
