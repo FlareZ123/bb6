@@ -5,7 +5,7 @@ on:
       target:
         description: Exact one-hole symbolic proof to check
         type: choice
-        options: [0RF33200, 0RD2273]
+        options: [0RF33200, 0RD2273, 0RC19496]
         default: 0RD2273
 permissions:
   contents: read
@@ -26,6 +26,7 @@ jobs:
           case "${{ inputs.target }}" in
             0RF33200) node "$d/check_0RF.js"; mod=ZeroRF33200 ;;
             0RD2273) node "$d/check2273.mjs"; mod=ZeroRD2273 ;;
+            0RC19496) mod=ZeroRC19496 ;;
             *) exit 2 ;;
           esac
           theorem="BB6.Agent50${mod}.never"
