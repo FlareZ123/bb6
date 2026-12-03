@@ -44,6 +44,7 @@ function discover(base, code, step, limit=45000) {
 function classify(i,base,code,step){
   const t=base.slice();t[7]=code;
   if(code==="0RD")return {kind:"multi",spec:{table:t.join(""),start:[3,["10","01","00111011101110111011101110111011101110111011101110111"],[""]],A:0,B:10,seed:i===117?1878:1940}};
+  if(code==="1LE"&&i===118)return {kind:"universal"};
   if(code==="1LE"&&i!==118)return {kind:"multi",spec:{table:t.join(""),start:[3,["1"+"0111".repeat(11),"0111",""],["1011","0111","00111"]],A:64,B:i===117?804:832,seed:i===117?2146:2228}};
   return discover(base,code,step);
 }
@@ -57,9 +58,10 @@ function generate(i,group,out){
     const c=classify(i,base,code,e.step);
     console.log(JSON.stringify({i,code,...c}));
     if(c.kind==="unknown"&&i!==118)throw Error("unclassified "+i+" "+code);
-    if(c.kind!=="regular"&&c.kind!=="multi")continue;
+    if(c.kind!=="regular"&&c.kind!=="multi"&&c.kind!=="universal")continue;
     const n=name(i,code);let proof;
-    if(c.kind==="regular"){
+    if(c.kind==="universal")proof=fs.readFileSync(path.join(directory,n+".lean"),"utf8");
+    else if(c.kind==="regular"){
       const result=e.solve(c.spec);
       proof=e.makeModule([result]).replaceAll("BB6.Agent32Raw30ZeroRELF91Sweep",ns(i,code)).replace("\nnamespace D"+code+"\n","\n").replace("\nend D"+code+"\n","\n");
     }else{
