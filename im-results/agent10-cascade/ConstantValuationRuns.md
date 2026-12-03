@@ -83,7 +83,7 @@ If it first exits after n steps, its reduced deficit d0=d/2^n satisfies v<d0<=2v
 
     2^(n+r) <= d*(d0+2)/(2*d0) < 8*2^k
 
-for k>=7 (indeed d<9*2^k and (d0+2)/d0<1.1). Therefore n+r<=k+2, also when the run stops at its first exit. This establishes L_0(k)<=k+2 with no ideal-cycle assumption.
+for k>=7 (indeed d<9*2^k and (d0+2)/d0<=1.1). Therefore n+r<=k+2, also when the run stops at its first exit. This establishes L_0(k)<=k+2 with no ideal-cycle assumption.
 
 ## 5. Matching asymptotic lower bound from exact prepared-word counts
 
