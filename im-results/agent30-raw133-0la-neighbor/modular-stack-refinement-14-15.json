@@ -1,0 +1,74 @@
+{
+  "summary": [
+    {
+      "x": 14,
+      "after": 0,
+      "stats": {
+        "split": 221,
+        "cycle": 3441,
+        "far": 223,
+        "last": 1420
+      }
+    },
+    {
+      "x": 15,
+      "after": 0,
+      "stats": {
+        "split": 239,
+        "cycle": 3656,
+        "last": 1613,
+        "far": 229
+      }
+    }
+  ],
+  "leaves": [
+    {
+      "branch": 14,
+      "t": "1RB0LF1RC1LC0RD0RE1LE---0LA0LB0RA1LA",
+      "spec": [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      "states": 98
+    },
+    {
+      "branch": 15,
+      "t": "1RB0LF1RC1LD0RD0LD1LE0RE0LA1LD---1LA",
+      "spec": [
+        "modStack",
+        [
+          "rle",
+          4,
+          3,
+          4
+        ],
+        2,
+        "1"
+      ],
+      "states": 1055
+    },
+    {
+      "branch": 15,
+      "t": "1RB0LF1RC1LD0RD1RC1LE0RE0LA1LD---1LA",
+      "spec": [
+        "modStack",
+        [
+          "rle",
+          3,
+          3,
+          4
+        ],
+        2,
+        "1"
+      ],
+      "states": 622
+    }
+  ]
+}

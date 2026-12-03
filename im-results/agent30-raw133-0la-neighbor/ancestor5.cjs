@@ -32,6 +32,27 @@ function modSpecs(){
     for(let m=2;m<=9;m++)for(let k=2;k<=8;k++)out.push(["modGram",k,m,mode]);
   return out;
 }
+// Combine run/block-run structure with a modular stack statistic. The
+// nonblank flag distinguishes empty stacks and makes finite-length parity
+// invariant under padding by leading blank zeros.
+function modStack(d,base,m,mode){
+  const x=d[base[0]](...base.slice(1));
+  const y=[[0,0,false],([g,n,z],b)=>{
+    const g2=(g*2+b)&7;
+    const n2=mode==="len"?(n+(z||b))%m:mode==="value"?(n*2+b)%m:
+      (n+(mode==="ones"?b:((g2&3)===Number(mode))))%m;
+    return [g2,n2,z||!!b];
+  },JSON.stringify];
+  return [[x[0],y[0]],([u,v],b)=>[x[1](u,b),y[1](v,b)],JSON.stringify];
+}
+function modStackSpecs(){
+  const base=[];
+  for(let n=1;n<=4;n++)for(let c=1;c<=3;c++)for(let m=1;m<=4;m++)base.push(["rle",n,c,m]);
+  for(let w=2;w<=4;w++)for(let n=1;n<=2;n++)for(let c=1;c<=2;c++)for(let m=1;m<=3;m++)base.push(["blockRle",w,n,c,m]);
+  const out=[];
+  for(const x of base)for(const m of [2,3,4,5,6,7,9,15])for(const mode of ["ones","value","len","1","3"])out.push(["modStack",x,m,mode]);
+  return out;
+}
 function phaseSpecs(){
   const out=[];
   for(let w=2;w<=4;w++)for(let n=1;n<=3;n++)for(let c=1;c<=2;c++)for(let m=1;m<=3;m++)out.push(["phaseBlocks",w,n,c,m]);
@@ -41,7 +62,7 @@ function buildBranch(d,x,opts={},previous=null){
   if(!Number.isInteger(x)||x<0||x>=24)throw Error("bad move");
   const root=d.parse(ROOT), target=TARGET, recipe={}, used=new Set(), far=[], open=[], residual=[], stats={};
   const replay=previous!==null, fallback=opts.fallback??LONG, limit=opts.limit??LIMIT;
-  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram};
+  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram,modStack:(...args)=>modStack(d,...args)};
   const base=d.baseSpecs(), extra=d.extraSpecs(), phases=phaseSpecs();
   let maxQuery=0, maxStates=0, longScans=0;
   const inc=k=>stats[k]=(stats[k]||0)+1;
@@ -55,12 +76,13 @@ function buildBranch(d,x,opts={},previous=null){
     const v=d.scan(p,fallback);longScans++;
     if(v[0]!=="open")return ["scan",fallback,v];
     if(!opts.fastOnly){
-      const f=d.far(p,extra,limit)||findPhase(p)||findMod(p);
+      const f=d.far(p,extra,limit)||findPhase(p)||findMod(p)||findModStack(p);
       if(f)return ["far",f.spec,limit,f.cert];
     }
     return ["unknown"];
   }
   function findMod(p){for(const spec of modSpecs()){const cert=d.learn(p,modGram(...spec.slice(1)),limit);if(cert)return {spec,cert}}return null}
+  function findModStack(p){for(const spec of modStackSpecs()){const cert=d.learn(p,modStack(d,...spec.slice(1)),limit);if(cert)return {spec,cert}}return null}
   function findPhase(p){for(const spec of phases){let cert=d.learn(p,phaseBlocks(...spec.slice(1)),limit);if(cert)return {spec,cert}}return null}
   function visit(p){
     let t=d.show(p);
@@ -153,7 +175,7 @@ function emitBranch(d,emitter,b){
   out["Raw133A30A5Branch"+id+".lean"]=s;
   return out;
 }
-module.exports={ROOT,TARGET,BOUND,buildBranch,emitBranch,phaseBlocks,phaseSpecs,modGram,modSpecs};
+module.exports={ROOT,TARGET,BOUND,buildBranch,emitBranch,phaseBlocks,phaseSpecs,modGram,modSpecs,modStack,modStackSpecs};
 if(require.main===module){
   const fs=require("node:fs"),path=require("node:path"),d=require("./discover.cjs"),emitter=require("./emit_ancestor.cjs");
   const x=Number(process.argv[2]),dir=process.argv[3]||path.join(__dirname,"generated-ancestor5-"+String(x).padStart(2,"0"));

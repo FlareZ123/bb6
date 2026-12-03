@@ -4,9 +4,8 @@
   "stats": {
     "split": 221,
     "cycle": 3441,
-    "far": 222,
-    "last": 1420,
-    "unresolved": 1
+    "far": 223,
+    "last": 1420
   },
   "maxQuery": 212,
   "maxStates": 3257,
@@ -812,7 +811,19 @@
       10000
     ],
     "1RB0LF1RC1LC0RD0RE1LE---0LA0LB0RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC1LC0RD0RE1LE0LA0LA0LC---1LA": [
       "far",
@@ -1947,7 +1958,5 @@
       10000
     ]
   },
-  "residual": [
-    "1RB0LF1RC1LC0RD0RE1LE---0LA0LB0RA1LA"
-  ]
+  "residual": []
 }

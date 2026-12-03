@@ -37,14 +37,14 @@ The same exact modular learner and deterministic recipe replay discharged 134 ad
 
 | B1 move index | Before | Discharged | Remaining |
 |---:|---:|---:|---:|
-| 14 | 7 | 6 | 1 |
-| 15 | 10 | 8 | 2 |
+| 14 | 7 | 7 | 0 |
+| 15 | 10 | 10 | 0 |
 | 16 | 7 | 7 | 0 |
 | 19 | 60 | 60 | 0 |
 | 21 | 54 | 46 | 8 |
 | 23 | 7 | 7 | 0 |
 
-Move 23 uses the larger odd modulus 15 for its final stack-value leaf. Moves 16, 19 and 23 now have empty candidate frontiers. Moves 14, 15 and 21 retain exact residuals in their recipe manifests. Do not equate any of these local discoveries with a global parent decrement.
+Move 23 uses the larger odd modulus 15 for its final stack-value leaf. Moves 16, 19 and 23 have empty candidate frontiers. Move 21 retains exact residuals; moves 14 and 15 are closed by the stronger product abstraction described below. Do not equate any of these local discoveries with a global parent decrement.
 
 The five leftmost right-going zero-write siblings (moves 7–11) have a further 93 candidate residual eliminations. See [exact modular-refinement-07-11.json](modular-refinement-07-11.json).
 
@@ -55,6 +55,10 @@ The five leftmost right-going zero-write siblings (moves 7–11) have a further 
 | 9 | 28 | 17 | 11 |
 | 10 | 68 | 60 | 8 |
 | 11 | 16 | 13 | 3 |
+
+### Product of run abstraction and modular statistic
+
+A plain modular gram cannot distinguish the final three residuals of moves 14 and 15, and neither can the prior run/block-run abstractions alone. Their product **does** close the exact candidate cuts. The length statistic counts represented cells after the first nonblank bit (a flag keeps padding zeros invisible); the 01 count tracks run boundaries modulo two. For move 14 the product of one-run saturated abstraction with length parity yields 98 abstract configurations. For move 15 the two final leaves use RLE(4,3,4) and RLE(3,3,4) with boundary parity, respectively 1,055 and 622 configurations. The [exact three-leaf manifest](modular-stack-refinement-14-15.json) and deterministic replay recipes preserve all witnesses. Both move 14 and move 15 now have empty candidate frontiers, pending exact source checks. The preceding table includes these three additional eliminations.
 
 Local shell and Python execution returned ClientError before execution in this invocation. The exact JS learner/replay was run through the available runtime; Lean checking uses the existing manual shared source-closure workflow. No new workflow is needed.
 

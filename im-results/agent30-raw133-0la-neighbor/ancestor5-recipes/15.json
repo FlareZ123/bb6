@@ -5,8 +5,7 @@
     "split": 239,
     "cycle": 3656,
     "last": 1613,
-    "far": 227,
-    "unresolved": 2
+    "far": 229
   },
   "maxQuery": 157,
   "maxStates": 4510,
@@ -1020,10 +1019,34 @@
       10000
     ],
     "1RB0LF1RC1LD0RD0LD1LE0RE0LA1LD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          4,
+          3,
+          4
+        ],
+        2,
+        "1"
+      ],
+      20000
     ],
     "1RB0LF1RC1LD0RD1RC1LE0RE0LA1LD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          3,
+          3,
+          4
+        ],
+        2,
+        "1"
+      ],
+      20000
     ],
     "1RB0LF1RC1LD0RD0RA1LE0RE0LA1LE---1LA": [
       "far",
@@ -1958,8 +1981,5 @@
       10000
     ]
   },
-  "residual": [
-    "1RB0LF1RC1LD0RD0LD1LE0RE0LA1LD---1LA",
-    "1RB0LF1RC1LD0RD1RC1LE0RE0LA1LD---1LA"
-  ]
+  "residual": []
 }
