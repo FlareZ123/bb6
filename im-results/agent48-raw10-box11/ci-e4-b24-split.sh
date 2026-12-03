@@ -60,7 +60,8 @@ if [[ "$stage" == shard ]]; then
     g="${RESCUE_GROUP:-1}"
     a="${RESCUE_HEAVY_A:-131}"
     b2="${RESCUE_HEAVY_B:-138}"
-    [[ "$i" == "$g" && "$start" -lt "$a" && "$end" -gt "$((b2+1))" && "$a" -lt "$b2" ]]
+    echo "Rescue group=$i range=[$start,$end) heavy=$a,$b2"
+    [[ "$i" == "$g" && "$start" -le "$a" && "$end" -ge "$((b2+1))" && "$a" -lt "$b2" ]]
     case "$RESCUE_PART" in
       low) end="$a";;
       "shard$a") start="$a"; end=$((a+1));;
@@ -94,7 +95,11 @@ PY
     test -s "$P"Shard"$j".olean
     files+=("$P"Shard"$j".olean "$P"Shard"$j".log)
   done
-  tar czf "$out/shards.tar.gz" "${files[@]}"
+  if ((${#files[@]})); then
+    tar czf "$out/shards.tar.gz" "${files[@]}"
+  else
+    tar czf "$out/shards.tar.gz" -T /dev/null
+  fi
   printf '%s\n' "$i" "$start" "$end" "$(cat "$prep/PACKAGE.sha256")" "$(sha256sum "$out/shards.tar.gz" | cut -d' ' -f1)" > "$out/RECEIPT"
   exit 0
 fi
