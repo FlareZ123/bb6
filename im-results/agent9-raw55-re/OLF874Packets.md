@@ -33,10 +33,27 @@ Let K_k=111111(01)^k00. Exact choices for the tail L yield the following section
 | 1000 S | 111111111 S | 52n+93 |
 | 1100000 S | 111111111001 S | 52n+145 |
 
-These identities are exact for all n,k. Local Lean 4.36.0-rc2 accepted all 17 reported theorem axiom checks in a harness with the copied exact table, zipper-step, run and sweep definitions (no axiomatized hypotheses; reported propext and Quot.sound only). The original repository import closure still needs the pinned source gate. The source module was committed at 1a8e4f1f17754b66c680f58e8889b1bbd08f2a22.
+These identities are exact for all n,k. Local Lean 4.36.0-rc2 accepted all 17 reported theorem axiom checks in a harness with the copied exact table, zipper-step, run and sweep definitions (no axiomatized hypotheses; reported propext and Quot.sound only). Original repository source-closure gate [47218400544](https://github.com/FlareZ123/bb6/actions/runs/47218400544) passed at 1207bca82408e7fc6c92d9e736b869e6dafd79a2. The source module was committed at 1a8e4f1f17754b66c680f58e8889b1bbd08f2a22.
 
 ## Remaining mathematical obstacle
 
 The blank computation reaches a right-blank H-prefixed B section, but the listed cases do not cover every left tail. In particular runs followed by multiple alternating pairs require preserving correlations with the right packet stream. A right-only abstraction permitting an arbitrary word over {01,000} during the left sweep is not sound as a *safety proof*: it allows a spurious path of B/0 right words (implicit zero padding)
 `0 → 0000000101 → 0100000101 → 00101 → 01101 → 1`.
 The actual computation has not been shown to follow this path. Broad independent run-grammar and earlier finite matrix searches likewise do not supply closure. Next derive alternating-tail transfer kernels and a closed section language, then use the existing padding/live-prefix bridge to establish the hard leaf. Do not mark the leaf or Raw55 decided on the basis of these local identities.
+
+## Heterogeneous cluster substitution and flagged turns
+
+The key improvement over fixed P^n is the exact substitution for arbitrary lists of neutral clusters. Let C(a,b)=1^a(01)^b00. For k,j≥0, B10 transports C(2k+4,3j+1) into a right packet and B0 restores it. The restored word has a rotating four-one frame, so the resulting section substitution is
+
+    C(2k+4,3j+1) -> C(6,k) C(4,0)^j
+
+with exact combined left/right cost 4k+48+68j. This holds for arbitrary heterogeneous lists, not just repeated P. Theorems in [Raw55OLF874Heterogeneous.lean](Raw55OLF874Heterogeneous.lean) (`section_word`) give an exact H-section return conditional on a turn preserving the entire coded right stack; the entry/exit overhead is 55 primitive steps. The central 60-step transport pumps three alternating pairs using left frame 11 and right frame 0100000, inserting 100101. See [Raw55OLF874Alternating.lean](Raw55OLF874Alternating.lean).
+
+A second unbounded class handles a residue-two cluster followed by a flagged run, without using or changing any of the existing right packet stack. Define S=011001, TS=011110, K=00001001001. Left transport of C(2k+4,3m+2) finishes at B1 with right packet 01001001 S^m (01)^k000; the flag 10 makes the exact 35-step K frame. The 43-step D1 kernel on K inserts 0 1^9 0, and a right 8-step S sweep inserts TS. Consequently, in section coordinates (after restoring the four-one frame), the exact tail maps are
+
+    C(2k+4,3m+2) 10 1^(2s+2)0 L
+        -> C(6,k) C(4,0)^m C(9,s) 1 L
+    C(2k+4,3m+2) 10 1^(2s+3)00 L
+        -> C(6,k) C(4,0)^m C(9,s) 111 L
+
+The respective core turn costs are 4k+156+68m+4s and 4k+162+68m+4s; add 55 plus the heterogeneous neutral-prefix cost to obtain full section cost. These are `coreEven` and `coreOdd` in [Raw55OLF874FlagTurn.lean](Raw55OLF874FlagTurn.lean). The second case requires two zero bits after the odd flagged run. Local harness compiled all modules with ordinary Lean axioms only. This is still partial: even clusters with positive b divisible by 3 can consume multiple further clusters; flagged odd runs followed by alternating tails need more transports. No coverage decrement is asserted.
