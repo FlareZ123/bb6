@@ -40,7 +40,7 @@ theorem compose {x y z : Z0} (h : Live x y) (g : Live y z) : Live x z := by
 theorem repAdd (W : List Bool) (m n : Nat) :
     rep W m ++ rep W n = rep W (m+n) := by
   induction m with
-  | zero => rfl
+  | zero => simp [rep]
   | succ m ih =>
     rw [Nat.succ_add]
     simp only [rep,List.append_assoc,ih]
@@ -92,7 +92,7 @@ theorem dTop (u : Nat) (L T : List Bool) :
   have g := dSetup (6*(u+1)) L T
   have k := dCycle (2*(u+1)) L (a++a++T)
   rw [show 3*(2*(u+1))=6*(u+1) by omega] at k
-  exact ⟨8+4+3*(2*(u+1)),by omega,
+  exact ⟨8+4+6*(u+1),by omega,
     by simpa only [Z,List.headD_cons,List.tail_cons,List.append_assoc] using join0 (join0 h g) k⟩
 
 theorem dBot (v : Nat) (T : List Bool) :
@@ -106,8 +106,10 @@ theorem dBot (v : Nat) (T : List Bool) :
     rw [oAdd]
     congr 1 <;> omega
   rw [hk] at k
-  have e : run0 table 2 ⟨3,[true,true,true],B (2*v+1) ++ a++a++T⟩ =
-      some (Z 1 [] (true::false::true::(B (2*v+1)++a++a++T))) := by rfl
+  have e : run0 table 2 ⟨3,[true,true,true],B (2*v+1) ++ (a++a++T)⟩ =
+      some (Z 1 [] (true::false::true::(B (2*v+1)++a++a++T))) := by
+    simp only [List.append_assoc]
+    rfl
   have f : run0 table 29 (Z 1 [] (true::false::true::(B (2*v+1)++a++a++T))) =
       some (Z 0 (P 5 []) (B (2*v+1)++a++a++T)) := by rfl
   have hg := join0 h g
@@ -125,7 +127,9 @@ theorem fTop (u : Nat) (L T : List Bool) :
     rw [← List.append_assoc,oAdd]
   rw [hk] at k
   have e : run0 table 1 ⟨3,true::true::L,B (2*u+1)++(a++b++T)⟩ =
-      some (Z 5 L (true::true::(B (2*u+1)++a++b++T))) := by rfl
+      some (Z 5 L (true::true::(B (2*u+1)++a++b++T))) := by
+    simp only [List.append_assoc]
+    rfl
   exact ⟨4+3*(2*u+1)+1,by omega,join0 (join0 h k) e⟩
 
 theorem fBot (v : Nat) (T : List Bool) :
@@ -136,7 +140,9 @@ theorem fBot (v : Nat) (T : List Bool) :
   have k := dCycle (2*v+1) [] (a++b++T)
   rw [List.append_nil] at k
   have e : run0 table 28 ⟨3,[true],B (2*v+1)++(a++b++T)⟩ =
-      some (Z 0 (P 5 []) (B (2*v)++a++b++T)) := by rfl
+      some (Z 0 (P 5 []) (B (2*v)++a++b++T)) := by
+    simp only [List.append_assoc]
+    rfl
   exact ⟨4+3*(2*v+1)+28,by omega,join0 (join0 h k) e⟩
 
 theorem seed : run0 table 74 ⟨0,[],[]⟩ = some (Z 0 (P 5 []) (a++a)) := rfl
