@@ -13,7 +13,7 @@ theorem pair_ones (j : Nat) :
   | zero => rfl
   | succ j ih =>
     rw [show 2*(j+1)=2*j+2 by omega]
-    simp only [rep,ih,List.append_assoc,List.cons_append]
+    simp only [rep,ih,List.append_assoc,List.cons_append,List.nil_append]
 
 -- Positive-cost reachability of a recurrent family, without assuming
 -- that the family index or the epoch cost follows a prescribed formula.
@@ -92,7 +92,7 @@ theorem inner (j b : Nat) : run0 table (4*j+19) (A j (b+3)) =
     have hr : false :: rep [true,false] j = rep [false,true] j ++ [false] := by
       simpa only [List.cons_append,List.nil_append] using (rotate false [true] j)
     unfold A
-    simp only [rep,List.append_assoc,List.cons_append]
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
     rw [show false :: (rep [true,false] j ++ (false :: (rep [true] b ++ [false]))) =
       (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr] <;> simp only [List.append_assoc,List.cons_append,List.nil_append]
   rw [he] at H
@@ -255,7 +255,7 @@ theorem inner (j b : Nat) : run0 table (4*j+21) (A j (b+3)) =
     have hr : false :: rep [true,false] j = rep [false,true] j ++ [false] := by
       simpa only [List.cons_append,List.nil_append] using (rotate false [true] j)
     unfold A
-    simp only [rep,List.append_assoc,List.cons_append]
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
     rw [show false :: (rep [true,false] j ++ (false :: (rep [true] b ++ [false]))) =
       (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr] <;> simp only [List.append_assoc,List.cons_append,List.nil_append]
   rw [he] at H
@@ -418,7 +418,7 @@ theorem inner (j b : Nat) : run0 table (4*j+21) (A j (b+3)) =
     have hr : false :: rep [true,false] j = rep [false,true] j ++ [false] := by
       simpa only [List.cons_append,List.nil_append] using (rotate false [true] j)
     unfold A
-    simp only [rep,List.append_assoc,List.cons_append]
+    simp only [rep,List.append_assoc,List.cons_append,List.nil_append]
     rw [show false :: (rep [true,false] j ++ (false :: (rep [true] b ++ [false]))) =
       (false :: rep [true,false] j) ++ (false :: (rep [true] b ++ [false])) by rfl,hr] <;> simp only [List.append_assoc,List.cons_append,List.nil_append]
   rw [he] at H
