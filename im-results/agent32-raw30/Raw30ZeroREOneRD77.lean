@@ -384,7 +384,7 @@ theorem growth (k : Nat) :
   simpa only [cost,family,rep,List.append_assoc] using H
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  never_of_growth table family 27745 cost seed (by intro k; decide) growth m hm
+  never_of_growth table family 27745 cost seed (by intro k; unfold cost; omega) growth m hm
 
 #print axioms pump
 #print axioms never
