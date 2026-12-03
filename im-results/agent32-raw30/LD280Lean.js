@@ -153,7 +153,7 @@ add("theorem oddGrowth (n : Nat) : Positive (F (2*n+1) []) (F (4*n+7) []) := by\
 "  | some z =>\n    have e := Agent50Zipper.zrun_sound table m hm t start z h\n"+
 "    rw [start_embed] at e\n    rw [show t=k+(t-k) by omega,run_append] at e\n"+
 "    cases he : run m k blank with\n"+
-"    | none => change run m k (emptyAt 0) = none at he; simp [he] at e\n"+
+"    | none => simp [he] at e\n"+
 "    | some c => rfl\n"+
 "#print axioms never\nend "+ns);
 fs.writeFileSync(process.argv[3],lines.join('\n')+'\n');
