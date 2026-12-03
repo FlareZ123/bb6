@@ -1,3 +1,19 @@
+# 2026-12-03 00:17Z correction — direct four-closure Raw55 composition
+
+The intermediate `Raw55Union171` compile (run 46997728026) was cancelled deliberately after finding reusable, already source-accepted compiled closures for both its inputs. This avoids recompiling Union170 and ZeroRD merely to create an intermediate root. Do not treat 46997728026 as accepted.
+
+The current `Raw55Union172.lean` now directly imports and composes four independently source-accepted closures:
+- `Raw55Union170`, run [46970335232](https://github.com/FlareZ123/bb6/actions/runs/46970335232), 170-child local refinement, bound 100006.
+- `Raw55ZeroRDFull`, run [46972174581](https://github.com/FlareZ123/bb6/actions/runs/46972174581), six E1=0RD exact children, bound 55000.
+- `Raw55LAOLFLFUnion`, run [46401727508](https://github.com/FlareZ123/bb6/actions/runs/46401727508), 41-child LA/OLF/LF refinement, bound 13000.
+- `Raw55OLFExtraD`, run [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548), one additional E1=0LF/F0=1RE child, bound 7014.
+
+The new root formally proves the six ZeroRD rows remove 6 from Union170's 101 (95 remain), then filters those 95 by the 41-child union and ExtraD. `partition_count_join` proves the final removed+remaining counts sum to 95; `#eval` reports the exact intersection without assuming disjointness. `selected_sound` lifts all child bounds to 13000, then `refined_join` lifts to 100006.
+
+`merge_union172.sh` now merges the four accepted compiled artifacts (run IDs above) into one manifest. The shared source-closure workflow uses that manifest and compiles only the new root; dispatch with `preparation_profile=none` and `preserve_compiled=true`. The current workflow commit is `1c0e58176d081808a8cb96f692a8a3f9371e8686`; root commit is `4af0896d8a017ad4227cbe19d0bd6b554e4f7069`; merge script commit is `9fa395ce8a088bd1bcdfbabb1cd8b0e185f9571b`.
+
+A separate global Canonical37 graft remains blocked on a dependency-closed Raw47/Raw39 environment. Agent29 has been asked for a tested artifact/consumer path; do not replay Raw47 blindly. The Raw47 accepted run 46246553619 did not upload the canonical37 kernel closure; 46361055364 produced a Canonical38 checkpoint but skipped Raw47 full.
+
 # 2026-12-03 00:07Z correction — stronger Raw55 join inputs
 
 The earlier checkpoint's description of `Raw55Union172` as importing only OLFUnion/ExtraC/D is superseded. The current `im-results/agent9-raw55-re/Raw55Union172.lean` instead imports:
