@@ -137,7 +137,7 @@ private theorem triples (k j : Nat) (L R : List Bool) :
     have h2 := ih (j+2)
     have h := reach_trans h1 (by simpa only [List.append_assoc] using h2)
     rw [show 3*(k+1)=3*k+3 by omega,show j+2*(k+1)=j+2+2*k by omega]
-    simpa only [List.append_assoc] using h
+    simpa only [ones,rep,List.cons_append,List.nil_append,List.append_assoc] using h
 
 private theorem prep (n m : Nat) :
     ∃ k, 0 < k ∧ run0 parent k
@@ -260,7 +260,9 @@ theorem section_growth (n : Nat) (hn : 0 < n) :
   have hterm := terminal (n-1) a
   rw [hn'] at hterm
   have hrefill := refill_all (n-1) a 0
-  rw [hn',show n-1+2=n+1 by omega,Nat.zero_add,hb] at hrefill
+  rw [hn',show n-1+2=n+1 by omega] at hrefill
+  simp only [Nat.zero_add] at hrefill
+  rw [hb] at hrefill
   have hrest := reach_trans (reach_trans (reach_trans htri hforward) hterm) hrefill
   obtain ⟨s,hs⟩ := hrest
   exact ⟨t+s,by omega,join0 hprep hs⟩
