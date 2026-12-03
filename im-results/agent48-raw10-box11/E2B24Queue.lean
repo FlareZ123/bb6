@@ -82,9 +82,7 @@ theorem skipBlock (alt : Bool) (k : Nat) (L R : List Bool) :
       (A ([false,false] ++ L) (X ++ block k ++ R)) := by
   refine ⟨4*(2*k+2)+3+extra alt,?_⟩
   have h := skip alt (2*k+1) L ([true] ++ R)
-  have he : rep X (2*k+3) ++ [true] ++ R = X ++ block k ++ R := by
-    simp only [block_eq,rep,List.append_assoc]
-  simpa only [block_eq,List.append_assoc,List.cons_append,List.nil_append,he] using h
+  simpa only [show 2*k+1+1=2*k+2 by omega,show 2*k+1+2=2*k+3 by omega,block_eq,rep,X,List.append_assoc,List.cons_append,List.nil_append] using h
 
 theorem skipList (alt : Bool) (ks : List Nat) (L R : List Bool) :
     Reach alt (A ([false,false] ++ words ks ++ L) (X ++ R))
@@ -123,7 +121,8 @@ theorem phaseStep (alt : Bool) (P : List Nat) (b : Nat) (ys : List Nat) (u : Nat
       (A (words ys ++ [false]) (words ((b+1)::P.reverse) ++ rep X (u+1)).tail) := by
     refine ⟨2*(2*b+2)+4,?_⟩
     have h := push alt (2*b+2) (words ys ++ [false]) ([true] ++ words P.reverse ++ rep X (u+1))
-    simpa only [words,block_eq,block,body,List.append_assoc,List.cons_append,List.nil_append,List.tail_cons,
+    change run0 (table alt) (2*(2*b+2)+4) (A ([false] ++ words (b::ys) ++ [false]) (X ++ words P.reverse ++ rep X (u+1))) = some (A (words ys ++ [false]) (body (b+1) ++ words P.reverse ++ rep X (u+1)))
+    simpa only [words,block_eq,body,List.append_assoc,List.cons_append,List.nil_append,
       show 2*(b+1)+1=2*b+2+1 by omega] using h
   have h3 := popList alt ((b+1)::P.reverse) (words ys ++ [false]).tail (rep X (u+1)) (repHead (u+1))
   have hl : [false] ++ (words ys ++ [false]).tail = words ys ++ [false] := wordsZero ys
@@ -175,7 +174,7 @@ theorem drain (alt : Bool) (P xs : List Nat) (u : Nat) (h : xs.length ≤ u) :
       (base (P ++ xs.map Nat.succ ++ List.replicate (u-xs.length+1) 0)) := by
   induction xs generalizing P u with
   | nil =>
-    simpa only [phase,fillState,words,List.nil_append,List.tail_cons,List.map_nil,List.length_nil,Nat.sub_zero,List.append_nil] using fill alt P u false
+    simpa [phase,fillState,words] using fill alt P u false
   | cons b ys ih =>
     cases u with
     | zero => simp at h
@@ -194,8 +193,8 @@ theorem epoch (alt : Bool) (a : Nat) (xs : List Nat) (h : xs.length ≤ 2*a+3) :
   have h1 := pushBlank alt (2*a+2) (words xs ++ [false])
   have h1' : run0 (table alt) (2*(2*a+2)+4) (base (a::xs)) = some (phase [] xs (2*a+3)) := by
     unfold phase
-    simp only [words,List.nil_append]
-    rw [show [false] ++ (words xs ++ [false]).tail = words xs ++ [false] from wordsZero xs]
+    simp only [words,List.append_assoc,List.nil_append,List.cons_append]
+    rw [wordsZero xs]
     simpa only [base,words,block_eq,List.append_assoc] using h1
   obtain ⟨t,ht⟩ := drain alt [] xs (2*a+3) h
   have ht' : run0 (table alt) t (phase [] xs (2*a+3)) = some (base (next a xs)) := by
@@ -244,7 +243,11 @@ theorem goodStep (a b : Nat) (xs : List Nat) (h : Good (a::b::xs)) :
   refine ⟨hh,?_,?_⟩
   · simp only [next,List.length_append,List.length_map,List.length_replicate]
     omega
-  · simp only [next,List.length_append,List.length_map,List.length_replicate,List.map_cons,List.cons_append,List.headD_cons]
+  · have hnlen : (next a (b::xs)).length = 2*a+4 := by
+      simp only [next,List.length_append,List.length_map,List.length_replicate]
+      omega
+    have hhead : (next a (b::xs)).headD 0 = b+1 := rfl
+    rw [hnlen,hhead]
     omega
 
 theorem goodNext (alt : Bool) (xs : List Nat) (h : Good xs) :
