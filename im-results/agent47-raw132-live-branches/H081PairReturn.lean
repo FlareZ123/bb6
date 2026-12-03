@@ -117,15 +117,15 @@ theorem pair_double_even_prefix (h u : Nat) :
   have h5 := sect_reset_pairs_any 4 u (1::0::W) []
   have h4' : LiveAt 15 (sect (1::(List.replicate (2*u+1) 1 ++ 0::W)) 2 [3])
       (sect (4::(List.replicate (2*u) 1 ++ 1::0::W)) 3 []) := by
-    rw [List.replicate_succ',List.append_assoc,List.singleton_append] at h4
-    exact h4
+    have he : List.replicate (2*u+1) 1 ++ 0::W = List.replicate (2*u) 1 ++ 1::0::W := by
+      rw [List.replicate_succ',List.append_assoc,List.singleton_append]
+    rw [he]
+    exact h4 |> (fun x => by simpa only [he] using x)
   have h6 := sect_reset_pair_any (4+u) 0 W (boostRuns u [])
   rw [Nat.add_zero,boostRuns_succ] at h6
-  have h := live_join (live_join (live_join (live_join (live_join h1' h2') h3') h4') h5) h6
+  have hj := live_join (live_join (live_join (live_join (live_join h1' h2') h3') h4') h5) h6
   refine ⟨(6*h+5)+(6*(2*u+1)+5)+8+15+pairCost 4 u+(9+6*(4+u)),by omega,?_⟩
-  simpa only [W,boostRuns,show u+1≠0 by omega,ite_false,Nat.add_zero] using h
-
-theorem balanced_double_even_return (n m : Nat) (h : BalancedPair n m)
+  simpa only [W,boostRuns,show u+1≠0 by omega,ite_false,Nat.add_zero] using hj (n m : Nat) (h : BalancedPair n m)
     (hn : n%2=0) (hm : m%4=0) :
     ∃ t a b, 0<t ∧ BalancedPair a b ∧
       LiveAt t (sect [] 1 [n,m]) (sect [] 1 [a,b]) := by
