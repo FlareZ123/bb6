@@ -8,7 +8,8 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem pumpFeeder_run (W : List Nat) :
     markedSectionRun 22 ⟨0::0::W,1,[24,6]⟩ =
-      some (404,⟨W,1,[6,24,6]⟩) := by rfl
+      some (404,⟨W,1,[6,24,6]⟩) := by
+  simp [markedSectionRun, wholeStep, sweep1, mkGap, resetOut, List.replicate_succ]
 
 theorem pumpFeeder_live (W : List Nat) :
     LiveAt 404 (sect (0::0::W) 1 [24,6]) (sect W 1 [6,24,6]) :=
@@ -59,6 +60,17 @@ theorem blank_feeder_live (k : Nat) (ks : List Nat) :
     (zeq_refl _) h
   exact live_join h' (feeder_chain ks (List.replicate k 1 ++ [1]))
 
+theorem never_of_blank_feeder_reached (t k : Nat) (ks : List Nat)
+    (hr : LiveAt t ⟨0,[],[]⟩ (sect [] 1 (feederRight (k::ks))))
+    (m : Machine) (hm : compatible p m) : NeverHalts m := by
+  have hp := live_join hr (blank_feeder_live k ks)
+  have he : List.replicate k 1 ++ [1] = 1::List.replicate k 1 := by
+    simpa using ones_prefix_one k []
+  rw [he] at hp
+  obtain ⟨tail, ht⟩ := feederLeft_starts_one ks (List.replicate k 1)
+  rw [ht] at hp
+  exact never_of_markedPump_reached _ tail hp m hm
+
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 10000000 in
 theorem protected_blank_counterexample :
@@ -69,5 +81,6 @@ theorem protected_blank_counterexample :
 #print axioms feeder_chain
 #print axioms blank_feeder_live
 #print axioms protected_blank_counterexample
+#print axioms never_of_blank_feeder_reached
 
 end BB6Coverage.Agent47H081
