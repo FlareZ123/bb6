@@ -14,12 +14,32 @@ const empty=D=>!D.acc.some(Boolean);
 function run(D,w,q=0){for(let g of w)q=D.tr[q][g];return q}
 const accepts=(D,w)=>D.acc[run(D,w)];
 function minimize(D){
- const {tr,acc}=D,n=tr.length;let cl=acc.map(Number),m;
- while(true){
-  const M=new Map(),nc=tr.map((row,i)=>{const k=(acc[i]?1:0)+":"+row.map(j=>cl[j]).join(",");if(!M.has(k))M.set(k,M.size);return M.get(k)});
-  m=M.size;if(nc.every((x,i)=>x===cl[i]))break;cl=nc;
+ const {tr,acc}=D,n=tr.length,cls=new Int32Array(n),yes=[],no=[];
+ for(let i=0;i<n;i++)(acc[i]?yes:no).push(i);
+ if(!yes.length||!no.length)return {tr:[Array(K).fill(0)],acc:[!!yes.length]};
+ const blocks=[no,yes];for(let i of yes)cls[i]=1;
+ const head=Array.from({length:K},()=>new Int32Array(n).fill(-1)),next=Array.from({length:K},()=>new Int32Array(n));
+ for(let g=0;g<K;g++)for(let i=0;i<n;i++){const j=tr[i][g];next[g][i]=head[g][j];head[g][j]=i;}
+ const work=[],queued=new Uint8Array(n),push=b=>{if(!queued[b]){queued[b]=1;work.push(b)}};
+ push(no.length<=yes.length?0:1);
+ const mark=new Uint32Array(n),count=new Int32Array(n);let stamp=0;
+ for(let h=0;h<work.length;h++){
+  const a=work[h],splitter=blocks[a];queued[a]=0;
+  for(let g=0;g<K;g++){
+   stamp++;const touched=[];
+   for(let j of splitter)for(let i=head[g][j];i>=0;i=next[g][i]){
+    mark[i]=stamp;const b=cls[i];if(count[b]++===0)touched.push(b);
+   }
+   for(let b of touched){
+    const c=count[b];count[b]=0;const old=blocks[b];if(c===old.length)continue;
+    const u=[],v=[];for(let i of old)(mark[i]===stamp?u:v).push(i);
+    blocks[b]=u;const z=blocks.length;blocks.push(v);for(let i of v)cls[i]=z;
+    if(queued[b])push(z);else push(u.length<=v.length?b:z);
+   }
+  }
  }
- const ts=Array(m),as=Array(m);for(let i=0;i<n;i++){ts[cl[i]]=tr[i].map(j=>cl[j]);as[cl[i]]=acc[i]}
+ const ids=new Map(),q=[],ts=[],as=[],id=b=>{if(!ids.has(b)){ids.set(b,q.length);q.push(b)}return ids.get(b)};
+ id(cls[0]);for(let i=0;i<q.length;i++){const rep=blocks[q[i]][0];as.push(!!acc[rep]);ts.push(tr[rep].map(j=>id(cls[j])));}
  return {tr:ts,acc:as};
 }
 function prod(A,B,op){
@@ -100,7 +120,8 @@ function image(A,D,limit=200000){
  }
  const rev=tr.map(()=>[]),live=acc.slice(),q=[end];for(let i=0;i<tr.length;i++){for(let j of eps[i])rev[j].push(i);for(let xs of tr[i])for(let j of xs)rev[j].push(i);}for(let i=0;i<q.length;i++)for(let j of rev[q[i]])if(!live[j]){live[j]=true;q.push(j)}
  const seen=new Map(),sets=[],dt=[],da=[];
- function close(xs){const z=new Set(xs.filter(x=>live[x])),q=[...z];for(let i=0;i<q.length;i++)for(let j of eps[q[i]])if(live[j]&&!z.has(j)){z.add(j);q.push(j)}return q.sort((a,b)=>a-b)}
+ const mark=new Uint32Array(tr.length);let stamp=0;
+ function close(xs){stamp++;const q=[];for(let x of xs)if(live[x]&&mark[x]!==stamp){mark[x]=stamp;q.push(x)}for(let i=0;i<q.length;i++)for(let j of eps[q[i]])if(live[j]&&mark[j]!==stamp){mark[j]=stamp;q.push(j)}return q.sort((a,b)=>a-b)}
  function sid(xs){const z=close(xs),k=z.join(",");if(!seen.has(k)){seen.set(k,sets.length);sets.push(z)}return seen.get(k)}
  sid([start]);for(let i=0;i<sets.length;i++){const z=sets[i];da.push(z.some(j=>acc[j]));dt.push(Array.from({length:K},(_,g)=>sid(z.flatMap(j=>tr[j][g]))));if(sets.length>limit)throw Error("image limit");}
  return minimize({tr:dt,acc:da});
