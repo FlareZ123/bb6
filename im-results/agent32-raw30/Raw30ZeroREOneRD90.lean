@@ -69,6 +69,7 @@ theorem scan (xs : List Nat) (m : Nat) (L : List Bool) :
     have h := pairSweep m (true::L) [true]
     have g : run0 table 8 ⟨2,true::(Zeros m ++ true::L),[true]⟩ =
         some (B ([false,true] ++ pack m ++ L) []) := by
+      simp only [B,pack,Zeros,rep,List.append_assoc,List.cons_append,List.nil_append]
       rfl
     have H := join0 h g
     exact ⟨2*m+8,by omega,by simpa only [C,encR,encL,List.reverse_nil,List.append_nil,List.nil_append] using H⟩
@@ -76,7 +77,7 @@ theorem scan (xs : List Nat) (m : Nat) (L : List Bool) :
     have h := pairSweep m (true::L) (true::encR (x::xs))
     have g : run0 table 5 ⟨2,true::(Zeros m ++ true::L),true::encR (x::xs)⟩ =
         some (C x xs (pack m ++ L)) := by
-      cases x <;> rfl
+      cases x <;> simp only [C,pack,Zeros,O,encR,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
     have H : Live (C m (x::xs) L) (C x xs (pack m ++ L)) :=
       ⟨2*m+5,by omega,join0 h g⟩
     have HH := compose H (ih x (pack m ++ L))
@@ -127,7 +128,7 @@ theorem rebuild (b : Nat)
     have h := pop (a+1) (encL ps ++ L) []
     have h' : Live (B ([false,true] ++ encL (a::ps) ++ L) [])
         (B (encL ps ++ L) [a+1]) := by
-      simpa only [encL,pack,List.append_assoc] using h
+      simpa only [encL,pack,List.append_assoc,List.cons_append,List.nil_append] using h
     obtain ⟨ys,hy,g⟩ := fill b D ps [a+1] L (by simp)
       (by simp only [List.length_cons,List.length_nil] at hb ⊢; omega)
     exact ⟨ys,by simp only [List.length_cons,List.length_nil] at hy ⊢; omega,composeR h' g⟩
@@ -143,7 +144,7 @@ theorem drainThrough (b : Nat) : ∀ a L xs, 0 < List.length xs → List.length 
     | cons p qs =>
       let T := [false,true] ++ Zeros a ++ true::L
       have h : run0 table 15 (B (pack a ++ L) (p::qs)) = some (C (p+1) qs T) := by
-        cases p <;> rfl
+        cases p <;> simp only [B,C,T,pack,Zeros,O,encR,rep,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
       have h' : Live (B (pack a ++ L) (p::qs)) (C (p+1) qs T) := ⟨15,by omega,h⟩
       have g := scan qs (p+1) T
       let ps := qs.reverse ++ [p+1]
