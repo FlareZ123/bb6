@@ -39,7 +39,7 @@ theorem weighted (B : Nat) (hB : 580812725 ≤ B)
       induction n with
       | zero => simp [run]
       | succ n ih =>
-        rw [show n.succ=n+1 by rfl,run_append]
+        rw [run_append]
         cases he : run m n BB6Coverage.blank with
         | none => simp [he] at ih
         | some a =>
