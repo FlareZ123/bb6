@@ -127,7 +127,7 @@ function emitBranch(d,emitter,b,opts={}){
   const id=String(b.x).padStart(2,"0"), prefix=(opts.prefix??"Raw133A30A5X")+id, namespace=(opts.namespace??"BB6.Agent30Raw133A5X")+id;
   const kids=Array.from({length:24},()=>["target"]);kids[b.x]=b.tree;
   const e={root:b.root,target:b.target,tree:["split",opts.query??8,opts.slot??3,kids],open:b.open};
-  const all=emitter.emitSources(e,b.far,prefix,namespace,d);
+  const all=emitter.emitSources(e,b.far,prefix,namespace,d,opts);
   const out={};
   const adjust=s=>s.replaceAll("WeightedBound 1000","WeightedBound "+BOUND)
     .replaceAll("weighted_never 1000","weighted_never "+BOUND)

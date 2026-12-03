@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 PINS_FILE = HERE / "join5-pins.json"
 PINS = json.loads(PINS_FILE.read_text())
+GROUPED_MOVES = {"08", "10", "13", "14"}
 IDS = [f"{i:02}" for i in range(24)]
 MISSING = [i for i in IDS if i not in PINS]
 ROOT = "1RB0LF1RC---0RD---1LE---0LA------1LA"
@@ -40,14 +41,18 @@ def assert_root(directory, module):
     return data
 
 def fetch_pin(key, target):
-    run_id, artifact, digest, module = PINS[key]
+    run_id, artifact, digest, module, *job_ids = PINS[key]
     target.mkdir(parents=True, exist_ok=True)
     gh_repo = os.environ["GITHUB_REPOSITORY"]
     def api_json(path):
         return json.loads(run("gh", "api", f"repos/{gh_repo}/{path}",
                               stdout=subprocess.PIPE).stdout)
     receipt = api_json(f"actions/runs/{run_id}")
-    assert receipt["conclusion"] == "success", (run_id, receipt["conclusion"])
+    if job_ids:
+        job = api_json(f"actions/jobs/{job_ids[0]}")
+        assert job["run_id"] == run_id and job["conclusion"] == "success", job
+    else:
+        assert receipt["conclusion"] == "success", (run_id, receipt["conclusion"])
     meta = api_json(f"actions/artifacts/{artifact}")
     assert not meta["expired"], artifact
     assert meta["digest"] == "sha256:" + digest, (artifact, meta.get("digest"))
@@ -70,7 +75,10 @@ def prepare(move):
     assert move in IDS and move != "18"
     dest = HERE / ("generated-ancestor5-" + move)
     recipe = HERE / "ancestor5-recipes" / (move + ".json")
-    run("node", HERE / "ancestor5.cjs", int(move), dest, recipe)
+    if move in GROUPED_MOVES:
+        run("node", HERE / "replay_grouped.cjs", "a5", int(move), dest)
+    else:
+        run("node", HERE / "ancestor5.cjs", int(move), dest, recipe)
     produced = dest / ("Raw133A30A5Branch" + move + ".lean")
     committed = HERE / produced.name
     assert produced.read_bytes() == committed.read_bytes(), ("root mismatch", move)
@@ -127,7 +135,7 @@ def branch(move, out, prior):
 def join(new, merged, out):
     sources = []
     provenance = [PINS_FILE, HERE / "ancestor5.cjs", HERE / "discover.cjs",
-                  HERE / "emit_ancestor.cjs", Path(__file__)]
+                  HERE / "emit_ancestor.cjs", HERE / "grouped_far.cjs", HERE / "replay_grouped.cjs", Path(__file__)]
     intake = new.parent / "all-children"
     intake.mkdir(parents=True, exist_ok=True)
     for move in IDS:

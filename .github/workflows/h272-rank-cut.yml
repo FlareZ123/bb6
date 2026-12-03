@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4, integrate5]
+        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped1ra, join5]
         default: sweep
 permissions:
   contents: read
@@ -386,3 +386,158 @@ jobs:
           path: /tmp/raw133-joined5/compile.log
           if-no-files-found: ignore
           retention-days: 14
+
+  grouped_plan:
+    if: inputs.mode == 'grouped5' || inputs.mode == 'grouped1ra'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      branches: ${{ steps.plan.outputs.branches }}
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || 'f1ra' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate exact compressed source and reusable core
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/grouped_ci.py" plan "$FAMILY" /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-grouped-source
+          path: /tmp/grouped-src/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-grouped-core
+          path: /tmp/grouped-core/
+          retention-days: 14
+
+  grouped_shard:
+    needs: grouped_plan
+    name: Shared FAR bank ${{ matrix.move }} part ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.grouped_plan.outputs.shards) }}
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || 'f1ra' }}
+      MOVE: ${{ matrix.move }}
+      PART: ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - name: Check shared choice-row invariants
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/grouped_ci.py" shard /tmp/grouped-src /tmp/grouped-core "$MOVE" "$PART" /tmp/grouped-shard
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw133-grouped-${{ env.FAMILY }}-${{ env.MOVE }}-shard-${{ env.PART }}
+          path: /tmp/grouped-shard/
+          retention-days: 14
+
+  grouped_child:
+    if: always() && needs.grouped_plan.result == 'success'
+    needs: [grouped_plan, grouped_shard]
+    name: Shared FAR exact child ${{ matrix.move }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.grouped_plan.outputs.branches) }}
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || 'f1ra' }}
+      MOVE: ${{ matrix.move }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw133-grouped-${{ env.FAMILY }}-${{ env.MOVE }}-shard-*
+          path: /tmp/grouped-inputs
+      - name: Consume every checked FAR bank in exact child cut
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/grouped_ci.py" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw133-grouped-${{ env.FAMILY }}-child-${{ env.MOVE }}
+          path: /tmp/grouped-child/
+          retention-days: 30
+
+  join5_final:
+    if: inputs.mode == 'join5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Consume all accepted exact child closures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/join5_ci.py" join /tmp/no-new-children /tmp/merged5 /tmp/joined5
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: h272-raw133-joined5
+          path: /tmp/joined5/
+          retention-days: 30

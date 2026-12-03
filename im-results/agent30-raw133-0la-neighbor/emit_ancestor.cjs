@@ -1,4 +1,4 @@
-function emitSources(e,batch,prefix,namespace,d){
+function emitSources(e,batch,prefix,namespace,d,opts={}){
   if(batch.length!==e.open.length||batch.some((x,i)=>x.t!==e.open[i]||!x.cert))throw Error("FAR roster mismatch");
   const bool=b=>b?"true":"false",arr=xs=>"#["+xs.join(", ")+"]";
   function trie(xs){if(!xs.length)return ".empty";if(xs.length===1&&xs[0]===0)return ".leaf";return "(.branch "+trie(xs.filter(x=>x%2===0).map(x=>Math.floor(x/2)))+" "+trie(xs.filter(x=>x%2===1).map(x=>Math.floor(x/2)))+")"}
@@ -7,7 +7,10 @@ function emitSources(e,batch,prefix,namespace,d){
   const out={},bankMap=[],farNames=[],id=i=>String(i).padStart(4,"0"),head=`\nnamespace ${namespace}\nopen BB6Coverage BB6.Agent13BlankDelay\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\n`,tail=`end ${namespace}\n`;
   let bank=[],bankStates=0;
   function flush(){if(!bank.length)return;let name=prefix+"Far"+String(farNames.length).padStart(3,"0");farNames.push(name);let s=`import HardRootChecks\nimport TwoSidedAutomata\n`+head+"open BB6.Agent47WeightedHalt BB6.Agent19HardRoot\n\n";for(const x of bank){let i=id(x.i);bankMap[x.i]=name;s+=`def table${i} : PartialMachine := ${table(x.t)}\ndef cert${i} : BB6.Agent4Automata.Cert := ${cert(x.cert)}\ntheorem safe${i} (m : Machine) (hm : compatible table${i} m) : WeightedBound 1000 m :=\n  weighted_never 1000 m (BB6.Agent4Automata.never table${i} cert${i} (by decide +kernel) m hm)\n#print axioms safe${i}\n\n`}out[name+".lean"]=s+tail;bank=[];bankStates=0}
-  for(const x of batch){if(bank.length>=16||bankStates+x.states>1800)flush();bank.push(x);bankStates+=x.states}flush();
+  if(opts.emitBank){
+    const shared=opts.emitBank(batch,prefix,namespace,d);
+    Object.assign(out,shared.out);Object.assign(bankMap,shared.bankMap);
+  }else{for(const x of batch){if(bank.length>=16||bankStates+x.states>1800)flush();bank.push(x);bankStates+=x.states}flush();}
   const [tag,n,slot,kids]=e.tree;if(tag!=="split"||kids.length!==24)throw Error("invalid root");
   const st=s=>`(${Math.floor(s/2)},${bool(s%2)})`,move=i=>`⟨${bool(i>=12)},${bool(i%12>=6)},${i%6}⟩`;
   out[prefix+"Base.lean"]=`import HardRootChecks\nimport Raw133Base\nimport Raw131Adapter\n`+head+`open BB6.Agent47WeightedHalt BB6.Agent19HardRoot\nopen BB6.Agent46CanonicalCut BB6.Agent31ThreeHole BB6.Agent50TNFPilot\n\ndef parent : PartialMachine := ${table(e.root)}\ndef targetTable : PartialMachine := ${table(e.target)}\ndef child (mv : Move) : PartialMachine := refine parent ${st(slot)} (some mv)\ntheorem parent_root : parent initialSlot = some (some ⟨true,true,1⟩) := by decide +kernel\ntheorem parent_nohalt : weightedTNFNoAssignedHalt parent := ordinaryParentCheck_sound _ (by decide +kernel)\ntheorem parent_support : TNFSupport parent 6 := support6 parent\ntheorem parent_query : BB6.Agent10ZipAudit.zipQueryOK 1000 parent ${n} ${st(slot)} = true := by decide +kernel\n`+tail;
