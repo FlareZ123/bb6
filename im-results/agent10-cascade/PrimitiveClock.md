@@ -111,3 +111,19 @@ Local shell/Python execution failed with ClientError in this invocation; regress
 ## 6. Counted source checkpoint
 
 [PrimitiveClockSource.lean](PrimitiveClockSource.lean) and [PrimitiveClockArithmetic.lean](PrimitiveClockArithmetic.lean) now compile with local Lean 4.36.0-rc2 against a locally reconstructed Frontier module containing the exact relevant original definitions (Machine, Config, applyMove, rawStep, run, blank, HaltsAfter). The view_run and halts_iff theorems commute with that raw semantics for *every* step count, not just finite tests. All shift, C/P transitions, rootReset=19, evalC_sound, evalC_upper, high sweep and both b=3 parity formulas are kernel-checked; printed axioms are only propext, Quot.sound, and Classical.choice. Full original Frontier import and the first-reset / trajectory amortization remain separate next steps. The local shell recovered after the previous checkpoint; the downloaded zip actually contained a tar.zst and was successfully extracted.
+
+
+## 7. Counted reset and full-run amortization — locally kernel checked
+
+[PrimitiveClockReset.lean](PrimitiveClockReset.lean) proves the exact core and terminal clocks and the arbitrary-length odd drain, including its geometric quadratic budget. [PrimitiveClockPotential.lean](PrimitiveClockPotential.lean) replaces the paper rank sum with a single increasing potential. At band k put D=8*2^k+k-h, w=k+2-floor(log2 D), x=2h+5. The potential is
+
+    P(h,k)=45(k+2)4^k+134w4^k+2x^2.
+
+Every successful costed edge (h,u,c) satisfies c+P(h,k)<=P(u,l). Same-band even exits halve D, a band jump finances its entire predecessor sweep, and the odd drain is financed by the x^2 increase. At fatal height w=0. Strong induction on the remaining primitive transition count proves that every raw halt arrives at a reachable fatal reset with the global bound:
+
+```lean
+theorem blank_fatal_bound (n : Nat) (hh : HaltsAfter machine n) :
+    ∃ H N, Reach 2 H ∧ Band H N ∧ Fatal H N ∧ n+2≤48*(N+6)*4^N
+```
+
+This is checked by Lean 4.36.0-rc2 with propext, Classical.choice, Quot.sound only, against the locally reconstructed exact relevant Frontier definitions, not an unrestricted new Cover. In particular no simulation extrapolation or claim of nonhalting is used. Next integrate the unmodified Frontier module and weighted interface; exclude the remaining late fatal tail to obtain a genuine Cover.
