@@ -14,7 +14,10 @@ theorem carrier_two_even (s h : Nat) (hs : 0<s) (hh : 0<h)
   have h1 := sect_gap1_even (s-1) 1 L (2*h::R)
   rw [show 2*(s-1)+2=2*s by omega] at h1
   have h2 := sect_gap1_even (h-1) 0 (0::Q) R
-  rw [show 2*(h-1)+2=2*h by omega,ones_prefix_one,← List.cons_append,← List.replicate_succ,show h-1+1=h by omega] at h2
+  rw [show 2*(h-1)+2=2*h by omega,ones_prefix_one] at h2
+  have he : 1::(List.replicate (h-1) 1 ++ 0::Q)=List.replicate h 1 ++ 0::Q := by
+    conv => rhs; rw [show h=h-1+1 by omega,List.replicate_succ,List.cons_append]
+  rw [he] at h2
   have hj := live_join h1 h2
   refine ⟨_,?_,hj⟩
   omega

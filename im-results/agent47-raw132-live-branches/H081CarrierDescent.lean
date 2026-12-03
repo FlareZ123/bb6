@@ -88,15 +88,14 @@ theorem carrier_contract (s : Nat) (K : CarrierKind) (F : List Bool) (hs : 2≤s
     unfold Q G
     rw [flags_insert,flags_insert]
     have hn : s-1=(s-2)+1 := by omega
-    rw [hn,List.replicate_succ,List.cons_append]
+    conv => lhs; rw [hn,List.replicate_succ,List.cons_append]
   have h2' : LiveAt u (sect (List.replicate (2*q+1) 1 ++ 0::Q) 3 [K.next.d,6])
       (carrierState (h/2) K.next G) := by
     have hh' : q+1=h/2 := by omega
     have hE : K.next.e=6 := by cases K <;> rfl
     unfold carrierState
-    rw [← hQ,hh',hE,Nat.add_comm]
-      at h2
-    exact h2
+    rw [hQ,hh'] at h2
+    simpa only [hE,Nat.add_comm K.next.d (3*(h/2))] using h2
   exact ⟨t+u,by omega,live_join h1' h2'⟩
 
 /-- Stable-carrier recurrence decreases the distance from six by 3/4.
