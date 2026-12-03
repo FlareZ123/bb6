@@ -218,7 +218,7 @@ theorem finishHigh (v : Bool) (k : Nat) (b : Bool) (w : List Digit)
       change O (2*k)++(true::false::enc (high b::w)) =
         O (2*k)++true::false::true::b::enc w
       rw [enc_high]
-    exact ⟨_,ds k (.c::high b::w),cfg 0 (ds k (.c::high b::w)),by omega,
+    exact ⟨2+(2*k+4),ds k (.c::high b::w),cfg 0 (ds k (.c::high b::w)),by omega,
       goodDs k _ (goodC b w h),by simpa only [cfg,enc_high,e] using H,equiv_refl _⟩
 
 theorem finishAHigh (v : Bool) (k : Nat) (b : Bool) (w : List Digit)
@@ -232,7 +232,7 @@ theorem finishAHigh (v : Bool) (k : Nat) (b : Bool) (w : List Digit)
   have ei : enc (.a::high b::w) = false::false::true::b::enc w := by
     change false::false::enc (high b::w) = _
     rw [enc_high]
-  exact ⟨_,ds (k+1) (low b::w),cfg 0 (ds (k+1) (low b::w)),by omega,
+  exact ⟨3+(2*k+1+4),ds (k+1) (low b::w),cfg 0 (ds (k+1) (low b::w)),by omega,
     goodDs (k+1) _ (goodLow b w h),by simpa only [cfg,ei,e] using H,equiv_refl _⟩
 
 theorem finishAll (v : Bool) (k : Nat) (w : List Digit) (h : Good w) :
