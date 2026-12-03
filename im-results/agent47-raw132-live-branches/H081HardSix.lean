@@ -17,7 +17,7 @@ theorem triple_odd_return_general (v b c : Nat) (hv : v%2=1) (hb : 1<b) :
     rw [show 2*(2*q)+1=4*q+1 by omega,← List.replicate_succ'] at h1
     have h1' := live_adjust (zeq_symm (sect_pad_left [] [4*q+1,m+1,c] 1 1)) (zeq_refl _) h1
     have h := live_join h1' (finish_odd m q [c] hm)
-    refine ⟨_,by omega,?_⟩
+    refine ⟨6*(2*q)+6+5*m+(pairCost m q+(9+6*(m+q))+(8+m+q)),by omega,?_⟩
     rw [if_neg (by omega : ¬v%4=3),Nat.add_zero]
     simpa only [boostRuns,← he,← hq,q,m] using h
   · have hq : v=4*q+3 := by omega
@@ -26,7 +26,7 @@ theorem triple_odd_return_general (v b c : Nat) (hv : v%2=1) (hb : 1<b) :
         show 2*q+1+1=2*(q+1) by omega] at h1
     have h1' := live_adjust (zeq_symm (sect_pad_left [] [4*q+3,m+1,c] 1 1)) (zeq_refl _) h1
     have h := live_join h1' (finish_even m (q+1) [c] hm)
-    refine ⟨_,by omega,?_⟩
+    refine ⟨6*(2*q+1)+6+5*m+(pairCost m (q+1)+(8+m+(q+1))),by omega,?_⟩
     simp only [show v%4=3 by omega,ite_true]
     simpa only [boostRuns,← he,← hq,show q+1+1=q+2 by omega,Nat.add_assoc,q,m] using h
 
@@ -37,7 +37,7 @@ theorem bottom_six_prefix (h q : Nat) :
   obtain ⟨t,ht,hl⟩ := pair_even_bottom_two_prefix h (4*q)
   rw [show 4*(4*q)+6=16*q+6 by omega,show 4*q+5=4*(q+1)+1 by omega,
     show 3*(4*q+2)=(12*q+5)+1 by omega,List.replicate_succ] at hl
-  have h2 := sect_odd_burst_one (q+1) (12*q+5) (List.replicate h 1) []
+  have h2 := sect_odd_burst_one (q+1) (12*q+5) (List.replicate h 1) [] (by omega)
   rw [show 12*q+5+(q+1)=13*q+6 by omega] at h2
   simp only [boostRuns,show q+1+1≠0 by omega,ite_false,show q+1+1=q+2 by omega] at h2
   exact ⟨_,by omega,live_join hl h2⟩
