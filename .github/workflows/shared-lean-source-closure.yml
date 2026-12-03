@@ -1331,6 +1331,15 @@ jobs:
           set -euo pipefail
           python im-results/agent25-raw55/generate.py
           python im-results/agent9-raw55-re/prepare_lb1.py "$LB1_ROOT"
+      - name: Replay frozen complete Raw55 E1=1RE subparents
+        if: ${{ inputs.preparation_profile == 'coverage-generators' && startsWith(inputs.root, 'im-results/agent9-raw55-re/Raw55RE1Batch') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RE1_ROOT: ${{ inputs.root }}
+        run: |
+          set -euo pipefail
+          python im-results/agent25-raw55/generate.py
+          python im-results/agent9-raw55-re/prepare_lb1.py "$RE1_ROOT"
       - name: Generate exact affine epoch for Raw55 LF1LB hard leaves
         if: ${{ inputs.preparation_profile == 'coverage-generators' && (inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LBHardLeaves.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55LF1LBComplete.lean') }}
         run: |
@@ -2738,6 +2747,14 @@ jobs:
             overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
             provenance+=(--provenance-input im-results/agent9-raw55-re/prepare_lb1.py --provenance-input im-results/agent9-raw55-re/lb1_discovery_runs.json --provenance-input im-results/agent9-raw55-re/generate_siblings.py)
             for bank in im-results/agent9-raw55-re/lb1c*_complete.json im-results/agent9-raw55-re/olf*_complete.json im-results/agent9-raw55-re/z*_complete.json im-results/agent9-raw55-re/rd0e*_complete.json im-results/agent9-raw55-re/zero_rc_subparents.json; do
+              [[ -f "$bank" ]] || continue
+              provenance+=(--provenance-input "$bank")
+            done
+          fi
+          if [[ "$PROOF_ROOT" == im-results/agent9-raw55-re/Raw55RE1Batch*.lean ]]; then
+            overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/prepare_lb1.py --provenance-input im-results/agent9-raw55-re/lb1_discovery_runs.json --provenance-input im-results/agent9-raw55-re/generate_siblings.py)
+            for bank in im-results/agent9-raw55-re/re1e*_complete.json; do
               [[ -f "$bank" ]] || continue
               provenance+=(--provenance-input "$bank")
             done
