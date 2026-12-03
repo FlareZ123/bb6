@@ -1,6 +1,6 @@
-# LD280 and LD284: shared odd-packet invariant (symbolic certificate candidate)
+# LD280 and LD284: shared odd-packet invariant (kernel-accepted)
 
-The literal partial machines are `1RB---1RC0LF0RD0RE1LB0LA1LD0RB1LD0RE` and `1RB---1RC0LF0RD0RE1LB0LA1LD0RB1LD0RF`. They differ only at F1; both have A1 unset. Both have the following exact symbolic witness paths, constructed by `LD280Packet.js` using the already kernel-checked sweep theorem mechanism. **Not yet independently Lean-accepted as complete original-source nonhalters; do not increment the accepted roster.**
+The literal partial machines are `1RB---1RC0LF0RD0RE1LB0LA1LD0RB1LD0RE` and `1RB---1RC0LF0RD0RE1LB0LA1LD0RB1LD0RF`. They differ only at F1; both have A1 unset. Both have the following exact symbolic witness paths, constructed by `LD280Packet.js` using the already kernel-checked sweep theorem mechanism. **Both exact original-source nonhalting theorems are Lean accepted.**
 
 Write words nearest-first. Let P=011, Q=001, U=011101, V=010111. F(m,R) is state F with empty left/current list and right list P^m R. A(n,R) is state A with empty left/current list and right list 0101101 U^n R. All m≥1; n≥0. Blank reaches A(2,empty) in 146 steps.
 
@@ -46,6 +46,8 @@ Composition of the above exact rules gives
 `A(2,empty) → F(14,001) → A(7,11) → F(36,001 U 11) → F(46,empty) → A(23,empty) → F(124,001 U) → F(134,empty) → A(67,empty) → F(366,001 U) → F(376,empty) → A(188,empty) → F(1037,001) → F(1,V^519 0111) → F(2077,0111) → F(2079,0) → F(1,V^1040 01) → F(4161,01) → F(4163,empty)`.
 For any k≥0 the odd reset, k+1 packet transfers, and finish01 then give
 F(2k+1,empty) → F(1,V^(k+1) 01) → F(4k+5,01) → F(4k+7,empty).
-The output exponent is odd and strictly larger; each path is positive-cost and avoids A1. This is the intended nonhalting argument for all completions of both tables. Remaining engineering: emit the nine closed symbolic proofs using LDPeriodicSweep's Lean emitter; prove the framed rules via SweepPumping.sweepR/sweepL; compose the inductions and entry in Lean. No raw replay of the huge tape trajectory is necessary.
+The output exponent is odd and strictly larger; each path is positive-cost and avoids A1. This is the certified nonhalting argument for all completions of both tables. The exact Lean emitter `LD280Lean.js` proves the nine closed symbolic paths, framed kernels, inductions and entry. No raw replay of the huge tape trajectory is necessary.
 
 Run `node im-results/agent32-raw30/LD280Packet.js 280 /tmp/ld280-witness.json` (or 284).
+
+Acceptance: [run 47177584443](https://github.com/FlareZ123/bb6/actions/runs/47177584443), source `f1d8680b69beb59c10073c5acd0b7b2637ab9115`. Artifacts: row 280, 15760023733, ZIP SHA256 `b9a1c83b2fc68de3006ed95ccd4ad6f726e99063162410439596c47689b828ab`; row 284, 15761347142, ZIP SHA256 `e49257c606d9d0b0bb893a84808fe0179dde0c12aa217f230ab8c90550f51749`. Theorems `BB6.Agent32Raw30ZeroRELD280.never` and `BB6.Agent32Raw30ZeroRELD284.never`; source gate enforces standard axioms only.
