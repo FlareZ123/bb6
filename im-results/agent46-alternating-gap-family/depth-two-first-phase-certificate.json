@@ -1,0 +1,2537 @@
+[
+  {
+    "f": "0RA",
+    "rounds": 149,
+    "maxStates": 99,
+    "maxBack": 79,
+    "haltStates": 75,
+    "rayStates": 42,
+    "maxX": 8,
+    "maxY": 1,
+    "cells": [
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "1RA",
+    "rounds": 149,
+    "maxStates": 99,
+    "maxBack": 79,
+    "haltStates": 75,
+    "rayStates": 42,
+    "maxX": 8,
+    "maxY": 1,
+    "cells": [
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "0RE",
+    "rounds": 149,
+    "maxStates": 99,
+    "maxBack": 79,
+    "haltStates": 75,
+    "rayStates": 42,
+    "maxX": 8,
+    "maxY": 1,
+    "cells": [
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "1LB",
+    "rounds": 149,
+    "maxStates": 99,
+    "maxBack": 79,
+    "haltStates": 75,
+    "rayStates": 42,
+    "maxX": 8,
+    "maxY": 1,
+    "cells": [
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "0RB",
+    "rounds": 235,
+    "maxStates": 100,
+    "maxBack": 102,
+    "haltStates": 75,
+    "rayStates": 77,
+    "maxX": 10,
+    "maxY": 2,
+    "cells": [
+      {
+        "m": 0,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 2,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 5,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 9,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 10,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 11,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 14,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 17,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 18,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 19,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 20,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 23,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 24,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 29,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 29,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 36,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 37,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 38,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            2,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 38,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ],
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "1LA",
+    "rounds": 235,
+    "maxStates": 99,
+    "maxBack": 164,
+    "haltStates": 75,
+    "rayStates": 129,
+    "maxX": 10,
+    "maxY": 4,
+    "cells": [
+      {
+        "m": 0,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 0,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 2,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 2,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 5,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 5,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 7,
+        "x": 0,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 9,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 9,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 10,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 10,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 11,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 11,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 14,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 14,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 16,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 17,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 18,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 18,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 19,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 19,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 20,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 20,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            2,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 23,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 23,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 23,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            2,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            2,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 29,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            2,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 29,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 29,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ],
+          [
+            3,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            2,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            4,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 36,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            3,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 36,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 37,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 37,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 38,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 50,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "1LC",
+    "rounds": 151,
+    "maxStates": 102,
+    "maxBack": 109,
+    "haltStates": 88,
+    "rayStates": 71,
+    "maxX": 10,
+    "maxY": 3,
+    "cells": [
+      {
+        "m": 9,
+        "x": 1,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 10,
+        "x": 1,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 14,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 18,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 19,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 23,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 31,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 33,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "halt"
+          ],
+          [
+            3,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 36,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 36,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 37,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 38,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 40,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 10,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 45,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "0LC",
+    "rounds": 149,
+    "maxStates": 101,
+    "maxBack": 127,
+    "haltStates": 105,
+    "rayStates": 47,
+    "maxX": 11,
+    "maxY": 3,
+    "cells": [
+      {
+        "m": 9,
+        "x": 1,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 9,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 10,
+        "x": 1,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 14,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 14,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 18,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 18,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 19,
+        "x": 3,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 23,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 23,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 27,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 28,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 31,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            3,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            3,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 32,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 36,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 36,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 37,
+        "x": 7,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 9,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 41,
+        "x": 11,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "f": "0LE",
+    "rounds": 149,
+    "maxStates": 100,
+    "maxBack": 79,
+    "haltStates": 75,
+    "rayStates": 42,
+    "maxX": 8,
+    "maxY": 1,
+    "cells": [
+      {
+        "m": 12,
+        "x": 2,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 21,
+        "x": 4,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 5,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "ray"
+          ]
+        ]
+      },
+      {
+        "m": 30,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 34,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 35,
+        "x": 6,
+        "xRay": false,
+        "row": [
+          [
+            0,
+            false,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 39,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 43,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      },
+      {
+        "m": 44,
+        "x": 8,
+        "xRay": false,
+        "row": [
+          [
+            1,
+            true,
+            "halt"
+          ]
+        ]
+      }
+    ]
+  }
+]
