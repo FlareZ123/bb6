@@ -8,7 +8,9 @@ WORK=/tmp/box11-e2
 Z=/tmp/box11-zips
 b="${B:-24}"
 [[ "$b" == 18 || "$b" == 22 || "$b" == 24 ]]
-P="E4B$b"
+e="${E:-4}"
+[[ "$e" == 4 || ( "$e" == 2 && "$b" == 22 ) ]]
+P="E${e}B$b"
 export P
 ROOT="${GITHUB_WORKSPACE:?}"
 D="$ROOT/im-results/agent48-raw10-box11"
@@ -24,12 +26,12 @@ if [[ "$stage" == package ]]; then
   sha256sum /tmp/box11-b24-prepared/prepared.tar.gz | cut -d' ' -f1 > /tmp/box11-b24-prepared/PACKAGE.sha256
   find . -maxdepth 1 -name "$P"'Shard*.lean' | wc -l > /tmp/box11-b24-prepared/SHARDS
   git -C "$ROOT" rev-parse HEAD > /tmp/box11-b24-prepared/SOURCE_REV
-  printf '%s\n' "$b" > /tmp/box11-b24-prepared/BRANCH
+  printf '%s\n' "$e/$b" > /tmp/box11-b24-prepared/BRANCH
   exit 0
 fi
 : "${GH_TOKEN:?GitHub Actions token}"
 prep=/tmp/box11-b24-prepared
-[[ "$(cat "$prep/BRANCH")" == "$b" ]]
+[[ "$(cat "$prep/BRANCH")" == "$e/$b" ]]
 [[ "$(cat "$prep/SOURCE_REV")" == "$(git -C "$ROOT" rev-parse HEAD)" ]]
 [[ "$(sha256sum "$prep/prepared.tar.gz" | cut -d' ' -f1)" == "$(cat "$prep/PACKAGE.sha256")" ]]
 mkdir -p "$WORK/deps" "$Z"
@@ -82,7 +84,7 @@ PY
 fi
 [[ "$stage" == join ]]
 for i in {0..7}; do
-  a="/tmp/box11-b24-shards/box11-e4-b${b}-shard-$i"
+  a="/tmp/box11-b24-shards/box11-e${e}-b${b}-shard-$i"
   mapfile -t r < "$a/RECEIPT"
   [[ "${#r[@]}" == 5 && "${r[0]}" == "$i" && "${r[1]}" == "$((n*i/8))" && "${r[2]}" == "$((n*(i+1)/8))" && "${r[3]}" == "$(cat "$prep/PACKAGE.sha256")" ]]
   [[ "${r[4]}" == "$(sha256sum "$a/shards.tar.gz" | cut -d' ' -f1)" ]]
@@ -104,7 +106,7 @@ tar czf /tmp/box11-e2-output/"$P".tar.gz "$P"*.lean "$P"*.olean "$P"Cover.log Bo
 if [[ "$b" == 24 ]]; then
   tar czf /tmp/box11-e2-output/"$P"-conditional-deps.tar.gz Box11Conditional.{lean,olean,log}
   tar czf /tmp/box11-e2-output/"$P"-sweep-deps.tar.gz RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log}
-else
+elif [[ "$e" == 4 ]]; then
   tar czf /tmp/box11-e2-output/"$P"-generic-deps.tar.gz Generic{Block,SparseBlock}.{lean,olean,log}
 fi
 cp "$P"Cover.log /tmp/box11-e2-output/

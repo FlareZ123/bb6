@@ -117,6 +117,10 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
     exit 0
   fi
   python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
+elif [[ "$E" == 2 && "$B" == 22 ]]; then
+  python3 "$D/reproduce-e2b22.py" --oneRA-zip /tmp/box11-zips/15177894575.zip --stop-after-hard | tee "${P}Prepare.log"
+  bash "$D/ci-e4-b24-split.sh" package
+  exit 0
 elif [[ "$E" == 2 ]]; then
   python3 "$D/reproduce-e2-additional.py" "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
 else
