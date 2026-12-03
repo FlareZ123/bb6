@@ -18,7 +18,7 @@ theorem triple_even_one_prefix (h q c : Nat) (hc : 0<c) :
   have h4 := sect_reset_pair_any (c+q) 0 W (boostRuns q [])
   rw [Nat.add_zero,boostRuns_succ] at h4
   have hj := live_join (live_join (live_join h1' h2) h3) h4
-  refine ⟨_,by omega,?_⟩
+  refine ⟨6*h+5+(6*(2*q)+6+5*c)+pairCost c q+(9+6*(c+q)),by omega,?_⟩
   simpa only [boostRuns,show q+1≠0 by omega,ite_false,W] using hj
 
 /-- In particular the entire d=5, leading multiple-of-four normalized
@@ -33,7 +33,7 @@ theorem balanced_triple_five_four (v : Nat) (hv : 0<v) (hm : 100≤16*v+8) :
   have hj := live_join hl h2
   have hbal : BalancedPair (4*v+3) (12*v+9) := by
     unfold BalancedPair; omega
-  refine ⟨_,4*v+3,12*v+9,by omega,hbal,?_⟩
+  refine ⟨t+(pairCost (2+(3*v+1)) v+(8+(2+(3*v+1))+v)),4*v+3,12*v+9,by omega,hbal,?_⟩
   simpa only [boostRuns,show 2+(3*v+1)+v=4*v+3 by omega,
     show 3*(3*v+1+1)+3*(v+1)=12*v+9 by omega] using hj
 
