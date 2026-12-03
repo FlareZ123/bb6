@@ -42,7 +42,7 @@ theorem pop_sound (s : Word) :
   | nil => exact ⟨rfl,rfl⟩
   | cons c cs =>
     rcases c with ⟨b,bs,k⟩
-    cases bs <;> cases k <;> exact ⟨rfl,rfl⟩
+    cases bs <;> cases k <;> simp [decode,pop,restChunk,rep,List.append_assoc]
 
 def repN (a : Nat) : Nat → List Nat
   | 0 => []
@@ -118,8 +118,9 @@ theorem out_repN (a n : Nat) (s : List Nat) :
   induction n with
   | zero => simp [repN,rep]
   | succ n ih =>
-    simp only [repN,List.cons_append,out,ih,← List.append_assoc (out s),
-      rep_snoc (true::false::rep [false] a) n,rep]
+    simp only [repN,List.cons_append,out,ih,List.append_assoc]
+    rw [rep_snoc]
+    rfl
 
 theorem emit_sound (s : Stack) : decode (emit s) = out (expand s) := by
   induction s with
@@ -217,7 +218,7 @@ theorem readOne_sound (q : Phase) (st : Stack) (s : Word) :
       exact a0 (expand st) (decode s) hb
     | true =>
       cases ht : top st with
-      | none => simp only [readOne,he,ht,actionMeans,unpack,Means]; trivial
+      | none => simp only [readOne,he,ht,actionMeans,unpack,Means]
       | some p =>
         rcases p with ⟨a,ss⟩
         have hx := top_sound st a ss ht
@@ -268,9 +269,10 @@ theorem stepC_sound (q : Phase) (st : Stack) (s : Word) :
   | nil => exact readOne_sound q st []
   | cons c cs =>
     by_cases h : q ≠ .f ∧ c.b::c.bs = pumpWord q
-    · simp only [stepC,h,ite_true,actionMeans,decode,push_sound,h.2]
+    · rw [stepC,if_pos h]
+      simp only [actionMeans,decode,push_sound,h.2]
       exact pump_many q h.1 (c.extra+1) (expand st) (decode cs)
-    · simp only [stepC,h,ite_false]
+    · rw [stepC,if_neg h]
       exact readOne_sound q st (c::cs)
 
 def scanC : Nat → Phase → Stack → Word → COutcome
