@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest, grouped06, grouped07, grouped13, join06, join6, join6-v2]
+        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest, grouped06, grouped07, grouped13, join06, join6, join6-v2, join6-v3]
         default: sweep
 permissions:
   contents: read
@@ -674,7 +674,7 @@ jobs:
           retention-days: 30
 
   join6_cut:
-    if: inputs.mode == 'join6' || inputs.mode == 'join6-v2'
+    if: inputs.mode == 'join6' || inputs.mode == 'join6-v2' || inputs.mode == 'join6-v3'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -694,19 +694,28 @@ jobs:
           name: raw133-grouped-source
           path: /tmp/grouped-src
       - uses: actions/download-artifact@v4
-        if: inputs.mode == 'join6-v2'
+        if: inputs.mode == 'join6-v2' || inputs.mode == 'join6-v3'
         with:
           github-token: ${{ github.token }}
           run-id: 47190587243
           name: raw133-grouped-source
           path: /tmp/grouped-1ra-src
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'join6-v3'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47191430577
+          name: raw133-grouped-source
+          path: /tmp/grouped-f07-src
       - name: Consume exact accepted five-hole Covers in six-hole cut
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [ "${{ inputs.mode }}" = join6-v2 ]; then
+          if [ "${{ inputs.mode }}" = join6-v3 ]; then
+            python "$NEIGHBOR/join6_ci.py" /tmp/grouped-src /tmp/join6-inputs /tmp/join6-merged /tmp/join6 /tmp/grouped-1ra-src /tmp/grouped-f07-src
+          elif [ "${{ inputs.mode }}" = join6-v2 ]; then
             python "$NEIGHBOR/join6_ci.py" /tmp/grouped-src /tmp/join6-inputs /tmp/join6-merged /tmp/join6 /tmp/grouped-1ra-src
           else
             python "$NEIGHBOR/join6_ci.py" /tmp/grouped-src /tmp/join6-inputs /tmp/join6-merged /tmp/join6
