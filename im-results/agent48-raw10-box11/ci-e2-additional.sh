@@ -63,9 +63,13 @@ if [[ "${TARGET:-}" == "e2b4nested" ]]; then
   cp "$D/E2B4Nested.lean" .
   lean -j1 -o E2B4Nested.olean E2B4Nested.lean | tee E2B4Nested.log
   test "$(grep -c "never' depends on axioms: " E2B4Nested.log)" == 3
+  cp "$D/E2B4Growth.lean" .
+  lean -j1 -o E2B4Growth.olean E2B4Growth.lean | tee E2B4Growth.log
+  grep -E "Row9.never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" E2B4Growth.log
+  if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' E2B4Growth.log; then exit 1; fi
   if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' E2B4Nested.log; then exit 1; fi
   mkdir -p /tmp/box11-e2-output
-  cp E2B4Nested.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
+  cp E2B4Growth.{lean,olean,log} E2B4Nested.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
   exit 0
 fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
