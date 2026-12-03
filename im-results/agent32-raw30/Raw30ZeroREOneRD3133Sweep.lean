@@ -57,7 +57,8 @@ theorem sweepFour (v : Bool) (n : Nat) (L R : List Bool) :
   have h1 := entryFour v L (rep b n++[false,true]++R)
   have h2 := sweep v n (true::true::true::L) ([false,true]++R)
   have h3 := exitSweep v (rep w n++true::true::true::L) R
-  simpa only [List.append_assoc,List.cons_append] using join0 (join0 h1 h2) h3
+  simp only [List.append_assoc,List.cons_append,List.nil_append] at h1 h2 h3 ⊢
+  exact join0 (join0 h1 h2) h3
 
 theorem sweepTwo (v : Bool) (n : Nat) (L R : List Bool) :
     run0 (table v) (3+cycleCost v*n+exitCost v)
@@ -66,7 +67,8 @@ theorem sweepTwo (v : Bool) (n : Nat) (L R : List Bool) :
   have h1 := entryTwo v L (rep b n++[false,true]++R)
   have h2 := sweep v n (true::true::L) ([false,true]++R)
   have h3 := exitSweep v (rep w n++true::true::L) R
-  simpa only [List.append_assoc,List.cons_append] using join0 (join0 h1 h2) h3
+  simp only [List.append_assoc,List.cons_append,List.nil_append] at h1 h2 h3 ⊢
+  exact join0 (join0 h1 h2) h3
 
 #print axioms sweepFour
 #print axioms sweepTwo
