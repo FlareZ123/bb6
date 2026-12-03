@@ -101,15 +101,15 @@ theorem pair_double_even_prefix (h u : Nat) :
   have h1 := sect_gap1_even h 0 [] [4*u+4]
   rw [← List.replicate_succ'] at h1
   have h1' := live_adjust (zeq_symm (sect_pad_left [] [2*h+2,4*u+4] 1 1)) (zeq_refl _) h1
-  have h2 := sect_gap1_even (2*u+1) 0 (0::W) []
-  rw [show 2*(2*u+1)+2=4*u+4 by omega,← List.cons_append, List.cons_append] at h2
   have h2' : LiveAt (6*(2*u+1)+5) (sect (0::0::W) 1 [4*u+4])
       (sect (0::0::1::(List.replicate (2*u+1) 1 ++ 0::W)) 1 []) := by
     have he : List.replicate (2*u+1) 1 ++ 1::0::W =
         1::(List.replicate (2*u+1) 1 ++ 0::W) := by
-      rw [← List.cons_append,← List.replicate_succ,← List.replicate_succ']
-      rfl
-    simpa only [he] using sect_gap1_even (2*u+1) 0 (0::W) []
+      generalize 2*u+1=k
+      induction k with
+      | zero => rfl
+      | succ k ih => simp only [List.replicate_succ,List.cons_append,ih]
+    simpa only [he,show 2*(2*u+1)+2=4*u+4 by omega,Nat.zero_add] using sect_gap1_even (2*u+1) 0 (0::W) []
   have h3 := sect_reset_blank_zero 0 (1::(List.replicate (2*u+1) 1 ++ 0::W))
   have h3' := live_adjust (zeq_trans (zeq_symm (sect_blank_gap _ 1)) (sect_blank_gap _ 3))
     (zeq_refl _) h3
@@ -144,7 +144,7 @@ theorem balanced_double_even_return (n m : Nat) (h : BalancedPair n m)
     have hb : BalancedPair (4+u+v) (3*(u+1)+3*(v+1)) := by
       unfold BalancedPair at *
       omega
-    exact ⟨_,_,_,by omega,hb,hh⟩
+    exact ⟨t+(pairCost (4+u) v+(8+(4+u)+v)),_,_,by omega,hb,hh⟩
   · have he : k+1=2*v+1 := by omega
     rw [he] at hl
     have h2 := finish_odd (4+u) v [3*(u+1)] (by omega)
@@ -152,7 +152,7 @@ theorem balanced_double_even_return (n m : Nat) (h : BalancedPair n m)
     have hb : BalancedPair (4+u+v) (3*(u+1)+3*(v+2)) := by
       unfold BalancedPair at *
       omega
-    exact ⟨_,_,_,by omega,hb,hh⟩
+    exact ⟨t+(pairCost (4+u) v+(9+6*((4+u)+v))+(8+(4+u)+v)),_,_,by omega,hb,hh⟩
 
 #print axioms balanced_odd_return
 #print axioms balanced_double_even_return
