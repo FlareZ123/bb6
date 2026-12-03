@@ -1,4 +1,4 @@
-/* Exact affine sweep certificates for Raw30/ZeroRE/1LD rows 17,135,217,222,290,313.
+/* Exact affine sweep certificates for Raw30/ZeroRE/1LD rows 17,135,217,222,238,290,313.
  * Derived from LF34MultiSweep.js, with fixed literal specs and no untrusted certificate premises.
  * node LDPeriodicSweep.js OUTPUT.lean ROW
  */
@@ -76,6 +76,23 @@ const specs={
     "seed": 86686,
     "packed": true,
     "entryExponent": 19
+  },
+  "238": {
+    "table": "1RB---1RC0LE0RD0RE1LB0RF1LD0LE1RD0RA",
+    "start": [
+      0,
+      [
+        "000011001001100110010010010",
+        "00110010010010001100100100110011001001001100110011001001001100110010010011001001001",
+        "00110010010010001100"
+      ],
+      [
+        ""
+      ]
+    ],
+    "A": 11808,
+    "B": 13285,
+    "seed": 2029
   },
   "290": {
     "table": "1RB0LC1RC0RF0RD0RE1LB0RA1LD0LB---0LE",
@@ -210,7 +227,7 @@ function* nextMoves(b,a,z){
 let z=start,b=0,a=0,path=[];while(b<B||a<A){let next=nextMoves(b,a,z).next();if(next.done)break;let v=next.value;path.push(v.edge);b=v.b;a=v.a;z=v.z;}
 return {path:b===B&&a===A&&eq(norm(z),norm(goal))?path:null,maxb:b,maxa:a,visits:path.length,last:z};
 }
-function solve(){return [135,222,290].includes(Number(id))?solveGreedy():solveDFS();}
+function solve(){return [135,222,238,290].includes(Number(id))?solveGreedy():solveDFS();}
 const SUPPORT="import Agent46AutoPump\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace BB6.Agent32Raw30ZeroRELF34\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto\n\ndef w (s : String) : List Bool := s.toList.map (· == '1')\n\ntheorem stepBlock (p : PartialMachine) (k : Nat) (z z' : PZ)\n    (h : traceRun p (List.replicate k Action.step) z = some ⟨z',0,k⟩) (n : Nat) :\n    run0 p k (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.zero_mul,Nat.zero_add] using traceRun_sound p (List.replicate k Action.step) h n\n\ntheorem sweepBlock (p : PartialMachine) (op : Action) (k : Nat) (z z' : PZ)\n    (h : action p op z = some ⟨z',k,0⟩) (n : Nat) :\n    run0 p (k*n) (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.add_zero] using action_sound p op h n\n\ntheorem reframe (p : PartialMachine) (z z' : PZ) (h : z.norm = z'.norm) (n : Nat) :\n    run0 p 0 (z.eval n) = some (z'.eval n) := by\n  have H := congrArg (fun x : PZ => x.eval n) h\n  rw [PZ.norm_sound,PZ.norm_sound] at H\n  exact congrArg some H\n\n";
 
 function render(){

@@ -51,3 +51,9 @@ Both generated proof targets (`BB6.Agent32Raw30ZeroRELD217.never`, `BB6.Agent32R
 |290|15746941807|0ccb986e4f3be8d0e6be2442d11e1c398f8b5b500d45697ccda5a9eee8575108|
 
 **Total:** five disjoint one-hole cylinders, 125 literal completions. All original-source gate checks enforce the standard axiom profile and reject `sorryAx` and `native_decide`. Parent integration is separate.
+
+## Row 222 and row 238 — two further exact return candidates
+
+Row 222 literal `1RB0LC1RC0LE0RD0RE1LB1RF1LD0LA---1RB`, F0 hole. With C-state, R=11011 and L=P I^k T using the exact literal words in the generator, the recurrence adds one I at cost 328k+1620 for every k≥0. Four variable-cost sweeps 106,58,106,58 suffice. Blank reaches k=19 at 86686; the compact packed seed checker preserves only encoded tape data, which is sufficient because `encode0_run` maps the exact growth theorem to the packed semantics, then the original source `encode_run` and `zrun_sound` transport arbitrary live prefixes to raw machine semantics. Source candidate 65b902a3e806240bf55ccdcd4b660477f5d05e64. Pending original-source acceptance.
+
+Row 238 literal `1RB---1RC0LE0RD0RE1LB0RF1LD0LE1RD0RA`, A1 hole. Blank reaches A(L,[]) at 2029 where L=P T. Use P=`000011001001100110010010010`, I=`00110010010010001100100100110011001001001100110011001001001100110010010011001001001` (83 cells), T=`00110010010010001100`. The exact three-phase return adds one I in **11808k+13285** moves. The symbolic path contains 24 repetitions of the 157/335-step sweep pair (48 sweeps); the remaining fixed parts sum to 13285. This is a true arbitrary-tail proof candidate, not extrapolation from sample clocks. Pending original-source acceptance.
