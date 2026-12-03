@@ -41,9 +41,10 @@ theorem finish_two (a : Nat) (R : List Nat) (ha : 0<a) :
   have h3 := sect_gap2 0 (a+3) [] (boostRuns 1 R)
   have h3' := live_adjust (zeq_symm (sect_pad_left [] ((a+3)::boostRuns 1 R) 2 1))
     (zeq_refl _) h3
+  rw [Nat.zero_add] at h3'
   have h4 := finish_single (a+3) (boostRuns 1 R) (by omega)
   have h := live_join (live_join (live_join h1 h2') h3') h4
-  rw [Nat.zero_add,boostRuns_succ,show 1+1=2 by decide,
+  rw [boostRuns_succ,show 1+1=2 by decide,
       show 10+a+8+5*(a+3)+(8+(a+3))=44+7*a by omega] at h
   exact h
 
@@ -62,7 +63,7 @@ theorem positiveFold_live (a : Nat) (R : List Nat) (F : List Bool) (ha : 0<a) :
       · simp only [positiveFold,List.map_cons,List.map_nil,flagDigit,Bool.false_eq_true,ite_false]
         have h := finish_odd a 0 R ha
         have h' : LiveAt (17+7*a) (sect [a,1] 3 R) (sect [] 1 (a::boostRuns 2 R)) := by
-          simpa only [pairCost,Nat.zero_add,Nat.add_zero,List.replicate_succ,List.replicate_zero,
+          simpa only [pairCost,Nat.zero_add,Nat.add_zero,List.replicate_succ,List.replicate_zero,Nat.mul_zero,
             show 9+6*a+(8+a)=17+7*a by omega] using h
         exact ⟨by omega,h'⟩
       · simp only [positiveFold,List.map_cons,List.map_nil,flagDigit,ite_true]
