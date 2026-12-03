@@ -23,7 +23,8 @@ theorem front_odd_compress (n b c : Nat) (R : List Nat) (ho : n%2=1)
     have h' : LiveAt (6*(2*q)+6+5*m+(pairCost m q+(9+6*(m+q))+(8+m+q)))
         (sect [] 1 (n::b::c::R))
         (sect [] 1 ((b-1+n/4+(if n%4=3 then 1 else 0))::(c+3*(n/4+2))::R)) := by
-      simpa only [boostRuns,← he,← hq,q,m,show n%4≠3 by omega,if_neg,Nat.add_zero] using h
+      rw [if_neg (by omega : ¬n%4=3),Nat.add_zero]
+      simpa only [boostRuns,← he,← hq,q,m,Nat.add_zero] using h
     exact ⟨_,by omega,h'⟩
   · have hq : n=4*q+3 := by omega
     have h1 := sect_gap1_odd_inner (2*q+1) m 0 [] (c::R)
@@ -65,8 +66,10 @@ theorem front_even_three_prefix (h q c : Nat) (hc : 0<c) (R : List Nat) :
   rw [← List.replicate_succ'] at h1
   have h1' := live_adjust (zeq_symm (sect_pad_left [] ((2*h+2)::(4*q+3)::(c+1)::R) 1 1)) (zeq_refl _) h1
   have h2 := sect_gap1_odd_inner (2*q+1) c 0 (0::W) R
-  rw [show 2*(2*q+1)+1=4*q+3 by omega,← List.replicate_succ',
-      show 2*q+1+1=2*(q+1) by omega] at h2
+  rw [show 2*(2*q+1)+1=4*q+3 by omega] at h2
+  have hw : List.replicate (2*q+1) 1 ++ (0+1)::0::W = List.replicate (2*(q+1)) 1 ++ 0::W := by
+    rw [Nat.zero_add,show 2*(q+1)=2*q+1+1 by omega,List.replicate_succ',List.append_assoc,List.singleton_append]
+  rw [hw] at h2
   have h3 := sect_reset_pairs_any c (q+1) (0::W) R
   have h4 := reset_out_live (c+(q+1)) 0 W (boostRuns (q+1) R)
   have he : (resetOut (c+(q+1)) 0 W (boostRuns (q+1) R)).encode =
