@@ -54,7 +54,7 @@ if [[ "${TARGET:-}" == "e2cut" || "${TARGET:-}" == "e2extend" || "${TARGET:-}" =
   bash "$D/ci-e2-cut.sh" "$D"
   exit
 fi
-if [[ "${TARGET:-}" == "e2reduced" || "${TARGET:-}" == "e2parent" || "${TARGET:-}" == "e2pairparent" || "${TARGET:-}" == "e2eightparent" ]]; then
+if [[ "${TARGET:-}" == "e2reduced" || "${TARGET:-}" == "e2parent" || "${TARGET:-}" == "e2pairparent" || "${TARGET:-}" == "e2eightparent" || "${TARGET:-}" == "e2cycleparent" ]]; then
   bash "$D/ci-e2-reduced.sh" "$D"
   exit
 fi
