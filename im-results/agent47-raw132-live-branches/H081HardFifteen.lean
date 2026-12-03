@@ -63,7 +63,8 @@ theorem bottom_fifteen_triple (n m : Nat) (hb : BalancedPair n m)
       simpa only [boostRuns,show 4*w+1+(v-1)=4*w+v by omega,
         show 12*w+4+3*(v-1+2)=12*w+3*v+7 by omega,
         Nat.add_assoc] using h2
-    exact ⟨_,by omega,by simpa only [w,v,hn4,Nat.zero_div,Nat.add_zero] using live_join h1 h2'⟩
+    exact ⟨t+(pairCost (4*w+1) (v-1)+(9+6*(4*w+1+(v-1)))+(8+4*w+1+(v-1))),by omega,
+      by simpa only [w,v,hn4,Nat.zero_div,Nat.add_zero] using live_join h1 h2'⟩
   · have hh : h=2*v := by omega
     rw [hh] at h1
     have h2 := finish_even (4*w+1) v [12*w+4,6] (by omega)
@@ -72,7 +73,8 @@ theorem bottom_fifteen_triple (n m : Nat) (hb : BalancedPair n m)
         (sect [] 1 [4*w+v+1,12*w+3*v+7,6]) := by
       simpa only [boostRuns,show 4*w+1+v=4*w+v+1 by omega,
         show 12*w+4+3*(v+1)=12*w+3*v+7 by omega] using h2
-    exact ⟨_,by omega,by simpa only [w,v,show n%4/2=1 by omega] using live_join h1 h2'⟩
+    exact ⟨t+(pairCost (4*w+1) v+(8+(4*w+1)+v)),by omega,
+      by simpa only [w,v,show n%4/2=1 by omega] using live_join h1 h2'⟩
 
 /-- Direct return whenever the normalized triple is odd-first or its
 middle run is one mod four. -/
