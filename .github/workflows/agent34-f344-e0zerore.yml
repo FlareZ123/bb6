@@ -14,6 +14,18 @@ on:
         description: Certify individual leaves without waiting for the large parent tree
         type: boolean
         default: false
+      fresh_upstream:
+        description: Complete newly discovered upstream residuals without rerunning enumeration
+        type: boolean
+        default: false
+      report_upstream:
+        description: Export the exact small saved residual roster for focused mathematical work
+        type: boolean
+        default: false
+      source_run_id:
+        description: Existing discovery or learned residual artifact run
+        type: string
+        default: '47021959305'
       learn_upstream:
         description: Learn exact FAR witnesses from the saved modular-bank residuals
         type: boolean
@@ -48,7 +60,7 @@ permissions:
   actions: read
 jobs:
   e1_siblings:
-    if: inputs.recover_parent != true && inputs.upstream != true
+    if: inputs.recover_parent != true && inputs.upstream != true && inputs.report_upstream != true
     runs-on: ubuntu-latest
     timeout-minutes: 80
     strategy:
@@ -174,7 +186,7 @@ jobs:
           retention-days: 60
           if-no-files-found: warn
   e0_siblings:
-    if: inputs.recover_parent != true && inputs.upstream == true
+    if: inputs.recover_parent != true && inputs.upstream == true && inputs.report_upstream != true
     runs-on: ubuntu-latest
     timeout-minutes: 55
     strategy:
@@ -191,6 +203,8 @@ jobs:
       DEEP: ${{ inputs.deep_upstream }}
       MODULAR: ${{ inputs.modular_upstream }}
       LEARN: ${{ inputs.learn_upstream }}
+      FRESH: ${{ inputs.fresh_upstream }}
+      SOURCE_RUN: ${{ inputs.source_run_id }}
       REPLAY_DEEP: ${{ inputs.replay_deep }}
       BANK_ONLY: ${{ inputs.bank_only }}
     steps:
@@ -223,7 +237,11 @@ jobs:
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
           chmod +x "$root/tools/discover" "$root/tools/ngram"
-          if [[ "$LEARN" == true ]]; then
+          if [[ "$FRESH" == true ]]; then
+            GH_TOKEN=${{ github.token }} gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
+            cp -a "$root/prior/data" "$root/data"
+            python "$d/fresh_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
+          elif [[ "$LEARN" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download 46929328582 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
             python "$d/learn_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
@@ -296,6 +314,7 @@ jobs:
           fi
           if [[ -f "$root/generated/root.txt" ]] && [[ "$(cat "$root/generated/root.txt")" == *LeafBank ]]; then
             bank="$(cat "$root/generated/root.txt")"
+            if [[ "$FRESH" == true ]]; then overrides+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean); fi
             python tools/lean_compile_closure.py "${overrides[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/inputs/raw133" --manifest "$root/manifest.json" --label "raw0-e0-$MOVE-local-leaf-bank" --provenance-input "$d/far_resume.py" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
             python - "$root/data/$MOVE.json" "$root/audit.log" <<'PY'
           import json,subprocess,sys
@@ -314,6 +333,20 @@ jobs:
             --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
             --provenance-input "$root/tools/ngram" --provenance-input "$root/tools/minimize132.py" --provenance-input "$root/tools/run42.py" --provenance-input "$root/tools/emit_packed132.py" "$root/generated/Raw0E0$NAME.lean" 2>&1 | tee "$root/audit.log"
           python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed"
+      - name: Record fresh residual counts
+        id: fresh
+        if: inputs.fresh_upstream == true
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-sibling/data
+          echo "hits=$(jq '.direct|length' "$root/$MOVE.json")" >> "$GITHUB_OUTPUT"
+          echo "remaining=$(jq length "$root/remaining_fresh.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: inputs.fresh_upstream == true && success()
+        with:
+          name: fresh-${{ matrix.move }}-hits-${{ steps.fresh.outputs.hits }}-remaining-${{ steps.fresh.outputs.remaining }}
+          path: /tmp/a50-sibling/data/remaining_fresh.json
+          retention-days: 60
       - name: Record learned residual counts
         id: learned
         if: inputs.learn_upstream == true
@@ -341,3 +374,32 @@ jobs:
             /tmp/a50-sibling/data/
           retention-days: 60
           if-no-files-found: warn
+  report_residuals:
+    if: inputs.report_upstream == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(inputs.moves) }}
+    env:
+      MOVE: ${{ matrix.move }}
+      SOURCE_RUN: ${{ inputs.source_run_id }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Read exact saved residual roster
+        id: roster
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a50-report
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --pattern "learned-$MOVE-hits-*-remaining-*" --dir /tmp/a50-report
+          f="$(find /tmp/a50-report -name remaining_learn.json -print -quit)"
+          test -n "$f"
+          test "$(jq length "$f")" -le 3
+          roster="$(jq -r 'to_entries|map(.key+"_"+.value)|join("__")' "$f")"
+          echo "roster=$roster" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roster-${{ matrix.move }}-${{ steps.roster.outputs.roster }}
+          path: /tmp/a50-report/
+          retention-days: 7
