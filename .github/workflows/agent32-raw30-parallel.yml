@@ -876,7 +876,7 @@ jobs:
   lf34_parts:
     if: inputs.branch == 'ZeroRELF34Split'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
