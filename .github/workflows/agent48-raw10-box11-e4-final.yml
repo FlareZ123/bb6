@@ -1,0 +1,52 @@
+name: Agent48 Box11 final E4 assembly
+on:
+  workflow_dispatch:
+    inputs:
+      b18_id:
+        required: true
+        type: string
+      b18_sha:
+        required: true
+        type: string
+      b22_id:
+        required: false
+        type: string
+      b22_sha:
+        required: false
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Assemble accepted branch closures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          E4_EXTENSION: '1'
+          E4_COUNTER_EXTEND: '1'
+          E4_B24_EXTEND: '1'
+          E4_B8_EXTEND: '1'
+          E4_B21_EXTEND: '1'
+          E4_FINAL: '1'
+          E4_FULL: ${{ inputs.b22_id != '' && '1' || '0' }}
+          B18_ID: ${{ inputs.b18_id }}
+          B18_SHA: ${{ inputs.b18_sha }}
+          B22_ID: ${{ inputs.b22_id }}
+          B22_SHA: ${{ inputs.b22_sha }}
+        run: bash im-results/agent48-raw10-box11/ci-e4-cut.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-final-checked
+          path: /tmp/box11-e4-output/
+          retention-days: 90
+          if-no-files-found: error
