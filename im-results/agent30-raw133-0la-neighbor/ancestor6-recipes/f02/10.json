@@ -3,14 +3,14 @@
   "child": "1RB0LF1RC---0RD0RE1LE---0LA------0LC",
   "stats": {
     "split": 233,
-    "far": 1461,
+    "far": 1462,
     "cycle": 2390,
     "last": 1504,
-    "unresolved": 5,
+    "unresolved": 4,
     "late": 12
   },
   "maxQuery": 16132,
-  "maxStates": 8791,
+  "maxStates": 11387,
   "recipe": {
     "1RB0LF1RC---0RD0RE1LE0LA0LA0LA---0LC": [
       "far",
@@ -9306,7 +9306,15 @@
       20000
     ],
     "1RB0LF1RC---0RD0RE1LE1RC0LA1RA1LC0LC": [
-      "unknown"
+      "far",
+      [
+        "blockRle",
+        9,
+        2,
+        2,
+        1
+      ],
+      30000
     ],
     "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LE0LC": [
       "far",
@@ -11854,7 +11862,6 @@
     "1RB0LF1RC0LE0RD0RE1LE0RB0LA---0LE0LC",
     "1RB0LF1RC0LD0RD0RE1LE0RC0LA1RA---0LC",
     "1RB0LF1RC0RF0RD0RE1LE0RC0LA1RA---0LC",
-    "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC",
-    "1RB0LF1RC---0RD0RE1LE1RC0LA1RA1LC0LC"
+    "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC"
   ]
 }

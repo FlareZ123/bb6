@@ -9,9 +9,9 @@
     "cycle": 40614,
     "split": 2698,
     "last": 14434,
-    "far": 7021,
+    "far": 7023,
     "late": 21,
-    "unresolved": 9
+    "unresolved": 7
   },
   "residual": [
     "1RB0LF1RC---0RD0RB1LE1RD0LA0LE1LA0LC",
@@ -19,9 +19,7 @@
     "1RB0LF1RC0LD0RD0RE1LE0RC0LA1RA---0LC",
     "1RB0LF1RC0RF0RD0RE1LE0RC0LA1RA---0LC",
     "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC",
-    "1RB0LF1RC---0RD0RE1LE1RC0LA1RA1LC0LC",
     "1RB0LF1RC0RB0RD1LD1LE1LA0LA---1RF0LC",
-    "1RB0LF1RC---0RD1LE1LE1RA0LA0RE1LD0LC",
     "1RB0LF1RC0LE0RD1RB1LE0RB0LA---0LE0LC"
   ],
   "maxQuery": 16132,
@@ -150,20 +148,19 @@
       "child": "1RB0LF1RC---0RD0RE1LE---0LA------0LC",
       "stats": {
         "split": 233,
-        "far": 1461,
+        "far": 1462,
         "cycle": 2390,
         "last": 1504,
-        "unresolved": 5,
+        "unresolved": 4,
         "late": 12
       },
       "maxQuery": 16132,
-      "maxStates": 8791,
+      "maxStates": 11387,
       "residual": [
         "1RB0LF1RC0LE0RD0RE1LE0RB0LA---0LE0LC",
         "1RB0LF1RC0LD0RD0RE1LE0RC0LA1RA---0LC",
         "1RB0LF1RC0RF0RD0RE1LE0RC0LA1RA---0LC",
-        "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC",
-        "1RB0LF1RC---0RD0RE1LE1RC0LA1RA1LC0LC"
+        "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC"
       ]
     },
     {
@@ -237,15 +234,12 @@
       "stats": {
         "split": 159,
         "cycle": 2564,
-        "far": 245,
-        "last": 848,
-        "unresolved": 1
+        "far": 246,
+        "last": 848
       },
       "maxQuery": 401,
-      "maxStates": 1720,
-      "residual": [
-        "1RB0LF1RC---0RD1LE1LE1RA0LA0RE1LD0LC"
-      ]
+      "maxStates": 11130,
+      "residual": []
     },
     {
       "x": 17,
@@ -341,6 +335,32 @@
       "maxQuery": 524,
       "maxStates": 9207,
       "residual": []
+    }
+  ],
+  "extraResolutions": [
+    {
+      "t": "1RB0LF1RC---0RD0RE1LE1RC0LA1RA1LC0LC",
+      "spec": [
+        "blockRle",
+        9,
+        2,
+        2,
+        1
+      ],
+      "states": 11387,
+      "limit": 30000
+    },
+    {
+      "t": "1RB0LF1RC---0RD1LE1LE1RA0LA0RE1LD0LC",
+      "spec": [
+        "blockRle",
+        6,
+        4,
+        2,
+        1
+      ],
+      "states": 11130,
+      "limit": 30000
     }
   ]
 }
