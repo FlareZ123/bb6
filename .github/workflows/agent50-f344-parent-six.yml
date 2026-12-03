@@ -5,12 +5,16 @@ on:
       target:
         description: Join six earlier children or close the entire F1 cylinder
         type: choice
-        options: [six, complete, e0]
+        options: [six, complete, e0, both]
         default: six
       last_run_id:
         description: Successful final 1RA and 1RB source gates (complete only)
         type: string
         default: '46923121993'
+      f1_run_id:
+        description: Successful complete F1 source gate (both only)
+        type: string
+        default: '47018015697'
       parent_run_id:
         description: Successful Agent34 parent bridge source gate
         required: true
@@ -196,4 +200,54 @@ jobs:
             /tmp/a50-canonical-e0/output/manifest.json
             /tmp/a50-canonical-e0/output/audit.log
             /tmp/a50-canonical-e0/output/compiled/
+          retention-days: 60
+
+  canonical_both:
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'both'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore accepted disjoint proof closures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          F1_RUN: ${{ inputs.f1_run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$F1_RUN" =~ ^[0-9]+$ ]]
+          root=/tmp/a50-canonical-both
+          mkdir -p "$root/input/e0" "$root/input/f1" "$root/output"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/46928552278" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15632861454" --jq .digest)" = sha256:1b9a4d46bbdce343a9158c448bf6749a8cb200d96bc2cc90c0d876324e193742
+          gh run download 46928552278 --repo "$GITHUB_REPOSITORY" --name raw0-canonical-e0-closure --dir "$root/input/e0"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$F1_RUN" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$F1_RUN" --jq .workflow_id)" = 434967283
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$F1_RUN" --jq .head_branch)" = main
+          id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$F1_RUN/artifacts" --jq '.artifacts[] | select(.name == "f344-f1-complete-closure" and .expired == false) | .id')"
+          [[ "$id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq '[.id,.digest,.workflow_run.id] | @tsv' >> "$root/output/artifacts.txt"
+          gh run download "$F1_RUN" --repo "$GITHUB_REPOSITORY" --name f344-f1-complete-closure --dir "$root/input/f1"
+      - name: Source-check both closures and the exact 31-residual cut
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-canonical-both
+          python3 im-results/agent50-f344-e0zerore-e1-siblings/compile_canonical_both.py "$root/input" "$root/output" 2>&1 | tee "$root/output/audit.log"
+          for t in checked count sound; do
+            python3 im-results/agent4-raw109/audit_axioms.py "$root/output/audit.log" "BB6.Agent50Raw0CanonicalBoth.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw0-canonical-both-closure
+          path: |
+            /tmp/a50-canonical-both/output/manifest.json
+            /tmp/a50-canonical-both/output/audit.log
+            /tmp/a50-canonical-both/output/artifacts.txt
+            /tmp/a50-canonical-both/output/compiled/
           retention-days: 60
