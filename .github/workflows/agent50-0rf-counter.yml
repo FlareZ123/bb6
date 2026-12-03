@@ -1,0 +1,31 @@
+name: Agent 50 ZeroRF symbolic counter
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  counter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: |
+          set -euo pipefail
+          d=im-results/agent50-f344-e0-siblings
+          node "$d/check_0RF.js"
+          python tools/lean_compile_closure.py --workdir /tmp/a50-0rf --jobs 2 --manifest /tmp/a50-0rf-manifest.json --label raw0-e0-0rf-33200 --theorem BB6.Agent50ZeroRF33200.never "$d/ZeroRF33200.lean" 2>&1 | tee /tmp/a50-0rf.log
+          python im-results/agent4-raw109/audit_axioms.py /tmp/a50-0rf.log BB6.Agent50ZeroRF33200.never
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw0-0rf-33200-symbolic
+          path: |
+            /tmp/a50-0rf/
+            /tmp/a50-0rf-manifest.json
+            /tmp/a50-0rf.log
+          retention-days: 60
