@@ -27,7 +27,7 @@ theorem weighted (B : Nat) (hB : 580812725 ≤ B)
         simp [run,rawStep,hslot,hf]
       apply ordinary_weighted B 580812720 (by omega) m
       right
-      exact ⟨580812719,by decide,by simp [HaltsAfter,hr,hn]⟩
+      exact ⟨580812719,by decide,⟨by rw [hr]; rfl,hn⟩⟩
   · have htotal : ∀ s : Slot, ∃ mv : Move, m s = some mv := by
       intro s; rcases s with ⟨q,b⟩
       have h : q = 0 ∨ q = 1 ∨ q = 2 ∨ q = 3 ∨ q = 4 ∨ q = 5 := by
@@ -41,12 +41,14 @@ theorem weighted (B : Nat) (hB : 580812725 ≤ B)
       | succ n ih =>
         rw [show n.succ=n+1 by rfl,run_append]
         cases he : run m n BB6Coverage.blank with
-        | none => exact False.elim (ih he)
+        | none => simp [he] at ih
         | some a =>
           obtain ⟨mv,hv⟩ := htotal (readSlot a)
           simp [he,run,rawStep,hv]
     intro k d hk hd
-    exact False.elim (hnever (k+1) hk.2)
+    have h := hnever (k+1)
+    rw [hk.2] at h
+    contradiction
 
 #print axioms weighted
 end BB6.Agent48LateF1
