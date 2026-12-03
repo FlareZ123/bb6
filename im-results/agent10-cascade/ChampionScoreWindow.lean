@@ -59,6 +59,17 @@ private theorem increment_upper (L n m a b : Nat) (hb : 63≤b) (ha : L+a≤b) (
   unfold proposedIncrementCost
   omega
 
+private theorem increment_sharp (L n m a b : Nat) (hb : 63≤b) (ha : L+a≤b) (hn : n<2^L) :
+    2*proposedIncrementCost (m%3) n a b≤13*4^b := by
+  have hp := Nat.pow_le_pow_right (n:=2) (by decide : 0<2) (show 7≤b by omega)
+  have hlin := pow_linear b
+  have hv := v2_width L n hn
+  unfold proposedIncrementCost
+  rw [pow_square]
+  generalize 2^b=p at *
+  have hm := Nat.mul_le_mul_right p (show 128≤p by simpa using hp)
+  omega
+
 private theorem increment_lower (m n a b : Nat) : 6*4^b≤proposedIncrementCost m n a b := by
   have h := pow_linear b
   unfold proposedIncrementCost
@@ -130,11 +141,11 @@ theorem section_final_window (n L m a b acc : Nat) (hb : 63≤b) (ha : L+a≤b)
     (hc : acc≤4^b) (hn : n+1<2^L) :
     let B := rightAfter n b
     let f := sectionResult (n+1) m a b
-    63≤B ∧ 6*4^B≤acc+f.cost ∧ acc+f.cost≤8*4^B ∧
+    63≤B ∧ 6*4^B≤acc+f.cost ∧ 2*(acc+f.cost)≤15*4^B ∧
       f.right=nextRight B ∧ L+f.exponent≤f.right := by
   induction n generalizing L m a b acc with
   | zero =>
-    have hu := increment_upper L 1 m a b hb ha hn
+    have hu := increment_sharp L 1 m a b hb ha hn
     have hl := increment_lower (m%3) 1 a b
     have he := exponent_budget L m a b hb ha
     simp only [rightAfter, sectionResult, Nat.add_zero, Nat.zero_add]
@@ -152,9 +163,12 @@ theorem section_final_window (n L m a b acc : Nat) (hb : 63≤b) (ha : L+a≤b)
     simpa only [rightAfter, sectionResult.eq_2, Nat.add_assoc] using h
 
 private theorem terminal_small (L a B : Nat) (hb : 63≤B) (ha : L+a≤nextRight B) :
-    terminalCost L a≤4^B := by
-  have ho := overhead B hb
+    2*terminalCost L a≤4^B := by
+  have hp := Nat.pow_le_pow_right (n:=2) (by decide : 0<2) (show 6≤B by omega)
   unfold terminalCost nextRight at *
+  rw [pow_square]
+  generalize 2^B=p at *
+  have hm := Nat.mul_le_mul_right p (show 64≤p by simpa using hp)
   omega
 
 private theorem after_reset (L a b acc : Nat) (hb : 63≤b) (ha : L+a≤b) (hc : acc≤4^b) :
@@ -190,7 +204,7 @@ theorem full_window (root L n a b : Nat) (hb : 63≤b) (ha : L+a≤b)
     (hc : root≤4^b) (hn : n<2^L) :
     let A := penultimateRight L n a b
     let B := nextRight A
-    63≤A ∧ 6*4^B≤fullScore root L n a b ∧ fullScore root L n a b≤9*4^B := by
+    63≤A ∧ 6*4^B≤fullScore root L n a b ∧ fullScore root L n a b≤8*4^B := by
   let f := sectionResult n 2 a b
   let L1 := L+f.exponent+2
   let N1 := resetIndex L f.exponent
@@ -218,7 +232,7 @@ theorem full_window (root L n a b : Nat) (hb : 63≤b) (ha : L+a≤b)
     (next_big A (rightAfter_big r g.right hg)) (by rw [← hout]; exact hpar)
   change 63≤A ∧ 6*4^B≤acc2+(sectionResult N2 2 g.right (nextRight g.right)).cost+terminalCost L2 (sectionResult N2 2 g.right (nextRight g.right)).exponent ∧ _
   refine ⟨rightAfter_big r g.right hg,by omega,?_⟩
-  change acc2+(sectionResult N2 2 g.right (nextRight g.right)).cost+terminalCost L2 (sectionResult N2 2 g.right (nextRight g.right)).exponent≤9*4^B
+  change acc2+(sectionResult N2 2 g.right (nextRight g.right)).cost+terminalCost L2 (sectionResult N2 2 g.right (nextRight g.right)).exponent≤8*4^B
   omega
 
 end BB6.Agent10.ChampionWindow
@@ -255,7 +269,7 @@ theorem window_fatal_safe {A B C n : Nat} (ha : 63≤A) (hb : B=nextRight A)
   subst B
   exact literal_score_bound hx (Nat.le_trans (safe_window A ha) hc) n hh
 
-theorem window_fatal_beats {B C H N : Nat} (hc : C≤9*4^B)
+theorem window_fatal_beats {B C H N : Nat} (hc : C≤8*4^B)
     (hr : Reach 2 H) (hb : Band H N) (hf : Fatal H N) (hl : B≤N) :
     ∃ n, HaltsAfter machine n ∧ C<n+1 := by
   have hp := Nat.one_le_pow B 4 (by decide)
