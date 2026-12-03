@@ -27,11 +27,15 @@ Source: gen_lc_run_cert.js, Raw132LCRunKernel.lean, Raw132LCRunCert.lean, Raw132
 
 ## Exact ternary-counter invariant for 2485 and 2552
 
-[TernaryCounter.md](TernaryCounter.md) proves both D1=0LE literals nonhalting on paper using the common invariant `(dd|cd|bb)*(epsilon|cc|b|dcc|ccc|bac)` on paired digits. The exact primitive return rules yield exponential clocks 27(3^n-1)+4n and 33(3^n-1)+4n-9. All 7,502 primitive diagnostic comparisons passed; no Lean acceptance or whole-child Cover claimed. Residual 923 is now covered by the separate octal-word proof below; 1106 is the remaining unproved D1=0LE hard leaf in the prior ledger. All these paper proofs still require source acceptance.
+[TernaryCounter.md](TernaryCounter.md) proves both D1=0LE literals nonhalting on paper using the common invariant `(dd|cd|bb)*(epsilon|cc|b|dcc|ccc|bac)` on paired digits. The exact primitive return rules yield exponential clocks 27(3^n-1)+4n and 33(3^n-1)+4n-9. All 7,502 primitive diagnostic comparisons passed; no Lean acceptance or whole-child Cover claimed. Residuals 923 and 1106 are now covered by the separate octal-word and dual-counter proofs below. All these paper proofs still require source acceptance.
 
 ## Exact octal-word invariant for 923
 
 [OctalCounter923.md](OctalCounter923.md) gives five arbitrary-tail primitive returns, a regular invariant (each internal restricted octal digit 0/2/6 follows 4/5), and exact blank-root clock 28+15(5^n-1)/2+8n to the A hub with (001)^n right tape. All-time paper proof, with 27,594 primitive comparisons and 13,593 finite Good word closure checks as diagnostics. Only E0 is queried. Lean adapter not yet accepted.
+
+## Synchronized two-sided binary counter for 1106
+
+[DualCounter1106.md](DualCounter1106.md) gives exact authentic entry H(1) at t=52 and unbounded two-sided counter H(n)->J(n)->H(n+1), cost 42+10 trailing ones(n). Left digits 0b and right digits 00b encode the same n; the exact attained clock is 52n+10-10 popcount(n). 8,192 successive diagnostic returns passed. All five D1=0LE hard leaves have mathematical paper proofs now, but source Lean acceptance and packed child join are still required.
 
 ## Next assembly
 
