@@ -14,6 +14,10 @@ on:
         description: Certify individual leaves without waiting for the large parent tree
         type: boolean
         default: false
+      learn_upstream:
+        description: Learn exact FAR witnesses from the saved modular-bank residuals
+        type: boolean
+        default: false
       modular_upstream:
         description: Modular run lengths and asymmetric pair-run invariants
         type: boolean
@@ -186,6 +190,7 @@ jobs:
       FAR: ${{ inputs.far_upstream }}
       DEEP: ${{ inputs.deep_upstream }}
       MODULAR: ${{ inputs.modular_upstream }}
+      LEARN: ${{ inputs.learn_upstream }}
       REPLAY_DEEP: ${{ inputs.replay_deep }}
       BANK_ONLY: ${{ inputs.bank_only }}
     steps:
@@ -218,7 +223,11 @@ jobs:
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
           chmod +x "$root/tools/discover" "$root/tools/ngram"
-          if [[ "$DEEP" == true || "$MODULAR" == true ]]; then
+          if [[ "$LEARN" == true ]]; then
+            GH_TOKEN=${{ github.token }} gh run download 46929328582 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
+            cp -a "$root/prior/data" "$root/data"
+            python "$d/learn_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
+          elif [[ "$DEEP" == true || "$MODULAR" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download 46927791344 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
             if [[ "$MODULAR" == true ]]; then
@@ -255,7 +264,7 @@ jobs:
           done
           test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
           test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
-          if [[ "$DEEP" == true || "$MODULAR" == true ]]; then
+          if [[ "$DEEP" == true || "$MODULAR" == true || "$LEARN" == true ]]; then
             precompiled=()
             while IFS= read -r -d '' f; do
               module="$(basename "$f" .lean)"
@@ -268,7 +277,12 @@ jobs:
               precompiled+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean)
               theorem_args=(--label "raw0-e0-$MOVE-closed" --theorem "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed" --parent-table "1RB0RC_0LA---_1LD---_1LE---_${MOVE}---_------" --weighted-bound "$BOUND")
             fi
-            python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" --provenance-input "$d/far_deep.py" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
+            generator=("$d/far_deep.py")
+            if [[ "$MODULAR" == true ]]; then generator=("$d/modular_resume.py" "$d/modular_search.js"); fi
+            if [[ "$LEARN" == true ]]; then generator=("$d/learn_resume.py" "$d/learn_far.js"); fi
+            provenance=()
+            for f in "${generator[@]}"; do provenance+=(--provenance-input "$f"); done
+            python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" "${provenance[@]}" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
             if [[ "$bank" != *LeafBank ]]; then
               python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed"
             else
@@ -300,6 +314,22 @@ jobs:
             --provenance-input "$root/data/run.tsv" --provenance-input "$root/tools/discover" \
             --provenance-input "$root/tools/ngram" --provenance-input "$root/tools/minimize132.py" --provenance-input "$root/tools/run42.py" --provenance-input "$root/tools/emit_packed132.py" "$root/generated/Raw0E0$NAME.lean" 2>&1 | tee "$root/audit.log"
           python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed"
+      - name: Record learned residual counts
+        id: learned
+        if: inputs.learn_upstream == true
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-sibling/data
+          echo "hits=$(jq length "$root/learn_far_hits.json")" >> "$GITHUB_OUTPUT"
+          echo "remaining=$(jq length "$root/remaining_learn.json")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: inputs.learn_upstream == true && success()
+        with:
+          name: learned-${{ matrix.move }}-hits-${{ steps.learned.outputs.hits }}-remaining-${{ steps.learned.outputs.remaining }}
+          path: |
+            /tmp/a50-sibling/data/learn_far_hits.json
+            /tmp/a50-sibling/data/remaining_learn.json
+          retention-days: 60
       - uses: actions/upload-artifact@v4
         if: always()
         with:
