@@ -46,7 +46,7 @@ for r in rows:
         block.append(f"{t} {c['w']} {depth(c['ld'])} {depth(c['rd'])}")
     else:
         open_rows.append(f"{i}\t{t}")
-assert (len(extra),len(block),len(late),len(open_rows))==(4,39,45,5)
+assert (len(extra),len(block),len(late),len(open_rows))==(4,45,39,5)
 assert [int(x.split("\t")[0]) for x in open_rows]==[31,33,37,77,79]
 for name,lines in [
     ("extra-child.manifest",extra),("block-hard.manifest",block),
@@ -55,12 +55,12 @@ for name,lines in [
     (out/name).write_text("\n".join(lines)+"\n")
 (out/"README.md").write_text(
     "# Exact hard-cut continuation (not a Cover)\n\n"
-    "93 original hard literals = 4 accepted manual proofs + 39 block candidates "
-    "+ 45 late single-hole first-query candidates + 5 unresolved.\n\n"
+    "93 original hard literals = 4 accepted manual proofs + 45 block candidates "
+    "+ 39 late single-hole first-query candidates + 5 unresolved.\n\n"
     "Compile SweepPumping and the four source modules (45Core before 45); "
     "import exact tables through extra-child.manifest. Replay block and late "
     "candidates through the original Lean checkers; do not treat these "
     "discovery records as accepted proofs. Never use a placeholder axiom "
     "for an open-hard.tsv row. Full child and parent integration remain open.\n"
 )
-print("93 = 4 accepted source proofs + 39 block candidates + 45 late candidates + 5 unresolved")
+print("93 = 4 accepted source proofs + 45 block candidates + 39 late candidates + 5 unresolved")
