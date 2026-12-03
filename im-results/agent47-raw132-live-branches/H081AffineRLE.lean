@@ -46,16 +46,46 @@ theorem value_pos_of_check {cs : List Form} {a : Form} {x y : Nat}
 /-- Canonicalize only by checked zero removal and syntactic equality of
 digits. Adjacent equal forms can be merged if both counts are nonnegative.
 The last zero block represents implicit blank padding. -/
+def normalizePush (cs : List Form) (a k : Form) (U : RLE) : RLE :=
+  if zero cs k then U
+  else match U with
+    | [] => if zero cs a then [] else [(a,k)]
+    | (b,j)::V =>
+      if a=b ∧ ge cs k=true ∧ ge cs j=true then (a,add k j)::V
+      else (a,k)::U
+
 def normalize (cs : List Form) : RLE → RLE
   | [] => []
-  | (a,k)::T =>
-    let U := normalize cs T
-    if zero cs k then U
-    else match U with
-      | [] => if zero cs a then [] else [(a,k)]
-      | (b,j)::V =>
-        if a=b ∧ ge cs k=true ∧ ge cs j=true then (a,add k j)::V
-        else (a,k)::U
+  | (a,k)::T => normalizePush cs a k (normalize cs T)
+
+theorem normalizePush_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
+    (a k : Form) (U : RLE) :
+    WordEq (digits (List.replicate (value k x y) (value a x y)++decode x y U))
+      (digits (decode x y (normalizePush cs a k U))) := by
+  unfold normalizePush
+  by_cases hz : zero cs k=true
+  · rw [if_pos hz,value_zero_of_check hc hz,List.replicate_zero,List.nil_append]
+    exact word_refl _
+  · rw [if_neg hz]
+    cases U with
+    | nil =>
+      simp only [decode]
+      by_cases ha : zero cs a=true
+      · rw [if_pos ha,value_zero_of_check hc ha,List.append_nil,digits_zero_block]
+        exact word_symm (word_append_zeros [] (value k x y))
+      · rw [if_neg ha]
+        exact word_refl _
+    | cons p V =>
+      rcases p with ⟨b,j⟩
+      by_cases hm : a=b ∧ ge cs k=true ∧ ge cs j=true
+      · rw [if_pos hm]
+        obtain ⟨hab,hk,hj⟩ := hm
+        subst b
+        have he := value_add (ge_sound hc hk) (ge_sound hc hj)
+        simp only [decode_block,he,← List.replicate_append_replicate,List.append_assoc]
+        exact word_refl _
+      · rw [if_neg hm]
+        exact word_refl _
 
 theorem normalize_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     (L : RLE) :
@@ -64,39 +94,9 @@ theorem normalize_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
   | nil => exact word_refl _
   | cons p L ih =>
     rcases p with ⟨a,k⟩
-    unfold normalize
-    dsimp only
-    split
-    · rename_i hz
-      have hk := value_zero_of_check hc hz
-      simpa only [decode,hk,List.replicate_zero,List.nil_append] using ih
-    · rename_i hn
-      generalize hU : normalize cs L = U at *
-      cases U with
-      | nil =>
-        split
-        · rename_i ha
-          have ha' := value_zero_of_check hc ha
-          have hh := word_prefix (digits (List.replicate (value k x y) (value a x y))) ih
-          rw [← digits_append,decode] at hh
-          simp only [decode,List.append_nil,ha',digits_zero_block] at hh
-          exact word_trans hh (word_symm (word_append_zeros [] (value k x y)))
-        · exact by
-            have hh := word_prefix (digits (List.replicate (value k x y) (value a x y))) ih
-            simpa only [← digits_append,decode] using hh
-      | cons p V =>
-        rcases p with ⟨b,j⟩
-        split
-        · rename_i hm
-          rcases hm with ⟨hab,hk,hj⟩
-          subst b
-          have he := value_add (ge_sound hc hk) (ge_sound hc hj)
-          have hh := word_prefix (digits (List.replicate (value k x y) (value a x y))) ih
-          rw [← digits_append,decode,decode,← List.append_assoc,
-            ← List.replicate_append_replicate,← he] at hh
-          exact hh
-        · have hh := word_prefix (digits (List.replicate (value k x y) (value a x y))) ih
-          simpa only [← digits_append,decode] using hh
+    have hh := word_prefix (digits (List.replicate (value k x y) (value a x y))) ih
+    rw [← digits_append,← digits_append] at hh
+    exact word_trans hh (normalizePush_sound hc a k (normalize cs L))
 
 structure State where
   left : RLE
