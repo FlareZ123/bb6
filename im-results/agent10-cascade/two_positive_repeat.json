@@ -1,0 +1,85 @@
+{
+  "stats": {
+    "3-positive": {
+      "aggregates": 4957,
+      "gap": 1742,
+      "gcd": 490,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "3-negative": {
+      "aggregates": 9335,
+      "gap": 9335,
+      "gcd": 2585,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "4-positive": {
+      "aggregates": 1585,
+      "gap": 697,
+      "gcd": 265,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "4-negative": {
+      "aggregates": 1567,
+      "gap": 1567,
+      "gcd": 593,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "5-positive": {
+      "aggregates": 863,
+      "gap": 506,
+      "gcd": 109,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "5-negative": {
+      "aggregates": 529,
+      "gap": 529,
+      "gcd": 123,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "6-positive": {
+      "aggregates": 581,
+      "gap": 386,
+      "gcd": 189,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "6-negative": {
+      "aggregates": 334,
+      "gap": 334,
+      "gcd": 162,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "7-positive": {
+      "aggregates": 526,
+      "gap": 348,
+      "gcd": 68,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    },
+    "7-negative": {
+      "aggregates": 194,
+      "gap": 194,
+      "gcd": 33,
+      "quadratic": 0,
+      "cubic": 0,
+      "quartic": 0
+    }
+  },
+  "survivors": []
+}

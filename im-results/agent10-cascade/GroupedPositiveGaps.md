@@ -13,7 +13,7 @@ Then the grouped gap product is
 Consequences:
 
 * If t=1, there is no such period, for **any** positive valuation, **any** number of zeros between successive positive valuations, and **any** repetition factor b. The previously excluded single-positive full token period and constant-valuation periods are special cases.
-* If t=2, necessarily b<=7, with no restrictions on zero-run lengths or the magnitudes of the two positive valuations. The earlier bound for primitive valuation length two had no intervening zeros.
+* If t=2, necessarily b<=7 by the kernel-checked product argument below. The newer [effective gcd bound and finite census](TwoPositiveRepeat.md) strengthens this to b<=2 (paper proof + exact integer census), with no restrictions on either zero-run length or positive valuation magnitude.
 * For every t, A+(b-1)L0 < (2t-1)D. This is a quantitative necessary constraint independent of the second coordinate.
 
 ## Proof of the grouped product
