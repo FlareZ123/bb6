@@ -75,9 +75,13 @@ theorem front_even_three_prefix (h q c : Nat) (hc : 0<c) (R : List Nat) :
   have he : (resetOut (c+(q+1)) 0 W (boostRuns (q+1) R)).encode =
       sect W 1 ((c+q+1)::boostRuns (q+2) R) := by
     have hh : c+(q+1)≠0 := by omega
-    rw [show q+2=(q+1)+1 by omega,← boostRuns_succ]
-    cases hR : boostRuns (q+1) R <;> simp only [resetOut,hh,ite_false,Section.encode,
-      boostRuns,Nat.mul_one,Nat.reduceAdd,Nat.one_ne_zero,Nat.add_assoc]
+    have h' : (resetOut (c+(q+1)) 0 W (boostRuns (q+1) R)).encode =
+        sect W 1 ((c+(q+1))::boostRuns 1 (boostRuns (q+1) R)) := by
+      generalize hV : boostRuns (q+1) R=V
+      cases V <;> simp only [resetOut,hh,ite_false,Section.encode,boostRuns,
+        Nat.mul_one,Nat.reduceAdd,Nat.one_ne_zero,Nat.zero_add]
+    rw [boostRuns_succ,show q+1+1=q+2 by omega] at h'
+    simpa only [Nat.add_assoc] using h'
   rw [he] at h4
   have hj := live_join (live_join (live_join h1' h2) h3) h4
   refine ⟨_,?_,hj⟩
