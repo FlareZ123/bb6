@@ -121,6 +121,23 @@ theorem balanced_bottom_one_return (n m : Nat) (h : BalancedPair n m)
     exact ⟨t+(pairCost (u+1) v+(9+6*((u+1)+v))+(8+(u+1)+v))+d,a,b,
       by omega,hb,live_join (live_join hl h2') h3⟩
 
+/-- Refined residual closure excludes the newly settled bottom-one branch. -/
+def ResidualBalancedClosure : Prop :=
+  ∀ n m, BalancedPair n m → n%2=0 → m%4≠0 →
+    (m%4≠1 ∨ ((m-1)/4+n/4)%2≠1) →
+    ∃ t a b, 0<t ∧ BalancedPair a b ∧
+      LiveAt t (sect [] 1 [n,m]) (sect [] 1 [a,b])
+
+theorem hard_of_residual (hc : ResidualBalancedClosure) : HardBalancedClosure := by
+  intro n m h hn hm
+  by_cases hm1 : m%4=1
+  · by_cases ha : ((m-1)/4+n/4)%2=1
+    · exact balanced_bottom_one_return n m h hn hm1 ha
+    · exact hc n m h hn hm (Or.inr ha)
+  · exact hc n m h hn hm (Or.inl hm1)
+
+#print axioms hard_of_residual
+
 #print axioms balanced_bottom_one_return
 
 #print axioms pair_odd_bottom_prefix
