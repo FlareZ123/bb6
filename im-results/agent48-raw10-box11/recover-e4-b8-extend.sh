@@ -10,6 +10,10 @@ for log in "$E4_COUNTER_ROOT/accepted24/Box11E4B24Extend.log" "$E4_COUNTER_ROOT/
   grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$log"
 done
 export LEAN_PATH="$E4_COUNTER_ROOT/accepted24:$E4_COUNTER_ROOT/b8:$LEAN_PATH"
+if [[ "${E4_B21_EXTEND:-0}" == 1 ]]; then
+  source "$D/recover-e4-b21-extend.sh"
+  return 0
+fi
 cp "$D/Box11E4B8Extend.lean" "$WORK/"
 lean -j1 -o Box11E4B8Extend.olean Box11E4B8Extend.lean | tee Box11E4B8Extend.log
 grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E4B8Extend.log
