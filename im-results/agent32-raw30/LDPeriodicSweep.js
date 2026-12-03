@@ -22,6 +22,23 @@ const specs={
       ]
     ]
   },
+  "135": {
+    "table": "1RB---1RC0LB0RD0RE1LB0LF1LD0RC0LF1LA",
+    "start": [
+      1,
+      [
+        "01"
+      ],
+      [
+        "100110011001100110011001100110011001100110011001",
+        "100110011001100110011001",
+        "0110010"
+      ]
+    ],
+    "A": 5616,
+    "B": 13450,
+    "seed": 9718
+  },
   "313": {
     "table": "1RB1LE1RC1RF0RD0RE1LB0LA1LD1RD---0RA",
     "j": 1,
@@ -50,7 +67,7 @@ const step=([q,l,r],opaque=false)=>{if(!l&&opaque)return null;let a=t[q*2+(l[0]=
 // Word = [literalPrefix, periodicBlock, literalPrefix, ..., literalTail]
 const start=spec.start;
 const grow=w=>w.map((p,i)=>i%2?p:p+(w[i+1]||""));
-const goal=[0,grow(start[1]),grow(start[2])];
+const goal=[start[0],grow(start[1]),grow(start[2])];
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const evalw=(w,n)=>w.map((p,i)=>i%2?p.repeat(n):p).join("");
 const ev=(z,n)=>[z[0],evalw(z[1],n),evalw(z[2],n)];
@@ -88,7 +105,7 @@ function* moves(b,a,z){
     }
   }
 }
-function solve(){
+function solveDFS(){
 let st=[{b:0,a:0,z:start,it:null}],path=null;
 while(st.length){
   let u=st.at(-1);
@@ -104,6 +121,38 @@ return {path,visits,maxb,maxa,last:st.at(-1)?.z};
 }
 
 
+// For long one-period sweeps, index the aligned concrete trajectories by
+// unchanged source side. This avoids scanning every intermediate clock for
+// every possible guard. The proposed kernel is still replayed with opaque tails.
+function solveGreedy(){
+const idx=new Map();for(let i=0;i<U.length;i++){let c=U[i];for(let side=1;side<=2;side++){let key=c[0]+"|"+side+"|"+c[side];if(!idx.has(key))idx.set(key,[]);idx.get(key).push(i)}}
+function* nextMoves(b,a,z){
+  const lf=frames(z[1]),rf=frames(z[2]);
+  if(b<B){const f=[z[0],lf.at(-1),rf.at(-1)],g=ps(f);if(g&&aligned(g,b+1,a))yield {b:b+1,a,z:g,edge:{kind:"step",f,g}}}
+  if(a<A)for(let side=1;side<=2;side++){
+    for(let s of (side===1?lf:rf)){
+      if(s.length!==3||s[0].length>40)continue;
+      let [p,I,...tail]=s;
+      let o=z[3-side];if(o.length!==1)continue;
+      const x=o[0],key=z[0]+"|"+side+"|"+T[b][side],times=idx.get(key)||[];
+      for(let jTime of times){let k=jTime-b-a;if(k<1||k>A-a)continue;let y=U[jTime][3-side];if(y.length!==x.length+I.length)continue;
+        let lo=0;while(lo<x.length&&x[lo]===y[lo])lo++;
+        for(let j=Math.min(lo,40);j>=0;j--){if(x.slice(j)!==y.slice(j+I.length))continue;
+          let op=x.slice(0,j),ot=[x.slice(j)],O=y.slice(j,j+I.length);
+          let c=side===1?[z[0],p+I,op]:[z[0],op,p+I];
+          for(let h=0;h<k&&c;h++)c=step(c,true);
+          if(!c||c[0]!==z[0]||c[side]!==p||c[3-side]!==op+O)continue;
+          let f=side===1?[z[0],s,o]:[z[0],o,s],g=side===1?[z[0],push(tail,p),[op,O,...ot]]:[z[0],[op,O,...ot],push(tail,p)];
+          if(aligned(g,b,a+k))yield {b,a:a+k,z:g,edge:{kind:"sweep",f,g,k,side,p,I,tail,op,O,ot}};
+        }
+      }
+    }
+  }
+}
+let z=start,b=0,a=0,path=[];while(b<B||a<A){let next=nextMoves(b,a,z).next();if(next.done)break;let v=next.value;path.push(v.edge);b=v.b;a=v.a;z=v.z;}
+return {path:b===B&&a===A&&eq(norm(z),norm(goal))?path:null,maxb:b,maxa:a,visits:path.length,last:z};
+}
+function solve(){return Number(id)===135?solveGreedy():solveDFS();}
 const SUPPORT="import Agent46AutoPump\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace BB6.Agent32Raw30ZeroRELF34\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto\n\ndef w (s : String) : List Bool := s.toList.map (· == '1')\n\ntheorem stepBlock (p : PartialMachine) (k : Nat) (z z' : PZ)\n    (h : traceRun p (List.replicate k Action.step) z = some ⟨z',0,k⟩) (n : Nat) :\n    run0 p k (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.zero_mul,Nat.zero_add] using traceRun_sound p (List.replicate k Action.step) h n\n\ntheorem sweepBlock (p : PartialMachine) (op : Action) (k : Nat) (z z' : PZ)\n    (h : action p op z = some ⟨z',k,0⟩) (n : Nat) :\n    run0 p (k*n) (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.add_zero] using action_sound p op h n\n\ntheorem reframe (p : PartialMachine) (z z' : PZ) (h : z.norm = z'.norm) (n : Nat) :\n    run0 p 0 (z.eval n) = some (z'.eval n) := by\n  have H := congrArg (fun x : PZ => x.eval n) h\n  rw [PZ.norm_sound,PZ.norm_sound] at H\n  exact congrArg some H\n\n";
 
 function render(){

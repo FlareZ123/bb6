@@ -11,6 +11,10 @@ on:
         type: string
         required: true
         description: Exact source commit containing the candidate and checker
+      periodic_rows:
+        type: string
+        default: '[17,313]'
+        description: JSON list of exact LD periodic proof rows to compile
       shard_count:
         type: number
         default: 24
@@ -974,7 +978,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        row: [17,313]
+        row: ${{ fromJSON(inputs.periodic_rows) }}
         group: [0,1,2,3,4,5]
     steps:
       - uses: actions/checkout@v4
@@ -1019,7 +1023,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        row: [17,313]
+        row: ${{ fromJSON(inputs.periodic_rows) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
