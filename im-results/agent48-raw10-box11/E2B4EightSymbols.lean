@@ -179,6 +179,7 @@ theorem preserveGood (xs : List Pair) (h : good xs = true) : good (upd z1 xs) = 
     simp only [upd,hs,ite_true]
     change first (z1,outLen p) && path ((z1,outLen p)::upd (nextZ p) ps) = true
     rw [hf,hp]
+    rfl
 
 theorem pathValid (xs : List Pair) (h : path xs = true) : ∀ p ∈ xs, valid p = true := by
   induction xs with
@@ -195,7 +196,7 @@ theorem pathValid (xs : List Pair) (h : path xs = true) : ∀ p ∈ xs, valid p 
       intro r hr
       simp only [List.mem_cons] at hr
       rcases hr with rfl | hr
-      · exact (edgeValid p q H.1).1
+      · exact (edgeValid _ _ H.1).1
       · exact ih H.2 r (by simpa only [List.mem_cons] using hr)
 
 theorem goodValid (xs : List Pair) (h : good xs = true) : ∀ p ∈ xs, valid p = true := by
