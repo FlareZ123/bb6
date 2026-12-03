@@ -56,13 +56,17 @@ if [[ "$stage" == shard ]]; then
   start=$((n*i/8))
   end=$((n*(i+1)/8))
   if [[ -n "${RESCUE_PART:-}" ]]; then
-    [[ "$e" == 4 && "$b" == 18 && "$i" == 1 && "$start" -lt 131 && "$end" -gt 139 ]]
+    [[ "$e" == 4 && ( "$b" == 18 || "$b" == 22 ) ]]
+    g="${RESCUE_GROUP:-1}"
+    a="${RESCUE_HEAVY_A:-131}"
+    b2="${RESCUE_HEAVY_B:-138}"
+    [[ "$i" == "$g" && "$start" -lt "$a" && "$end" -gt "$((b2+1))" && "$a" -lt "$b2" ]]
     case "$RESCUE_PART" in
-      low) end=131;;
-      shard131) start=131; end=132;;
-      middle) start=132; end=138;;
-      shard138) start=138; end=139;;
-      high) start=139;;
+      low) end="$a";;
+      "shard$a") start="$a"; end=$((a+1));;
+      middle) start=$((a+1)); end="$b2";;
+      "shard$b2") start="$b2"; end=$((b2+1));;
+      high) start=$((b2+1));;
       *) exit 2;;
     esac
   fi

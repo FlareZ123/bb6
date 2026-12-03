@@ -1,0 +1,79 @@
+name: Agent48 Box11 B22 exact interrupted-shard recovery
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [parts, join]
+        default: parts
+      parts_run:
+        description: Run ID of five successful exact source parts
+        type: string
+        required: false
+      group5_id:
+        type: string
+        required: false
+      group5_sha:
+        type: string
+        required: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  part:
+    if: ${{ inputs.mode == 'parts' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        part: [low, shard377, middle, shard382, high]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check missing exact source subrange
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent48-raw10-box11/ci-e4-b22-rescue.sh ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-b22-rescue-${{ matrix.part }}
+          path: /tmp/box11-b24-shard/
+          if-no-files-found: error
+          retention-days: 90
+  join:
+    if: ${{ inputs.mode == 'join' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: box11-e4-b22-rescue-*
+          run-id: ${{ inputs.parts_run }}
+          github-token: ${{ github.token }}
+          path: /tmp/b22-rescue-parts/
+      - name: Consume all exact receipts and check the whole branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP5_ID: ${{ inputs.group5_id }}
+          GROUP5_SHA: ${{ inputs.group5_sha }}
+        run: bash im-results/agent48-raw10-box11/ci-e4-b22-rescue.sh join
+      - uses: actions/upload-artifact@v4
+        with:
+          name: box11-e4-b22-checked
+          path: /tmp/box11-e2-output/
+          if-no-files-found: error
+          retention-days: 90
