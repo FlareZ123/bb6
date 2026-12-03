@@ -11,13 +11,15 @@ import join5_ci as base
 HERE=Path(__file__).resolve().parent
 REPO=HERE.parents[1]
 A5=["08","10","13","14"]
+A5_REST=["01","07","19"]
+def is_a5(family): return family in ("a5","a5-rest")
 IDS=[f"{i:02}" for i in range(24)]
 PROV=[HERE/x for x in ("ancestor5.cjs","emit_ancestor.cjs","discover.cjs","grouped_far.cjs","replay_grouped.cjs")]
 ALLOWED={"propext","Classical.choice","Quot.sound"}
 
 def provenance(family,move):
-    directory="ancestor5-recipes" if family=="a5" else "ancestor6-1ra-recipes"
-    return PROV+[HERE/directory/(move+".json")]+([] if family=="a5" else [HERE/"ancestor6_1ra.cjs"])
+    directory="ancestor5-recipes" if is_a5(family) else "ancestor6-1ra-recipes"
+    return PROV+[HERE/directory/(move+".json")]+([] if is_a5(family) else [HERE/"ancestor6_1ra.cjs"])
 
 def compile_sources(roots,out,source_dirs,precompiled,provenance_inputs,theorems=(),jobs=4):
     out.mkdir(parents=True,exist_ok=True)
@@ -44,15 +46,15 @@ def compile_sources(roots,out,source_dirs,precompiled,provenance_inputs,theorems
     return data
 
 def plan(family,src,core,inputs,github_output):
-    assert family in ("a5","f1ra")
+    assert family in ("a5","a5-rest","f1ra")
     src.mkdir(parents=True,exist_ok=True)
     branches={}
     shards=[]
-    for move in A5 if family=="a5" else IDS:
+    for move in A5 if family=="a5" else A5_REST if family=="a5-rest" else IDS:
         directory=src/move
-        base.run("node",HERE/"replay_grouped.cjs",family,int(move),directory)
+        base.run("node",HERE/"replay_grouped.cjs","a5" if is_a5(family) else family,int(move),directory)
         data=json.loads((directory/"recipe.json").read_text())
-        if family=="a5":
+        if is_a5(family):
             name="Raw133A30A5Branch"+move
             assert (directory/(name+".lean")).read_bytes()==(HERE/(name+".lean")).read_bytes()
             root=base.root_module(move)
@@ -115,11 +117,11 @@ def join_child(src,core,move,inputs,merged,out):
         assert {Path(f).stem for f in files}=={x["module"] for x in data["roots"]},(name,files)
     shutil.copytree(core,inputs/"core")
     count=len(b["parts"])+1
-    if p["family"]=="a5" and move in ("08","10"):
+    if is_a5(p["family"]) and move in ("08","10"):
         base.fetch_pin("xor",inputs/"xor");count+=1
     base.run("python3","tools/merge_lean_closure_manifests.py",inputs,"--expected-manifests",count,
              "--output-dir",merged/"compiled","--manifest",merged/"manifest.json")
-    root=(HERE if p["family"]=="a5" else src/move)/(b["root"]+".lean")
+    root=(HERE if is_a5(p["family"]) else src/move)/(b["root"]+".lean")
     data=compile_sources([root],out,[src/move],base.bundle(merged),provenance(p["family"],move),[b["theorem"]],jobs=2)
     expected={Path(x).stem for files in b["parts"].values() for x in files}
     reused=set(data["precompiled_core"]["reused_modules"])
