@@ -66,6 +66,25 @@ cat "$tag.final"
 hardmap="$ROOT/$prefix.hard.tsv"
 python3 emit_e0_branch.py --tag "$tag" --prefix "$prefix" --table "$table" --out proof --hard-map "$hardmap"
 mkdir -p hardproof
+# Resume two timed-out builds from their immutable, authenticated source-prefix
+# artifacts. Discovery is still reconstructed and the hard-map gate still runs.
+resume=""
+case "$prefix" in
+  Raw132E01LCD11LF) resume_id=15578662671; resume_sha=f63aca1bea9daaf145c190313a31b21d402c4a3bedc565b4598126e7fc63083a ;;
+  Raw132E01LCD11RE) resume_id=15578916900; resume_sha=1d74835b625aa00b24b4e2671826819f34dfa83f88613f7793521cf1da204979 ;;
+  *) resume_id="" ;;
+esac
+if [[ -n "$resume_id" ]]; then
+  gh api "repos/FlareZ123/bb6/actions/artifacts/$resume_id/zip" > "$WORK/resume-prefix.zip"
+  echo "$resume_sha  $WORK/resume-prefix.zip" | sha256sum -c -
+  # Extract only the source DAG, its logs/objects, and the hardproof manifests.
+  unzip -q "$WORK/resume-prefix.zip" -d "$WORK/resume-prefix"
+  rm "$WORK/resume-prefix.zip"
+  resume="$(find "$WORK/resume-prefix" -name sources.sha256 -printf '%h\n' | head -n 1)"
+  test -n "$resume"; test -f "$resume/proof/order.txt"
+  test -d "$resume/hardproof"
+  (cd "$resume/proof"; sha256sum -c "$resume/sources.sha256") > "$WORK/resume-source-audit.log"
+fi
 # Resolve the pinned compiler serially before spawning parallel Lean jobs.
 # Elan's lazy installer races when multiple children invoke its shim.
 (cd "$REPO"; elan run leanprover/lean4:v4.36.0-rc2 lean --version)
@@ -84,14 +103,25 @@ if [[ "$prefix" == Raw132E01LCD10RF ]]; then
 elif [[ -s "$hardmap" ]]; then
   mapfile -t roots < <(awk '{print $3}' "$hardmap" | sort -u)
   for mod in "${roots[@]}"; do
-    (cd "$REPO"; python tools/lean_compile_closure.py --lean "$LEAN" --workdir "$WORK/hardproof" --jobs 2 --manifest "$WORK/hardproof-$mod.json" "$ROOT/$mod.lean") 2>&1 | tee "$WORK/hardproof-$mod.log"
+    reuse=()
+    if [[ -n "$resume" && -f "$resume/hardproof-$mod.json" ]]; then
+      reuse=(--precompiled-manifest "$resume/hardproof-$mod.json" --precompiled-dir "$resume/hardproof")
+    fi
+    (cd "$REPO"; python tools/lean_compile_closure.py --lean "$LEAN" --workdir "$WORK/hardproof" --jobs 2 --manifest "$WORK/hardproof-$mod.json" "${reuse[@]}" "$ROOT/$mod.lean") 2>&1 | tee "$WORK/hardproof-$mod.log"
   done
 fi
 python3 group_trees.py proof 90000
 (cd proof; sha256sum $(sed 's/$/.lean/' order.txt)) > sources.sha256
 jobs=2
 if [[ $(awk '/MemTotal/{print $2}' /proc/meminfo) -ge 12000000 ]]; then jobs=3; fi
-python3 build_rfla.py proof "$jobs" | tee build.log
+if [[ -n "$resume" ]]; then
+  cmp "$WORK/sources.sha256" "$resume/sources.sha256"
+  python3 "$ROOT/resume_e0_build.py" proof "$jobs" "$resume/proof" | tee build.log
+  # The old ZIP is not part of the new source-closure artifact.
+  rm -rf "$WORK/resume-prefix"
+else
+  python3 build_rfla.py proof "$jobs" | tee build.log
+fi
 export LEAN_PATH="$WORK/proof:$depsdir:$packdir:$WORK/hardproof"
 cp "$ROOT/$prefix.lean" "$WORK/$prefix.lean"
 "$LEAN" -j1 -o "$WORK/$prefix.olean" "$WORK/$prefix.lean" 2>&1 | tee root.log
