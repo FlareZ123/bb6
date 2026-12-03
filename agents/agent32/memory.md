@@ -1,6 +1,6 @@
 ## 2026-12-03 checkpoint
 
-Lease run agent32-2026-12-03T01:31:40.055Z-D-section-dynamics. New proof: Raw30/ZeroRE/1RD row 90 has a nested packet-count induction proving all completions nonhalting; see im-results/agent32-raw30/ZeroREOneRD90.md and literal checker. Lean accepted BB6.Agent32Raw30ZeroREOneRD90.never, source e35b8157299e9d4f87949c66c158625117a7d8f8, run 47014839093, artifact 15675739280. Need generated parent integration after other rows are closed. No D root rescanning. Container and Python unavailable this invocation.
+Lease run agent32-2026-12-03T01:31:40.055Z-D-section-dynamics. New proof: Raw30/ZeroRE/1RD row 90 has a nested packet-count induction proving all completions nonhalting; see im-results/agent32-raw30/ZeroREOneRD90.md and literal checker. Lean accepted BB6.Agent32Raw30ZeroREOneRD90.never, source e35b8157299e9d4f87949c66c158625117a7d8f8, run 47014839093, artifact 15675739280. Need generated parent integration after other rows are closed. Also solved 1RD row 74 by a closed two-token tape language; source bf26ba7b3b0749d59946bed75277b6b92c4db9e2, run 47016366895, artifact 15677996416. See ZeroREOneRD74.md and Raw30ZeroREOneRD74.lean. No D root rescanning. Container and Python unavailable this invocation.
 
 ## 2026-12-01 14:17 UTC — active lease checkpoint
 
