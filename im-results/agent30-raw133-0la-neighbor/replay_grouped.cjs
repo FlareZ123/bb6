@@ -4,15 +4,15 @@ const fs=require("node:fs"),path=require("node:path"),d=require("./discover.cjs"
       grouped=require("./grouped_far.cjs");
 function generate(family,move,dest,cutBudget){
   const id=String(move).padStart(2,"0");
-  if(!/^(a5|f1ra)$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
-  const opts=family==="a5"?{}:{...require("./ancestor6_1ra.cjs").opts};
+  if(!/^(a5|f1ra|f06|f07)$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
+  const opts=family==="a5"?{}:family==="f1ra"?{...require("./ancestor6_1ra.cjs").opts}:family==="f06"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RA",prefix:"Raw133A10F06X",namespace:"BB6.Agent10Raw133F06X",branchPrefix:"Raw133A10F06Branch"}:{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RB",slot:7,prefix:"Raw133A10F07X",namespace:"BB6.Agent10Raw133F07X",branchPrefix:"Raw133A10F07Branch"};
   if(cutBudget)opts.cutBudget=cutBudget;
   let summary=null;
   opts.emitBank=(batch,prefix,namespace,d)=>{
     const g=grouped.emitBank(batch,prefix,namespace,d,e);
     summary=g.summary;return g;
   };
-  const recipe=path.join(__dirname,family==="a5"?"ancestor5-recipes":"ancestor6-1ra-recipes",id+".json");
+  const recipe=path.join(__dirname,family==="a5"?"ancestor5-recipes":family==="f1ra"?"ancestor6-1ra-recipes":"ancestor6-recipes/"+family,id+".json");
   const prior=JSON.parse(fs.readFileSync(recipe,"utf8"));
   const b=e.buildBranch(d,move,opts,prior.recipe);
   if(JSON.stringify(b.residual)!==JSON.stringify(prior.residual))throw Error("residual roster changed "+id);

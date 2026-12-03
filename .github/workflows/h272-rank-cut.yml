@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest]
+        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest, grouped06, grouped07]
         default: sweep
 permissions:
   contents: read
@@ -388,7 +388,7 @@ jobs:
           retention-days: 14
 
   grouped_plan:
-    if: inputs.mode == 'grouped5' || inputs.mode == 'grouped5-rest' || inputs.mode == 'grouped1ra'
+    if: inputs.mode == 'grouped5' || inputs.mode == 'grouped5-rest' || inputs.mode == 'grouped1ra' || inputs.mode == 'grouped06' || inputs.mode == 'grouped07'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -396,7 +396,7 @@ jobs:
       branches: ${{ steps.plan.outputs.branches }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || 'f1ra' }}
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || 'f1ra' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -435,7 +435,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.shards) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || 'f1ra' }}
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || 'f1ra' }}
       MOVE: ${{ matrix.move }}
       PART: ${{ matrix.part }}
     steps:
@@ -478,7 +478,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.branches) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || 'f1ra' }}
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || 'f1ra' }}
       MOVE: ${{ matrix.move }}
     steps:
       - uses: actions/checkout@v4
@@ -497,6 +497,7 @@ jobs:
           name: raw133-grouped-core
           path: /tmp/grouped-core
       - uses: actions/download-artifact@v4
+        if: matrix.hasfar
         with:
           pattern: raw133-grouped-${{ env.FAMILY }}-${{ env.MOVE }}-shard-*
           path: /tmp/grouped-inputs
@@ -596,4 +597,40 @@ jobs:
         with:
           name: raw133-repaired-child-${{ matrix.move }}
           path: /tmp/grouped-child/
+          retention-days: 30
+
+  grouped_parent:
+    if: inputs.mode == 'grouped06' || inputs.mode == 'grouped07' || inputs.mode == 'grouped1ra'
+    needs: grouped_child
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      FAMILY: ${{ inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || 'f1ra' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw133-grouped-${{ env.FAMILY }}-child-*
+          path: /tmp/grouped-children
+      - name: Join exact five-hole sibling
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/grouped_ci.py" parent /tmp/grouped-src /tmp/grouped-children /tmp/grouped-merged /tmp/grouped-parent
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw133-grouped-${{ env.FAMILY }}-parent
+          path: /tmp/grouped-parent/
           retention-days: 30

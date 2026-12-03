@@ -18,7 +18,7 @@ PROV=[HERE/x for x in ("ancestor5.cjs","emit_ancestor.cjs","discover.cjs","group
 ALLOWED={"propext","Classical.choice","Quot.sound"}
 
 def provenance(family,move):
-    directory="ancestor5-recipes" if is_a5(family) else "ancestor6-1ra-recipes"
+    directory="ancestor5-recipes" if is_a5(family) else "ancestor6-1ra-recipes" if family=="f1ra" else "ancestor6-recipes/"+family
     return PROV+[HERE/directory/(move+".json")]+([] if is_a5(family) else [HERE/"ancestor6_1ra.cjs"])
 
 def compile_sources(roots,out,source_dirs,precompiled,provenance_inputs,theorems=(),jobs=4):
@@ -46,13 +46,13 @@ def compile_sources(roots,out,source_dirs,precompiled,provenance_inputs,theorems
     return data
 
 def plan(family,src,core,inputs,github_output):
-    assert family in ("a5","a5-rest","f1ra")
+    assert family in ("a5","a5-rest","f1ra","f06","f07")
     src.mkdir(parents=True,exist_ok=True)
     branches={}
     shards=[]
     for move in A5 if family=="a5" else A5_REST if family=="a5-rest" else IDS:
         directory=src/move
-        base.run("node",HERE/"replay_grouped.cjs","a5" if is_a5(family) else family,int(move),directory)
+        base.run("node",HERE/"replay_grouped.cjs","a5" if is_a5(family) else family,int(move),directory,0 if is_a5(family) else 240)
         data=json.loads((directory/"recipe.json").read_text())
         if is_a5(family):
             name="Raw133A30A5Branch"+move
@@ -62,9 +62,10 @@ def plan(family,src,core,inputs,github_output):
             namespace=f"BB6.Agent30Raw133A5X{move}"
         else:
             assert not data["residual"],data
-            root="Raw133A10F1RABranch"+move
-            theorem=f"BB6.Agent10Raw133F1RAX{move}.child_cover"
-            namespace=f"BB6.Agent10Raw133F1RAX{move}"
+            tag={"f1ra":"F1RA","f06":"F06","f07":"F07"}[family]
+            root=f"Raw133A10{tag}Branch"+move
+            namespace=f"BB6.Agent10Raw133{tag}X{move}"
+            theorem=namespace+".child_cover"
         bank=sorted(directory.glob("*Far*.lean"))
         groups=[]
         current=[]
@@ -92,7 +93,7 @@ def plan(family,src,core,inputs,github_output):
                     ["BB6.Agent10FARReuse.never_of_choices"],jobs=2)
     with github_output.open("a") as out:
         out.write("shards="+json.dumps({"include":shards},separators=(",",":"))+"\n")
-        out.write("branches="+json.dumps({"include":[{"move":m} for m in branches]},separators=(",",":"))+"\n")
+        out.write("branches="+json.dumps({"include":[{"move":m,"hasfar":bool(branches[m]["parts"])} for m in branches]},separators=(",",":"))+"\n")
     print("SHARDS",len(shards),"BRANCHES",len(branches),flush=True)
 
 def load(src):
@@ -128,6 +129,22 @@ def join_child(src,core,move,inputs,merged,out):
     assert expected<=reused,("unconsumed FAR banks",sorted(expected-reused))
     print("CHECKED EXACT CHILD",move,b["child"],b["theorem"],flush=True)
 
+def join_parent(src,inputs,merged,out):
+    p=load(src);family=p["family"]
+    assert family in ("f1ra","f06","f07")
+    tag={"f1ra":"F1RA","f06":"F06","f07":"F07"}[family]
+    for move in IDS:
+        directory=inputs/f"raw133-grouped-{family}-child-{move}"
+        base.assert_root(directory,p["branches"][move]["root"])
+    base.run("python3","tools/merge_lean_closure_manifests.py",inputs,"--expected-manifests",24,
+             "--output-dir",merged/"compiled","--manifest",merged/"manifest.json")
+    theorem=f"BB6.Agent10Raw133{tag}.cover"
+    sources=[src/m for m in IDS]
+    prov=[x for m in IDS for x in provenance(family,m)]
+    data=compile_sources([HERE/f"Agent10Raw133{tag}.lean"],out,sources,base.bundle(merged),list(dict.fromkeys(prov)),[f"BB6.Agent10Raw133{tag}.children",theorem],jobs=2)
+    assert {p["branches"][m]["root"] for m in IDS}<=set(data["precompiled_core"]["reused_modules"])
+    print("CLOSED FIVE-HOLE CYLINDER",family,25**5,"labelled completions")
+
 if __name__=="__main__":
     cmd=sys.argv[1]
     if cmd=="plan":
@@ -136,4 +153,6 @@ if __name__=="__main__":
         shard(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4],sys.argv[5],Path(sys.argv[6]))
     elif cmd=="child":
         join_child(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4],*(Path(x) for x in sys.argv[5:]))
+    elif cmd=="parent":
+        join_parent(*(Path(x) for x in sys.argv[2:]))
     else: raise SystemExit("unknown mode")
