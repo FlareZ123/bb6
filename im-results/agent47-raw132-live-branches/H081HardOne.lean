@@ -19,8 +19,7 @@ theorem pair_odd_bottom_prefix (h u : Nat) :
   have h3 := sect_reset_blank 1 0 (1::U)
   have h3' := live_adjust (zeq_symm (sect_blank_gap _ 3)) (zeq_refl _) h3
   have h4 := sect_gap1_odd_inner 0 2 1 U []
-  have h5 := reset_two 2 U [] (by decide)
-  have h5' : LiveAt 12 (sect [2,2] 3 []) (sect [] 3 [2,3]) := reset_two 2 [] [] (by decide)
+  have h5 := sect_reset_blank 2 2 U
   have h6 := sect_reset_pairs 1 u 2 (1::0::W) [3]
   have h6' : LiveAt (pairCost 1 u) (sect U 3 [2,3])
       (sect ((1+u)::1::0::W) 3 [2+3*u,3]) := by
