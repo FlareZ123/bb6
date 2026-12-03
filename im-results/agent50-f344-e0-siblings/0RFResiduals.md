@@ -27,4 +27,4 @@ The primitive derivation, for n=2m and arbitrary untouched suffix R, is:
 
 The six finite transformations use only known bits, except that the empty suffix case reads implicit zeroes; they never read B1. The F1 and E1 repetitions follow by literal single-step induction. The digit-word set is closed under the resulting carry transformation, and all return costs are positive. Therefore the machine is nonhalting for every B1 completion. This proof is independent of FAR and is not an extrapolation from finite simulations.
 
-The Lean source `ZeroRF33200.lean` implements this induction with SweepPumping and the original sparse zipper bridge. Source acceptance is separately tracked; this file is an intermediate proof draft until that gate passes.
+The Lean source `ZeroRF33200.lean` implements this induction with SweepPumping and the original sparse zipper bridge. The original-source Lean proof passed the axiom gate in run [47198236339](https://github.com/FlareZ123/bb6/actions/runs/47198236339). The parent cut is being assembled with conservative weighted bound 22000, including the late halter above.

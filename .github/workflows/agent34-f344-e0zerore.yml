@@ -14,6 +14,10 @@ on:
         description: Certify individual leaves without waiting for the large parent tree
         type: boolean
         default: false
+      symbolic_upstream:
+        description: Finish exact 0RD and 0RF residual banks with proved symbolic leaves
+        type: boolean
+        default: false
       home_upstream:
         description: Check exact home-language FAR witnesses for the remaining 0RD leaves
         type: boolean
@@ -201,7 +205,8 @@ jobs:
     env:
       MOVE: ${{ matrix.move }}
       NAME: ${{ matrix.name }}
-      BOUND: 14413
+      BOUND: ${{ matrix.bound || 14413 }}
+      SYMBOLIC: ${{ inputs.symbolic_upstream }}
       RESUME: ${{ inputs.resume_upstream }}
       FAR: ${{ inputs.far_upstream }}
       DEEP: ${{ inputs.deep_upstream }}
@@ -242,7 +247,21 @@ jobs:
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
           chmod +x "$root/tools/discover" "$root/tools/ngram"
-          if [[ "$HOME_MAP" == true ]]; then
+          if [[ "$SYMBOLIC" == true ]]; then
+            case "$MOVE:$BOUND" in
+              0RD:14413) run=47023897479; id=15679479260; sha=97cd44f6ac4c2cb32ed3d1ddf91f88fc6df1b7f8f4b5c5784d1fcfaa7ab285fd ;;
+              0RF:22000) run=47022660642; id=15680076566; sha=fc4734d1d8473e6b629bf1bbb275b5bfed952ef3069a64a662586c915d36a111 ;;
+              *) exit 2 ;;
+            esac
+            export GH_TOKEN=${{ github.token }}
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq .workflow_run.id)" = "$run"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$root/prior.zip"
+            echo "$sha  $root/prior.zip" | sha256sum -c
+            mkdir -p "$root/prior"
+            unzip -q "$root/prior.zip" -d "$root/prior"
+            cp -a "$root/prior/data" "$root/data"
+            python "$d/finish_symbolic.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled" "$BOUND"
+          elif [[ "$HOME_MAP" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
             node "$d/check_home_map.js"
@@ -292,7 +311,7 @@ jobs:
           done
           test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
           test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
-          if [[ "$DEEP" == true || "$MODULAR" == true || "$LEARN" == true || "$HOME_MAP" == true ]]; then
+          if [[ "$DEEP" == true || "$MODULAR" == true || "$LEARN" == true || "$HOME_MAP" == true || "$SYMBOLIC" == true ]]; then
             precompiled=()
             while IFS= read -r -d '' f; do
               module="$(basename "$f" .lean)"
@@ -309,6 +328,7 @@ jobs:
             if [[ "$MODULAR" == true ]]; then generator=("$d/modular_resume.py" "$d/modular_search.js"); fi
             if [[ "$LEARN" == true ]]; then generator=("$d/learn_resume.py" "$d/learn_far.js"); fi
             if [[ "$HOME_MAP" == true ]]; then generator=("$d/home_resume.py" "$d/home_map_hits.json" "$d/check_home_map.js"); fi
+            if [[ "$SYMBOLIC" == true ]]; then generator=("$d/finish_symbolic.py" "$d/ZeroRD2273.lean" "$d/ZeroRF33200.lean" im-results/agent34-f344-f1rd/emit_late.py); fi
             provenance=()
             for f in "${generator[@]}"; do provenance+=(--provenance-input "$f"); done
             python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" "${provenance[@]}" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
