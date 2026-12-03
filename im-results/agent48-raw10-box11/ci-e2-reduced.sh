@@ -3,7 +3,7 @@
 set -euo pipefail
 D="$1"
 mkdir -p hosted-e2-reduced /tmp/box11-e2-output
-if [[ "${TARGET:-}" == e2parent || "${TARGET:-}" == e2pairparent ]]; then
+if [[ "${TARGET:-}" == e2parent || "${TARGET:-}" == e2pairparent || "${TARGET:-}" == e2eightparent ]]; then
   id=15708736482
   gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/tmp/box11-zips/$id.zip"
   echo "45720cdcf348cf9c0d0acf1f674a9dc2ac04cfacfdeacd11cdfb16c99825a523  /tmp/box11-zips/$id.zip" | sha256sum -c -
@@ -27,7 +27,7 @@ while read -r b id hash growthid growthhash; do
   fi
   unzip -qo "/tmp/box11-zips/$growthid.zip" -d "$dir"
   grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "$dir/E2B${b}Cover.log"
-  if [[ "${TARGET:-}" == e2parent || "${TARGET:-}" == e2pairparent ]]; then
+  if [[ "${TARGET:-}" == e2parent || "${TARGET:-}" == e2pairparent || "${TARGET:-}" == e2eightparent ]]; then
     unzip -p /tmp/box11-zips/15708736482.zip "E2B${b}Reduced.tar.gz" | tar xz -C "$dir"
     continue
   fi
@@ -43,14 +43,14 @@ done <<'ARTIFACTS'
 24 15678357195 f22708f71c5262571fed8637c7e6eee777454ef630e313ac0650ec59ca61a633 15707434209 2224192a221042610b87d79440f8caaf1ff68638a962a804e6610789c1b40846
 ARTIFACTS
 
-if [[ "${TARGET:-}" == e2parent || "${TARGET:-}" == e2pairparent ]]; then
+if [[ "${TARGET:-}" == e2parent || "${TARGET:-}" == e2pairparent || "${TARGET:-}" == e2eightparent ]]; then
   # The old branch dependencies have not changed. Reassemble only their
   # small parent modules, then check the new common-bound theorem.
   TARGET=e2triple bash "$D/ci-e2-cut.sh" "$D"
   for dir in "$PWD"/hosted-e2/B* "$PWD"/hosted-e2-reduced/B*; do
     export LEAN_PATH="$LEAN_PATH:$dir"
   done
-  if [[ "${TARGET:-}" == e2pairparent ]]; then
+  if [[ "${TARGET:-}" == e2pairparent || "${TARGET:-}" == e2eightparent ]]; then
     for spec in "15708104512:2dbc53ebf1a7cce9b9b2b052fffc9aa9589c2804c300d2101f9f9a29d291221a" "15708973708:1c9304614e85352d8a7cc493d324ff11854c9ca4d478e2d4adaa9a6000a43888"; do
       id="${spec%:*}"; hash="${spec#*:}"; z="/tmp/box11-zips/$id.zip"
       gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$z"
@@ -59,6 +59,22 @@ if [[ "${TARGET:-}" == e2parent || "${TARGET:-}" == e2pairparent ]]; then
     unzip -jo /tmp/box11-zips/15708104512.zip "Box11E2Reduced.*" -d "$PWD"
     unzip -jo /tmp/box11-zips/15708973708.zip "E2B4Pair.*" -d "$PWD"
     grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2Reduced.log
+    if [[ "${TARGET:-}" == e2eightparent ]]; then
+      for spec in "15710113176:f736f9d24891f7697c107bd575115e4841b965d598f71dbab03fffb3ee8a2375" "15710962035:0782f1c1c5d2da3aed80354ad08e9d1832de1085f6383f119ef735b6128203ad"; do
+        id="${spec%:*}"; hash="${spec#*:}"; z="/tmp/box11-zips/$id.zip"
+        gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$z"
+        echo "$hash  $z" | sha256sum -c -
+      done
+      unzip -jo /tmp/box11-zips/15710113176.zip "Box11E2ReducedPair.*" -d "$PWD"
+      unzip -jo /tmp/box11-zips/15710962035.zip "E2B4EightSymbols.*" -d "$PWD"
+      grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2ReducedPair.log
+      cp "$D/Box11E2ReducedEight.lean" .
+      lean -j1 -o Box11E2ReducedEight.olean Box11E2ReducedEight.lean | tee Box11E2ReducedEight.log
+      grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2ReducedEight.log
+      if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" Box11E2ReducedEight.log; then exit 1; fi
+      cp Box11E2ReducedEight.{lean,olean,log} /tmp/box11-e2-output/
+      exit 0
+    fi
     cp "$D/Box11E2ReducedPair.lean" .
     lean -j1 -o Box11E2ReducedPair.olean Box11E2ReducedPair.lean | tee Box11E2ReducedPair.log
     grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2ReducedPair.log
