@@ -40,3 +40,7 @@ Source: gen_lc_run_cert.js, Raw132LCRunKernel.lean, Raw132LCRunCert.lean, Raw132
 ## Next assembly
 
 The exact D1=0RF candidate generation artifact 15464149047 is reused without repeating discovery. The hard roster is Raw132E01LCD10RF.hard.tsv. The generic packed emitter verifies that the accepted literal proofs match each outstanding table, rejects any unproved or stale leaf, and generates the entire cut proof at weighted bound 100000. The other nine D1 children were dispatched using the same gate at 08:12Z. A completed six-hole Cover requires success of each actual root theorem, not just scanner success. No decrement of Raw132 or Canonical37 claimed.
+
+## 2026-12-03: remaining mathematical roster closed at paper level
+
+6272 now has an unbounded two-parameter pumping certificate in [DoublePump6272.md](DoublePump6272.md), checked symbolically with affine run-length coefficients by `check_double_pump.cjs`. This joins 923, 1106, 2485, 2552 and the earlier 2551/7170 proofs. No unresolved *paper-level* leaf remains in the five-candidate continuation roster; Lean/source acceptance and packed Cover joins remain distinct tasks.
