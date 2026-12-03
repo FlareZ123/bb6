@@ -60,4 +60,4 @@ These finite substitutions hold for all nine literal transducers. The final even
 
 ## Scope
 
-This treats simultaneously underfunded depth-two words, not just ordinary-funded ones. It does not imply these prepared halt/ray cells have authentic blank ancestry, nor that authentic even boundaries remain depth two or clean. The immediate next question is exclusion of the new halting cells at every authentic even boundary using the ancestry filters of [BoundedHaltAncestry.md](BoundedHaltAncestry.md). Arbitrary depth and dirty endpoint invariance remain open.
+This treats simultaneously underfunded depth-two words, not just ordinary-funded ones. It does not imply these prepared halt/ray cells have authentic blank ancestry, nor that authentic even boundaries remain depth two or clean. All these halting cells are now excluded at every authentic even boundary by [DepthTwoHaltAncestry.md](DepthTwoHaltAncestry.md). Arbitrary depth and dirty endpoint invariance remain open.
