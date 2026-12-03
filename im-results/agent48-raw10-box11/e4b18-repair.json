@@ -1,5 +1,5 @@
 {
-  "status": "Complete exact-trace or finite closure candidates; two late 25-way splits; whole Lean source gate pending",
+  "status": "Complete exact-trace or finite closure candidates; heavy FAR witnesses reduced by independent finite closure checks; whole Lean source gate pending",
   "late_splits": [
     [
       [
@@ -2235,10 +2235,24 @@
         4,
         2,
         3,
+        2,
+        true
+      ],
+      "c": [
+        35,
+        128,
+        300,
+        8
+      ],
+      "prior_recipe": [
+        "far",
+        4,
+        2,
+        3,
         3,
         false
       ],
-      "c": [
+      "prior_stats": [
         474,
         3523,
         5476,
@@ -2322,10 +2336,24 @@
         4,
         2,
         3,
+        2,
+        true
+      ],
+      "c": [
+        35,
+        121,
+        300,
+        8
+      ],
+      "prior_recipe": [
+        "far",
+        4,
+        2,
+        3,
         3,
         false
       ],
-      "c": [
+      "prior_stats": [
         474,
         3464,
         5476,

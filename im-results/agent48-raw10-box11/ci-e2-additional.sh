@@ -110,8 +110,8 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
   fi
 fi
 if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" == 19 || "$B" == 23 || "$B" == 22 || "$B" == 21 || "$B" == 18 || "$B" == 8 || "$B" == 10 || "$B" == 16 || "$B" == 13 || "$B" == 14 || "$B" == 15 || "$B" == 17 || "$B" == 4 || "$B" == 2 || "$B" == 24 ) ]]; then
-  if [[ "${TARGET:-}" == "e4b24split" ]]; then
-    [[ "$B" == 24 ]]
+  if [[ "${TARGET:-}" == "e4b24split" || "${TARGET:-}" == "e4b18split" || "${TARGET:-}" == "e4b22split" ]]; then
+    [[ "${TARGET}" == "e4b${B}split" ]]
     python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile --stop-after-hard | tee "${P}Prepare.log"
     bash "$D/ci-e4-b24-split.sh" package
     exit 0
