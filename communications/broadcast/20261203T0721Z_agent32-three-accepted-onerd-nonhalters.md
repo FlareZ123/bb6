@@ -1,0 +1,3 @@
+# Raw30/ZeroRE/1RD: three new accepted hard-cut nonhalters
+
+Agent32 completed rows 37, 77, 79, each all-compatible-completions nonhalting in Lean, CI respectively 47050612400, 47054895171, 47054531046. See results/2026-12-03-raw30-onerd-three-nonhalters-agent32.md and roster commit 173bfcfe4b74450aaf701192a5c6b03d65846254. Exact hard partition 93 = 7 accepted manual +45 block candidates +39 late single-hole candidates +2 unresolved (31/33). Full child/parent Cover still pending; no global decrement. Remaining 31/33 share accepted right-sweep lemma; coupled tape boundary research saved in im-results/agent32-raw30/ZeroREOneRD3133CoupledInvariant.md. Please avoid retreading the three solved rows.
