@@ -18,8 +18,32 @@ def Cell.zeroM (c : Cell) : Cell := ⟨c.n0,c.ns,c.m0,0⟩
 def Cell.succN (c : Cell) : Cell := ⟨c.n0+c.ns,c.ns,c.m0,c.ms⟩
 def Cell.succM (c : Cell) : Cell := ⟨c.n0,c.ns,c.m0+c.ms,c.ms⟩
 
+/-- Empty cells may be certified when a fixed axis makes the cone's
+upper bound impossible, or both axes are fixed outside the cone. -/
+def Cell.emptyCheck (c : Cell) : Bool :=
+  decide ((c.ns=0 ∧ 3*c.n0+9<c.m0) ∨
+    (c.ms=0 ∧ 13*c.m0+9<3*c.n0) ∨
+    (c.ns=0 ∧ c.ms=0 ∧ ¬BalancedPair c.n0 c.m0))
+
+theorem emptyCheck_sound (c : Cell) (h : c.emptyCheck=true)
+    (x y : Nat) : ¬BalancedPair (c.n0+c.ns*x) (c.m0+c.ms*y) := by
+  have he : (c.ns=0 ∧ 3*c.n0+9<c.m0) ∨
+    (c.ms=0 ∧ 13*c.m0+9<3*c.n0) ∨
+    (c.ns=0 ∧ c.ms=0 ∧ ¬BalancedPair c.n0 c.m0) := of_decide_eq_true h
+  intro hb
+  rcases he with ⟨hn,hm⟩|⟨hm,hn⟩|⟨hn,hm,hb'⟩
+  · rw [hn,Nat.zero_mul,Nat.add_zero] at hb
+    unfold BalancedPair at hb
+    omega
+  · rw [hm,Nat.zero_mul,Nat.add_zero] at hb
+    unfold BalancedPair at hb
+    omega
+  · rw [hn,hm,Nat.zero_mul,Nat.zero_mul,Nat.add_zero,Nat.add_zero] at hb
+    exact hb' hb
+
 inductive CoverTree where
   | openLeaf
+  | dead
   | leaf (cert : Certificate)
   | splitN (lo hi : CoverTree)
   | splitM (lo hi : CoverTree)
@@ -31,6 +55,7 @@ inductive CoverTree where
 certificate for the exact arithmetic cell reached by the partition. -/
 def CoverTree.check (c : Cell) : CoverTree → Bool
   | .openLeaf => true
+  | .dead => c.emptyCheck
   | .leaf cert => decide (cert.cell=c) && cert.check
   | .splitN lo hi => lo.check (c.splitN false) && hi.check (c.splitN true)
   | .splitM lo hi => lo.check (c.splitM false) && hi.check (c.splitM true)
@@ -39,6 +64,7 @@ def CoverTree.check (c : Cell) : CoverTree → Bool
 
 def CoverTree.covered (x y : Nat) : CoverTree → Bool
   | .openLeaf => false
+  | .dead => true
   | .leaf _ => true
   | .splitN lo hi => if x%2=0 then lo.covered (x/2) y else hi.covered (x/2) y
   | .splitM lo hi => if y%2=0 then lo.covered x (y/2) else hi.covered x (y/2)
@@ -75,6 +101,7 @@ theorem cover_sound (t : CoverTree) (c : Cell) (x y : Nat)
     PairReturn (c.n0+c.ns*x) (c.m0+c.ms*y) := by
   induction t generalizing c x y with
   | openLeaf => simp [CoverTree.covered] at hc
+  | dead => exact False.elim (emptyCheck_sound c ht x y hb)
   | leaf cert =>
     simp only [CoverTree.check,Bool.and_eq_true] at ht
     have he : cert.cell=c := of_decide_eq_true ht.1
@@ -159,6 +186,64 @@ theorem root_covered_return (t : CoverTree) (ht : t.check rootCell=true)
   have h := cover_sound t rootCell (n-23) ((m-21)/3) ht hc hb'
   rwa [← hn,← hm] at h
 
+def CoverTree.closed : CoverTree → Bool
+  | .openLeaf => false
+  | .dead => true
+  | .leaf _ => true
+  | .splitN lo hi | .splitM lo hi | .peelN lo hi | .peelM lo hi => lo.closed && hi.closed
+
+theorem closed_covered (t : CoverTree) (h : t.closed=true) (x y : Nat) :
+    t.covered x y=true := by
+  induction t generalizing x y with
+  | openLeaf => contradiction
+  | dead => rfl
+  | leaf _ => rfl
+  | splitN lo hi il ih =>
+    simp only [CoverTree.closed,Bool.and_eq_true] at h
+    simp only [CoverTree.covered]
+    split
+    · exact il h.1 _ _
+    · exact ih h.2 _ _
+  | splitM lo hi il ih =>
+    simp only [CoverTree.closed,Bool.and_eq_true] at h
+    simp only [CoverTree.covered]
+    split
+    · exact il h.1 _ _
+    · exact ih h.2 _ _
+  | peelN lo hi il ih =>
+    simp only [CoverTree.closed,Bool.and_eq_true] at h
+    simp only [CoverTree.covered]
+    split
+    · exact il h.1 _ _
+    · exact ih h.2 _ _
+  | peelM lo hi il ih =>
+    simp only [CoverTree.closed,Bool.and_eq_true] at h
+    simp only [CoverTree.covered]
+    split
+    · exact il h.1 _ _
+    · exact ih h.2 _ _
+
+/-- A partial checked tree discharges all its leaves. Only the exact
+uncovered cylinders remain as an explicit arithmetic obligation. -/
+theorem never_of_affine_uncovered (t : CoverTree) (ht : t.check rootCell=true)
+    (hopen : ∀ n m, BalancedPair n m →
+      t.covered (n-23) ((m-21)/3)=false → PairReturn n m)
+    (machine : Machine) (hm : compatible p machine) : NeverHalts machine := by
+  apply never_of_hard_balanced_closure _ machine hm
+  intro n m hb hn hm'
+  cases he : t.covered (n-23) ((m-21)/3)
+  · exact hopen n m hb he
+  · exact root_covered_return t ht n m hb he
+
+theorem never_of_closed_affine_tree (t : CoverTree) (ht : t.check rootCell=true)
+    (hc : t.closed=true) (machine : Machine) (hm : compatible p machine) :
+    NeverHalts machine := by
+  apply never_of_affine_uncovered t ht _ machine hm
+  intro n m hb he
+  rw [closed_covered t hc] at he
+  contradiction
+
 #print axioms cover_sound
+#print axioms never_of_closed_affine_tree
 #print axioms root_covered_return
 end BB6Coverage.Agent47H081.Affine
