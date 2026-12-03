@@ -72,3 +72,7 @@ All nine manual 1RD proofs now pass Lean (31/33: run 47062866234). Full 1RD cut 
 | 1LD 8; 1LF 41,42 | [Shared six-phase packet-gap invariant](ZeroREPacketGap.md) | [47100962801](https://github.com/FlareZ123/bb6/actions/runs/47100962801), source 88f966d64d20171c7774b55a20b20e71f28719be |
 
 All twelve pass original-source Lean, with no sorryAx/native_decide. Eleven single-hole cylinders and one two-hole cylinder, total 900 literal completions of distinct discovery rows. These are local cut leaves, not 900 new canonical representatives. 1LF unresolved nonhalting-vs-late rows are now only 34 and 124, conditional on earlier 65/67 proofs and exact late query replay for 22,75,76,106; the earlier two-hole late row 91 must be expanded. Parent Cover remains open. Do not rediscover the listed twelve rows or confuse the local cylinder count with the global roster.
+
+### LF91 exact two-hole expansion — accepted 2026-12-03
+
+The four one-hole descendants D1=1LC, 0RD, 0LD, 0LF are kernel-accepted via [run 47103701246](https://github.com/FlareZ123/bb6/actions/runs/47103701246), source 85f08060cfba53386dd0d9ea1be3d1f6a8ba90d0. See [derivation](ZeroREOneLF91.md) and [Lean source](Raw30ZeroRELF91.lean). This adds 100 literal completions, for 1,000 across this invocation's 16 disjoint local proof cylinders. LF91 still has sixteen unresolved D1 descendants and four late F1 query descendants, plus the immediate halt choice. No parent Cover or global canonical decrement is claimed.
