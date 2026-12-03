@@ -403,8 +403,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/a50-report
-          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --pattern "learned-$MOVE-hits-*-remaining-*" --dir /tmp/a50-report
-          f="$(find /tmp/a50-report -name remaining_learn.json -print -quit)"
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir /tmp/a50-report
+          f="$(find /tmp/a50-report -name remaining_home.json -print -quit)"
+          if [[ -z "$f" ]]; then f="$(find /tmp/a50-report -name remaining_fresh.json -print -quit)"; fi
+          if [[ -z "$f" ]]; then f="$(find /tmp/a50-report -name remaining_learn.json -print -quit)"; fi"
           test -n "$f"
           test "$(jq length "$f")" -le 3
           roster="$(jq -r 'to_entries|map(.key+"_"+.value)|join("__")' "$f")"
