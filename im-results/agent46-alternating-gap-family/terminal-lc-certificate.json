@@ -1,0 +1,5926 @@
+[
+  {
+    "label": "shortage-one",
+    "f": "1LC",
+    "prefix": "20",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b2",
+    "f": "1LC",
+    "prefix": "20203",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 8,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b3",
+    "f": "1LC",
+    "prefix": "203203",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 6,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b4",
+    "f": "1LC",
+    "prefix": "20202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b6",
+    "f": "1LC",
+    "prefix": "20201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b7",
+    "f": "1LC",
+    "prefix": "203201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b8",
+    "f": "1LC",
+    "prefix": "20200",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y0",
+    "f": "1LC",
+    "prefix": "1",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 1,
+    "log": [
+      {
+        "states": 7,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y1",
+    "f": "1LC",
+    "prefix": "13",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 12,
+    "log": [
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y2",
+    "f": "1LC",
+    "prefix": "133",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 8,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y3",
+    "f": "1LC",
+    "prefix": "1333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 10,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y4",
+    "f": "1LC",
+    "prefix": "13333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 10,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y5",
+    "f": "1LC",
+    "prefix": "133333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 10,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "enclosed-r0-y2",
+    "f": "1LC",
+    "prefix": "200133",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "enclosed-r0-y3",
+    "f": "1LC",
+    "prefix": "2001333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "enclosed-r0-y4",
+    "f": "1LC",
+    "prefix": "20013333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "1LC",
+    "prefix": "133201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 13,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "1LC",
+    "prefix": "133201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "1LC",
+    "prefix": "133201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 17,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "1LC",
+    "prefix": "133201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 18,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "1LC",
+    "prefix": "1333201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 10,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "1LC",
+    "prefix": "1333201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 10,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "1LC",
+    "prefix": "1333201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 10,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "1LC",
+    "prefix": "1333201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 10,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "1LC",
+    "prefix": "13333201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 13,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "1LC",
+    "prefix": "13333201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 13,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "1LC",
+    "prefix": "13333201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 13,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "1LC",
+    "prefix": "13333201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 13,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "1LC",
+    "prefix": "133333201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "1LC",
+    "prefix": "133333201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "1LC",
+    "prefix": "133333201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "1LC",
+    "prefix": "133333201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "1LC",
+    "prefix": "13333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 18,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "1LC",
+    "prefix": "13333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 12,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "1LC",
+    "prefix": "13333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 22,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "1LC",
+    "prefix": "13333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 23,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "1LC",
+    "prefix": "133333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "1LC",
+    "prefix": "133333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "1LC",
+    "prefix": "133333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "1LC",
+    "prefix": "133333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 15,
+    "log": [
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "1LC",
+    "prefix": "1333333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 18,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "1LC",
+    "prefix": "1333333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 18,
+    "log": [
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "1LC",
+    "prefix": "1333333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 18,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "1LC",
+    "prefix": "1333333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 18,
+    "log": [
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "1LC",
+    "prefix": "13333333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 20,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "1LC",
+    "prefix": "13333333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 20,
+    "log": [
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "1LC",
+    "prefix": "13333333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 20,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "1LC",
+    "prefix": "13333333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 20,
+    "log": [
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 19,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 19,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 19,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s0",
+    "f": "1LC",
+    "prefix": "203202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 12,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s0",
+    "f": "1LC",
+    "prefix": "203202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 6,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s0",
+    "f": "1LC",
+    "prefix": "203202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 16,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s0",
+    "f": "1LC",
+    "prefix": "203202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 17,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s1",
+    "f": "1LC",
+    "prefix": "20201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s1",
+    "f": "1LC",
+    "prefix": "20201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s1",
+    "f": "1LC",
+    "prefix": "20201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s1",
+    "f": "1LC",
+    "prefix": "20201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s2",
+    "f": "1LC",
+    "prefix": "203201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 4,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s2",
+    "f": "1LC",
+    "prefix": "203201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s2",
+    "f": "1LC",
+    "prefix": "203201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s2",
+    "f": "1LC",
+    "prefix": "203201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s3",
+    "f": "1LC",
+    "prefix": "20200",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s3",
+    "f": "1LC",
+    "prefix": "20200",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s3",
+    "f": "1LC",
+    "prefix": "20200",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "second-collision-s3",
+    "f": "1LC",
+    "prefix": "20200",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "shortage-one",
+    "f": "0LC",
+    "prefix": "20",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b2",
+    "f": "0LC",
+    "prefix": "20203",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 8,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b3",
+    "f": "0LC",
+    "prefix": "203203",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 6,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b4",
+    "f": "0LC",
+    "prefix": "20202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b6",
+    "f": "0LC",
+    "prefix": "20201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b7",
+    "f": "0LC",
+    "prefix": "203201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "r0-s0-b8",
+    "f": "0LC",
+    "prefix": "20200",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y0",
+    "f": "0LC",
+    "prefix": "1",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 1,
+    "log": [
+      {
+        "states": 7,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y1",
+    "f": "0LC",
+    "prefix": "13",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 8,
+    "log": [
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 5,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      },
+      {
+        "states": 3,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y2",
+    "f": "0LC",
+    "prefix": "133",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y3",
+    "f": "0LC",
+    "prefix": "1333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y4",
+    "f": "0LC",
+    "prefix": "13333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r0-y5",
+    "f": "0LC",
+    "prefix": "133333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "enclosed-r0-y2",
+    "f": "0LC",
+    "prefix": "200133",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "enclosed-r0-y3",
+    "f": "0LC",
+    "prefix": "2001333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "enclosed-r0-y4",
+    "f": "0LC",
+    "prefix": "20013333",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 7,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "0LC",
+    "prefix": "133201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": true,
+    "even": false,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 9,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 6,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "0LC",
+    "prefix": "133201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "0LC",
+    "prefix": "133201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": true,
+    "even": false,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s0",
+    "f": "0LC",
+    "prefix": "133201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": true,
+    "even": false,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": true,
+        "even": false
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "0LC",
+    "prefix": "1333201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 10,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 7,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "0LC",
+    "prefix": "1333201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "0LC",
+    "prefix": "1333201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s1",
+    "f": "0LC",
+    "prefix": "1333201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "0LC",
+    "prefix": "13333201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "0LC",
+    "prefix": "13333201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "0LC",
+    "prefix": "13333201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s2",
+    "f": "0LC",
+    "prefix": "13333201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "0LC",
+    "prefix": "133333201",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "0LC",
+    "prefix": "133333201",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "0LC",
+    "prefix": "133333201",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r1-s3",
+    "f": "0LC",
+    "prefix": "133333201",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "0LC",
+    "prefix": "13333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 11,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 8,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "0LC",
+    "prefix": "13333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "0LC",
+    "prefix": "13333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s0",
+    "f": "0LC",
+    "prefix": "13333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "0LC",
+    "prefix": "133333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 12,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 9,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "0LC",
+    "prefix": "133333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "0LC",
+    "prefix": "133333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s1",
+    "f": "0LC",
+    "prefix": "133333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "0LC",
+    "prefix": "1333333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 13,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 10,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "0LC",
+    "prefix": "1333333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 13,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "0LC",
+    "prefix": "1333333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s2",
+    "f": "0LC",
+    "prefix": "1333333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 19,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "0LC",
+    "prefix": "13333333202",
+    "vPositive": false,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 14,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 11,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "0LC",
+    "prefix": "13333333202",
+    "vPositive": false,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 19,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 14,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "0LC",
+    "prefix": "13333333202",
+    "vPositive": true,
+    "tail": "zero",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 15,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 17,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 16,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 12,
+        "halt": false,
+        "even": true
+      }
+    ]
+  },
+  {
+    "label": "direct-r2-s3",
+    "f": "0LC",
+    "prefix": "13333333202",
+    "vPositive": true,
+    "tail": "plus",
+    "halt": false,
+    "even": true,
+    "rounds": 4,
+    "log": [
+      {
+        "states": 18,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 20,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 19,
+        "halt": false,
+        "even": false
+      },
+      {
+        "states": 15,
+        "halt": false,
+        "even": true
+      }
+    ]
+  }
+]
