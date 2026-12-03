@@ -7,10 +7,16 @@ import grouped_ci as grouped
 
 HERE=Path(__file__).resolve().parent
 
-def main(src,inputs,merged,out):
-    base.fetch_pin("join5",inputs/"join5")
-    base.fetch_pin("f06",inputs/"f06")
+def main(src,inputs,merged,out,extra=None):
+    if extra is None:
+        base.fetch_pin("join5",inputs/"join5")
+        base.fetch_pin("f06",inputs/"f06")
+    else:
+        base.fetch_pin("join6",inputs/"join6")
+        base.fetch_pin("f1ra",inputs/"f1ra")
     sources=[src/m for m in base.IDS]
+    if extra is not None:
+        sources.extend(extra/m for m in base.IDS)
     prov=[base.PINS_FILE,HERE/"join6_ci.py"]
     for move in base.IDS:
         if move!="18":
@@ -21,11 +27,16 @@ def main(src,inputs,merged,out):
     sources.append(HERE/"generated-ancestor4")
     base.run("python3","tools/merge_lean_closure_manifests.py",inputs,"--expected-manifests",2,
              "--output-dir",merged/"compiled","--manifest",merged/"manifest.json")
-    ns="BB6.Agent10Raw133Join6"
+    tag="Agent10Raw133Join6" if extra is None else "Agent10Raw133Join6V2"
+    ns="BB6."+tag
     names=[ns+"."+x for x in ("checked","frontier_count","frontier_mass","frontier_exact","six_hole_cover_of_remaining")]
-    data=grouped.compile_sources([HERE/"Agent10Raw133Join6.lean"],out,sources,base.bundle(merged),prov,names,jobs=2)
+    data=grouped.compile_sources([HERE/(tag+".lean")],out,sources,base.bundle(merged),prov,names,jobs=2)
     assert {"Agent10Raw133Join5","Agent10Raw133F06"}<=set(data["precompiled_core"]["reused_modules"])
-    print("SIX-HOLE CUT: four closed ordinary children, one halting choice, 20 residual children; mass 195312500")
+    if extra is None:
+        print("SIX-HOLE CUT: four closed ordinary children, one halting choice, 20 residual children; mass 195312500")
+    else:
+        assert "Agent10Raw133F1RA" in data["precompiled_core"]["reused_modules"]
+        print("SIX-HOLE CUT V2: 19 residual children; mass 185546875")
 
 if __name__=="__main__":
     main(*(Path(x) for x in sys.argv[1:]))
