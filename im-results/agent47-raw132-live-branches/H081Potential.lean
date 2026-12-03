@@ -115,13 +115,23 @@ theorem wholeStep_mass {s s' : Section} {t : Nat}
     rw [massPotential_front2 L [] 0]
     have h := reset_mass (L.headD 0) (L.tail.headD 0) L.tail.tail [] 0 (by decide)
     change _ + (if (0:Nat)≠1 ∧ (resetOut _ _ _ []).gap=1 then 1 else 0) ≤ _
-    simpa only [show (0:Nat)≠1 by decide, true_and, resetOut_gap_one] using h
+    rw [resetOut_gap_one]
+    have hguard : ((0:Nat)≠1 ∧ L.headD 0≠0 ∧ L.tail.headD 0=0) ↔
+        (L.headD 0≠0 ∧ L.tail.headD 0=0) :=
+      ⟨And.right, fun hh => ⟨by decide, hh⟩⟩
+    rw [hguard]
+    exact h
   · obtain ⟨ht,hs⟩ := Prod.mk.inj (Option.some.inj he)
     subst t; subst s'
     rw [massPotential_front2 L R 3]
     have h := reset_mass (L.headD 0) (L.tail.headD 0) L.tail.tail R 3 (by decide)
     change _ + (if (3:Nat)≠1 ∧ (resetOut _ _ _ R).gap=1 then 1 else 0) ≤ _
-    simpa only [show (3:Nat)≠1 by decide, true_and, resetOut_gap_one] using h
+    rw [resetOut_gap_one]
+    have hguard : ((3:Nat)≠1 ∧ L.headD 0≠0 ∧ L.tail.headD 0=0) ↔
+        (L.headD 0≠0 ∧ L.tail.headD 0=0) :=
+      ⟨And.right, fun hh => ⟨by decide, hh⟩⟩
+    rw [hguard]
+    exact h
   · rename_i n R'
     rw [massPotential_front L (n::R') 1]
     simp only [ne_eq,not_true_eq_false,false_and,ite_false,Nat.add_zero]
@@ -167,7 +177,12 @@ theorem extendedStep_mass {s s' : Section} {t : Nat}
     rw [massPotential_front2 L R 4]
     have h := resetFour_mass (L.headD 0) (L.tail.headD 0) L.tail.tail R
     change _ + (if (4:Nat)≠1 ∧ (resetFour _ _ _ R).gap=1 then 1 else 0) ≤ _
-    simpa only [show (4:Nat)≠1 by decide, true_and, resetFour_gap_one] using h
+    rw [resetFour_gap_one]
+    have hguard : ((4:Nat)≠1 ∧ L.headD 0≠0 ∧ L.tail.headD 0=0) ↔
+        (L.headD 0≠0 ∧ L.tail.headD 0=0) :=
+      ⟨And.right, fun hh => ⟨by decide, hh⟩⟩
+    rw [hguard]
+    exact h
   · exact wholeStep_mass he
 
 #print axioms wholeStep_mass
