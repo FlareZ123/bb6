@@ -1,10 +1,12 @@
 # Alternating-gap family: exact one-stack dynamics for nine unresolved tables
 
-**Status (2026-12-02): all nine have complete counted canonical return maps, including the formerly open double-zero defects.** The signed borrowing extension now gives a complete arbitrary-depth clean-vector first-even event in its exact threshold regime and explicit unbounded-depth prepared halting cylinders. The new deficit-budget driver reduces direct calls by about 4–6× at the same exact root horizon. No blank-root nonhalting proof, source Lean acceptance, or Canonical37 decrement is claimed.
+**Status: all nine have complete counted canonical return maps and an exact arbitrary-outer-counter first-even clock when the inner clean stack has sufficient budgets and four units of first-inner slack.** This generalizes the previously fixed post-clean outer counter, with at most two F0 queries at gap 3; one slack unit suffices to reach the first even or first F0. Explicit unbounded-depth prepared halting cylinders still obstruct unrestricted clean-vector invariance. The signed deficit-budget driver reduces direct calls by about 4–6× at the same exact root horizon. No blank-root nonhalting proof, source Lean acceptance, or Canonical37 decrement is claimed.
 
 The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixes are 1RA, 0LC, 0RB, 1LA, 0RE, 1LC, 0LE, 1LB, 0RA; F1 is undefined. They are H043, H082, H089, H182, H188, H197, H281, H461, H495 in the November 29 roster. All share authentic C([2,0,2]) after 32 successful primitive moves. C(G) is A1 with nearest-first left gap list G and right word 1101.
 
 ## Exact results and executable replay
+
+- [Arbitrary outer-counter collision clock](OuterCollision.md): exact modulo-nine deadline, all collision residues, complete first-even event for all nine with first-inner slack at least four; first-event theorem at slack one. Exact cost and endpoint, 3,048 deterministic diagnostics. [Executable](outer-collision.js), [test](test-outer-collision.js).
 
 - [Complete autonomous three-counter classification](ThreeCounterClassification.md): full natural parameter cube, 8,355 exact affine cells, 24-row forbidden-cylinder table, excludes autonomous F1 for every middle counter x>=18; includes halts after even returns. Not blank-root closure. [Executable](three-counter-affine.js).
 
@@ -27,7 +29,7 @@ with successful primitive cost c(U)+50n+10m+254. Iterating r all-odd suffix step
 
 At 10^18 canonical returns all nine finite trajectories remain live. 0RE reached 10^24. The 0RE/1LB pair has equal canonical endpoints at every gate t>=2 (+2 steps per gate for 1LB); 1LA/0LE likewise at every gate t=3 (+20 for 0LE). Every encountered F0 gap in the reported finite runs was 3; that is not an all-time invariant.
 
-The unresolved mathematical task is the counter-depletion behavior between successive clean even outputs and the exclusion of future F1 queries. In particular the prepared prefix 20 3^12 4 3^2 4 W forces F1 in all nine after 35 odd returns, so an invariant allowing arbitrary positive clean vectors is false. Raw and collapsed bounded-window closures and small raw-section affine rays have not yielded an inductive separator; do not mistake these failures for genuine halting evidence. An exact separator at the higher-level map could decide multiple machines together.
+The unresolved mathematical task is to propagate the collision clock through small-slack and simultaneous inner deficits, and to establish an authentic-root invariant excluding future F1 queries (or a uniform finite-halting clock bound). In particular the prepared prefix 20 3^12 4 3^2 4 W forces F1 in all nine after 35 odd returns, so an invariant allowing arbitrary positive clean vectors is false. Raw and collapsed bounded-window closures and small raw-section affine rays have not yielded an inductive separator; do not mistake these failures for genuine halting evidence. An exact separator at the higher-level map could decide multiple machines together.
 
 All counts exclude a future undefined instruction. No local Lean check claimed for these reductions.
 
