@@ -130,14 +130,14 @@ private theorem triples (k j : Nat) (L R : List Bool) :
       ⟨2,false::true::true::L,rep P (j+2*k)++R⟩ := by
   induction k generalizing j with
   | zero =>
-    simpa only [Nat.add_zero,Nat.mul_zero,ones,rep,List.nil_append] using
+    simpa only [Nat.add_zero,Nat.mul_zero,ones,rep,List.nil_append,List.append_nil] using
       reach_id ⟨2,false::true::true::L,rep P j++R⟩
   | succ k ih =>
     have h1 := triple j (true::(ones k++L)) (ones (3*k)++R)
     have h2 := ih (j+2)
-    have h := reach_trans h1 h2
+    have h := reach_trans h1 (by simpa only [List.append_assoc] using h2)
     rw [show 3*(k+1)=3*k+3 by omega,show j+2*(k+1)=j+2+2*k by omega]
-    exact h
+    simpa only [List.append_assoc] using h
 
 private theorem prep (n m : Nat) :
     ∃ k, 0 < k ∧ run0 parent k
@@ -176,8 +176,8 @@ private theorem terminal (n a : Nat) :
     Reach ⟨2,false::(rep P (n+1)++ones (a+3)),[]⟩
       ⟨0,false::ones a,false::false::(rep P (n+1)++[false,true])⟩ := by
   have h1 := terminal_bridge (rep P (n+1)++ones (a+3))
-  rw [show a+3=a+2+1 by omega,rotate_ones] at h1
   have h2 := backA (n+1) (ones (a+2)) [false,true]
+  rw [← rotate_ones] at h2
   have h3 := finish_bridge (ones a) (false::(rep P n++[false,true]))
   exact reach_of (join0 (join0 h1 h2) h3)
 
@@ -205,8 +205,8 @@ private theorem refill_middle (n a b : Nat) :
   have h1 := prep_two (ones a) (rep P n++false::ones (b+1))
   have h2 := forward n (ones (a+2)) (false::ones (b+1))
   have h3 := refill_bridge (rep P n++ones (a+2)) (ones (b+1))
-  rw [show a+2=a+1+1 by omega,rotate_ones] at h3
   have h4 := backA n (ones (a+1)) (false::ones (b+2))
+  rw [← rotate_ones] at h4
   exact reach_of (join0 (join0 (join0 h1 h2) h3) h4)
 
 private theorem refill_one (n a b : Nat) :
@@ -234,11 +234,11 @@ private theorem refill_all (n a b : Nat) :
     have h := reach_trans (refill_one n a b) (ih (b+1))
     simpa only [show b+1+a+2=b+(a+1)+2 by omega] using h
 
-def section (n : Nat) : Z0 :=
+def sectionCfg (n : Nat) : Z0 :=
   ⟨0,[],false::(rep P n++false::ones (3*n/2))⟩
 
 theorem section_growth (n : Nat) (hn : 0 < n) :
-    ∃ t, 0 < t ∧ run0 parent t (section n) = some (section (n+1)) := by
+    ∃ t, 0 < t ∧ run0 parent t (sectionCfg n) = some (sectionCfg (n+1)) := by
   let k := n/2
   let r := n%2
   let a := 2*n-k-1
@@ -265,7 +265,7 @@ theorem section_growth (n : Nat) (hn : 0 < n) :
   obtain ⟨s,hs⟩ := hrest
   exact ⟨t+s,by omega,join0 hprep hs⟩
 
-def family (n : Nat) : Z0 := section (n+1)
+def family (n : Nat) : Z0 := sectionCfg (n+1)
 private theorem first : run0 parent 10 ⟨0,[],[]⟩ = some (family 0) := by
   decide +kernel
 
