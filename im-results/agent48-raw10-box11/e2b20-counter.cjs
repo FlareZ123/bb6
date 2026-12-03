@@ -33,8 +33,8 @@ function derive(){
  ["overflowFirst",H([lit(Q),qk],[lit(O),oh]),K([],[qk],[lit(Z),oh]),"H (k+1) (rep O (h+1))","K 0 k (Z ++ rep O h)",[47,0,0],[49,0,0]],
  ["Kstep",K([qp],[lit(Q),qk],[zh,lit(O),T]),K([lit(Q),qp],[qk],[oh,lit(Z),T]),"K p (k+1) (rep Z h ++ O ++ T)","K (p+1) k (rep O h ++ Z ++ T)",[75,28,10],[81,32,10]],
  ["Kend",K([qp],[],[zh,lit(O),T]),G([lit(Q),qp],[lit(O),oh,lit(Z),T]),"K p 0 (rep Z h ++ O ++ T)","G (p+1) (O ++ rep O h ++ Z ++ T)",[38,14,10],[40,16,10]],
- ["postG",G([qp],[lit(O),zh,lit(O)]),J([qp],[oh,lit(O),lit(Z)]),"G p (O ++ rep Z h ++ O)","J p (rep O (h+1) ++ Z)",[55,28,10],[61,32,10]],
- ["postJ",J([qp],[oh,lit(O),lit(Z)]),C([lit(P),pp],[oh,lit(Z)]),"J p (rep O (h+1) ++ Z)","C (p+1) (rep O h ++ Z)",[27,14,0],[29,16,0]]];
+ ["postG",G([qp],[lit(O),zh,lit(O)]),J([qp],[lit(O),oh,lit(Z)]),"G p (O ++ rep Z h ++ O)","J p (rep O (h+1) ++ Z)",[55,28,10],[61,32,10]],
+ ["postJ",J([qp],[lit(O),oh,lit(Z)]),C([lit(P),pp],[oh,lit(Z)]),"J p (rep O (h+1) ++ Z)","C (p+1) (rep O h ++ Z)",[27,14,0],[29,16,0]]];
  const bool=b=>b==="1"?"true":"false";
  const ls=s=>{assert(/^[01]*$/.test(s),"nonliteral "+s);return "["+Array.from(s,bool).join(",")+"]"};
  const literal=s=>s.endsWith("x")?(s.length===1?"T":ls(s.slice(0,-1))+" ++ T"):ls(s);
