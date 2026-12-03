@@ -87,5 +87,5 @@ function certify(){const out=[],add=(label,f,p,v=false,t="plus")=>out.push({labe
  }
  return out;
 }
-module.exports={language,round,classify,certify};
+module.exports={nfa,det,minimize,live,language,round,classify,certify};
 if(require.main===module)console.log(JSON.stringify(certify(),null,2));
