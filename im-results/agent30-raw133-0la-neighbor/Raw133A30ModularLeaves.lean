@@ -44,4 +44,15 @@ theorem safe0005 (m : Machine) (hm : compatible table0005 m) : WeightedBound 100
   weighted_never 1000 m (BB6.Agent4Automata.never table0005 cert0005 (by decide +kernel) m hm)
 #print axioms safe0005
 
+/-- Simultaneous audit target; the conjunction's axiom profile includes every leaf. -/
+theorem all_safe (m : Machine) :
+    (compatible table0000 m → WeightedBound 1000 m) ∧
+    (compatible table0001 m → WeightedBound 1000 m) ∧
+    (compatible table0002 m → WeightedBound 1000 m) ∧
+    (compatible table0003 m → WeightedBound 1000 m) ∧
+    (compatible table0004 m → WeightedBound 1000 m) ∧
+    (compatible table0005 m → WeightedBound 1000 m) :=
+  ⟨safe0000 m, safe0001 m, safe0002 m, safe0003 m, safe0004 m, safe0005 m⟩
+
+#print axioms all_safe
 end BB6.Agent30Raw133ModularLeaves
