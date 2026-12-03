@@ -1,6 +1,6 @@
 ## Final research checkpoint — 2026-12-03
 
-LF91 four descendant proofs accepted at source 85f08060cfba53386dd0d9ea1be3d1f6a8ba90d0, CI run 47103701246 SUCCESS. Evidence index updated at 780cbf8875ec02e12fc5c300c3608bfcbf0660c1. Invocation total sixteen kernel-accepted theorems, 1,000 disjoint literal completions; no canonical roster decrement. LF91 sixteen unresolved D1 descendants plus four late F1 query descendants, one immediate halt. The additional generic pump search timed out; do not rerun without narrower per-variant bounds. 1RD resume 47100807588 still in progress at 12:21; do not rediscover exact plan. Continue composition and LF remaining hard rows.
+LF91 four descendant proofs accepted at source 85f08060cfba53386dd0d9ea1be3d1f6a8ba90d0, CI run 47103701246 SUCCESS. Evidence index updated at 780cbf8875ec02e12fc5c300c3608bfcbf0660c1. Invocation total sixteen kernel-accepted theorems, 1,000 disjoint literal completions; no canonical roster decrement. LF91 sixteen unresolved D1 descendants plus four late F1 query descendants, one immediate halt. The additional generic pump search timed out; do not rerun without narrower per-variant bounds. 1RD resume 47100807588 still in progress at 12:22; completed failed jobs mainly report intentional partial-shard checkpoint saved, shard 30 reached 63/67 then runner shutdown. Resume from latest available artifacts after run ends, preserving prior pins; do not rediscover exact plan. Continue composition and LF remaining hard rows.
 
 ## 2026-12-03 — twelve new kernel-accepted residual proofs; LF91 expansion
 
