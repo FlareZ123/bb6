@@ -57,4 +57,38 @@ while(st.length){
 return {path,visits,maxb,maxa,last:st.at(-1)?.z};
 }
 
-module.exports={solve,start,goal,norm,eq,step,t,A,B};
+
+const SUPPORT="import Agent46AutoPump\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace BB6.Agent32Raw30ZeroRELF34\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto\n\ndef w (s : String) : List Bool := s.toList.map (· == '1')\n\ntheorem stepBlock (p : PartialMachine) (k : Nat) (z z' : PZ)\n    (h : traceRun p (List.replicate k Action.step) z = some ⟨z',0,k⟩) (n : Nat) :\n    run0 p k (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.zero_mul,Nat.zero_add] using traceRun_sound p (List.replicate k Action.step) h n\n\ntheorem sweepBlock (p : PartialMachine) (op : Action) (k : Nat) (z z' : PZ)\n    (h : action p op z = some ⟨z',k,0⟩) (n : Nat) :\n    run0 p (k*n) (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.add_zero] using action_sound p op h n\n\ntheorem reframe (p : PartialMachine) (z z' : PZ) (h : z.norm = z'.norm) (n : Nat) :\n    run0 p 0 (z.eval n) = some (z'.eval n) := by\n  have H := congrArg (fun x : PZ => x.eval n) h\n  rw [PZ.norm_sound,PZ.norm_sound] at H\n  exact congrArg some H\n\n";
+
+function render(){
+  const result=solve();if(!result.path)throw Error("no symbolic trace");
+  let chunks=[],prev=start;
+  for(const x of result.path){
+    if(!eq(prev,x.f)){if(!eq(norm(prev),norm(x.f)))throw Error("bad frame");chunks.push({kind:"frame",f:prev,g:x.f})}
+    if(x.kind==="step"&&chunks.at(-1)?.kind==="steps"&&chunks.at(-1).k<80&&eq(chunks.at(-1).g,x.f)){chunks.at(-1).k++;chunks.at(-1).g=x.g}
+    else if(x.kind==="step")chunks.push({kind:"steps",f:x.f,g:x.g,k:1});
+    else chunks.push(x);prev=x.g;
+  }
+  if(!eq(prev,goal)){if(!eq(norm(prev),norm(goal)))throw Error("bad endpoint");chunks.push({kind:"frame",f:prev,g:goal})}
+  const w=s=>'(w "'+s+'")';
+  const word=a=>a.length===1?'(.lit '+w(a[0])+')':'(.periodic '+w(a[0])+' '+w(a[1])+' '+word(a.slice(2))+')';
+  const pz=z=>' (⟨'+z[0]+','+word(z[1])+','+word(z[2])+'⟩ : PZ)';
+  const z=c=>'(⟨'+c[0]+','+w(c[1])+','+w(c[2])+'⟩ : Z0)';
+  let lines=["def table : PartialMachine := fun s => match s.1.val,s.2 with"];
+  for(let i=0;i<12;i++){let a=t[i];if(a==="---")continue;lines.push("  | "+(i>>1)+","+(i%2===1?"true":"false")+" => some (some ⟨"+(a[0]==="1"?"true":"false")+","+(a[1]==="R"?"true":"false")+","+(a.charCodeAt(2)-65)+"⟩)")}
+  lines.push("  | _,_ => none","def start : PZ :="+pz(start));
+  let costs=[],hs=[];
+  for(let i=0;i<chunks.length;i++){let x=chunks[i],f=pz(x.f),g=pz(x.g),h="h"+i;hs.push("("+h+" n)");
+    if(x.kind==="steps"){costs.push(""+x.k);lines.push("theorem "+h+" (n : Nat) : run0 table "+x.k+" ("+f+".eval n) = some ("+g+".eval n) :=","  stepBlock table "+x.k+f+g+" rfl n")}
+    else if(x.kind==="frame"){costs.push("0");lines.push("theorem "+h+" (n : Nat) : run0 table 0 ("+f+".eval n) = some ("+g+".eval n) :=","  reframe table"+f+g+" rfl n")}
+    else{let op=x.side===1?'(.left '+w(x.p)+' '+w(x.op)+' '+w(x.I)+' '+w(x.O)+' '+word(x.tail)+' '+word(x.ot)+' '+x.k+')':'(.right '+w(x.op)+' '+w(x.p)+' '+w(x.I)+' '+w(x.O)+' '+word(x.ot)+' '+word(x.tail)+' '+x.k+')';costs.push(x.k+"*n");lines.push("theorem "+h+" (n : Nat) : run0 table ("+x.k+"*n) ("+f+".eval n) = some ("+g+".eval n) :=","  sweepBlock table "+op+" "+x.k+f+g+" rfl n")}
+  }
+  const join=a=>a.reduce((x,y)=>"(join0 "+x+" "+y+")");
+  lines.push("theorem advance (n : Nat) : run0 table (624*n+3884) (start.eval n) = some (start.eval (1+n)) := by","  rw [← PZ.grow_sound start 1 n]","  rw [show 624*n+3884="+costs.join("+")+" by omega]","  exact "+join(hs));
+  let c=[0,"",""],seeds=[];
+  for(let i=0;i<10152;){let begin=c,k=Math.min(80,10152-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : run0 table "+k+" "+z(begin)+" = some "+z(c)+" := rfl");seeds.push(name);i+=k}
+  if(!eq(c,ev(start,0)))throw Error("bad seed");
+  lines.push("theorem first : run0 table 10152 ⟨0,[],[]⟩ = some (start.eval 0) := by","  exact "+join(seeds),"theorem growth (k : Nat) : run0 table (624*k+3884) (start.eval k) = some (start.eval (k+1)) := by","  simpa only [Nat.add_comm 1 k] using advance k","theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=","  never_of_growth table start.eval 10152 (fun k => 624*k+3884) first (by intro; omega) growth m hm","#print axioms never","end BB6.Agent32Raw30ZeroRELF34","");
+  return SUPPORT+lines.join("\n");
+}
+if(typeof require!=="undefined"&&require.main===module)require("fs").writeFileSync(process.argv[2]||"Raw30ZeroRELF34.lean",render());
