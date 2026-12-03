@@ -46,6 +46,11 @@ on:
         required: false
         default: "0"
         type: string
+      affine_join_resume:
+        description: "Recover only the failed two-million-reset final audit from immutable run 46887438115 shards"
+        required: false
+        default: false
+        type: boolean
       affine_chunk:
         description: "Resets per equality; high: for high-only; parallel:CHUNK[:ENDPOINT_SHARD[:1000000]]"
         required: false
@@ -56,7 +61,7 @@ permissions:
   actions: read
 jobs:
   arithmetic:
-    if: ${{ !startsWith(inputs.affine_chunk, 'parallel:') }}
+    if: ${{ !inputs.affine_join_resume && !startsWith(inputs.affine_chunk, 'parallel:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -296,7 +301,7 @@ jobs:
           if-no-files-found: error
 
   high-parallel-prepare:
-    if: ${{ startsWith(inputs.affine_chunk, 'parallel:') }}
+    if: ${{ !inputs.affine_join_resume && startsWith(inputs.affine_chunk, 'parallel:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -335,7 +340,7 @@ jobs:
           if-no-files-found: error
   high-parallel-check:
     needs: high-parallel-prepare
-    if: ${{ startsWith(inputs.affine_chunk, 'parallel:') }}
+    if: ${{ !inputs.affine_join_resume && startsWith(inputs.affine_chunk, 'parallel:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -370,7 +375,7 @@ jobs:
           if-no-files-found: error
   high-parallel-join:
     needs: [high-parallel-prepare, high-parallel-check]
-    if: ${{ startsWith(inputs.affine_chunk, 'parallel:') }}
+    if: ${{ always() && !cancelled() && (inputs.affine_join_resume || (startsWith(inputs.affine_chunk, 'parallel:') && needs.high-parallel-prepare.result == 'success' && needs.high-parallel-check.result == 'success')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -384,14 +389,39 @@ jobs:
           sh /tmp/elan.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.affine_join_resume }}
         with:
           name: agent10-high-parallel-input
           path: high-parallel/
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.affine_join_resume }}
         with:
           pattern: agent10-high-parallel-shard-*
           merge-multiple: true
           path: high-parallel/generated/
+      - name: Restore exact successful preparation and four checked groups from run 46887438115
+        if: ${{ inputs.affine_join_resume }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEPS: ${{ inputs.affine_sharded_steps }}
+        run: |
+          set -euo pipefail
+          test "$STEPS" = 2000000
+          mkdir -p high-parallel
+          restore() {
+            local id="$1" digest="$2" dest="$3"
+            gh api "/repos/${GITHUB_REPOSITORY}/actions/artifacts/$id/zip" > "/tmp/$id.zip"
+            echo "$digest  /tmp/$id.zip" | sha256sum -c -
+            unzip -q -n "/tmp/$id.zip" -d "$dest"
+          }
+          restore 15608711608 ded0f047c26553c756b84793285cba3932d8d94a50dd9883e75ff9a6541bbd55 high-parallel
+          restore 15608651824 1e64c65a24a323584e891b7f67c679cc37d866fde0911e6647aeff647801d445 high-parallel/generated
+          restore 15606572913 df610fbfdb68df3093309bf9047dd91ed284be78f2c94cf5f73450c322e8bb4b high-parallel/generated
+          restore 15608102971 d5838a7be873e38f3e92fd89a8e0d012c4b27491ff5da4ff8a72f6993ed01907 high-parallel/generated
+          restore 15608136989 c7917002661fe83482244a60f38b01c4d0ee5cd81997c027e9117cc39f693f69 high-parallel/generated
+          grep -Fx 'mode=endpoint-extension' high-parallel/generated/manifest.txt
+          grep -Fx 'steps=2000000' high-parallel/generated/manifest.txt
+          grep -Fx 'offset=1000000' high-parallel/generated/manifest.txt
       - name: Join exact summaries and audit root theorem
         run: |
           set -eu

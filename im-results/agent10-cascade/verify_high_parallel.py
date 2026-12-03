@@ -146,8 +146,10 @@ def finish():
     s=run(['lean','-o',root.with_suffix('.olean'),root],env())
     theorem=EXTENSION_THEOREM if manifest()['mode']=='endpoint-extension' else ROOT_THEOREM
     tag="'"+theorem+"' depends on axioms: ["
-    lines=[line for line in s.splitlines() if line.startswith(tag) and line.endswith(']')]
-    if len(lines)!=1 or set(x.strip() for x in lines[0][len(tag):-1].split(',') if x.strip())-ALLOWED:
+    # Lean pretty-prints long qualified theorem names over multiple lines.
+    # Require exactly one complete, name-bound axiom list, not a single line.
+    matches=re.findall(r'^'+re.escape(tag)+r'([^\[\]]*)\][ \t]*$',s,re.MULTILINE)
+    if s.count(tag)!=1 or len(matches)!=1 or set(x.strip() for x in matches[0].split(',') if x.strip())-ALLOWED:
         raise RuntimeError('root axiom audit failed')
     print('PASS: independently checked root cutoff',json.dumps(manifest(),sort_keys=True),flush=True)
 
