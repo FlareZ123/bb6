@@ -22,7 +22,7 @@ def table : PartialMachine := fun s => match s.1.val,s.2 with
 def O (n : Nat) := rep [true] n
 theorem Oadd (a b : Nat) : O a ++ O b = O (a+b) := by
   induction a with
-  | zero => rfl
+  | zero => simp [O,rep]
   | succ a ih =>
     rw [show a+1+b=a+b+1 by omega]
     change true::(O a ++ O b) = true::O (a+b)
@@ -95,7 +95,7 @@ theorem growth (k : Nat) :
   have a : run0 table 6 (family k) = some ⟨2,[true,true],O (2*k+4)⟩ := rfl
   have b : run0 table (12*k+13) ⟨2,[true,true],O (2*k+4)⟩ = some (C 1 k 0) := by
     have H := high (2*k) [] [] rfl
-    simpa only [C,O,List.append_nil,List.tail_nil,rep,
+    simpa only [C,O,List.append_nil,List.tail_nil,rep,List.cons_append,List.nil_append,
       show 6*(2*k)+13=12*k+13 by omega] using H
   have c := down k 1 0
   have d := low (1+k) (0+k)
@@ -107,7 +107,8 @@ theorem growth (k : Nat) :
     change O (k+4) ++ [true] = O (k+4+1) at h1
     rw [h1,h2] at H
     simpa only [family,show k+4+1=1+k+4 by omega,
-      Nat.zero_add,show 2*(k+1)+4=(k+4+(k+1))+1 by omega] using H
+      Nat.zero_add,show 2*(k+1)+4=(k+4+(k+1))+1 by omega,
+      O,rep,List.cons_append,List.nil_append] using H
   exact join0 (join0 (join0 (join0 a b) c) d) e
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
