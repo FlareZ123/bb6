@@ -96,10 +96,10 @@ theorem run0_mono (p p' : PartialMachine)
   | succ n ih =>
     simp only [run0] at h ⊢
     cases hs : p (a.q,a.l.headD false) with
-    | none => simp [step0,hs] at h
+    | none => simp only [step0,hs,Option.bind_some,id,Option.bind_none,Option.map_none] at h
     | some t =>
       cases t with
-      | none => simp [step0,hs] at h
+      | none => simp only [step0,hs,Option.bind_some,id,Option.bind_none,Option.map_none] at h
       | some v =>
         have ht := ext (a.q,a.l.headD false) v hs
         simp only [step0,hs,Option.bind_some,id,Option.map_some] at h
@@ -134,15 +134,15 @@ theorem seed16 : run0 parent 80 ⟨2,w "1111101110111011101110111011101110111",w
 theorem seed17 : run0 parent 80 ⟨2,w "0111101110111",w "0000110011001100110011000111011"⟩ = some ⟨4,w "10111011101110111011101110111",w "00110011000111011"⟩ := rfl
 theorem seed18 : run0 parent 12 ⟨4,w "10111011101110111011101110111",w "00110011000111011"⟩ = some ⟨3,w "10111011101110111011101110111011101110111",w "11011"⟩ := rfl
 def atD : Z0 := ⟨3,w "10111011101110111011101110111011101110111",w "11011"⟩
-theorem prefix : run0 parent 1452 ⟨0,[],[]⟩ = some atD := by
+theorem prefixRun : run0 parent 1452 ⟨0,[],[]⟩ = some atD := by
   exact (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 seed0 seed1) seed2) seed3) seed4) seed5) seed6) seed7) seed8) seed9) seed10) seed11) seed12) seed13) seed14) seed15) seed16) seed17) seed18)
 theorem prefix_child (t : Transition) :
     run0 (refine parent (3,true) t) 1452 ⟨0,[],[]⟩ = some atD :=
-  run0_mono parent _ (extendD t) 1452 _ _ prefix
+  run0_mono parent _ (extendD t) 1452 _ _ prefixRun
 
 theorem caseHalt (m : Machine) (hm : compatible parent m) (ht : m (3,true) = none) :
     WeightedBound 1460 m :=
-  haltBound m hm 1452 (by decide) (3,true) ht (reached parent m hm 1452 atD prefix)
+  haltBound m hm 1452 (by decide) (3,true) ht (reached parent m hm 1452 atD prefixRun)
 
 theorem eq0LA : refine parent (3,true) (some ⟨false,false,0⟩) = BB6.Agent32Raw30ZeroRELF91Sweep.D0LA.table := by
   funext s
