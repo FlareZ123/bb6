@@ -43,7 +43,11 @@ The file proves `sweepRight`, `sweepLeft`, `sweepD10`, and `sweepE` for arbitrar
 - root((10)^k 1 0∞) -> root(10 1^(2k+6) 0∞), in 4k+11 moves;
 - root(0 v) -> root(10 1111 v), in 7 moves.
 
-Each is a Lean theorem (`root_consume`, `root_expand`, `root_zero`), not a conjectured sample relation. These collapse the long main sweeps, including all odd terminal one-runs. The terminal-double and internal odd-transfer cases are now checked in Double.lean (see below). The remaining even-transfer branch has prepared halting inputs, so universal safe closure of the previous Good family is false. The research target is now a seed-sensitive invariant or an authentic halting return.
+Each is a Lean theorem (`root_consume`, `root_expand`, `root_zero`), not a conjectured sample relation. These collapse the long main sweeps, including all odd terminal one-runs. The terminal-double and internal odd-transfer cases are now checked in Double.lean (see below). The remaining even-transfer branch has prepared halting inputs, so universal safe closure of the previous Good family is false. The [scalar counter section](CounterReturn.md) now isolates the authentic arithmetic orbit and a thin ternary-scale exception family. Even that thinner family contains the prepared halter C(1461), verified directly against the literal table. The remaining target is a complete compressed E-gate return/halting classifier and its composition along the genuine scalar seed C(6), not a universal Good-closure proof.
+
+## Scalar counter compression and authentic exception
+
+[CounterReturn.md](CounterReturn.md) derives an exact terminating scalar reduction from C(J)=D((10)^J1,0,U(1,5)) using the checked Double.lean rules. The authentic C seed is J=6 at step 141. Direct exceptions satisfy 3z+2k=2*3^(s+2); the prepared C(1461) follows this exact family and halts on query 2,571,104. It is not known blank-reachable. The primitive-table checker and arithmetic runner are in [counter_return.js](counter_return.js); the tested authentic prefix reaches C(36580), whose E(22454,25368) remains unresolved by the explicit stack budget. The paper-level acceleration is not yet kernel-formalized, and neither the prepared halt nor this finite replay is a machine decision.
 
 ## Computational experiment
 
