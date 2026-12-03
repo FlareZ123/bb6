@@ -69,8 +69,12 @@ If A=2s with s odd and d=5, the separator instead exposes
 left 1^s and right [C,3(C-1)], C=(3s+7)/2.
 This leads to the remaining structured depth-three cases; do not
 assume universal arbitrary-stack closure. H081HardOne.lean prefix and odd triple transition theorems accepted
-in run 47018490128; their composed P-to-P theorem and refined residual
-adapter were dispatched separately (47018745157 and 47018799699).
+in run 47018490128; their composed P-to-P theorem and refined residual adapter both
+passed source closure (47018745157 and 47018799699). The remaining
+closure is ResidualBalancedClosure: n even, m%4!=0, and either
+m%4!=1 or ((m-1)/4+n/4) even. The explicit rooted implication
+never_of_residual_balanced_closure simply composes these accepted
+results with the earlier accepted authentic-root adapter.
 
 ## Positive fold and bounded mass
 
