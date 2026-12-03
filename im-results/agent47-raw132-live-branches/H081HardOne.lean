@@ -81,6 +81,48 @@ theorem balanced_triple_odd (n d : Nat) (hn : n%2=1) (hd : d≤8)
     refine ⟨t,_,_,ht,?_,hl⟩
     unfold BalancedPair; omega
 
+/-- This hard branch reduces to the proved odd triple return exactly
+when the new leading run is odd. -/
+theorem balanced_bottom_one_return (n m : Nat) (h : BalancedPair n m)
+    (hn : n%2=0) (hm : m%4=1)
+    (ha : ((m-1)/4+n/4)%2=1) :
+    ∃ t a b, 0<t ∧ BalancedPair a b ∧
+      LiveAt t (sect [] 1 [n,m]) (sect [] 1 [a,b]) := by
+  let k := n/2-1
+  let u := m/4-1
+  let v := (k+1)/2
+  let A := u+1+v
+  have hn' : n=2*k+2 := by unfold BalancedPair at h; omega
+  have hm' : m=4*u+5 := by unfold BalancedPair at h; omega
+  have ha' : A%2=1 := by omega
+  obtain ⟨t,ht,hl⟩ := pair_odd_bottom_prefix k u
+  rw [← hn',← hm'] at hl
+  by_cases hk : (k+1)%2=0
+  · have he : k+1=2*v := by omega
+    rw [he] at hl
+    have h2 := finish_even (u+1) v [2+3*(u+1),3] (by omega)
+    have h2' : LiveAt (pairCost (u+1) v+(8+(u+1)+v))
+        (sect ((u+1)::List.replicate (2*v) 1) 3 [2+3*(u+1),3])
+        (sect [] 1 [A,3*A+5,3]) := by
+      simpa only [boostRuns,show 2+3*(u+1)+3*(v+1)=3*A+5 by omega,A] using h2
+    have hmass : 100≤4*A+5+3 := by unfold BalancedPair at h; omega
+    obtain ⟨d,a,b,hd,hb,h3⟩ := balanced_triple_odd A 5 ha' (by decide) hmass
+    exact ⟨t+(pairCost (u+1) v+(8+(u+1)+v))+d,a,b,by omega,hb,
+      live_join (live_join hl h2') h3⟩
+  · have he : k+1=2*v+1 := by omega
+    rw [he] at hl
+    have h2 := finish_odd (u+1) v [2+3*(u+1),3] (by omega)
+    have h2' : LiveAt (pairCost (u+1) v+(9+6*((u+1)+v))+(8+(u+1)+v))
+        (sect ((u+1)::List.replicate (2*v+1) 1) 3 [2+3*(u+1),3])
+        (sect [] 1 [A,3*A+8,3]) := by
+      simpa only [boostRuns,show 2+3*(u+1)+3*(v+2)=3*A+8 by omega,A] using h2
+    have hmass : 100≤4*A+8+3 := by unfold BalancedPair at h; omega
+    obtain ⟨d,a,b,hd,hb,h3⟩ := balanced_triple_odd A 8 ha' (by decide) hmass
+    exact ⟨t+(pairCost (u+1) v+(9+6*((u+1)+v))+(8+(u+1)+v))+d,a,b,
+      by omega,hb,live_join (live_join hl h2') h3⟩
+
+#print axioms balanced_bottom_one_return
+
 #print axioms pair_odd_bottom_prefix
 #print axioms balanced_triple_odd
 end BB6Coverage.Agent47H081
