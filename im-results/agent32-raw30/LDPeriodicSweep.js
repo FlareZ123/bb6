@@ -1,4 +1,4 @@
-/* Exact affine sweep certificates for Raw30/ZeroRE/1LD rows 17,313.
+/* Exact affine sweep certificates for Raw30/ZeroRE/1LD rows 17,135,217,290,313.
  * Derived from LF34MultiSweep.js, with fixed literal specs and no untrusted certificate premises.
  * node LDPeriodicSweep.js OUTPUT.lean ROW
  */
@@ -38,6 +38,44 @@ const specs={
     "A": 5616,
     "B": 13450,
     "seed": 9718
+  },
+  "217": {
+    "table": "1RB0RA1RC1LD0RD0RE1LB0LE1LD0LF0LA---",
+    "start": [
+      0,
+      [
+        ""
+      ],
+      [
+        "000100001101111",
+        "0011000110",
+        "",
+        "11",
+        ""
+      ]
+    ],
+    "A": 620,
+    "B": 1136,
+    "seed": 435
+  },
+  "290": {
+    "table": "1RB0LC1RC0RF0RD0RE1LB0RA1LD0LB---0LE",
+    "start": [
+      0,
+      [
+        "10011011011",
+        "11111111011011011",
+        "11011110111101111",
+        "0111101111011110111101111",
+        ""
+      ],
+      [
+        ""
+      ]
+    ],
+    "A": 4600,
+    "B": 5330,
+    "seed": 991
   },
   "313": {
     "table": "1RB1LE1RC1RF0RD0RE1LB0LA1LD1RD---0RA",
@@ -131,14 +169,14 @@ function* nextMoves(b,a,z){
   if(b<B){const f=[z[0],lf.at(-1),rf.at(-1)],g=ps(f);if(g&&aligned(g,b+1,a))yield {b:b+1,a,z:g,edge:{kind:"step",f,g}}}
   if(a<A)for(let side=1;side<=2;side++){
     for(let s of (side===1?lf:rf)){
-      if(s.length!==3||s[0].length>40)continue;
+      if(s.length<3||s[0].length>40)continue;
       let [p,I,...tail]=s;
-      let o=z[3-side];if(o.length!==1)continue;
-      const x=o[0],key=z[0]+"|"+side+"|"+T[b][side],times=idx.get(key)||[];
+      for(let o of (side===1?rf:lf)){
+      const x=evalw(o,1),key=z[0]+"|"+side+"|"+evalw(push(tail,p),1),times=idx.get(key)||[];
       for(let jTime of times){let k=jTime-b-a;if(k<1||k>A-a)continue;let y=U[jTime][3-side];if(y.length!==x.length+I.length)continue;
         let lo=0;while(lo<x.length&&x[lo]===y[lo])lo++;
-        for(let j=Math.min(lo,40);j>=0;j--){if(x.slice(j)!==y.slice(j+I.length))continue;
-          let op=x.slice(0,j),ot=[x.slice(j)],O=y.slice(j,j+I.length);
+        for(let j=Math.min(lo,40,o[0].length);j>=0;j--){if(x.slice(j)!==y.slice(j+I.length))continue;
+          let op=o[0].slice(0,j),ot=[o[0].slice(j),...o.slice(1)],O=y.slice(j,j+I.length);
           let c=side===1?[z[0],p+I,op]:[z[0],op,p+I];
           for(let h=0;h<k&&c;h++)c=step(c,true);
           if(!c||c[0]!==z[0]||c[side]!==p||c[3-side]!==op+O)continue;
@@ -146,13 +184,14 @@ function* nextMoves(b,a,z){
           if(aligned(g,b,a+k))yield {b,a:a+k,z:g,edge:{kind:"sweep",f,g,k,side,p,I,tail,op,O,ot}};
         }
       }
+      }
     }
   }
 }
 let z=start,b=0,a=0,path=[];while(b<B||a<A){let next=nextMoves(b,a,z).next();if(next.done)break;let v=next.value;path.push(v.edge);b=v.b;a=v.a;z=v.z;}
 return {path:b===B&&a===A&&eq(norm(z),norm(goal))?path:null,maxb:b,maxa:a,visits:path.length,last:z};
 }
-function solve(){return Number(id)===135?solveGreedy():solveDFS();}
+function solve(){return [135,290].includes(Number(id))?solveGreedy():solveDFS();}
 const SUPPORT="import Agent46AutoPump\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace BB6.Agent32Raw30ZeroRELF34\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto\n\ndef w (s : String) : List Bool := s.toList.map (· == '1')\n\ntheorem stepBlock (p : PartialMachine) (k : Nat) (z z' : PZ)\n    (h : traceRun p (List.replicate k Action.step) z = some ⟨z',0,k⟩) (n : Nat) :\n    run0 p k (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.zero_mul,Nat.zero_add] using traceRun_sound p (List.replicate k Action.step) h n\n\ntheorem sweepBlock (p : PartialMachine) (op : Action) (k : Nat) (z z' : PZ)\n    (h : action p op z = some ⟨z',k,0⟩) (n : Nat) :\n    run0 p (k*n) (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.add_zero] using action_sound p op h n\n\ntheorem reframe (p : PartialMachine) (z z' : PZ) (h : z.norm = z'.norm) (n : Nat) :\n    run0 p 0 (z.eval n) = some (z'.eval n) := by\n  have H := congrArg (fun x : PZ => x.eval n) h\n  rw [PZ.norm_sound,PZ.norm_sound] at H\n  exact congrArg some H\n\n";
 
 function render(){

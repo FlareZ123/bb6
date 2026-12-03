@@ -1,6 +1,6 @@
-# Two affine sweep returns for Raw30/ZeroRE/1LD
+# Affine sweep returns for Raw30/ZeroRE/1LD
 
-**Status:** rows 17 and 313 are original-source Lean accepted, with standard axiom profile, in [run 47143081276](https://github.com/FlareZ123/bb6/actions/runs/47143081276), source `60dbf2ded17eb83b2e6fe7ef4c576ccd0078605d`. Row 135 is a new exact symbolic candidate, not yet kernel accepted. No full 1LD or Raw30 Cover and no global roster decrement.
+**Status:** rows 17 and 313 are original-source Lean accepted, with standard axiom profile, in [run 47143081276](https://github.com/FlareZ123/bb6/actions/runs/47143081276), source `60dbf2ded17eb83b2e6fe7ef4c576ccd0078605d`. Rows 135, 217 and 290 are new exact symbolic candidates, not yet kernel accepted. No full 1LD or Raw30 Cover and no global roster decrement.
 
 Use the source-pinned literal tables below, with A-state and empty left/current zipper word. Let R=P I^k T (nearest cell first), k≥0. Both satisfy the all-parameter candidate return A([],P I^k T) → A([],P I^(k+1) T), using only assigned instructions. The first visit is from the blank source machine.
 
@@ -33,3 +33,11 @@ These cover 50 disjoint literal completions; neither is a global representative 
 ## Row 135: eighteen-sweep return
 
 Exact table `1RB---1RC0LB0RD0RE1LB0LF1LD0RC0LF1LA` (A1 hole). Let `I=100110011001100110011001`, `R_k=I^(k+2) 0110010`, and `C_k=B(01,R_k)`. Blank reaches C_0 at 9718 primitive steps. The candidate exact return C_k → C_(k+1) costs **5616k+13450**: nine 552-step sweep kernels alternate with nine 72-step sweep kernels, plus fixed steps and tape reframings. The variable kernels are independently checked by opaque-tail primitive replay in the discovery generator. The improved indexed algorithm finds the entire 13450+5616k symbolic path without the earlier unproductive exhaustive sweep search. The blank prefix is chunked into at most 80 literal steps per theorem. The generated Lean theorem is `BB6.Agent32Raw30ZeroRELD135.never`; run the same split generator with row 135. The source gate must still accept the exact table and theorem. Do not rerun rows 17/313.
+
+## Two additional synchronized two-period families
+
+**Row 217**, literal `1RB0RA1RC1LD0RD0RE1LB0LE1LD0LF0LA---`, F1 hole. Blank reaches A([],R_0) at 435. Put `R_k = 000100001101111 (0011000110)^k (11)^k`. Exact candidate return A([],R_k) → A([],R_(k+1)) costs **620k+1136**. Each pair of phases uses sweep costs 106,6,48,150, repeated twice. First raw clocks: 1136,1756,2376,2996. The invariant synchronizes two independent variable blocks; no hidden induction assumption that either exponent alone determines the state.
+
+**Row 290**, literal `1RB0LC1RC0RF0RD0RE1LB0RA1LD0LB---0LE`, F0 hole. Blank reaches A(L_0,[]) at 991. Put `L_k = 10011011011 (11111111011011011)^k 11 (01111)^(3+5k)`. Exact candidate return A(L_k,[]) → A(L_(k+1),[]) costs **4600k+5330**. Ten cycles of four opaque-tail kernels (133,185,75,67) account for every variable-cost sweep. Actual endpoint counts at 991,6321,16251 match the first two epochs. The indexed multi-period symbolic alignment provides the full parametric witness rather than inferring a formula from those counts.
+
+Both generated proof targets (`BB6.Agent32Raw30ZeroRELD217.never`, `BB6.Agent32Raw30ZeroRELD290.never`) are currently pending original-source Lean acceptance. Use the existing manual `ZeroRELDPeriodic` gate with `periodic_rows=[217,290]` and the exact source pin. No rediscovery of previously accepted leaves is required. The five rows together account for 125 local literal completions only if all three pending modules pass.
