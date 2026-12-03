@@ -3,6 +3,16 @@ import H081AffineRLE
 namespace BB6Coverage.Agent47H081.Affine
 open BB6Coverage Agent31Pump
 
+theorem value_const_zero (x y : Nat) : value (const 0) x y=0 := by simp [value,eval,const]
+theorem value_const_one (x y : Nat) : value (const 1) x y=1 := by simp [value,eval,const]
+theorem value_const_two (x y : Nat) : value (const 2) x y=2 := by simp [value,eval,const]
+theorem value_const_three (x y : Nat) : value (const 3) x y=3 := by simp [value,eval,const]
+
+theorem value_scale_two {f : Form} {x y : Nat} (h : 0≤eval f x y) :
+    value (scale 2 f) x y=2*value f x y := value_scale h 2
+theorem value_scale_three {f : Form} {x y : Nat} (h : 0≤eval f x y) :
+    value (scale 3 f) x y=3*value f x y := value_scale h 3
+
 def plus (f : Form) (c : Nat) : Form := add f (const (c:Int))
 def linear (f : Form) (k c : Nat) : Form := add (scale (k:Int) f) (const (c:Int))
 
@@ -42,13 +52,13 @@ theorem right_boost {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     simp only [List.all_cons,Bool.and_eq_true] at hR
     have hn := ge_sound hc hR.1
     simp only [boost,right,List.map_cons,boostRuns,value_add hn hh,
-      value_scale (by omega : 0≤eval q x y) 3]
+      value_scale_three (by omega : 0≤eval q x y)]
 
 theorem right_boost_one {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     (R : List Form) (hR : R.all (ge cs)=true) :
     right x y (boost (const 1) R)=boostRuns 1 (right x y R) := by
   have hp : pos cs (const 1)=true := rfl
-  simpa only [value_const] using right_boost hc hp R hR
+  simpa only [value_const_one] using right_boost hc hp R hR
 
 theorem reset_nat_pos (a b : Nat) (L R : List Nat) :
     LiveAt (8+a+b) (sect (a::b::L) 3 R) (sect L (b+1) (a::boostRuns 1 R)) := by
@@ -121,7 +131,7 @@ theorem rule_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     have ha := ge_sound hc h.2
     refine ⟨6*value k x y+5,by omega,?_⟩
     simpa only [Rule.src,Rule.dst,encode,decode_single,decode_block,right,List.map_cons,
-      value_linear hk,value_plus ha,value_const,List.replicate_succ,List.replicate_zero,
+      value_linear hk,value_plus ha,value_const,value_const_zero,value_const_one,value_const_two,List.replicate_succ,List.replicate_zero,
       List.cons_append,List.nil_append] using
       sect_gap1_even (value k x y) (value a x y) (decode x y L) (right x y R)
   | oddInner k m a L R =>
@@ -131,7 +141,7 @@ theorem rule_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     have ha := ge_sound hc h.2
     refine ⟨6*value k x y+6+5*value m x y,by omega,?_⟩
     simpa only [Rule.src,Rule.dst,encode,decode_single,decode_block,right,List.map_cons,
-      value_linear hk,value_plus ha,value_plus hm,value_const] using
+      value_linear hk,value_plus ha,value_plus hm,value_const_one] using
       sect_gap1_odd_inner (value k x y) (value m x y) (value a x y) (decode x y L) (right x y R)
   | oddEnd k a L =>
     simp only [Rule.valid,Bool.and_eq_true] at h
@@ -139,7 +149,7 @@ theorem rule_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     have ha := ge_sound hc h.2
     refine ⟨6*value k x y+4,by omega,?_⟩
     simpa only [Rule.src,Rule.dst,encode,decode_single,decode_block,right,List.map_cons,
-      List.map_nil,value_linear hk,value_plus ha,value_const] using
+      List.map_nil,value_linear hk,value_plus ha,value_const_one,value_const_zero] using
       sect_gap1_odd_end (value k x y) (value a x y) (decode x y L)
   | pairs a q L R =>
     simp only [Rule.valid,Bool.and_eq_true] at h
@@ -148,28 +158,28 @@ theorem rule_sound {cs : List Form} {x y : Nat} (hc : Holds cs x y)
     have hq' := value_pos_of_check hc h.1.2
     have hb := right_boost hc h.1.2 R h.2
     refine ⟨pairCost (value a x y) (value q x y),by rw [pairCost_closed]; omega,?_⟩
-    simpa only [Rule.src,Rule.dst,encode,decode_single,decode_block,value_const,
-      value_scale (by omega : 0≤eval q x y) 2,value_add ha (by omega : 0≤eval q x y),hb] using
+    simpa only [Rule.src,Rule.dst,encode,decode_single,decode_block,value_const_one,
+      value_scale_two (by omega : 0≤eval q x y),value_add ha (by omega : 0≤eval q x y),hb] using
       sect_reset_pairs_any (value a x y) (value q x y) (decode x y L) (right x y R)
   | resetZero b L R four =>
     cases four
     · have hb := right_boost_one hc R h
       refine ⟨8+b,by omega,?_⟩
-      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,Bool.false_eq_true,ite_false,hb] using
+      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,value_const_zero,Bool.false_eq_true,ite_false,hb] using
         reset_nat_zero b (decode x y L) (right x y R)
     · refine ⟨8+b,by omega,?_⟩
-      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,ite_true,right,List.map_cons] using
+      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,value_const_zero,value_const_three,ite_true,right,List.map_cons] using
         sect_reset_four_zero b (decode x y L) (right x y R)
   | resetPos a b L R four =>
     simp only [Rule.valid,Bool.and_eq_true] at h
     cases four
     · have hb := right_boost_one hc R h.2
       refine ⟨8+value a x y+b,by omega,?_⟩
-      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,Bool.false_eq_true,ite_false,
+      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,value_const_zero,Bool.false_eq_true,ite_false,
         show right x y (a::boost (const 1) R)=value a x y::right x y (boost (const 1) R) by rfl,hb] using
         reset_nat_pos (value a x y) b (decode x y L) (right x y R)
     · refine ⟨8+value a x y+b,by omega,?_⟩
-      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,ite_true,right,List.map_cons] using
+      simpa only [Rule.src,Rule.dst,encode,decode_single,value_const,value_const_zero,value_const_three,ite_true,right,List.map_cons] using
         sect_reset_four (value a x y) b (decode x y L) (right x y R)
 
 #print axioms rule_sound
