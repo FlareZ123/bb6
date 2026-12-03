@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5]
+        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest]
         default: sweep
 permissions:
   contents: read
@@ -543,14 +543,14 @@ jobs:
           retention-days: 30
 
   repair_child:
-    if: inputs.mode == 'repair5'
+    if: inputs.mode == 'repair5' || inputs.mode == 'repair5-rest'
     name: Compositional cut repair ${{ matrix.move }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        move: ["08","10"]
+        move: ${{ fromJSON(inputs.mode == 'repair5' && '["08","10"]' || '["07","19"]') }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
       MOVE: ${{ matrix.move }}
@@ -565,20 +565,20 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 47186325428
+          run-id: ${{ inputs.mode == 'repair5' && '47186325428' || '47187311678' }}
           name: raw133-grouped-source
           path: /tmp/grouped-src
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 47186325428
+          run-id: ${{ inputs.mode == 'repair5' && '47186325428' || '47187311678' }}
           name: raw133-grouped-core
           path: /tmp/grouped-core
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 47186325428
-          pattern: raw133-grouped-a5-${{ matrix.move }}-shard-*
+          run-id: ${{ inputs.mode == 'repair5' && '47186325428' || '47187311678' }}
+          pattern: raw133-grouped-${{ inputs.mode == 'repair5' && 'a5' || 'a5-rest' }}-${{ matrix.move }}-shard-*
           path: /tmp/grouped-inputs
       - name: Repartition exact cut; reuse every previously checked FAR bank
         env:
