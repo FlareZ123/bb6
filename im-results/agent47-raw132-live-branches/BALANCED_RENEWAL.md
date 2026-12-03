@@ -143,7 +143,7 @@ survival. This dossier does not claim a completed H081 decision or
 any Canonical37 decrement.
 
 
-### Additional paper closure: even bottom m=14 mod 16
+### Source-accepted closure: even bottom m=14 mod 16
 
 Let n=2h, m=16q-2, h,q>=1, m divisible3. Two even sweeps,
 reset 00 and transfer 3 yield left 4,1^(8q-2),0,1^h at blank reset.
@@ -160,7 +160,14 @@ Finishing the unary block gives the pair
 Both are positive and b divisible3. Direct comparison gives
 b<=3a+9 and 3a<=13b+9. Output mass increases by 7 if h odd,
 8 if h even; thus the mass floor is preserved. This closes the
-whole m=14 mod16 branch on paper using previously accepted timed
-macro identities; a new dedicated Lean composition has not been
-run. It should be the next small exact branch to formalize, then
-remove it from ResidualBalancedClosure.
+whole m=14 mod16 branch. H081HardFourteen.lean contains the exact timed
+composition, with the generic even-bottom-two prefix. The theorem and
+refined residual adapter were accepted in source closure 47031101565
+at 9066a7d9cea15512c3ac60d5845d453b45bcc346.
+
+### Further source-accepted hard branches (2026-12-03)
+
+* H081HardSix.lean, same accepted run 47031101565, proves the generic odd-first triple return [v,B,C] -> [B-1+floor(v/4)+[v mod 4=3], C+3(floor(v/4)+2)]. For even n, m=16q+6, put v=floor(n/4), delta=[n mod4=2]. The exact prefix reaches [v,13q+6+3(v+delta),3(q+2)]. If v is odd the generic triple return closes P by omega.
+* H081HardTriple.lean, accepted run 47031725334 at 1b1b6d4ac5f7042ca40b2e317bd24407fcef908f, proves the generic even-first middle-one-mod-four triple prefix [2h+2,4q+1,c+1] -> (c+q,1^(h+1); gap3; [3(q+1)]). This closes the whole normalized [4v,12v+5,3] family of mass >=100, to [4v+3,12v+9], and therefore even n divisible4, m=1 mod4, A=(m-1)/4+n/4=0 mod4. The strongest conditional interface is now never_of_residual_triple, with ResidualBalancedClosureTriple excluding all of these branches.
+
+The new exact symbolic arithmetic search in AFFINE_RETURN.md and affine_return.cjs explores whole infinite residue cylinders, with no numerical sampling. At depth 16 it establishes symbolic returns on 1854 leaves, dyadic weight 62623/65536; 2583 parity-cutoff and 37 boundary leaves remain. Formal certificate checking is in progress. This weight is neither an orbit probability nor a completed closure. No Canonical37 decrement.
