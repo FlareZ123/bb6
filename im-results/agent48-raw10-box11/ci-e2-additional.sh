@@ -58,6 +58,25 @@ if [[ "${TARGET:-}" == "e2reduced" || "${TARGET:-}" == "e2parent" || "${TARGET:-
   bash "$D/ci-e2-reduced.sh" "$D"
   exit
 fi
+if [[ "${TARGET:-}" == "e2b4d22macro" ]]; then
+  for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
+    m="$(basename "$src" .lean)"
+    cp "$src" "$m.lean"
+    lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+  done
+  cp "$D/E2B4D22MacroCore.lean" .
+  node "$D/e2b4-d22-macro.cjs" . | tee E2B4D22Macro.inventory.log
+  for m in E2B4D22MacroCore E2B4D22MacroData; do
+    lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+  done
+  printf '%s\n' E2B4D22MacroCheck*.lean | xargs -P 4 -I {} bash -c 'set -euo pipefail; f="$1"; m="${f%.lean}"; lean -j1 -o "$m.olean" "$f" >"$m.log" 2>&1 || { cat "$m.log"; exit 1; }; echo "checked $m"' _ {}
+  lean -j1 -o E2B4D22Macro.olean E2B4D22Macro.lean | tee E2B4D22Macro.log
+  grep -E "never' depends on axioms: \\[propext, (Classical.choice, )?Quot.sound\\]" E2B4D22Macro.log
+  if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" E2B4D22Macro*.log; then exit 1; fi
+  mkdir -p /tmp/box11-e2-output
+  cp E2B4D22Macro*.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
+  exit 0
+fi
 if [[ "${TARGET:-}" == "e2b4eight" ]]; then
   for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
     m="$(basename "$src" .lean)"
