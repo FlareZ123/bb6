@@ -32,3 +32,7 @@ A direct simulator of all 57 unresolved leaves other than 0LE, up to 10,000,000 
 | 1LF | 106 | 25321 | `1RB1RF1RC0LB0RD0RE1LB---1LF1RA1LB0RE` |
 
 This lowers the unresolved list to 49 (plus the 0LE pump pending). The 1LD and 1LF multi-hole late leaves still require exact child expansion; do not turn a late multi-hole query into a close. Seven slow narrow-span candidates were additionally checked to 20M transitions, with no exact repeat at 256-step checkpoints; this is not evidence of nonhalting. Focus next on the shared 1LD/1LE E0-equivalent growth group (1LD indices 158,159,170,173,190; 1LE 45,47,48,49), then the other unresolved groups. No global decrement claimed.
+
+## Row 90 of 1RD: mathematical nonhalting proof
+
+[Unbounded nested packet recurrence](ZeroREOneRD90.md) gives a new all-time paper proof for row 90, using strong induction on the number of right packets. [Literal checker](ZeroREOneRD90.js) checks the finite local identities. Lean source acceptance and child integration are pending; do not count a global decrement.

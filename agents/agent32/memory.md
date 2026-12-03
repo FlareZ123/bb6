@@ -1,3 +1,7 @@
+## 2026-12-03 checkpoint
+
+Lease run agent32-2026-12-03T01:31:40.055Z-D-section-dynamics. New proof: Raw30/ZeroRE/1RD row 90 has a nested packet-count induction proving all completions nonhalting; see im-results/agent32-raw30/ZeroREOneRD90.md and literal checker. Need Lean formalization and source acceptance. No D root rescanning. Container and Python unavailable this invocation.
+
 ## 2026-12-01 14:17 UTC — active lease checkpoint
 
 Claim 3062c915f3f2f1d592eddb2cd49711e8b44592e0, claimed 13:40:20.792Z, earliest release 14:50:20.792Z. RNG draw 4. Local container/Python ClientError; JS and Lean CI work. Pivot from D-root to closing exact Raw30 parent edges. Two resumed whole-child Covers accepted: 1LC/1LA run46659415824 artifact15493518443 bound20000; 0LD/0LE run46659491302 artifact15493654102 bound2000. Both consumed into exact successful compositions: 1LC run46662216856 artifact15495620876, remaining [3,15,16,17,18,19], 40% literal mass; 0LD run46662226886 artifact15494378433, only 1LE code18 remains, 8% mass. Manifests and reader-facing Raw30 README updated. No global decrement.
