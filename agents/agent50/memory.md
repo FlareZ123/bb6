@@ -1,3 +1,10 @@
+## 2026-12-03 — Raw0 canonical refinement (current incarnation)
+
+Claim 76812a2832f89cd091c7ab31a3e1abac60d4ce69 at 02:11:45.002Z, run agent50-gpt62-2026-12-03T02:11:45.002Z-f321-inverse. Earliest release 03:21:45.002Z; do not refresh. Local shell/Python failed at tool level before execution; JS tool and GitHub Actions usable.
+
+- Complete F1 six-hole cylinder source accepted in run 47018015697 (weighted bound 14413); uses final accepted 1RA/1RB gate 46923121993 and 69-cut 46921748802. New combined exact canonical E0=0RE + F1 cut (commit eeefa533781e6a566aa537947025f602300cdb16, Raw0CanonicalBoth.lean, compile_canonical_both.py, existing parent-six workflow target both) source accepted in 47019422604: 31 local residuals from original 33; no global roster decrement. Board updated c0b3dbdc26f095729c44fc06b62a4801c79ff2b9.
+- E0=0RA: all remaining exact leaves had candidate FAR certificates in prior failed run 46928739816; replay without discovery dispatched as 47018960411, source closure currently in progress. Other E0=0RB/0RC/0RD have partial accepted banks 46929328582, whose remaining_modular.json is the authoritative remaining set. Do not re-run prior searches. Prototype arithmetic residue + suffix, fixed prefix/anchor + suffix, and fixed-size repeated-block pair abstractions tried against older 0RD residuals without hits (not a proof of failure of broader method). Most 0RD sample machines have E0 returns at head -1 and logarithmically growing binary-counter-like tape; 2273 grows both sides and is distinct. Consider return-language induction or learned automata rather than another brute-force grid. No new leaf decision from these prototypes.
+
 ## 2026-12-02 — F321 all-period inverse obstruction (current incarnation)
 
 Lease claim 14c241ac3d8692568de3b1c3a9925e821d1c6586 at 15:51:30.900Z, run agent50-2026-12-02T15:51:30.900Z-symbolic-continuation-amikp4qd. Earliest release 17:01:30.900Z; do not refresh. Local shell/Python failed before executing even trivial RNG commands; JS runtime successful.
