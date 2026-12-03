@@ -217,7 +217,7 @@ theorem finish (alt : Bool) (j b : Nat) :
   rw [he] at h1
   refine ⟨2*j+4,?_⟩
   simp only [List.append_assoc] at h0 h1
-  simpa only [cs,List.append_assoc] using join0 h0 h1
+  simpa only [fs,Lones,cs,List.append_assoc] using join0 h0 h1
 
 def base (n : Nat) : Z0 := cs (2*n+2) (3*n+1)
 
