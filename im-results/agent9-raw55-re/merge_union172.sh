@@ -6,10 +6,11 @@ art=/tmp/raw55-union172-artifacts
 mkdir -p "$art"
 
 # Each run is a completed, standard-axiom source-accepted local Cover.
-# Union171 contains Union170 + the six E1=0RD children.
-# LAOLFLFUnion contains the 41-child LA/OLF/LF refinement.
+# Union170 is the accepted 170-child source closure.
+# ZeroRDFull contributes six E1=0RD children.
+# LAOLFLFUnion contributes the accepted 41-child LA/OLF/LF refinement.
 # OLFExtraD contributes the additional E1=0LF/F0=1RE child.
-ids=(46997728026 46401727508 46755910548)
+ids=(46970335232 46972174581 46401727508 46755910548)
 for id in "${ids[@]}"; do
   test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json status,conclusion --jq '.status+":"+(.conclusion // "")')" = completed:success
   gh run download "$id" --repo "$GITHUB_REPOSITORY" --name compiled-lean-source-closure --dir "$art/$id"
