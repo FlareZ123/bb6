@@ -17,8 +17,37 @@ function emitSources(e,batch,prefix,namespace,d,opts={}){
   let ix=new Map(batch.map(x=>[x.t,x.i]));
   function render(t){let [tag,...a]=t;switch(tag){case "target":return ".unresolved";case "open":{let i=id(ix.get(a[0]));return `.bounded table${i} 1000 safe${i}`}case "state":return `.state ${a[0]}`;case "cycle":return `.closed (.cycle ${a[0]} ${a[1]} ${bool(a[2])} (${a[3]}))`;case "last":return `.closed (.last ${a[0]} ${st(a[1])})`;case "split":return `.split ${a[0]} ${st(a[1])} (byCutMove [\n${a[2].map(render).join(",\n")}\n])`;default:throw Error(tag)}}
   function refs(t,set=new Set()){if(t[0]==="open")set.add(bankMap[ix.get(t[1])]);if(t[0]==="split")for(let x of t[3])refs(x,set);return set}
+  // A cut is checked compositionally: expensive simulations occur only at
+  // small terminal subtrees, while interior nodes consume proof constants.
+  const nodeCount=t=>1+(t[0]==="split"?t[3].reduce((n,k)=>n+nodeCount(k),0):0);
+  function splitCut(t,name,decl,checked,p){
+    const imports=new Set([prefix+"Base"]);
+    let body="";
+    function leaf(t,decl,checked,p){
+      for(const ref of refs(t))imports.add(ref);
+      body+=`def ${decl} : Cut := ${render(t)}\ntheorem ${checked} : check 1000 ${p} 6 ${decl} = true := by decide +kernel\n`;
+    }
+    if(t[0]!=="split"||nodeCount(t)<=opts.cutBudget){leaf(t,decl,checked,p)}
+    else{
+      const [,n,s,kids]=t,ds=[],cs=[];
+      for(let j=0;j<24;j++){
+        const d2=decl+"S"+String(j).padStart(2,"0"),c2="checked_"+d2;
+        const p2=`(refine ${p} ${st(s)} (some ${move(j)}))`;
+        if(nodeCount(kids[j])>opts.cutBudget){
+          const sub=name+"S"+String(j).padStart(2,"0");
+          splitCut(kids[j],sub,d2,c2,p2);imports.add(sub);
+        }else leaf(kids[j],d2,c2,p2);
+        ds.push(d2);cs.push(c2);
+      }
+      body+=`def ${decl}Kids : Move → Cut := byCutMove [${ds.join(", ")}]\n`;
+      body+=`theorem ${decl}Kids_checked (mv : Move) : check 1000 (refine ${p} ${st(s)} (some mv)) 6 (${decl}Kids mv) = true := by\n  rcases mv with ⟨w,r,q⟩\n  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega\n  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl\n  all_goals cases w <;> cases r\n`;
+      body+=Array.from({length:6},(_,q)=>[q,q+6,q+12,q+18].map(j=>`  · exact ${cs[j]}\n`).join("")).join("");
+      body+=`def ${decl} : Cut := .split ${n} ${st(s)} ${decl}Kids\ntheorem ${checked} : check 1000 ${p} 6 ${decl} = true := by\n  change (BB6.Agent10ZipAudit.zipQueryOK 1000 ${p} ${n} ${st(s)} &&\n    BB6.Agent31ThreeHole.allMoves (fun mv =>\n      if mv.next.val ≤ 6 then check 1000 (refine ${p} ${st(s)} (some mv)) (nextCut 6 mv) (${decl}Kids mv) else true)) = true\n  simp only [Bool.and_eq_true]\n  refine ⟨by decide +kernel, BB6.Agent31ThreeHole.allMoves_of _ ?_⟩\n  intro mv\n  have h : mv.next.val ≤ 6 := by omega\n  have hc : nextCut 6 mv = 6 := by unfold nextCut; omega\n  simpa only [if_pos h, hc] using ${decl}Kids_checked mv\n`;
+    }
+    out[name+".lean"]=[...imports].sort().map(k=>"import "+k+"\n").join("")+head+"open BB6.Agent46CanonicalCut\n\n"+body+"#print axioms "+checked+"\n"+tail;
+  }
   const joinNames=[];
-  for(let i=0;i<24;i++){let kidid=String(i).padStart(2,"0"),name=prefix+"Kid"+kidid;joinNames.push(name);out[name+".lean"]=`import ${prefix}Base\n`+[...refs(kids[i])].sort().map(k=>`import ${k}\n`).join("")+head+`open BB6.Agent46CanonicalCut\n\ndef kid${kidid} : Cut := ${render(kids[i])}\ntheorem checked${kidid} : check 1000 (child ${move(i)}) 6 kid${kidid} = true := by decide +kernel\n#print axioms checked${kidid}\n`+tail}
+  for(let i=0;i<24;i++){let kidid=String(i).padStart(2,"0"),name=prefix+"Kid"+kidid;joinNames.push(name);if(opts.cutBudget&&nodeCount(kids[i])>opts.cutBudget){splitCut(kids[i],name,"kid"+kidid,"checked"+kidid,`(child ${move(i)})`);continue;}out[name+".lean"]=`import ${prefix}Base\n`+[...refs(kids[i])].sort().map(k=>`import ${k}\n`).join("")+head+`open BB6.Agent46CanonicalCut\n\ndef kid${kidid} : Cut := ${render(kids[i])}\ntheorem checked${kidid} : check 1000 (child ${move(i)}) 6 kid${kidid} = true := by decide +kernel\n#print axioms checked${kidid}\n`+tail}
   const holes=d.parse(e.root).filter(x=>x<0).length,targetHoles=d.parse(e.target).filter(x=>x<0).length;
   out[prefix+".lean"]=joinNames.map(x=>`import ${x}\n`).join("")+head+`open BB6.Agent46CanonicalCut\n\ndef kids : Move → Cut := byCutMove [${kids.map((_,i)=>"kid"+String(i).padStart(2,"0")).join(", ")}]\ntheorem kids_checked (mv : Move) : check 1000 (child mv) 6 (kids mv) = true := by\n  rcases mv with ⟨w,r,q⟩\n  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega\n  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl\n  all_goals cases w <;> cases r\n`+Array.from({length:6},(_,q)=>[q,q+6,q+12,q+18].map(i=>`  · exact checked${String(i).padStart(2,"0")}\n`).join("")).join("")+`
 def parentCut : Cut := .split ${n} ${st(slot)} kids

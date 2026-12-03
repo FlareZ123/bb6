@@ -14,6 +14,7 @@ REPO = HERE.parents[1]
 PINS_FILE = HERE / "join5-pins.json"
 PINS = json.loads(PINS_FILE.read_text())
 GROUPED_MOVES = {"01", "07", "08", "10", "13", "14", "19"}
+SPLIT_MOVES = {"08", "10"}
 IDS = [f"{i:02}" for i in range(24)]
 MISSING = [i for i in IDS if i not in PINS]
 ROOT = "1RB0LF1RC---0RD---1LE---0LA------1LA"
@@ -76,7 +77,7 @@ def prepare(move):
     dest = HERE / ("generated-ancestor5-" + move)
     recipe = HERE / "ancestor5-recipes" / (move + ".json")
     if move in GROUPED_MOVES:
-        run("node", HERE / "replay_grouped.cjs", "a5", int(move), dest)
+        run("node", HERE / "replay_grouped.cjs", "a5", int(move), dest, 240 if move in SPLIT_MOVES else 0)
     else:
         run("node", HERE / "ancestor5.cjs", int(move), dest, recipe)
     produced = dest / ("Raw133A30A5Branch" + move + ".lean")

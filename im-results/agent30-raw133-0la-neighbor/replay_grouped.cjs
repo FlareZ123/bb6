@@ -2,10 +2,11 @@
 const fs=require("node:fs"),path=require("node:path"),d=require("./discover.cjs"),
       e=require("./ancestor5.cjs"),emitter=require("./emit_ancestor.cjs"),
       grouped=require("./grouped_far.cjs");
-function generate(family,move,dest){
+function generate(family,move,dest,cutBudget){
   const id=String(move).padStart(2,"0");
   if(!/^(a5|f1ra)$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
   const opts=family==="a5"?{}:{...require("./ancestor6_1ra.cjs").opts};
+  if(cutBudget)opts.cutBudget=cutBudget;
   let summary=null;
   opts.emitBank=(batch,prefix,namespace,d)=>{
     const g=grouped.emitBank(batch,prefix,namespace,d,e);
@@ -23,5 +24,5 @@ function generate(family,move,dest){
   fs.writeFileSync(path.join(dest,"recipe.json"),JSON.stringify(result,null,2)+"\n");
   console.log(JSON.stringify(result));
 }
-if(require.main===module)generate(process.argv[2],Number(process.argv[3]),process.argv[4]);
+if(require.main===module)generate(process.argv[2],Number(process.argv[3]),process.argv[4],Number(process.argv[5]||0));
 module.exports={generate};

@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5]
+        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5]
         default: sweep
 permissions:
   contents: read
@@ -540,4 +540,60 @@ jobs:
         with:
           name: h272-raw133-joined5
           path: /tmp/joined5/
+          retention-days: 30
+
+  repair_child:
+    if: inputs.mode == 'repair5'
+    name: Compositional cut repair ${{ matrix.move }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        move: ["08","10"]
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      MOVE: ${{ matrix.move }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47186325428
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47186325428
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47186325428
+          pattern: raw133-grouped-a5-${{ matrix.move }}-shard-*
+          path: /tmp/grouped-inputs
+      - name: Repartition exact cut; reuse every previously checked FAR bank
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          node "$NEIGHBOR/replay_grouped.cjs" a5 "$MOVE" "/tmp/repaired/$MOVE" 240
+          for f in /tmp/grouped-src/"$MOVE"/*Far*.lean; do cmp "$f" "/tmp/repaired/$MOVE/$(basename "$f")"; done
+          rm -rf "/tmp/grouped-src/$MOVE"
+          mv "/tmp/repaired/$MOVE" "/tmp/grouped-src/$MOVE"
+          python "$NEIGHBOR/grouped_ci.py" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: raw133-repaired-child-${{ matrix.move }}
+          path: /tmp/grouped-child/
           retention-days: 30

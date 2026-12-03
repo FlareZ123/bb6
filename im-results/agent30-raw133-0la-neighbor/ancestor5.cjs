@@ -135,7 +135,7 @@ function emitBranch(d,emitter,b,opts={}){
     .replaceAll("check 1000","check "+BOUND)
     .replaceAll("zipQueryOK 1000","zipQueryOK "+BOUND);
   for(const [name,s] of Object.entries(all)){
-    if(name===prefix+"Base.lean"||name.startsWith(prefix+"Far")||name===prefix+"Kid"+id+".lean")out[name]=adjust(s);
+    if(name===prefix+"Base.lean"||name.startsWith(prefix+"Far")||name.startsWith(prefix+"Kid"+id))out[name]=adjust(s);
   }
   const mv="⟨"+(b.x>=12)+","+(b.x%12>=6)+","+(b.x%6)+"⟩";
   let s="import "+prefix+"Kid"+id+"\n\nnamespace "+namespace+"\n"+

@@ -122,7 +122,7 @@ def join_child(src,core,move,inputs,merged,out):
     base.run("python3","tools/merge_lean_closure_manifests.py",inputs,"--expected-manifests",count,
              "--output-dir",merged/"compiled","--manifest",merged/"manifest.json")
     root=(HERE if is_a5(p["family"]) else src/move)/(b["root"]+".lean")
-    data=compile_sources([root],out,[src/move],base.bundle(merged),provenance(p["family"],move),[b["theorem"]],jobs=2)
+    data=compile_sources([root],out,[src/move],base.bundle(merged),provenance(p["family"],move),[b["theorem"]],jobs=4)
     expected={Path(x).stem for files in b["parts"].values() for x in files}
     reused=set(data["precompiled_core"]["reused_modules"])
     assert expected<=reused,("unconsumed FAR banks",sorted(expected-reused))
