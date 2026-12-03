@@ -5,8 +5,7 @@
     "split": 225,
     "cycle": 3215,
     "last": 1731,
-    "far": 227,
-    "unresolved": 3,
+    "far": 230,
     "late": 1
   },
   "maxQuery": 1138,
@@ -843,7 +842,19 @@
       10000
     ],
     "1RB0LF1RC0RF0RD1RC1LE1RE0LA---0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          3,
+          1,
+          4
+        ],
+        4,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RF0RD0LD1LE1RB0LA---0RD1LA": [
       "far",
@@ -1196,7 +1207,19 @@
       10000
     ],
     "1RB0LF1RC0RF0RD0RE1LE---0LA0RD0RE1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          2
+        ],
+        15,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC0RF0RD1LA1LE---0LA1RF0RE1LA": [
       "far",
@@ -1647,7 +1670,19 @@
       10000
     ],
     "1RB0LF1RC0RF0RD0RE1LE0LA0LA---1RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          2
+        ],
+        7,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC0RF0RD1LF1LE0LA0LA---1RC1LA": [
       "far",
@@ -1890,9 +1925,5 @@
       10000
     ]
   },
-  "residual": [
-    "1RB0LF1RC0RF0RD1RC1LE1RE0LA---0RC1LA",
-    "1RB0LF1RC0RF0RD0RE1LE---0LA0RD0RE1LA",
-    "1RB0LF1RC0RF0RD0RE1LE0LA0LA---1RC1LA"
-  ]
+  "residual": []
 }

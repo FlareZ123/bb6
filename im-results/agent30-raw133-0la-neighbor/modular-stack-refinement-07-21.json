@@ -1,0 +1,657 @@
+[
+  {
+    "x": 7,
+    "eliminated": [
+      {
+        "table": "1RB0LF1RC0RB0RD0RE1LE0LA0LA---0LC1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            2
+          ],
+          7,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RB0RD0RE1LE0LA0LA---0RC1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            2,
+            1,
+            2
+          ],
+          7,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RB0RD0RE1LE0LA0LA---1RC1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            2
+          ],
+          7,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RB0RD0RE1LE0LD0LA1LC---1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          15,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RB0RD---1LE1LD0LA1LA1RC1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            3,
+            1,
+            2
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RB0RD1RB1LE1RC0LA---0LD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            4,
+            1,
+            4
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RB0RD0RA1LE1RE0LA---0RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            2,
+            1,
+            1
+          ],
+          2,
+          "ones"
+        ],
+        "configs": null
+      }
+    ],
+    "residual": []
+  },
+  {
+    "x": 8,
+    "eliminated": [
+      {
+        "table": "1RB0LF1RC0RC0RD0LD1LE1RB0LA---1LA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            4,
+            1,
+            4
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RC0RD0LD1LE1RB0LA---1RF1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            4,
+            1,
+            4
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RC0RD0LE1LE0LA0LA1LC---1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            2,
+            2,
+            1
+          ],
+          15,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RC0RD0RE1LE0LA0LA1LB---1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            2,
+            2,
+            2
+          ],
+          15,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RC0RD1LA1LE0RA0LA---1LE1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            2,
+            1,
+            2
+          ],
+          15,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RC0RD1RD1LE1RC0LA---1LA1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            1,
+            1,
+            2
+          ],
+          4,
+          "3"
+        ],
+        "configs": null
+      }
+    ],
+    "residual": [
+      "1RB0LF1RC0RC0RD1RB1LE1RE0LA---0RE1LA",
+      "1RB0LF1RC0RC0RD1RB1LE1RE0LA---1RB1LA"
+    ]
+  },
+  {
+    "x": 9,
+    "eliminated": [
+      {
+        "table": "1RB0LF1RC0RD0RD0LE1LE---0LA1RA0RA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RE1LE---0LA0LB0RA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RE1LE---0LA1LA0RA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD1RB1LE---0LA---0RA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RE1LE---0LA1RA0RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RE1LE0LB0LA---1LB1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            2,
+            1,
+            1
+          ],
+          2,
+          "ones"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RE1LE1LA0LA---1LB1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            2,
+            1,
+            1
+          ],
+          2,
+          "ones"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RB1LE1RA0LA---1LD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            3,
+            3,
+            2
+          ],
+          7,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RA1LE0RE0LA---1RA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            4,
+            1,
+            3
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD0RE1LE---0LA1RA1RA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RD0RD1RB1LE---0LA0RC1RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      }
+    ],
+    "residual": []
+  },
+  {
+    "x": 10,
+    "eliminated": [
+      {
+        "table": "1RB0LF1RC0RE0RD0RB1LE0LA0LA---0LA1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            3,
+            2,
+            1,
+            2
+          ],
+          7,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RE0RD0RB1LE0LA0LA---0RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RE0RD1RA1LE1RC0LA---0LD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            3,
+            1,
+            2
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RE0RD1RB1LE1RC0LA---0LD1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            2,
+            2,
+            3
+          ],
+          6,
+          "3"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RE0RD1RA1LE1RC0LA---0RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            1,
+            1,
+            2
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RE0RD1RB1LE1RC0LA---0RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RE0RD1RA1LE1RF0LA---0RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            2,
+            1,
+            1,
+            2
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      }
+    ],
+    "residual": [
+      "1RB0LF1RC0RE0RD0RB1LE0LF0LA---0LC1LA"
+    ]
+  },
+  {
+    "x": 11,
+    "eliminated": [
+      {
+        "table": "1RB0LF1RC0RF0RD1RC1LE1RE0LA---0RC1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            3,
+            1,
+            4
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RF0RD0RE1LE---0LA0RD0RE1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            2
+          ],
+          15,
+          "value"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC0RF0RD0RE1LE0LA0LA---1RC1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            2
+          ],
+          7,
+          "value"
+        ],
+        "configs": null
+      }
+    ],
+    "residual": []
+  },
+  {
+    "x": 21,
+    "eliminated": [
+      {
+        "table": "1RB0LF1RC1RD0RD1RB1LE---0LA0LA0RA1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC1RD0RD0RB1LE---0LA0RC0RD1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          2,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC1RD0RD1LC1LE1RB0LA0RF---1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC1RD0RD1LC1LE1RB0LA1LB---1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            4
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC1RD0RD0RA1LE1RB0LA1LF---1LA",
+        "spec": [
+          "modStack",
+          [
+            "blockRle",
+            4,
+            2,
+            1,
+            3
+          ],
+          4,
+          "ones"
+        ],
+        "configs": null
+      },
+      {
+        "table": "1RB0LF1RC1RD0RD1LC1LE1RB0LA1RB---1LA",
+        "spec": [
+          "modStack",
+          [
+            "rle",
+            1,
+            1,
+            1
+          ],
+          4,
+          "len"
+        ],
+        "configs": null
+      }
+    ],
+    "residual": [
+      "1RB0LF1RC1RD0RD0LD1LE1RB0LA0LB---1LA",
+      "1RB0LF1RC1RD0RD1RC1LE1RB0LA0LB---1LA"
+    ]
+  }
+]

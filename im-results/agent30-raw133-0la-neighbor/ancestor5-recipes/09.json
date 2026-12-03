@@ -5,11 +5,10 @@
     "split": 227,
     "cycle": 3296,
     "last": 1631,
-    "far": 284,
-    "unresolved": 11
+    "far": 295
   },
   "maxQuery": 279,
-  "maxStates": 847,
+  "maxStates": 1158,
   "recipe": {
     "1RB0LF1RC0RD0RD0LD1LE1RA0LA---0LC1LA": [
       "far",
@@ -306,10 +305,34 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0LE1LE---0LA1RA0RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD0RE1LE---0LA0LB0RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD0RE1LE---0LA0RD0RA1LA": [
       "far",
@@ -320,7 +343,19 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0RE1LE---0LA1LA0RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD0RE1LE---0LA1RA0RA1LA": [
       "far",
@@ -493,7 +528,19 @@
       10000
     ],
     "1RB0LF1RC0RD0RD1RB1LE---0LA---0RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD1RC1LE0RD0LA---0RA1LA": [
       "far",
@@ -906,7 +953,19 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0RE1LE---0LA1RA0RD1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD1LB1LE0LA0LA---0RD1LA": [
       "far",
@@ -1349,7 +1408,20 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0RE1LE0LB0LA---1LB1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "blockRle",
+          2,
+          2,
+          1,
+          1
+        ],
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD0RE1LE0LC0LA---1LB1LA": [
       "far",
@@ -1368,7 +1440,20 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0RE1LE1LA0LA---1LB1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "blockRle",
+          2,
+          2,
+          1,
+          1
+        ],
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD0RE1LE1LE0LA---1LB1LA": [
       "far",
@@ -1595,7 +1680,19 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0RB1LE1RA0LA---1LD1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          3,
+          3,
+          2
+        ],
+        7,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD0RB1LE1RB0LA---1LD1LA": [
       "far",
@@ -1822,7 +1919,19 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0RA1LE0RE0LA---1RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          4,
+          1,
+          3
+        ],
+        4,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD0RA1LE0RF0LA---1RA1LA": [
       "far",
@@ -1897,7 +2006,19 @@
       10000
     ],
     "1RB0LF1RC0RD0RD0RE1LE---0LA1RA1RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD1LB1LE0LA0LA---1RA1LA": [
       "far",
@@ -2340,7 +2461,19 @@
       10000
     ],
     "1RB0LF1RC0RD0RD1RB1LE---0LA0RC1RD1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          1,
+          1,
+          1
+        ],
+        2,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RD0RD1LE1LE---0LA0RE1RD1LA": [
       "far",
@@ -2351,17 +2484,5 @@
       10000
     ]
   },
-  "residual": [
-    "1RB0LF1RC0RD0RD0LE1LE---0LA1RA0RA1LA",
-    "1RB0LF1RC0RD0RD0RE1LE---0LA0LB0RA1LA",
-    "1RB0LF1RC0RD0RD0RE1LE---0LA1LA0RA1LA",
-    "1RB0LF1RC0RD0RD1RB1LE---0LA---0RA1LA",
-    "1RB0LF1RC0RD0RD0RE1LE---0LA1RA0RD1LA",
-    "1RB0LF1RC0RD0RD0RE1LE0LB0LA---1LB1LA",
-    "1RB0LF1RC0RD0RD0RE1LE1LA0LA---1LB1LA",
-    "1RB0LF1RC0RD0RD0RB1LE1RA0LA---1LD1LA",
-    "1RB0LF1RC0RD0RD0RA1LE0RE0LA---1RA1LA",
-    "1RB0LF1RC0RD0RD0RE1LE---0LA1RA1RA1LA",
-    "1RB0LF1RC0RD0RD1RB1LE---0LA0RC1RD1LA"
-  ]
+  "residual": []
 }

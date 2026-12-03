@@ -5,12 +5,12 @@
     "split": 372,
     "cycle": 5321,
     "last": 2776,
-    "far": 452,
-    "unresolved": 8,
-    "late": 3
+    "far": 458,
+    "late": 3,
+    "unresolved": 2
   },
   "maxQuery": 549,
-  "maxStates": 1878,
+  "maxStates": 3095,
   "recipe": {
     "1RB0LF1RC0RC0RD0LA1LE0RA0LA---0LA1LA": [
       "far",
@@ -165,10 +165,34 @@
       10000
     ],
     "1RB0LF1RC0RC0RD0LD1LE1RB0LA---1LA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          4,
+          1,
+          4
+        ],
+        4,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RC0RD0LD1LE1RB0LA---1RF1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          4,
+          1,
+          4
+        ],
+        4,
+        "len"
+      ],
+      20000
     ],
     "1RB0LF1RC0RC0RD0LD1LE1RC0LA---1LA1LA": [
       "far",
@@ -179,7 +203,20 @@
       10000
     ],
     "1RB0LF1RC0RC0RD0LE1LE0LA0LA1LC---1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "blockRle",
+          2,
+          2,
+          2,
+          1
+        ],
+        15,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC0RC0RD0LE1LE1RD0LA1LC---1LA": [
       "far",
@@ -996,7 +1033,19 @@
       10000
     ],
     "1RB0LF1RC0RC0RD0RE1LE0LA0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "rle",
+          2,
+          2,
+          2
+        ],
+        15,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC0RC0RD0RE1LE0RE0LA1LB---1LA": [
       "far",
@@ -1331,7 +1380,20 @@
       10000
     ],
     "1RB0LF1RC0RC0RD1LA1LE0RA0LA---1LE1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "blockRle",
+          2,
+          2,
+          1,
+          2
+        ],
+        15,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC0RC0RD1LA1LE0LA0LA---1RA1LA": [
       "far",
@@ -3482,7 +3544,20 @@
       10000
     ],
     "1RB0LF1RC0RC0RD1RD1LE1RC0LA---1LA1LA": [
-      "unknown"
+      "far",
+      [
+        "modStack",
+        [
+          "blockRle",
+          2,
+          1,
+          1,
+          2
+        ],
+        4,
+        "3"
+      ],
+      20000
     ],
     "1RB0LF1RC0RC0RD1RD1LE1RD0LA0LC---1LA": [
       "far",
@@ -3742,13 +3817,7 @@
     ]
   },
   "residual": [
-    "1RB0LF1RC0RC0RD0LD1LE1RB0LA---1LA1LA",
-    "1RB0LF1RC0RC0RD0LD1LE1RB0LA---1RF1LA",
-    "1RB0LF1RC0RC0RD0LE1LE0LA0LA1LC---1LA",
-    "1RB0LF1RC0RC0RD0RE1LE0LA0LA1LB---1LA",
-    "1RB0LF1RC0RC0RD1LA1LE0RA0LA---1LE1LA",
     "1RB0LF1RC0RC0RD1RB1LE1RE0LA---0RE1LA",
-    "1RB0LF1RC0RC0RD1RB1LE1RE0LA---1RB1LA",
-    "1RB0LF1RC0RC0RD1RD1LE1RC0LA---1LA1LA"
+    "1RB0LF1RC0RC0RD1RB1LE1RE0LA---1RB1LA"
   ]
 }
