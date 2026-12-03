@@ -1,0 +1,20 @@
+{
+  "x": 6,
+  "child": "1RB0LF1RC---0RD0RA1LE---0LA------0LC",
+  "stats": {
+    "far": 1
+  },
+  "maxQuery": 0,
+  "maxStates": 31,
+  "recipe": {
+    "1RB0LF1RC---0RD0RA1LE---0LA------0LC": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ]
+  },
+  "residual": []
+}
