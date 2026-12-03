@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91CoverJoin, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -29,7 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'ZeroRELF124' && inputs.branch != 'ZeroRELF34' && inputs.branch != 'ZeroRELF91SweepA' && inputs.branch != 'ZeroRELF91SweepB' && inputs.branch != 'ZeroRELF91SweepC' && inputs.branch != 'ZeroRELF91SweepD' && inputs.branch != 'ZeroRELF91SweepE' && inputs.branch != 'ZeroRELF91Cover' && inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
+    if: inputs.branch != 'ZeroRELF124' && inputs.branch != 'ZeroRELF34' && inputs.branch != 'ZeroRELF91SweepA' && inputs.branch != 'ZeroRELF91SweepB' && inputs.branch != 'ZeroRELF91SweepC' && inputs.branch != 'ZeroRELF91SweepD' && inputs.branch != 'ZeroRELF91SweepE' && inputs.branch != 'ZeroRELF91Cover' && inputs.branch != 'ZeroRELF91CoverJoin' && inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -737,7 +737,7 @@ jobs:
             /tmp/raw30-lf91/Raw30ZeroRELF91Sweep${{ matrix.group }}.lean
           if-no-files-found: error
   lf91_cover:
-    if: inputs.branch == 'ZeroRELF91Cover'
+    if: always() && (inputs.branch == 'ZeroRELF91CoverJoin' || (inputs.branch == 'ZeroRELF91Cover' && needs.lf91_parts.result == 'success'))
     needs: lf91_parts
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -750,6 +750,7 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: actions/download-artifact@v4
+        if: inputs.branch == 'ZeroRELF91Cover'
         with:
           pattern: raw30-lf91-part-*
           merge-multiple: true
@@ -767,6 +768,20 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-lf91/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean im-results/agent46-raw13-cut/Agent46AutoPump.lean "$w/"
+          if [[ "${{ inputs.branch }}" == ZeroRELF91CoverJoin ]]; then
+            while read -r id digest; do
+              gh api "repos/FlareZ123/bb6/actions/artifacts/$id/zip" > "$w/part.zip"
+              echo "$digest  $w/part.zip" | sha256sum -c -
+              unzip -q "$w/part.zip" -d "$w"
+              rm "$w/part.zip"
+            done <<'EOF'
+          15731148120 ffa84ca229c1beef4e0d8836f482f93d79a7a524dc94c6bf7eb78cdb007a892a
+          15730677991 4c21fc48dbbb5a2822a81b49cd72f28ff389559747ce767547afdd25111c942e
+          15731577683 47754e164e7847c40aaaf7bd07ebaf98f796eabf2ab13128d898ffbc71059dcd
+          15731369236 f45411505a766d9e7f997a0eac9f3d380a9322eb5d596f213a923e1efa4eef36
+          15730392804 83a84caaf8d97b158733428dedbcc359029e71167174126f4c20cf5138b2ec41
+          EOF
+          fi
           LF91_SPLIT=1 node "$d/LF91Sweep.js" "$w/scratch.lean" 0LA
           rm "$w/scratch.lean"
           cp "$d/"{Raw30ZeroRELF91,Raw30ZeroRELF91Cover}.lean "$w/"
