@@ -62,9 +62,12 @@ if [[ "${TARGET:-}" == "e2b24queue" ]]; then
   done
   cp "$D/E2B24QueueCore.lean" .
   lean -j1 -o E2B24QueueCore.olean E2B24QueueCore.lean | tee E2B24QueueCore.log
-  if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" E2B24QueueCore.log; then exit 1; fi
+  cp "$D/E2B24Queue.lean" .
+  lean -j1 -o E2B24Queue.olean E2B24Queue.lean | tee E2B24Queue.log
+  test "$(grep -Ec "never(2|10)' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" E2B24Queue.log)" == 2
+  if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" E2B24QueueCore.log E2B24Queue.log; then exit 1; fi
   mkdir -p /tmp/box11-e2-output
-  cp E2B24QueueCore.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
+  cp E2B24QueueCore.{lean,olean,log} E2B24Queue.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
   exit 0
 fi
 if [[ "${TARGET:-}" == "e2b20growth" ]]; then

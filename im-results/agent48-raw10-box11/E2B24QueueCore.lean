@@ -169,7 +169,7 @@ theorem skip (alt : Bool) (k : Nat) (L R : List Bool) :
     have he : [false,false] ++ rep Y k ++ ([true,false,true] ++ R) = [false,false] ++ rep Y (k+1) ++ [true] ++ R := by
       simpa only [List.append_assoc] using congrArg (fun w : List Bool => [false,false] ++ w) hr
     rw [he] at h2
-    exact h2
+    simpa only [List.append_assoc,List.cons_append,List.nil_append] using h2
   have h3 := finishF alt L (rep Y (k+1) ++ [true] ++ R)
   have H := join0 (join0 h h2') h3
   rw [show 6+4*k+(1+extra alt)=4*(k+1)+3+extra alt by omega] at H
