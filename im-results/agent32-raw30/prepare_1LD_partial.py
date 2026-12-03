@@ -23,7 +23,7 @@ for i in [240,251,271]:
     proved[i]=(mod,prefix+mod+f".LD{i}","never")
 mod="Raw30ZeroRELDAdapters"
 proved[8]=(mod,prefix+mod+".LD8","never")
-covers={101,117,179}
+covers={101,117,118,179}
 long_query={84:25454,90:25388,130:25321,137:58462}
 def depth(x):
     return ":".join(map(str,x)) if isinstance(x,list) else str(x)
@@ -46,7 +46,7 @@ for row in rows:
     else:
         assert row["holes"]>1 and row["query"] is not None
         unresolved.append(f"{i}\t{t}\t{row['query']}")
-assert (len(extra),len(blocks),len(late),len(unresolved))==(24,140,154,3)
+assert (len(extra),len(blocks),len(late),len(unresolved))==(25,140,154,2)
 for name,lines in [("extra-child.manifest",extra),("block-hard.manifest",blocks),("late-candidates.tsv",late),("open-hard.tsv",unresolved)]:
     (out/name).write_text("\n".join(lines)+"\n")
-print("321 = 24 accepted-source inputs + 140 block candidates + 154 single-hole late candidates + 3 unresolved multi-hole leaves")
+print("321 = 25 accepted-source inputs + 140 block candidates + 154 single-hole late candidates + 2 unresolved multi-hole leaves")
