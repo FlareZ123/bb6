@@ -3,7 +3,7 @@
 // Finite forward ancestry filters are sound for every root-reachable word.
 const std=require("./odd-rank.js"),ext=require("./odd-rank-extended.js");
 const K=5,variants=["0RE","0RA","1RA","1LA"];
-function prefix(w){
+function prefix(w,K=5){
  const n=w.length,tr=[];
  for(let i=0;i<n;i++)tr.push(Array.from({length:K},(_,g)=>g===w[i]?i+1:n+1));
  tr.push(Array(K).fill(n),Array(K).fill(n+1));
@@ -14,7 +14,7 @@ const empty=D=>!D.acc.some(Boolean);
 function run(D,w,q=0){for(let g of w)q=D.tr[q][g];return q}
 const accepts=(D,w)=>D.acc[run(D,w)];
 function minimize(D){
- const {tr,acc}=D,n=tr.length,cls=new Int32Array(n),pos=new Int32Array(n),yes=[],no=[];
+ const {tr,acc}=D,K=tr[0].length,n=tr.length,cls=new Int32Array(n),pos=new Int32Array(n),yes=[],no=[];
  for(let i=0;i<n;i++){const a=acc[i]?yes:no;pos[i]=a.length;a.push(i)}
  if(!yes.length||!no.length)return {tr:[Array(K).fill(0)],acc:[!!yes.length]};
  const blocks=[no,yes];for(let i of yes)cls[i]=1;
@@ -43,7 +43,7 @@ function minimize(D){
  return {tr:ts,acc:as};
 }
 function prod(A,B,op){
- const n=B.tr.length,Q=[0],M=new Map([[0,0]]),tr=[],acc=[];
+ const K=A.tr[0].length,n=B.tr.length,Q=[0],M=new Map([[0,0]]),tr=[],acc=[];
  const id=x=>{if(!M.has(x)){M.set(x,Q.length);Q.push(x)}return M.get(x)};
  for(let i=0;i<Q.length;i++){
   const a=Math.floor(Q[i]/n),b=Q[i]%n;
@@ -107,9 +107,9 @@ function pre(A,D,odd,R,limit=2000000){
  }
  return minimize({tr,acc});
 }
-function singleton(w){const D=prefix(w),n=w.length;D.tr[n]=Array(K).fill(n+1);return D;}
+function singleton(w,K=5){const D=prefix(w,K),n=w.length;D.tr[n]=Array(K).fill(n+1);return D;}
 function image(A,D,limit=200000){
- const n=D.tr.length,co=coaccessible(D),tr=[],eps=[],acc=[];
+ const K=D.tr[0].length,n=D.tr.length,co=coaccessible(D),tr=[],eps=[],acc=[];
  const state=a=>{tr.push(Array.from({length:K},()=>[]));eps.push([]);acc.push(!!a);return tr.length-1};
  const start=state(false),end=state(true),Q=[],M=new Map();
  function edge(s,w,t){if(!w.length){eps[s].push(t);return;}for(let i=0;i<w.length;i++){let q=i===w.length-1?t:state(false);tr[s][w[i]].push(q);s=q;}}
@@ -126,7 +126,7 @@ function image(A,D,limit=200000){
  sid([start]);for(let i=0;i<sets.length;i++){const z=sets[i];da.push(z.some(j=>acc[j]));dt.push(Array.from({length:K},(_,g)=>sid(z.flatMap(j=>tr[j][g]))));if(sets.length>limit)throw Error("image limit");}
  return minimize({tr:dt,acc:da});
 }
-function range(A,k){let R=union(EVEN,ODD);for(let i=0;i<k;i++)R=inter(R,union(singleton([2,0,2]),image(A,R)));return R;}
+function range(A,k){const K=A.T[0].length;let R=union(prefix([2,0],K),prefix([3],K));for(let i=0;i<k;i++)R=inter(R,union(singleton([2,0,2],K),image(A,R)));return R;}
 function previousEven(A,D,R){
  const m=boundM(D);if(m===null)throw Error("unbounded first counter");
  if(m<0)return EMPTY;
