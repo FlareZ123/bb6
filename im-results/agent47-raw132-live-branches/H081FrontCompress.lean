@@ -18,7 +18,7 @@ theorem front_odd_compress (n b c : Nat) (R : List Nat) (ho : n%2=1)
   · have hq : n=4*q+1 := by omega
     have h1 := sect_gap1_odd_inner (2*q) m 0 [] (c::R)
     rw [show 2*(2*q)+1=4*q+1 by omega,← List.replicate_succ'] at h1
-    have h1' := live_adjust (zeq_symm (sect_pad_left [] (4*q+1::m+1::c::R) 1 1)) (zeq_refl _) h1
+    have h1' := live_adjust (zeq_symm (sect_pad_left [] ((4*q+1)::(m+1)::c::R) 1 1)) (zeq_refl _) h1
     have h := live_join h1' (finish_odd m q (c::R) hm)
     have h' : LiveAt (6*(2*q)+6+5*m+(pairCost m q+(9+6*(m+q))+(8+m+q)))
         (sect [] 1 (n::b::c::R))
@@ -29,7 +29,7 @@ theorem front_odd_compress (n b c : Nat) (R : List Nat) (ho : n%2=1)
     have h1 := sect_gap1_odd_inner (2*q+1) m 0 [] (c::R)
     rw [show 2*(2*q+1)+1=4*q+3 by omega,← List.replicate_succ',
         show 2*q+1+1=2*(q+1) by omega] at h1
-    have h1' := live_adjust (zeq_symm (sect_pad_left [] (4*q+3::m+1::c::R) 1 1)) (zeq_refl _) h1
+    have h1' := live_adjust (zeq_symm (sect_pad_left [] ((4*q+3)::(m+1)::c::R) 1 1)) (zeq_refl _) h1
     have h := live_join h1' (finish_even m (q+1) (c::R) hm)
     have h' : LiveAt (6*(2*q+1)+6+5*m+(pairCost m (q+1)+(8+m+(q+1))))
         (sect [] 1 (n::b::c::R))
@@ -40,12 +40,12 @@ theorem front_odd_compress (n b c : Nat) (R : List Nat) (ho : n%2=1)
 /-- The even-first, middle-one-mod-four prefix erases its intervening
 separator with any untouched right suffix. -/
 theorem front_even_one_prefix (h q c : Nat) (hc : 0<c) (R : List Nat) :
-    ∃ t, 0<t ∧ LiveAt t (sect [] 1 (2*h+2::4*q+1::c+1::R))
+    ∃ t, 0<t ∧ LiveAt t (sect [] 1 ((2*h+2)::(4*q+1)::(c+1)::R))
       (sect ((c+q)::List.replicate (h+1) 1) 3 (boostRuns (q+1) R)) := by
   let W := List.replicate (h+1) 1
-  have h1 := sect_gap1_even h 0 [] (4*q+1::c+1::R)
+  have h1 := sect_gap1_even h 0 [] ((4*q+1)::(c+1)::R)
   rw [← List.replicate_succ'] at h1
-  have h1' := live_adjust (zeq_symm (sect_pad_left [] (2*h+2::4*q+1::c+1::R) 1 1)) (zeq_refl _) h1
+  have h1' := live_adjust (zeq_symm (sect_pad_left [] ((2*h+2)::(4*q+1)::(c+1)::R) 1 1)) (zeq_refl _) h1
   have h2 := sect_gap1_odd_inner (2*q) c 0 (0::W) R
   rw [show 2*(2*q)+1=4*q+1 by omega] at h2
   have h3 := sect_reset_pairs_any c q (1::0::W) R
@@ -58,12 +58,12 @@ theorem front_even_one_prefix (h q c : Nat) (hc : 0<c) (R : List Nat) :
 /-- Even-first and middle 3 modulo 4 exposes the preserved unary word
 and consumes a full right run. This formula applies at arbitrary depth. -/
 theorem front_even_three_prefix (h q c : Nat) (hc : 0<c) (R : List Nat) :
-    ∃ t, 0<t ∧ LiveAt t (sect [] 1 (2*h+2::4*q+3::c+1::R))
+    ∃ t, 0<t ∧ LiveAt t (sect [] 1 ((2*h+2)::(4*q+3)::(c+1)::R))
       (sect (List.replicate (h+1) 1) 1 ((c+q+1)::boostRuns (q+2) R)) := by
   let W := List.replicate (h+1) 1
-  have h1 := sect_gap1_even h 0 [] (4*q+3::c+1::R)
+  have h1 := sect_gap1_even h 0 [] ((4*q+3)::(c+1)::R)
   rw [← List.replicate_succ'] at h1
-  have h1' := live_adjust (zeq_symm (sect_pad_left [] (2*h+2::4*q+3::c+1::R) 1 1)) (zeq_refl _) h1
+  have h1' := live_adjust (zeq_symm (sect_pad_left [] ((2*h+2)::(4*q+3)::(c+1)::R) 1 1)) (zeq_refl _) h1
   have h2 := sect_gap1_odd_inner (2*q+1) c 0 (0::W) R
   rw [show 2*(2*q+1)+1=4*q+3 by omega,← List.replicate_succ',
       show 2*q+1+1=2*(q+1) by omega] at h2

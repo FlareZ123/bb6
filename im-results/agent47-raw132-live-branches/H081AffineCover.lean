@@ -23,13 +23,13 @@ upper bound impossible, or both axes are fixed outside the cone. -/
 def Cell.emptyCheck (c : Cell) : Bool :=
   decide ((c.ns=0 ∧ 3*c.n0+9<c.m0) ∨
     (c.ms=0 ∧ 13*c.m0+9<3*c.n0) ∨
-    (c.ns=0 ∧ c.ms=0 ∧ ¬BalancedPair c.n0 c.m0))
+    (c.ns=0 ∧ c.ms=0 ∧ ¬(0<c.n0 ∧ 0<c.m0 ∧ c.m0%3=0 ∧ 100≤c.n0+c.m0 ∧ c.m0≤3*c.n0+9 ∧ 3*c.n0≤13*c.m0+9)))
 
 theorem emptyCheck_sound (c : Cell) (h : c.emptyCheck=true)
     (x y : Nat) : ¬BalancedPair (c.n0+c.ns*x) (c.m0+c.ms*y) := by
   have he : (c.ns=0 ∧ 3*c.n0+9<c.m0) ∨
     (c.ms=0 ∧ 13*c.m0+9<3*c.n0) ∨
-    (c.ns=0 ∧ c.ms=0 ∧ ¬BalancedPair c.n0 c.m0) := of_decide_eq_true h
+    (c.ns=0 ∧ c.ms=0 ∧ ¬(0<c.n0 ∧ 0<c.m0 ∧ c.m0%3=0 ∧ 100≤c.n0+c.m0 ∧ c.m0≤3*c.n0+9 ∧ 3*c.n0≤13*c.m0+9)) := of_decide_eq_true h
   intro hb
   rcases he with ⟨hn,hm⟩|⟨hm,hn⟩|⟨hn,hm,hb'⟩
   · rw [hn,Nat.zero_mul,Nat.add_zero] at hb
