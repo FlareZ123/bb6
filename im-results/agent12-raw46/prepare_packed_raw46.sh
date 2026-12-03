@@ -6,7 +6,7 @@ repo=$(git rev-parse --show-toplevel)
 here="$repo/im-results/agent12-raw46"
 mv="$1"; branch="$2"; work=$(realpath -m "$3")
 bulk=$(realpath "$4"); packed=$(realpath "$5"); accepted=$(realpath "$6")
-case "$mv" in 1LE|1RE|0RE|1RA) ;; *) exit 2 ;; esac
+case "$mv" in 1LE|1RE|0RE|1RA|0LE|1LA) ;; *) exit 2 ;; esac
 case "$branch" in common|all|[0-9]|1[0-9]|2[0-3]) ;; *) exit 2 ;; esac
 printf '%s  %s\n' \
   834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2 "$bulk" \
@@ -24,6 +24,8 @@ lean --version
 cp "$here"/{classify_raw46.cjs,packed_scan.cjs,packed_learner.cpp,emit_packed_raw46.py} .
 cp "$repo/im-results/agent1-multiparent-cut"/Raw46_1{Le,Re,Ra}Base.lean new/
 cp "$repo/im-results/agent1-multiparent-cut"/Raw46_0ReBase.lean new/
+cp "$repo/im-results/agent1-multiparent-cut"/Raw46_0LeBase.lean new/
+cp "$repo/im-results/agent1-multiparent-cut"/Raw46_1LaBase.lean new/
 cp "$repo/im-results/agent1-multiparent-cut/raw19-0la-0rd/MixedListCut.lean" new/
 cp "$here"/{Raw46Ternary,Raw46HardLE,Raw46HardRE,Raw46E0BaseRefine,Raw46RootAt,Raw46ZeroRECounter,Raw46Hard0RE,Raw46OneRACounters,Raw46Hard1RA}.lean new/
 needhard=0
@@ -42,6 +44,8 @@ case "$mv" in
   1LE|1RE) names+=(Raw46_1LeBase Raw46_1ReBase) ;;
   0RE) names+=(Raw46_0ReBase) ;;
   1RA) names+=(Raw46_1RaBase) ;;
+  0LE) names+=(Raw46_0LeBase) ;;
+  1LA) names+=(Raw46_1LaBase) ;;
 esac
 if [[ "$needhard" == 1 ]]; then
   case "$mv" in

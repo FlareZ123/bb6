@@ -7,6 +7,8 @@ import argparse
 from pathlib import Path
 
 CYCLES = {
+    '0LE': {0:(3,8,False,3),1:(14,1,False,-2),2:(9,1,False,-1),3:(8,1,False,-2),4:(7,1,False,-1),7:(16,1,False,0),8:(9,1,False,1),9:(8,1,False,0),14:(11,1,False,-1),15:(8,1,False,-2),16:(7,1,False,-1),19:(3,9,False,3),20:(13,1,False,-1),21:(11,1,False,-1)},
+    '1LA': {1:(16,1,False,-2),2:(6,3,False,0),3:(11,1,False,-1),8:(17,1,False,-1),9:(13,1,False,-1),14:(6,3,False,0),15:(11,1,False,-1),20:(3,9,False,3),21:(4,5,False,2)},
     '0RE': {1:(16,1,False,0),2:(9,1,False,1),3:(8,1,False,0),4:(7,1,False,1),9:(10,1,False,2),14:(11,1,False,1),15:(8,1,False,0),16:(7,1,False,1),21:(17,1,False,3)},
     '1RA': {1:(17,1,False,-1),2:(0,13,True,0),3:(0,14,True,0),8:(0,10,True,0),9:(3,8,False,3),15:(6,4,True,0),19:(6,9,True,0),20:(0,10,True,0),21:(0,11,True,0)},
     '1LE': {1:(16,1,False,-2),2:(9,1,False,-1),3:(8,1,False,-2),4:(7,1,False,-1),8:(6,2,False,0),9:(10,1,False,0),14:(11,1,False,-1),15:(8,1,False,-2),16:(7,1,False,-1),21:(5,3,False,1)},
@@ -15,7 +17,7 @@ CYCLES = {
 
 def generate(mv, branches):
     selected=set(branches); cycles=CYCLES[mv]
-    cut=4 if mv=='1RA' else 5
+    cut=4 if mv in ('1RA','1LA') else 5
     allowed={k for k in range(24) if k%6<=cut}
     assert len(selected)==len(branches) and selected <= allowed-cycles.keys()
     name='Raw46Packed'+mv+'Join'
@@ -34,7 +36,7 @@ def generate(mv, branches):
     rest=allowed-selected-cycles.keys()
     count=len(rest)
     mass=sum((6-cut if k%6==cut else 1)*25**5 for k in rest)
-    steps,slot=(8,'(1,true)') if mv=='1RA' else (7,'(4,false)')
+    steps,slot=(8,'(1,true)') if mv in ('1RA','1LA') else (7,'(4,false)')
     support=f'{base}.parent_support'
     support4=''
     if mv=='1RA':

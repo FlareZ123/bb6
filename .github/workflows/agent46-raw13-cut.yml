@@ -1190,9 +1190,9 @@ jobs:
           python - <<'PY'
           import json, os
           parent=os.environ["PARENT"]
-          mv={"raw46_1le":"1LE","raw46_1re":"1RE","raw46_0re":"0RE","raw46_1ra":"1RA"}[parent]
-          cycles={"1LE":{1,2,3,4,8,9,14,15,16,21},"1RE":{2,3,9,15,21},"0RE":{1,2,3,4,9,14,15,16,21},"1RA":{1,2,3,8,9,15,19,20,21}}[mv]
-          cut=4 if mv=="1RA" else 5
+          mv={"raw46_1le":"1LE","raw46_1re":"1RE","raw46_0re":"0RE","raw46_1ra":"1RA","raw46_0le":"0LE","raw46_1la":"1LA"}[parent]
+          cycles={"1LE":{1,2,3,4,8,9,14,15,16,21},"1RE":{2,3,9,15,21},"0RE":{1,2,3,4,9,14,15,16,21},"1RA":{1,2,3,8,9,15,19,20,21},"0LE":{0,1,2,3,4,7,8,9,14,15,16,19,20,21},"1LA":{1,2,3,8,9,14,15,20,21}}[mv]
+          cut=4 if mv in ("1RA","1LA") else 5
           allowed={k for k in range(24) if k%6<=cut}-cycles
           raw=os.environ["SELECTED"].strip()
           selected=[int(x) for x in raw.replace(","," ").split()] if raw else sorted(allowed)

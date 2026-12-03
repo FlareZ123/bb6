@@ -154,8 +154,8 @@ end {ns}
 ''')
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('mv',choices=['1LE','1RE','0RE','1RA']);ap.add_argument('branch');ap.add_argument('--budget',type=int,default=1500);a=ap.parse_args();stem=f'packed-{a.mv}-{a.branch}';root=f'1RB---1RC---0RD{a.mv}1LD0LC------------';cut=4 if a.mv=='1RA' else 5
+    ap=argparse.ArgumentParser();ap.add_argument('mv',choices=['1LE','1RE','0RE','1RA','0LE','1LA']);ap.add_argument('branch');ap.add_argument('--budget',type=int,default=1500);a=ap.parse_args();stem=f'packed-{a.mv}-{a.branch}';root=f'1RB---1RC---0RD{a.mv}1LD0LC------------';cut=4 if a.mv in ('1RA','1LA') else 5
     if a.branch!='all':
-        idx=int(a.branch);slot=3 if a.mv=='1RA' else 8;root=root[:3*slot]+move(idx)+root[3*slot+3:];cut=max(cut,idx%6+1)
+        idx=int(a.branch);slot=3 if a.mv in ('1RA','1LA') else 8;root=root[:3*slot]+move(idx)+root[3*slot+3:];cut=max(cut,idx%6+1)
     certs=dict(read_cert(stem+'.cert'));tree=load_tree(stem+'.tsv',root,cut,certs);prefix='R46'+a.mv+'K'+a.branch;ns='BB6.Agent12Packed.'+prefix;base='Raw46_'+a.mv.title();generate(tree,certs,Path(stem),prefix,ns,base,a.branch,a.budget)
 if __name__=='__main__':main()
