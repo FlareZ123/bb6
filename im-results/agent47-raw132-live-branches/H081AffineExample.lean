@@ -1,6 +1,7 @@
 import H081AffineTrace
 
 namespace BB6Coverage.Agent47H081.Affine
+open BB6Coverage Agent31Pump
 
 def cert_0 : Certificate := ⟨⟨24,64,129,192⟩,⟨52,156,134⟩,⟨12,36,39⟩,[
   .even ⟨32,0,11⟩ ⟨0,0,0⟩ [] [⟨0,192,129⟩],
@@ -39,7 +40,19 @@ def cert_0 : Certificate := ⟨⟨24,64,129,192⟩,⟨52,156,134⟩,⟨12,36,39�
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 20000000 in
-theorem cert_0_checked : cert_0.check=true := by decide
+theorem cert_0_checked : cert_0.check=true := by
+  apply certificate_check_of_parts
+  · rfl
+  · unfold cert_0
+    repeat' (apply trace_cons_checked <;> try decide)
+  · decide
+
+theorem example_0_return (x y : Nat)
+    (hb : BalancedPair (24+64*x) (129+192*y)) :
+    ∃ k a b, 0<k ∧ BalancedPair a b ∧
+      LiveAt k (sect [] 1 [24+64*x,129+192*y]) (sect [] 1 [a,b]) :=
+  checked_cell_return cert_0 cert_0_checked x y hb
+
 
 #print axioms cert_0_checked
 #print axioms checked_cell_return
