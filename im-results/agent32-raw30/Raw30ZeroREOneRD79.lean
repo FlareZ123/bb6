@@ -39,7 +39,7 @@ theorem pureEnd (n : Nat) (L : List Bool) (d : Bool) (hL : Stack L) :
     have hdrop : (pad d).drop 2 = [] := by cases d <;> rfl
     rw [hdrop] at g
     exact ⟨inc3 L,AA n++[false],stackInc3 L hL,
-      Right.pure _ (Pure.end n true),g⟩
+      Right.pure _ (Pure.last n true),g⟩
 
 theorem markPos (n : Nat) (L V : List Bool) (hL : Stack L) (hV : Pure V) :
     ∃ L' W, Stack L' ∧ Right W ∧ Live (A L (AA (n+1)++false::V)) (A L' W) := by
@@ -50,7 +50,7 @@ theorem markPos (n : Nat) (L V : List Bool) (hL : Stack L) (hV : Pure V) :
 theorem markZero (L V : List Bool) (hL : Stack L) (hV : Pure V) :
     ∃ L' W, Stack L' ∧ Right W ∧ Live (A L (false::V)) (A L' W) := by
   cases hV with
-  | end n d =>
+  | last n d =>
     cases n with
     | zero =>
       obtain ⟨L',W,hL',hW,g⟩ := blankGrow L (false::pad d) hL (by cases d <;> simp [pad])
@@ -58,9 +58,9 @@ theorem markZero (L V : List Bool) (hL : Stack L) (hV : Pure V) :
     | succ n =>
       cases n with
       | zero =>
-        exact ⟨inc3 L,a,stackInc3 L hL,Right.pure a (Pure.end 1 false),end3zero L hL d⟩
+        exact ⟨inc3 L,a,stackInc3 L hL,Right.pure a (Pure.last 1 false),end3zero L hL d⟩
       | succ n =>
-        obtain ⟨L',W,hL',hW,k⟩ := afterB n (inc3 L) [] (stackInc3 L hL) (Pure.end 0 false)
+        obtain ⟨L',W,hL',hW,k⟩ := afterB n (inc3 L) [] (stackInc3 L hL) (Pure.last 0 false)
         exact ⟨L',W,hL',hW,compose (end3succ n L hL d) k⟩
   | more n V hV =>
     have h : Live (A L (false::(AA n++b++a++V))) (A (Qo n L) (true::V)) :=
@@ -73,7 +73,7 @@ theorem grow (L W : List Bool) (hL : Stack L) (hW : Right W) :
   cases hW with
   | pure W h =>
     cases h with
-    | end n d => exact pureEnd n L d hL
+    | last n d => exact pureEnd n L d hL
     | more n V hV => exact pureMore n L V hL hV
   | mark n V hV =>
     cases n with
@@ -89,7 +89,7 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by
     induction k with
     | zero =>
       exact ⟨44,Po 0 [],AA 1++pad true,by omega,Stack.odd 0 [] Stack.nil,
-        Right.pure _ (Pure.end 1 true),seed⟩
+        Right.pure _ (Pure.last 1 true),seed⟩
     | succ k ih =>
       obtain ⟨t,L,W,ht,hL,hW,hr⟩ := ih
       obtain ⟨L',W',hL',hW',s,hs,g⟩ := grow L W hL hW

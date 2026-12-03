@@ -42,7 +42,7 @@ inductive Stack : List Bool → Prop
   | odd (n : Nat) (L : List Bool) : Stack L → Stack (Po n L)
 
 inductive Pure : List Bool → Prop
-  | end (n : Nat) (d : Bool) : Pure (AA n++pad d)
+  | last (n : Nat) (d : Bool) : Pure (AA n++pad d)
   | more (n : Nat) (W : List Bool) : Pure W → Pure (AA n++b++a++W)
 
 inductive Right : List Bool → Prop
@@ -58,7 +58,7 @@ theorem compose {u v w : Z0} (h : Live u v) (g : Live v w) : Live u w := by
 
 theorem aaAppend (n m : Nat) : AA n++AA m = AA (n+m) := by
   induction n with
-  | zero => rfl
+  | zero => simp [AA,rep]
   | succ n ih =>
     rw [Nat.succ_add]
     change (a++AA n)++AA m = a++AA (n+m)
@@ -78,9 +78,9 @@ theorem ooShift (n : Nat) (T : List Bool) : OO n++true::T = true::(OO n++T) := b
 
 theorem purePrefix (n : Nat) (W : List Bool) (h : Pure W) : Pure (AA n++W) := by
   cases h with
-  | end m d =>
+  | last m d =>
     rw [← List.append_assoc,aaAppend]
-    exact Pure.end (n+m) d
+    exact Pure.last (n+m) d
   | more m V hV =>
     simpa only [List.append_assoc,aaAppend] using
       (show Pure ((AA n++AA m)++b++a++V) by
@@ -88,13 +88,13 @@ theorem purePrefix (n : Nat) (W : List Bool) (h : Pure W) : Pure (AA n++W) := by
 
 theorem pureHead (W : List Bool) (h : Pure W) : W.headD false = false := by
   cases h with
-  | end n d => cases n <;> cases d <;> rfl
+  | last n d => cases n <;> cases d <;> rfl
   | more n V hV => cases n <;> rfl
 
 theorem pureRestore (W : List Bool) (h : Pure W) : Pure (false::W.tail) := by
   have hh := pureHead W h
   cases W with
-  | nil => exact Pure.end 0 true
+  | nil => exact Pure.last 0 true
   | cons x W =>
     cases x with
     | false => exact h
@@ -163,7 +163,7 @@ theorem qOddReturn (n : Nat) (L T : List Bool) (hL : Stack L) :
 
 theorem oddPump (n : Nat) (L T : List Bool) :
     run0 table (8*n) (B (So n L) T) = some (B (So 0 L) (AA n++T)) := by
-  simpa only [B,A,So,OO,AA,rep,List.append_assoc,List.nil_append] using
+  simpa only [B,A,So,OO,AA,rep,List.append_assoc,List.nil_append,List.cons_append] using
     sweepL table 0 [false,false,true] [true,true] [true,true] a 8
       (by intro L R; rfl) n L T
 
@@ -203,7 +203,7 @@ theorem blankGrow (L R : List Bool) (hL : Stack L)
     ∃ L' W, Stack L' ∧ Pure W ∧ Live (A L R) (A L' W) := by
   have h : run0 table 20 (A L R) = some (B (So 0 L) [false]) := by
     rcases hR with h|h|h <;> rw [h] <;> rfl
-  obtain ⟨L',W,hL',hW,g⟩ := blankPop L hL [false] (Pure.end 0 true)
+  obtain ⟨L',W,hL',hW,g⟩ := blankPop L hL [false] (Pure.last 0 true)
   exact ⟨L',W,hL',hW,compose ⟨20,by omega,h⟩ g⟩
 
 theorem enter2 (L T : List Bool) :
@@ -222,7 +222,10 @@ theorem eSweep (n : Nat) (L T : List Bool) :
     have H := join0 h (ih (true::true::L))
     rw [Nat.mul_succ,Nat.add_comm (2*n) 2]
     have ho : OO n++[true,true] = OO (n+1) := rep_snoc [true,true] n
-    simpa only [AA,rep,← List.append_assoc (OO n) [true,true] L,ho] using H
+    change run0 table (2+2*n) (E L (a++(AA n++T))) =
+      some (E (OO n++([true,true]++L)) T) at H
+    rw [← List.append_assoc (OO n) [true,true] L,ho] at H
+    simpa only [AA,rep,List.append_assoc] using H
 
 theorem rightExit2 (n : Nat) (L V : List Bool) :
     run0 table (3+2*n+1) (A L (AA n++b++a++V)) =
@@ -302,8 +305,11 @@ theorem end3succ (n : Nat) (L : List Bool) (hL : Stack L) (d : Bool) :
   have g := eSweep (n+1) (true::false::true::true::L) (pad d)
   have k : run0 table 6 (E (OO (n+1)++true::false::true::true::L) (pad d)) =
       some (A (Qe n L) [true]) := by
-    cases d <;> simp only [OO,rep,List.cons_append,List.nil_append,List.append_assoc,
-      ooShift,Qe,Se] <;> rfl
+    have H : run0 table 6 (E (OO (n+1)++true::false::true::true::L) (pad d)) =
+        some (A (false::true::(OO n++true::false::true::true::L)) [true]) := by
+      cases d <;> rfl
+    rw [ooShift] at H
+    exact H
   have H : Live (A L (false::(AA (n+2)++pad d))) (A (Qe n L) [true]) := by
     refine ⟨4+2*(n+1)+6,by omega,?_⟩
     simpa only [AA,rep,List.append_assoc] using join0 (join0 h g) k
