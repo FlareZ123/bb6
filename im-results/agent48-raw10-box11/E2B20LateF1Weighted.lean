@@ -41,7 +41,10 @@ theorem weighted (B : Nat) (hB : 580812725 ≤ B)
       | succ n ih =>
         rw [run_append]
         cases he : run m n BB6Coverage.blank with
-        | none => simp [he] at ih
+        | none =>
+          change (run m n BB6Coverage.blank).isSome = true at ih
+          rw [he] at ih
+          contradiction
         | some a =>
           obtain ⟨mv,hv⟩ := htotal (readSlot a)
           simp [he,run,rawStep,hv]
