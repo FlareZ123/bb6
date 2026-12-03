@@ -1,0 +1,244 @@
+{
+  "root": "1RB0LF1RC---0RD---1LE---0LA------1RA",
+  "query": {
+    "step": 9,
+    "slot": 5
+  },
+  "stats": {
+    "cycle": 25039,
+    "split": 1523,
+    "last": 8469,
+    "far": 1545
+  },
+  "children": [
+    {
+      "i": 0,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 1,
+      "stats": {
+        "split": 116,
+        "cycle": 2103,
+        "last": 533,
+        "far": 33
+      },
+      "maxQuery": 152,
+      "maxStates": 227
+    },
+    {
+      "i": 2,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 3,
+      "stats": {
+        "split": 90,
+        "cycle": 1615,
+        "last": 436,
+        "far": 20
+      },
+      "maxQuery": 179,
+      "maxStates": 1033
+    },
+    {
+      "i": 4,
+      "stats": {
+        "split": 108,
+        "cycle": 1790,
+        "last": 654,
+        "far": 41
+      },
+      "maxQuery": 153,
+      "maxStates": 371
+    },
+    {
+      "i": 5,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 6,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 7,
+      "stats": {
+        "split": 226,
+        "cycle": 3191,
+        "last": 1756,
+        "far": 252
+      },
+      "maxQuery": 961,
+      "maxStates": 2678
+    },
+    {
+      "i": 8,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 9,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 10,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 11,
+      "stats": {
+        "split": 71,
+        "cycle": 1182,
+        "last": 430,
+        "far": 22
+      },
+      "maxQuery": 119,
+      "maxStates": 1588
+    },
+    {
+      "i": 12,
+      "stats": {
+        "split": 112,
+        "cycle": 1983,
+        "last": 542,
+        "far": 52
+      },
+      "maxQuery": 114,
+      "maxStates": 203
+    },
+    {
+      "i": 13,
+      "stats": {
+        "split": 126,
+        "cycle": 2255,
+        "last": 558,
+        "far": 86
+      },
+      "maxQuery": 102,
+      "maxStates": 302
+    },
+    {
+      "i": 14,
+      "stats": {
+        "split": 139,
+        "cycle": 2009,
+        "far": 551,
+        "last": 638
+      },
+      "maxQuery": 141,
+      "maxStates": 465
+    },
+    {
+      "i": 15,
+      "stats": {
+        "split": 149,
+        "cycle": 2640,
+        "last": 716,
+        "far": 72
+      },
+      "maxQuery": 121,
+      "maxStates": 296
+    },
+    {
+      "i": 16,
+      "stats": {
+        "split": 135,
+        "cycle": 2244,
+        "last": 799,
+        "far": 63
+      },
+      "maxQuery": 207,
+      "maxStates": 596
+    },
+    {
+      "i": 17,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 18,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 19,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 20,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 21,
+      "stats": {
+        "split": 161,
+        "cycle": 2476,
+        "last": 961,
+        "far": 267
+      },
+      "maxQuery": 195,
+      "maxStates": 507
+    },
+    {
+      "i": 22,
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0
+    },
+    {
+      "i": 23,
+      "stats": {
+        "split": 90,
+        "cycle": 1539,
+        "last": 446,
+        "far": 86
+      },
+      "maxQuery": 193,
+      "maxStates": 1588
+    }
+  ],
+  "unresolved": 0
+}

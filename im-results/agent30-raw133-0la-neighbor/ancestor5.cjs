@@ -60,10 +60,10 @@ function phaseSpecs(){
 }
 function buildBranch(d,x,opts={},previous=null){
   if(!Number.isInteger(x)||x<0||x>=24)throw Error("bad move");
-  const root=d.parse(ROOT), target=TARGET, recipe={}, used=new Set(), far=[], open=[], residual=[], stats={};
+  const rootLiteral=opts.root??ROOT, root=d.parse(rootLiteral), target=opts.target??TARGET, recipe={}, used=new Set(), far=[], open=[], residual=[], stats={};
   const replay=previous!==null, fallback=opts.fallback??LONG, limit=opts.limit??LIMIT;
   const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram,modStack:(...args)=>modStack(d,...args)};
-  const base=d.baseSpecs(), extra=d.extraSpecs(), phases=phaseSpecs();
+  const base=d.baseSpecs(), extra=d.extraSpecs().slice(0,opts.extraSpecCount), phases=phaseSpecs();
   let maxQuery=0, maxStates=0, longScans=0;
   const inc=k=>stats[k]=(stats[k]||0)+1;
   function classify(p,t){
@@ -76,8 +76,8 @@ function buildBranch(d,x,opts={},previous=null){
     const v=d.scan(p,fallback);longScans++;
     if(v[0]!=="open")return ["scan",fallback,v];
     if(!opts.fastOnly){
-      const f=d.far(p,extra,limit)||findPhase(p)||findMod(p)||findModStack(p);
-      if(f)return ["far",f.spec,limit,f.cert];
+      const f=d.far(p,extra,opts.extraStateLimit??limit)||findPhase(p)||findMod(p)||findModStack(p);
+      if(f)return ["far",f.spec,f.spec[0]==="blockRle"?(opts.extraStateLimit??limit):limit,f.cert];
     }
     return ["unknown"];
   }
@@ -118,15 +118,15 @@ function buildBranch(d,x,opts={},previous=null){
     if(v[0]!=="cycle"&&v[0]!=="state")throw Error("unexpected scan "+v[0]);
     inc(v[0]);return v;
   }
-  const p=root.slice();p[3]=x;
+  const p=root.slice();p[opts.slot??3]=x;
   const tree=visit(p);
   if(replay&&used.size!==Object.keys(previous).length)throw Error("unused replay recipe");
-  return {x,root:ROOT,child:d.show(p),target:TARGET,stats,maxQuery,maxStates,longScans,recipe,tree,open,far,residual};
+  return {x,root:rootLiteral,child:d.show(p),target,stats,maxQuery,maxStates,longScans,recipe,tree,open,far,residual};
 }
-function emitBranch(d,emitter,b){
-  const id=String(b.x).padStart(2,"0"), prefix="Raw133A30A5X"+id, namespace="BB6.Agent30Raw133A5X"+id;
+function emitBranch(d,emitter,b,opts={}){
+  const id=String(b.x).padStart(2,"0"), prefix=(opts.prefix??"Raw133A30A5X")+id, namespace=(opts.namespace??"BB6.Agent30Raw133A5X")+id;
   const kids=Array.from({length:24},()=>["target"]);kids[b.x]=b.tree;
-  const e={root:ROOT,target:TARGET,tree:["split",8,3,kids],open:b.open};
+  const e={root:b.root,target:b.target,tree:["split",opts.query??8,opts.slot??3,kids],open:b.open};
   const all=emitter.emitSources(e,b.far,prefix,namespace,d);
   const out={};
   const adjust=s=>s.replaceAll("WeightedBound 1000","WeightedBound "+BOUND)
@@ -172,7 +172,7 @@ function emitBranch(d,emitter,b){
       "#print axioms frontier_exact\n#print axioms child_cover_of_residuals\n";
   }
   s+="#print axioms frontier_count\nend "+namespace+"\n";
-  out["Raw133A30A5Branch"+id+".lean"]=s;
+  out[(opts.branchPrefix??"Raw133A30A5Branch")+id+".lean"]=s;
   return out;
 }
 module.exports={ROOT,TARGET,BOUND,buildBranch,emitBranch,phaseBlocks,phaseSpecs,modGram,modSpecs,modStack,modStackSpecs};
