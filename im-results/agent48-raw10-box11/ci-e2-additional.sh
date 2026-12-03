@@ -50,7 +50,7 @@ if [[ "${TARGET:-}" == "e4extrafar" ]]; then
   tar czf /tmp/box11-e2-output/ExtraFAR.tar.gz ExtraFAR*.lean ExtraFAR*.olean Generic{Block,SparseBlock}.{lean,olean} OneRASparse*.lean OneRASparse*.olean ExtraFAR.log
   exit
 fi
-if [[ "${TARGET:-}" == "e2cut" || "${TARGET:-}" == "e2extend" || "${TARGET:-}" == "e2b22extend" ]]; then
+if [[ "${TARGET:-}" == "e2cut" || "${TARGET:-}" == "e2extend" || "${TARGET:-}" == "e2b22extend" || "${TARGET:-}" == "e2triple" ]]; then
   bash "$D/ci-e2-cut.sh" "$D"
   exit
 fi

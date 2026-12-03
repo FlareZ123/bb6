@@ -28,7 +28,7 @@ grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E
 tar czf /tmp/box11-e2-output/E2HostedCut.tar.gz Box11E2Sweep.{lean,olean} Box11E2HostedCut.{lean,olean,log} Box11Core.{lean,olean} Box11BranchCore.{lean,olean}
 cp Box11E2HostedCut.log /tmp/box11-e2-output/
 
-if [[ "${TARGET:-}" == e2extend || "${TARGET:-}" == e2b22extend ]]; then
+if [[ "${TARGET:-}" == e2extend || "${TARGET:-}" == e2b22extend || "${TARGET:-}" == e2triple ]]; then
   while read -r b id hash; do
     z="/tmp/box11-zips/$id.zip"
     gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$z"
@@ -52,7 +52,7 @@ ARTIFACTS
   cp Box11E2Extend.log /tmp/box11-e2-output/
 fi
 
-if [[ "${TARGET:-}" == e2b22extend ]]; then
+if [[ "${TARGET:-}" == e2b22extend || "${TARGET:-}" == e2triple ]]; then
   z="/tmp/box11-zips/15673074738.zip"
   gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15673074738/zip" > "$z"
   echo "e979b5e0c3a08264370e259bbd0e4c026bf02f843ee71625840b00ff041e6ca6  $z" | sha256sum -c -
@@ -66,4 +66,25 @@ if [[ "${TARGET:-}" == e2b22extend ]]; then
   grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2B22Extend.log
   tar czf /tmp/box11-e2-output/E2B22Extend.tar.gz Box11E2B22Extend.{lean,olean,log}
   cp Box11E2B22Extend.log /tmp/box11-e2-output/
+fi
+
+if [[ "${TARGET:-}" == e2triple ]]; then
+  while read -r b id hash; do
+    z="/tmp/box11-zips/$id.zip"
+    gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$z"
+    echo "$hash  $z" | sha256sum -c -
+    dir="$PWD/hosted-e2/B$b"
+    mkdir -p "$dir"
+    unzip -p "$z" "E2B$b.tar.gz" | tar xz -C "$dir"
+    grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$dir/E2B${b}Cover.log"
+    export LEAN_PATH="$LEAN_PATH:$dir"
+  done <<'ARTIFACTS'
+1 15674846341 a85c39d87cea7e8fa85099d5943a9324ca8e0fd010b13411aa8f33bb4388f1c7
+13 15674916788 0407b026f8d42f2bb6ad6676a27dbd8f9fe580788094805a1ce973c7c7a1ec11
+ARTIFACTS
+  cp "$D/Box11E2Triple.lean" .
+  lean -j1 -o Box11E2Triple.olean Box11E2Triple.lean | tee Box11E2Triple.log
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2Triple.log
+  tar czf /tmp/box11-e2-output/E2Triple.tar.gz Box11E2Triple.{lean,olean,log}
+  cp Box11E2Triple.log /tmp/box11-e2-output/
 fi
