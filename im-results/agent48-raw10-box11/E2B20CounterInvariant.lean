@@ -42,7 +42,7 @@ theorem value_zero (n : Nat) : value (bits false n) = 0 := by
 theorem value_ones (n : Nat) : value (bits true n) = cap n := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [bits,value,cap,ih,if_true]
+  | succ n ih => simp only [bits,value,cap,ih,ite_true]
 
 theorem value_append_zero (w : List Bool) : value (w++[false]) = value w := by
   induction w with
@@ -52,7 +52,7 @@ theorem value_append_zero (w : List Bool) : value (w++[false]) = value w := by
 theorem value_zero_one (n : Nat) : value (bits false n ++ [true]) = cap n + 1 := by
   induction n with
   | zero => rfl
-  | succ n ih => simp only [bits,List.cons_append,value,cap,if_false,if_true,ih]; omega
+  | succ n ih => simp only [bits,List.cons_append,value,cap,Bool.false_eq_true,ite_false,ite_true,ih]; omega
 
 theorem value_inj (a b : List Bool) (hlen : a.length=b.length)
     (hv : value a=value b) : a=b := by
@@ -63,7 +63,7 @@ theorem value_inj (a b : List Bool) (hlen : a.length=b.length)
     | nil => simp at hlen
     | cons y ys =>
       have hl : xs.length=ys.length := by simpa using hlen
-      cases x <;> cases y <;> simp only [value,if_false,if_true] at hv
+      cases x <;> cases y <;> simp only [value,Bool.false_eq_true,ite_false,ite_true] at hv
       · have hv' : value xs=value ys := by omega
         rw [ih ys hl hv']
       · omega
@@ -79,7 +79,7 @@ theorem borrow_shape (w : List Bool) (hp : 0<value w) :
     cases b with
     | true => exact ⟨0,w,rfl⟩
     | false =>
-      have hp' : 0<value w := by simp only [value,if_false] at hp; omega
+      have hp' : 0<value w := by simp only [value,Bool.false_eq_true,ite_false] at hp; omega
       obtain ⟨h,t,ht⟩ := ih hp'
       exact ⟨h+1,t,by simp only [bits,List.cons_append,← ht]⟩
 
@@ -88,7 +88,7 @@ theorem borrow_value (h : Nat) (t : List Bool) :
   induction h with
   | zero => simp [bits,value]
   | succ h ih =>
-    simp only [bits,List.cons_append,value,if_false,if_true]
+    simp only [bits,List.cons_append,value,Bool.false_eq_true,ite_false,ite_true]
     omega
 
 theorem borrow_length (h : Nat) (t : List Bool) :
@@ -115,7 +115,7 @@ theorem decC (v : Variant) (p : Nat) (w : List Bool) (hp : 0<value w) :
       LiveReach v (C p (enc w)) (C (p+1) (enc w')) := by
   obtain ⟨h,t,rfl⟩ := borrow_shape w hp
   refine ⟨bits true h ++ false::t,(borrow_length h t).symm,(borrow_value h t).symm,?_⟩
-  simpa only [enc_append,enc_bits,enc,if_false,if_true,List.append_assoc] using
+  simpa only [enc_append,enc_bits,enc,Bool.false_eq_true,ite_false,ite_true,List.append_assoc] using
     decrement v p h 0 (enc t)
 
 theorem decK (v : Variant) (p k : Nat) (w : List Bool) (hp : 0<value w) :
@@ -123,7 +123,7 @@ theorem decK (v : Variant) (p k : Nat) (w : List Bool) (hp : 0<value w) :
       LiveReach v (K p (k+1) (enc w)) (K (p+1) k (enc w')) := by
   obtain ⟨h,t,rfl⟩ := borrow_shape w hp
   refine ⟨bits true h ++ false::t,(borrow_length h t).symm,(borrow_value h t).symm,?_⟩
-  simpa only [enc_append,enc_bits,enc,if_false,if_true,List.append_assoc] using
+  simpa only [enc_append,enc_bits,enc,Bool.false_eq_true,ite_false,ite_true,List.append_assoc] using
     Kstep v p h k (enc t)
 
 /-- Consume the whole unary right reservoir, keeping the bit width fixed. -/
@@ -155,10 +155,10 @@ theorem rollover (v : Variant) (j : Nat) :
   have hnpos : 1≤n := by omega
   have h1 : LiveReach v (C n (enc (bits false (j+2))))
       (H n (rep O ((j+2)+1))) := by
-    simpa only [enc_bits,if_false] using overflowInit v n (j+2) 0 []
+    simpa only [enc_bits,Bool.false_eq_true,ite_false] using overflowInit v n (j+2) 0 []
   have h2 : LiveReach v (H n (rep O ((j+2)+1)))
       (K 0 (n-1) (enc (false::bits true (j+2)))) := by
-    simpa only [show n-1+1=n by omega,enc,enc_bits,if_false,if_true] using
+    simpa only [show n-1+1=n by omega,enc,enc_bits,Bool.false_eq_true,ite_false,ite_true] using
       overflowFirst v 0 (j+2) (n-1) []
   have hv : value (false::bits true (j+2)) = 2*cap (j+2) := by
     simp [value,value_ones]
@@ -166,7 +166,7 @@ theorem rollover (v : Variant) (j : Nat) :
   have he : w=true::(bits false (j+1) ++ [true]) := by
     apply value_inj
     · simpa [bits_len] using hl
-    · simp only [value,if_true,value_zero_one]
+    · simp only [value,ite_true,value_zero_one]
       omega
   subst w
   have h3' : Reach v (K 0 (n-1) (enc (false::bits true (j+2))))
@@ -174,13 +174,13 @@ theorem rollover (v : Variant) (j : Nat) :
     simpa only [Nat.zero_add] using h3
   have h4 : LiveReach v (K (n-1) 0 (enc (true::(bits false (j+1) ++ [true]))))
       (G n (O ++ rep Z (j+2) ++ O)) := by
-    simpa only [enc,enc_append,enc_bits,if_true,if_false,rep,List.append_assoc,
+    simpa only [enc,enc_append,enc_bits,ite_true,Bool.false_eq_true,ite_false,rep,List.append_assoc,
       List.append_nil,List.nil_append,show n-1+1=n by omega] using
       Kend v (n-1) 0 0 (enc (bits false (j+1) ++ [true]))
   have h5 := postG v n (j+2) 0 []
   have h6 : LiveReach v (J n (rep O ((j+2)+1) ++ Z))
       (C (n+1) (enc (bits true (j+2) ++ [false]))) := by
-    simpa only [enc_append,enc_bits,enc,if_true,if_false,List.append_nil] using postJ v n (j+2) 0 []
+    simpa only [enc_append,enc_bits,enc,ite_true,Bool.false_eq_true,ite_false,List.append_nil] using postJ v n (j+2) 0 []
   exact live_join h1 (reach_join (live_to_reach h2) (reach_join h3'
     (reach_join (live_to_reach h4) (reach_join (live_to_reach h5) (live_to_reach h6)))))
 
@@ -221,7 +221,7 @@ theorem never (v : Variant) (m : Machine)
     induction k with
     | zero =>
       obtain ⟨t,ht,hr⟩ := seed v
-      exact ⟨t,1,[true,false],by omega,by decide,by simpa [enc] using hr⟩
+      exact ⟨t,1,[true,false],by omega,by unfold Inv; decide,by simpa [enc] using hr⟩
     | succ k ih =>
       obtain ⟨t,p,w,ht,hi,hr⟩ := ih
       obtain ⟨w',hi',hs⟩ := grow v p w hi
