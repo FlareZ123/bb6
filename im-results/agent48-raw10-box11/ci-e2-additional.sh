@@ -54,6 +54,19 @@ if [[ "${TARGET:-}" == "e2cut" || "${TARGET:-}" == "e2extend" || "${TARGET:-}" =
   bash "$D/ci-e2-cut.sh" "$D"
   exit
 fi
+if [[ "${TARGET:-}" == "e2b24queue" ]]; then
+  for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
+    m="$(basename "$src" .lean)"
+    cp "$src" "$m.lean"
+    lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+  done
+  cp "$D/E2B24QueueCore.lean" .
+  lean -j1 -o E2B24QueueCore.olean E2B24QueueCore.lean | tee E2B24QueueCore.log
+  if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" E2B24QueueCore.log; then exit 1; fi
+  mkdir -p /tmp/box11-e2-output
+  cp E2B24QueueCore.{lean,olean,log} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
+  exit 0
+fi
 if [[ "${TARGET:-}" == "e2b20growth" ]]; then
   for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
     m="$(basename "$src" .lean)"
