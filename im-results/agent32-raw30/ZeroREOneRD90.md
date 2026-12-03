@@ -1,6 +1,6 @@
 # Raw30 / ZeroRE / 1RD row 90: unbounded nested packet recurrence
 
-Machine `1RB---1RC1LF0RD0RE1LB0LD1RD0RC0LC0LA`, discovery row 90 of [1RD.json](discovery-46865799811/1RD.json). The only missing transition is A1. The proof below shows the blank computation never queries A1, hence every completion of this partial machine is nonhalting. Paper proof by finite local transition identities and nested induction; Lean acceptance pending.
+Machine `1RB---1RC1LF0RD0RE1LB0LD1RD0RC0LC0LA`, discovery row 90 of [1RD.json](discovery-46865799811/1RD.json). The only missing transition is A1. The proof below shows the blank computation never queries A1, hence every completion of this partial machine is nonhalting. Paper proof by finite local transition identities and nested induction; accepted by Lean 4.36.0-rc2.
 
 ## Notation and local identities
 
@@ -41,4 +41,8 @@ The literal blank computation reaches A(empty,0011001) after exactly 17 steps, c
     B(01 Y(reverse(P)) Y(1) 1,11).
 Pop the first of the r+1 packets. Apply Drain to the remaining r packets in order, obtaining B(1,11 X(P')) with |P'|=r+1 and odd entries. The final two-step B rule returns A(empty,0011 X(P')). The return has positive cost and never uses A1. Induction therefore gives arbitrarily long defined blank prefixes; no completion can halt.
 
-This proof does not depend on guessing a closed form for individual packet lengths, and the recursion is well-founded by the number of right packets rather than tape width. It closes the mathematical obligation for this one literal only; the Lean source gate, integration into the generated child, and other residual obligations remain separate.
+This proof does not depend on guessing a closed form for individual packet lengths, and the recursion is well-founded by the number of right packets rather than tape width. It closes the mathematical obligation for this one literal only; integration into the generated child and other residual obligations remain separate.
+
+## Kernel acceptance
+
+Theorem `BB6.Agent32Raw30ZeroREOneRD90.never` in [Raw30ZeroREOneRD90.lean](Raw30ZeroREOneRD90.lean), source commit e35b8157299e9d4f87949c66c158625117a7d8f8, passed [run 47014839093](https://github.com/FlareZ123/bb6/actions/runs/47014839093). Axiom profile `[propext, Classical.choice, Quot.sound]`. Artifact 15675739280 SHA256 `76f3a869a03d9118b242d0c151d024cd5764bd309b9c5b198023b551672ce73b`. The first source attempt failed solely at explicit list-append normalization; the accepted revision uses the same recurrence. No global decrement claimed.

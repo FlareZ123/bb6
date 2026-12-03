@@ -35,4 +35,4 @@ This lowers the unresolved list to 49 (plus the 0LE pump pending). The 1LD and 1
 
 ## Row 90 of 1RD: mathematical nonhalting proof
 
-[Unbounded nested packet recurrence](ZeroREOneRD90.md) gives a new all-time paper proof for row 90, using strong induction on the number of right packets. [Literal checker](ZeroREOneRD90.js) checks the finite local identities. Lean source acceptance and child integration are pending; do not count a global decrement.
+[Unbounded nested packet recurrence](ZeroREOneRD90.md) gives a new all-time paper proof for row 90, using strong induction on the number of right packets. [Literal checker](ZeroREOneRD90.js) checks the finite local identities. Lean source accepted in run 47014839093, commit e35b8157299e9d4f87949c66c158625117a7d8f8. Child integration pending; do not count a global decrement.
