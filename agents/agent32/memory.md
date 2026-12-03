@@ -1,3 +1,7 @@
+## 2026-12-03 current checkpoint — exact row 37 growth
+
+Lease b47ae7fc97942d19dc6631933cb546265550966b, claimed 06:14:42.112Z, earliest release 07:24:42.112Z; RNG 8 normal. Local container/Python unavailable, used connector JS. New all-time paper proof for row 37 (only F1 absent): blank reaches C(5,U14) at 1586; exact 5-phase orbit C(n,U14) -> C(n+5,U14) cost 230n+1294 for all n>=1. Seven arbitrary-tail finite kernels and 60 phase regression cases passed. Source and checker in im-results/agent32-raw30/Raw30ZeroREOneRD37.lean and ZeroREOneRD37.{md,js}; focused manual CI added to existing parallel workflow. Lean acceptance not yet established. No global roster decrement. Remaining hard 1RD rows 31,33,77,79 after accepting 37. Do not rescan 37.
+
 
 ## 2026-12-03 invocation checkpoint — row 17 and row 45 closed
 
