@@ -55,7 +55,7 @@ theorem splitN_same (c : Cell) (x : Nat) :
   by_cases he : x%2=0
   · have hh : x=2*(x/2) := by omega
     simp only [Cell.splitN,he,ne_eq,not_true_eq_false,decide_false, Bool.false_eq_true,ite_false,Nat.add_zero,Nat.mul_assoc]
-    rw [← Nat.mul_assoc c.ns 2 (x/2),Nat.mul_comm c.ns 2,Nat.mul_assoc,← hh]
+    rw [Nat.mul_left_comm 2 c.ns (x/2),← hh]
   · have hh : x=2*(x/2)+1 := by omega
     simp only [Cell.splitN,he,ne_eq,not_false_eq_true,decide_true,ite_true]
     calc
@@ -147,7 +147,7 @@ def rootCell : Cell := ⟨23,1,21,3⟩
 theorem root_cell_repr (n m : Nat) (hb : BalancedPair n m) :
     n=rootCell.n0+rootCell.ns*(n-23) ∧ m=rootCell.m0+rootCell.ms*((m-21)/3) := by
   unfold BalancedPair at hb
-  unfold rootCell
+  change n=23+1*(n-23) ∧ m=21+3*((m-21)/3)
   constructor <;> omega
 
 theorem root_covered_return (t : CoverTree) (ht : t.check rootCell=true)
