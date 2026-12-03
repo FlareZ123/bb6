@@ -11,6 +11,8 @@ theorem pumpFeeder_run (W : List Nat) :
       some (404,⟨W,1,[6,24,6]⟩) := by
   simp [markedSectionRun, wholeStep, sweep1, mkGap, resetOut, List.replicate_succ]
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 10000000 in
 theorem pumpFeeder_live (W : List Nat) :
     LiveAt 404 (sect (0::0::W) 1 [24,6]) (sect W 1 [6,24,6]) :=
   markedSectionRun_live (pumpFeeder_run W)
