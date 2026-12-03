@@ -4,9 +4,9 @@
   "stats": {
     "split": 221,
     "cycle": 3441,
-    "far": 216,
+    "far": 222,
     "last": 1420,
-    "unresolved": 7
+    "unresolved": 1
   },
   "maxQuery": 212,
   "maxStates": 3257,
@@ -945,7 +945,14 @@
       10000
     ],
     "1RB0LF1RC1LC0RD0RE1LE1LB0LA0LD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        5,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC1LC0RD0RE1LE1RB0LA0LD---1LA": [
       "far",
@@ -958,7 +965,14 @@
       10000
     ],
     "1RB0LF1RC1LC0RD0RE1LE---0LA0LF0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LC0RD0RE1LE1LB0LA0RB---1LA": [
       "far",
@@ -989,7 +1003,14 @@
       10000
     ],
     "1RB0LF1RC1LC0RD0RE1LE---0LA0RD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LC0RD0RE1LE0LA0LA0RE---1LA": [
       "far",
@@ -1012,10 +1033,24 @@
       10000
     ],
     "1RB0LF1RC1LC0RD0RE1LE---0LA0RF0LC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LC0RD0RE1LE---0LA0RF1LE1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LC0RD0RE1LE0LB0LA1LB---1LA": [
       "far",
@@ -1260,7 +1295,14 @@
       10000
     ],
     "1RB0LF1RC1LC0RD0RE1LE---0LA1RE0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LC0RD1LB1LE0RA0LA---0LA1LA": [
       "far",
@@ -1906,12 +1948,6 @@
     ]
   },
   "residual": [
-    "1RB0LF1RC1LC0RD0RE1LE---0LA0LB0RA1LA",
-    "1RB0LF1RC1LC0RD0RE1LE1LB0LA0LD---1LA",
-    "1RB0LF1RC1LC0RD0RE1LE---0LA0LF0RC1LA",
-    "1RB0LF1RC1LC0RD0RE1LE---0LA0RD---1LA",
-    "1RB0LF1RC1LC0RD0RE1LE---0LA0RF0LC1LA",
-    "1RB0LF1RC1LC0RD0RE1LE---0LA0RF1LE1LA",
-    "1RB0LF1RC1LC0RD0RE1LE---0LA1RE0RC1LA"
+    "1RB0LF1RC1LC0RD0RE1LE---0LA0LB0RA1LA"
   ]
 }

@@ -8,14 +8,8 @@ set_option maxHeartbeats 0
 
 def actualChild : PartialMachine := child ⟨true,false,2⟩
 def frontier := residuals actualChild 6 kid14
-theorem frontier_count : frontier.length = 7 := by decide +kernel
-def targetTables : List PartialMachine := [forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, none, some ⟨false,false,0⟩, some ⟨false,false,1⟩, some ⟨false,true,0⟩, some ⟨true,false,0⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, some ⟨true,false,1⟩, some ⟨false,false,0⟩, some ⟨false,false,3⟩, none, some ⟨true,false,0⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, none, some ⟨false,false,0⟩, some ⟨false,false,5⟩, some ⟨false,true,2⟩, some ⟨true,false,0⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, none, some ⟨false,false,0⟩, some ⟨false,true,3⟩, none, some ⟨true,false,0⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, none, some ⟨false,false,0⟩, some ⟨false,true,5⟩, some ⟨false,false,2⟩, some ⟨true,false,0⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, none, some ⟨false,false,0⟩, some ⟨false,true,5⟩, some ⟨true,false,4⟩, some ⟨true,false,0⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, none, some ⟨false,false,0⟩, some ⟨true,true,4⟩, some ⟨false,true,2⟩, some ⟨true,false,0⟩])]
+theorem frontier_count : frontier.length = 1 := by decide +kernel
+def targetTables : List PartialMachine := [forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, none, some ⟨false,false,0⟩, some ⟨false,false,1⟩, some ⟨false,true,0⟩, some ⟨true,false,0⟩])]
 theorem frontier_exact : frontier.all (fun e => targetTables.any (fun t => tableOK e.2 t)) = true := by decide +kernel
 theorem child_cover_of_residuals (B : Nat) (hb : 1000000 ≤ B)
     (hs : ∀ t ∈ targetTables, Cover (WeightedBound B) t) : Cover (WeightedBound B) actualChild := by

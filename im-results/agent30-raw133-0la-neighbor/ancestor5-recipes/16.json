@@ -5,8 +5,7 @@
     "split": 296,
     "cycle": 3974,
     "last": 2604,
-    "far": 224,
-    "unresolved": 7
+    "far": 231
   },
   "maxQuery": 312,
   "maxStates": 1588,
@@ -334,7 +333,14 @@
       10000
     ],
     "1RB0LF1RC1LE0RD0RA1LE---0LA0LC0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LE0RD0RD1LE0LA0LA0LC---1LA": [
       "far",
@@ -875,7 +881,14 @@
       10000
     ],
     "1RB0LF1RC1LE0RD1RB1LE---0LA0RA0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LE0RD0RA1LE---0LA0RA0RD1LA": [
       "far",
@@ -1206,7 +1219,14 @@
       10000
     ],
     "1RB0LF1RC1LE0RD1RC1LE0RD0LA0RD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LE0RD---1LE0RF0LA0RD1RC1LA": [
       "far",
@@ -1593,7 +1613,14 @@
       10000
     ],
     "1RB0LF1RC1LE0RD1RC1LE0RD0LA1LC---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LE0RD0LB1LE0RE0LA1LC---1LA": [
       "far",
@@ -1636,7 +1663,14 @@
       10000
     ],
     "1RB0LF1RC1LE0RD0RA1LE---0LA1LE0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LE0RD0RD1LE0LA0LA1LE---1LA": [
       "far",
@@ -1953,10 +1987,24 @@
       10000
     ],
     "1RB0LF1RC1LE0RD1RD1LE0RE0LA1RC---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LE0RD1RD1LE1RB0LA1RC---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1LE0RD1RF1LE---0LA1RC1RB1LA": [
       "far",
@@ -2107,13 +2155,5 @@
       10000
     ]
   },
-  "residual": [
-    "1RB0LF1RC1LE0RD0RA1LE---0LA0LC0RC1LA",
-    "1RB0LF1RC1LE0RD1RB1LE---0LA0RA0RC1LA",
-    "1RB0LF1RC1LE0RD1RC1LE0RD0LA0RD---1LA",
-    "1RB0LF1RC1LE0RD1RC1LE0RD0LA1LC---1LA",
-    "1RB0LF1RC1LE0RD0RA1LE---0LA1LE0RC1LA",
-    "1RB0LF1RC1LE0RD1RD1LE0RE0LA1RC---1LA",
-    "1RB0LF1RC1LE0RD1RD1LE1RB0LA1RC---1LA"
-  ]
+  "residual": []
 }

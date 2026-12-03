@@ -5,8 +5,7 @@
     "split": 352,
     "cycle": 4641,
     "last": 2409,
-    "far": 987,
-    "unresolved": 60
+    "far": 1047
   },
   "maxQuery": 570,
   "maxStates": 1229,
@@ -28,7 +27,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0LA0LA---0LA1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RF1LE0LA0LA---0LA1LA": [
       "far",
@@ -143,7 +149,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0LA0LA---0LD1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE0LA0LA---0LD1LA": [
       "far",
@@ -298,7 +311,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0LA0LA---0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE0LA0LA---0RC1LA": [
       "far",
@@ -605,7 +625,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0LA0LA---1LC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RF1LE0LA0LA---1LC1LA": [
       "far",
@@ -1682,7 +1709,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE0LD0LA0LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0LD0LA1LA---1LA": [
       "far",
@@ -1715,16 +1749,44 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0LD0LA1LC---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        2,
+        5,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RA1LE0LD0LA1RA---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RA1LE0LD0LA1RC---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RA1LE0LD0LA1RE---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0LE0LA---0LC1LA": [
       "far",
@@ -2683,7 +2745,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0RB0LA---0LB1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE0RB0LA---0LB1LA": [
       "far",
@@ -3220,16 +3289,44 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE0RD0LA------1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE0RD0LA0RE---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE0RD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE0RD0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RB1LE0RD0LA---1LA1LA": [
       "far",
@@ -3808,7 +3905,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE0RD0LA------1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RF1LE0RD0LA---1LB1LA": [
       "far",
@@ -4119,7 +4223,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE0RF0LA---1LE1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE0RF0LA---1LE1LA": [
       "far",
@@ -4170,7 +4281,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE0RF0LA---1LE1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE0RF0LA---1LF1LA": [
       "far",
@@ -4327,13 +4445,34 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1LA0LA------1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1LA0LA0RE---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1LA0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1LA0LA1RA---1LA": [
       "far",
@@ -4346,7 +4485,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1LA0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RD1LE1LA0LA---0RA1LA": [
       "far",
@@ -4633,7 +4779,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1LA0LA------1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1LA0LA------1LA": [
       "far",
@@ -4646,19 +4799,54 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1LA0LA------1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RD1LE1LA0LA0RD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RD1LE1LA0LA0RF---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RD1LE1LA0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RD1LE1LA0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RF1LE1LA0LA---0LB1LA": [
       "far",
@@ -5123,7 +5311,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1LD0LA0LC---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1LD0LA0LC---1LA": [
       "far",
@@ -5210,7 +5405,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1LD0LA0RF---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE1LD0LA0RF---1LA": [
       "far",
@@ -5243,7 +5445,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1LD0LA0RF---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1LD0LA0RF---1LA": [
       "far",
@@ -5256,16 +5465,44 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1LD0LA0RF---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RD1LE1LD0LA0RF---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1LD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1LD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE1LD0LA1LB---1LA": [
       "far",
@@ -5298,7 +5535,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1LD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1LD0LA1LB---1LA": [
       "far",
@@ -5311,10 +5555,24 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1LD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RD1LE1LD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RB1LE1LD0LA1LC---1LA": [
       "far",
@@ -5357,7 +5615,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1LD0LA1LD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE1LD0LA1LE---1LA": [
       "far",
@@ -5380,10 +5645,24 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1LD0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1LD0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE1LD0LA1RB---1LA": [
       "far",
@@ -5416,7 +5695,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1LD0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1LD0LA1RB---1LA": [
       "far",
@@ -5429,10 +5715,24 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1LD0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RD1LE1LD0LA1RB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE1LD0LA1RC---1LA": [
       "far",
@@ -5465,7 +5765,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1LD0LA1RD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE1LE0LA---0LC1LA": [
       "far",
@@ -6832,7 +7139,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0RE1LE1RA0LA---1LD1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        8,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE1RA0LA---1LD1LA": [
       "far",
@@ -7333,16 +7647,44 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1RD0LA0LA---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1RD0LA0LA---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE1RD0LA0LD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1RD0LA0LD---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD---1LE1RD0LA0LE0RA1LA": [
       "far",
@@ -7361,13 +7703,34 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1RD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1RD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        7,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1RD0LA1LB---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE1RD0LA1LC---1LA": [
       "far",
@@ -7404,7 +7767,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1RD0LA1RA---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0LE1LE1RD0LA1RA---1LA": [
       "far",
@@ -7437,7 +7807,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1RD0LA1RA---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1RD0LA1RA---1LA": [
       "far",
@@ -7450,7 +7827,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1RD0LA1RA---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LC1LE1RD0LA1RC---1LA": [
       "far",
@@ -7481,7 +7865,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RA1LE1RD0LA1RE---1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1RB1LE1RD0LA1RE---1LA": [
       "far",
@@ -7578,7 +7969,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1RE0LA---0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD1LB1LE1RE0LA---0RC1LA": [
       "far",
@@ -7605,7 +8003,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1RE0LA---0RC1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RF1LE1RE0LA---0RD1LA": [
       "far",
@@ -7810,7 +8215,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD0LB1LE1RE0LA---1RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE1RE0LA---1RA1LA": [
       "far",
@@ -7845,7 +8257,14 @@
       10000
     ],
     "1RB0LF1RC1RB0RD1RC1LE1RE0LA---1RA1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      20000
     ],
     "1RB0LF1RC1RB0RD0RE1LE1RE0LA---1RB1LA": [
       "far",
@@ -8282,66 +8701,5 @@
       10000
     ]
   },
-  "residual": [
-    "1RB0LF1RC1RB0RD0RE1LE0LA0LA---0LA1LA",
-    "1RB0LF1RC1RB0RD0RE1LE0LA0LA---0LD1LA",
-    "1RB0LF1RC1RB0RD0RE1LE0LA0LA---0RC1LA",
-    "1RB0LF1RC1RB0RD0RE1LE0LA0LA---1LC1LA",
-    "1RB0LF1RC1RB0RD1RA1LE0LD0LA0LB---1LA",
-    "1RB0LF1RC1RB0RD0RE1LE0LD0LA1LC---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE0LD0LA1RA---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE0LD0LA1RC---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE0LD0LA1RE---1LA",
-    "1RB0LF1RC1RB0RD0RE1LE0RB0LA---0LB1LA",
-    "1RB0LF1RC1RB0RD0LB1LE0RD0LA------1LA",
-    "1RB0LF1RC1RB0RD0LE1LE0RD0LA0RE---1LA",
-    "1RB0LF1RC1RB0RD0LE1LE0RD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD0LE1LE0RD0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD1RC1LE0RD0LA------1LA",
-    "1RB0LF1RC1RB0RD0LB1LE0RF0LA---1LE1LA",
-    "1RB0LF1RC1RB0RD1RC1LE0RF0LA---1LE1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1LA0LA------1LA",
-    "1RB0LF1RC1RB0RD0LE1LE1LA0LA0RE---1LA",
-    "1RB0LF1RC1RB0RD0LE1LE1LA0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD0LE1LE1LA0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1LA0LA------1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1LA0LA------1LA",
-    "1RB0LF1RC1RB0RD1RD1LE1LA0LA0RD---1LA",
-    "1RB0LF1RC1RB0RD1RD1LE1LA0LA0RF---1LA",
-    "1RB0LF1RC1RB0RD1RD1LE1LA0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD1RD1LE1LA0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1LD0LA0LC---1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1LD0LA0RF---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1LD0LA0RF---1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1LD0LA0RF---1LA",
-    "1RB0LF1RC1RB0RD1RD1LE1LD0LA0RF---1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1LD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD0LE1LE1LD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1LD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1LD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD1RD1LE1LD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1LD0LA1LD---1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1LD0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD0LE1LE1LD0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1LD0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1LD0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD1RD1LE1LD0LA1RB---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1LD0LA1RD---1LA",
-    "1RB0LF1RC1RB0RD0RE1LE1RA0LA---1LD1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1RD0LA0LA---1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1RD0LA0LA---1LA",
-    "1RB0LF1RC1RB0RD1LB1LE1RD0LA0LD---1LA",
-    "1RB0LF1RC1RB0RD1RB1LE1RD0LA0LD---1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1RD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD0LE1LE1RD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1RD0LA1LB---1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1RD0LA1RA---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1RD0LA1RA---1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1RD0LA1RA---1LA",
-    "1RB0LF1RC1RB0RD1RA1LE1RD0LA1RE---1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1RE0LA---0RC1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1RE0LA---0RC1LA",
-    "1RB0LF1RC1RB0RD0LB1LE1RE0LA---1RA1LA",
-    "1RB0LF1RC1RB0RD1RC1LE1RE0LA---1RA1LA"
-  ]
+  "residual": []
 }
