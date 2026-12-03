@@ -47,11 +47,11 @@ theorem dSweep (us : List Nat) (v : Nat) (W : List Bool) (hw : Tail W) :
   induction us generalizing W with
   | nil =>
     refine ⟨C v++W,Tail.block v W hw,?_⟩
-    simpa only [stk,C,a,c,List.append_assoc] using dBot v (true::W)
+    simpa only [stk,C,a,b,c,List.append_assoc,List.cons_append,List.nil_append] using dBot v (true::W)
   | cons u us ih =>
     have h : Live (Z 3 (stk v (u::us)) (true::(b++W)))
         (Z 3 (stk v us) (true::(b++C u++W))) := by
-      simpa only [stk,oneEven,C,a,c,List.append_assoc] using dTop u (stk v us) (true::W)
+      simpa only [stk,oneEven,C,a,b,c,List.append_assoc,List.cons_append,List.nil_append] using dTop u (stk v us) (true::W)
     obtain ⟨R,hr,g⟩ := ih (C u++W) (Tail.block u W hw)
     exact ⟨R,hr,compose (by simpa only [List.append_assoc] using h) g⟩
 
@@ -100,7 +100,7 @@ theorem grow (v : Nat) (us : List Nat) (R : List Bool) (hR : Tail R) :
     cases n with
     | zero =>
       have h : Live (Z 0 (stk v us) (C 0++W)) (Z 0 (stk v (0::us)) W) := by
-        simpa only [C,B,rep,List.append_assoc,List.append_nil] using push6 (stk v us) W
+        simpa only [stk,C,B,rep,List.append_assoc,List.append_nil] using push6 (stk v us) W
       exact ⟨v,0::us,W,hw,h⟩
     | succ n =>
       obtain ⟨v',us',h⟩ := bump v us (C n++W)
@@ -129,7 +129,7 @@ theorem grow (v : Nat) (us : List Nat) (R : List Bool) (hR : Tail R) :
           intro n
           simpa only [List.append_assoc] using Tail.specialMore n m W hw
         obtain ⟨T,ht,g⟩ := dOddStart v us (B (2*m+1)++W) hW
-        exact ⟨0,[],T,ht,by simpa only [B,rep,List.nil_append,oneEven,List.append_assoc] using g⟩
+        exact ⟨0,[],T,ht,by simpa only [show B (2*0) = [] by rfl,List.nil_append,oneEven,List.append_assoc] using g⟩
   | specialEnd n =>
     cases n with
     | succ n =>
