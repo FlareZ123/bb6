@@ -30,7 +30,7 @@ PY
 for m in Box11Core Box11BranchCore Box11Join; do
   lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
 done
-if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" || "${TARGET:-}" == "e4b24split" ]]; then
+if [[ "${TARGET:-}" == "e4b2partial" || "${TARGET:-}" == "e4b24partial" || "${TARGET:-}" == "e4b24split" || "${TARGET:-}" == "e2b4conditional" || "${TARGET:-}" == "e2b20conditional" || "${TARGET:-}" == "e2b24conditional" ]]; then
   cp "$D/Box11Conditional.lean" .
   lean -j1 -o Box11Conditional.olean Box11Conditional.lean | tee Box11Conditional.log
 fi
@@ -70,7 +70,7 @@ if [[ "${TARGET:-}" == "e2b4nested" ]]; then
 fi
 gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15177894575/zip" > /tmp/box11-zips/15177894575.zip
 P="E${E}B$B"
-if [[ "$E" == 4 && ( "$B" == 22 || "$B" == 21 || "$B" == 18 ) ]]; then
+if [[ ( "$E" == 4 && ( "$B" == 22 || "$B" == 21 || "$B" == 18 ) ) || ( "$E" == 2 && ( "$B" == 20 || "$B" == 24 ) ) ]]; then
   tar xzf "$ROOT/im-results/agent48-generic-block/source.tar.gz" -C "$WORK"
   sed -i '/^import FastThreeHoleAudit$/d' GenericSparseBlock.lean
   for m in GenericBlock GenericSparseBlock; do
@@ -131,6 +131,16 @@ if [[ "$E" == 4 && ( "$B" == 1 || "$B" == 3 || "$B" == 12 || "$B" == 20 || "$B" 
     exit 0
   fi
   python3 "$D/reproduce-e4b16.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip --compile | tee "${P}Cover.log"
+elif [[ "$E" == 2 && ( "$B" == 4 || "$B" == 20 || "$B" == 24 ) ]]; then
+  if [[ "$B" == 4 ]]; then
+    z="/tmp/box11-zips/15675626058.zip"
+    gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15675626058/zip" > "$z"
+    echo "ff2e6e0c5601ccb2f43609b867290d092004a1b8387ba90055591fe161c09e60  $z" | sha256sum -c -
+    unzip -qo "$z" -d "$WORK"
+  fi
+  python3 "$D/reproduce-e2-conditional.py" --branch "$B" --oneRA-zip /tmp/box11-zips/15177894575.zip | tee "${P}Prepare.log"
+  bash "$D/ci-e4-b24-split.sh" package
+  exit 0
 elif [[ "$E" == 2 && "$B" == 22 ]]; then
   python3 "$D/reproduce-e2b22.py" --oneRA-zip /tmp/box11-zips/15177894575.zip --stop-after-hard | tee "${P}Prepare.log"
   bash "$D/ci-e4-b24-split.sh" package

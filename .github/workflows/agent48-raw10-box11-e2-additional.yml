@@ -5,7 +5,7 @@ on:
       target:
         description: 'Preserved subrectangle recipe set'
         type: choice
-        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4, e4b24discover, e4b2partial, e4b24partial, e4replace, e4extrafar, e4b2counter, e4b2index8, e4b2join, e4b8, e4b21, e4b22, e4counterextend, e4b24split, e4b24extend, e4b8extend, e4b18split, e4b22split, e4b21extend, e2more, e2b22split, e2extend, e2b4nested, e2b22extend, e2b4discover, e2explore, e2triple]
+        options: [e2, e4b1, e4b3, e4b12, e4b19, e4b20, e4b23, e4b10, e4b16, e4b13, e4b14, e4b15, e4b17, e4, e2cut, e4cut, e4extend, e4scan, e4witness, e4b4discover, e4b2discover, e4b4nested, e4b4, e4b24discover, e4b2partial, e4b24partial, e4replace, e4extrafar, e4b2counter, e4b2index8, e4b2join, e4b8, e4b21, e4b22, e4counterextend, e4b24split, e4b24extend, e4b8extend, e4b18split, e4b22split, e4b21extend, e2more, e2b22split, e2extend, e2b4nested, e2b22extend, e2b4discover, e2explore, e2triple, e2b4conditional, e2b20conditional, e2b24conditional]
         default: e2
       b1:
         description: 'B1 code for the E0=4 replay census'
@@ -17,7 +17,7 @@ permissions:
   actions: read
 jobs:
   branch:
-    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4replace' && inputs.target != 'e4counterextend' && inputs.target != 'e4b24extend' && inputs.target != 'e4b8extend' && inputs.target != 'e4b21extend' && inputs.target != 'e4b24split' && inputs.target != 'e4b18split' && inputs.target != 'e4b22split' && inputs.target != 'e2b22split' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' && inputs.target != 'e4b24discover' && inputs.target != 'e2b4discover' && inputs.target != 'e2explore' }}
+    if: ${{ inputs.target != 'e4cut' && inputs.target != 'e4extend' && inputs.target != 'e4replace' && inputs.target != 'e4counterextend' && inputs.target != 'e4b24extend' && inputs.target != 'e4b8extend' && inputs.target != 'e4b21extend' && inputs.target != 'e4b24split' && inputs.target != 'e4b18split' && inputs.target != 'e4b22split' && inputs.target != 'e2b22split' && inputs.target != 'e4scan' && inputs.target != 'e4witness' && inputs.target != 'e4b4discover' && inputs.target != 'e4b2discover' && inputs.target != 'e4b24discover' && inputs.target != 'e2b4discover' && inputs.target != 'e2explore' && !endsWith(inputs.target, 'conditional') }}
     strategy:
       fail-fast: false
       max-parallel: 3
@@ -171,12 +171,12 @@ jobs:
           git push origin HEAD:main
 
   e4b24prepare:
-    if: ${{ inputs.target == 'e4b24split' || inputs.target == 'e4b18split' || inputs.target == 'e4b22split' || inputs.target == 'e2b22split' }}
+    if: ${{ inputs.target == 'e4b24split' || inputs.target == 'e4b18split' || inputs.target == 'e4b22split' || inputs.target == 'e2b22split' || endsWith(inputs.target, 'conditional') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
-      B: ${{ inputs.target == 'e4b18split' && '18' || (inputs.target == 'e4b22split' || inputs.target == 'e2b22split') && '22' || '24' }}
-      E: ${{ inputs.target == 'e2b22split' && '2' || '4' }}
+      B: ${{ inputs.target == 'e2b4conditional' && '4' || inputs.target == 'e2b20conditional' && '20' || inputs.target == 'e4b18split' && '18' || (inputs.target == 'e4b22split' || inputs.target == 'e2b22split') && '22' || '24' }}
+      E: ${{ (inputs.target == 'e2b22split' || endsWith(inputs.target, 'conditional')) && '2' || '4' }}
       TARGET: ${{ inputs.target }}
     steps:
       - uses: actions/checkout@v4
@@ -200,9 +200,9 @@ jobs:
   e4b24shards:
     needs: e4b24prepare
     env:
-      B: ${{ inputs.target == 'e4b18split' && '18' || (inputs.target == 'e4b22split' || inputs.target == 'e2b22split') && '22' || '24' }}
-      E: ${{ inputs.target == 'e2b22split' && '2' || '4' }}
-    if: ${{ inputs.target == 'e4b24split' || inputs.target == 'e4b18split' || inputs.target == 'e4b22split' || inputs.target == 'e2b22split' }}
+      B: ${{ inputs.target == 'e2b4conditional' && '4' || inputs.target == 'e2b20conditional' && '20' || inputs.target == 'e4b18split' && '18' || (inputs.target == 'e4b22split' || inputs.target == 'e2b22split') && '22' || '24' }}
+      E: ${{ (inputs.target == 'e2b22split' || endsWith(inputs.target, 'conditional')) && '2' || '4' }}
+    if: ${{ inputs.target == 'e4b24split' || inputs.target == 'e4b18split' || inputs.target == 'e4b22split' || inputs.target == 'e2b22split' || endsWith(inputs.target, 'conditional') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -236,9 +236,9 @@ jobs:
   e4b24join:
     needs: e4b24shards
     env:
-      B: ${{ inputs.target == 'e4b18split' && '18' || (inputs.target == 'e4b22split' || inputs.target == 'e2b22split') && '22' || '24' }}
-      E: ${{ inputs.target == 'e2b22split' && '2' || '4' }}
-    if: ${{ inputs.target == 'e4b24split' || inputs.target == 'e4b18split' || inputs.target == 'e4b22split' || inputs.target == 'e2b22split' }}
+      B: ${{ inputs.target == 'e2b4conditional' && '4' || inputs.target == 'e2b20conditional' && '20' || inputs.target == 'e4b18split' && '18' || (inputs.target == 'e4b22split' || inputs.target == 'e2b22split') && '22' || '24' }}
+      E: ${{ (inputs.target == 'e2b22split' || endsWith(inputs.target, 'conditional')) && '2' || '4' }}
+    if: ${{ inputs.target == 'e4b24split' || inputs.target == 'e4b18split' || inputs.target == 'e4b22split' || inputs.target == 'e2b22split' || endsWith(inputs.target, 'conditional') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -263,7 +263,7 @@ jobs:
         run: bash im-results/agent48-raw10-box11/ci-e4-b24-split.sh join
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ env.B == '24' && 'box11-e4-b24-partial-checked' || format('box11-e{0}-b{1}-checked', env.E, env.B) }}
+          name: ${{ env.E == '4' && env.B == '24' && 'box11-e4-b24-partial-checked' || endsWith(inputs.target, 'conditional') && format('box11-e2-b{0}-conditional-checked', env.B) || format('box11-e{0}-b{1}-checked', env.E, env.B) }}
           path: /tmp/box11-e2-output/
           retention-days: 90
           if-no-files-found: error

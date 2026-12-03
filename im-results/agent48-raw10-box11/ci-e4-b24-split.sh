@@ -7,9 +7,8 @@ stage="${1:?package|shard|join}"
 WORK=/tmp/box11-e2
 Z=/tmp/box11-zips
 b="${B:-24}"
-[[ "$b" == 18 || "$b" == 22 || "$b" == 24 ]]
 e="${E:-4}"
-[[ "$e" == 4 || ( "$e" == 2 && "$b" == 22 ) ]]
+[[ ( "$e" == 4 && ( "$b" == 18 || "$b" == 22 || "$b" == 24 ) ) || ( "$e" == 2 && ( "$b" == 4 || "$b" == 20 || "$b" == 22 || "$b" == 24 ) ) ]]
 P="E${e}B$b"
 export P
 ROOT="${GITHUB_WORKSPACE:?}"
@@ -108,7 +107,7 @@ njoin="$(find . -maxdepth 1 -name "$P"'JoinPack*.lean' | wc -l)"
 [[ "$njoin" -gt 0 ]]
 python3 compile_e2.py "$P" JoinPack 0 "$njoin" 1 | tee "$P"Join.log
 lean -j1 -o "$P"Cover.olean "$P"Cover.lean | tee "$P"Cover.log
-if [[ "$b" == 24 ]]; then
+if [[ ( "$e" == 4 && "$b" == 24 ) || ( "$e" == 2 && "$b" != 22 ) ]]; then
   grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "$P"Cover.log
 else
   grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$P"Cover.log
@@ -116,10 +115,13 @@ fi
 if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$P"Cover.log; then exit 1; fi
 mkdir -p /tmp/box11-e2-output
 tar czf /tmp/box11-e2-output/"$P".tar.gz "$P"*.lean "$P"*.olean "$P"Cover.log Box11Core.{lean,olean} Box11BranchCore.{lean,olean} Box11Join.{lean,olean} OneRASparse*.lean OneRASparse*.olean
-if [[ "$b" == 24 ]]; then
+if [[ ( "$e" == 4 && "$b" == 24 ) || ( "$e" == 2 && "$b" != 22 ) ]]; then
   tar czf /tmp/box11-e2-output/"$P"-conditional-deps.tar.gz Box11Conditional.{lean,olean,log}
-  tar czf /tmp/box11-e2-output/"$P"-sweep-deps.tar.gz RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log}
-elif [[ "$e" == 4 ]]; then
+  if [[ -f RootShift.olean ]]; then
+    tar czf /tmp/box11-e2-output/"$P"-sweep-deps.tar.gz RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log}
+  fi
+fi
+if [[ -f GenericBlock.olean ]]; then
   tar czf /tmp/box11-e2-output/"$P"-generic-deps.tar.gz Generic{Block,SparseBlock}.{lean,olean,log}
 fi
 cp "$P"Cover.log /tmp/box11-e2-output/
