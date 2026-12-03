@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Universal odd-phase rank for the three LC/defect variants](OddRankExtended.md): shared nonnegative trigram rank, with strict drop >=172, extends the arbitrary natural-word odd-phase classification to all nine machines. [Integer graph certificate](odd-rank-extended.js).
+
 - [Universal odd-phase rank for six variants](OddRank.md): a nonnegative bigram rank strictly decreases at every normalized odd return except the exact infinite-growth ray 3^n20. This gives a linear-in-gap-mass bound on every finite odd phase, for arbitrary natural words and deficits. [Integer graph certificate](odd-rank.js).
 
 - [Zero-slack first-even safety for seven non-LC variants](TerminalSafety.md): arbitrary depth k>=2, ordinary inner budgets, arbitrary outer m. Signed shortages of up to three units reduce to finite regular-language emptiness, with at most thirteen additional terminal returns; gap-2 transfer extends 1LA to 0LE. No blank-root closure. [Certificate](terminal-safety.js).

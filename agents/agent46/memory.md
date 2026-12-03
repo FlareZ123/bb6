@@ -791,3 +791,7 @@ Extended even-depth post-clean macro to all nine machines using explicit F0=3 ga
 
 ### Odd-phase rank checkpoint (this invocation)
 Six standard variants: universal natural bigram rank on leading-3-stripped gap word. Strict drop >=1 except normalized 20, which grows forever. Exact finite weighted graph (28–34 states) plus natural-gap clamping proof. No source Lean or global coverage claim. See OddRank.md and odd-rank.js. Next: extend to defect/LC decoders; use rank to control even transfers or bound clock. Earlier empirical low-counter patterns not proved; don't promote them.
+
+
+### All-nine odd-phase classification
+Extended streamed token scanner and reverse decoder (synthetic first run at double separator) for 1LC/0LC/0LE; shared integer trigram rank with min decrease 172, all arbitrary naturals via clamping >=12. 30k diagnostics matched independent section implementations. OddRankExtended.md, odd-rank-extended.js. All nine odd-only infinite trajectories eventually enter explicit ray 3^n20. This removes arbitrary odd phase termination as an obstacle; still no blank-root proof or source Lean. Next focus even-return rank relations/terminal reachability, not further phase sampling.
