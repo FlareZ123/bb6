@@ -240,3 +240,9 @@ New mathematical results:
 - [B24 queue recurrence](E2B24-QUEUE.md) (run [47085835509](https://github.com/FlareZ123/bb6/actions/runs/47085835509)): two exact nonhalting cylinders, 50 completions, with full [invariant and original-machine bridge](E2B24Queue.lean). Neither assumes a conjectural eventual period.
 
 The receiving gate [47086447085](https://github.com/FlareZ123/bb6/actions/runs/47086447085) also consumed two earlier accepted B4 residual proofs. It proves B24's entire 9,765,625-table subrectangle unconditionally at weighted 11691, while B4 and B20 retain 9 and 8 explicit one-hole arrays. Source objects and pinned dependency archives are recovered by [ci-e2-reduced.sh](ci-e2-reduced.sh); no broad leaf replay. E2 parent closure still requires the 17 cylinders.
+
+
+## E2 growth and nested counter proofs (2026-12-03)
+The [paired B4 block-cycle derivation](E2B4-BLOCK-CYCLE.md) gives exact seed 2116 and recurrence p→2p+5, with cost 144p²+1160p+2177. Both original-source nonhalting proofs accepted in [47164732626](https://github.com/FlareZ123/bb6/actions/runs/47164732626). The [receiving root](Box11E2ReducedCycle.lean) passed [47166080620](https://github.com/FlareZ123/bb6/actions/runs/47166080620), reducing the prior eight-symbol receiving roster from 11 to **9** exact one-hole arrays at B≥27053.
+
+The [three-variant nested binary counter argument](E2B20-COUNTER-ROLLOVER.md) proves the D8/D16/D17 original-machine NeverHalts statements via seven exact parametric block rewrites and invariant p+x=2^j−2 (width j). [47168634934](https://github.com/FlareZ123/bb6/actions/runs/47168634934) accepted the source and standard axiom audit. [Box11E2ReducedCounter.lean](Box11E2ReducedCounter.lean) receives these three proofs, leaving six literal cylinders, pending receiving gate. No global decrement.
