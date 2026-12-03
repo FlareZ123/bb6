@@ -99,6 +99,10 @@ theorem sweep_mass {a n : Nat} {L R : List Nat} {t : Nat} {s : Section}
         cases R' <;> simp [massPotential,leftWeight,mkGap,tailWeight,tailWeight_append,
           tailWeight_ones,digitWeight] <;> omega
 
+theorem resetOut_gap_one (a b : Nat) (L R : List Nat) :
+    (resetOut a b L R).gap=1 ↔ a≠0 ∧ b=0 := by
+  cases R <;> by_cases ha : a=0 <;> simp [resetOut,ha] <;> omega
+
 theorem wholeStep_mass {s s' : Section} {t : Nat}
     (he : wholeStep s=some (t,s')) :
     massPotential s + (if s.gap≠1 ∧ s'.gap=1 then 1 else 0) ≤ massPotential s' := by
@@ -110,14 +114,14 @@ theorem wholeStep_mass {s s' : Section} {t : Nat}
     subst t; subst s'
     rw [massPotential_front2 L [] 0]
     have h := reset_mass (L.headD 0) (L.tail.headD 0) L.tail.tail [] 0 (by decide)
-    by_cases ha : L.headD 0=0 <;> by_cases hb : L.tail.headD 0=0 <;>
-      simp [resetOut,ha,hb] at h ⊢ <;> omega
+    change _ + (if (0:Nat)≠1 ∧ (resetOut _ _ _ []).gap=1 then 1 else 0) ≤ _
+    simpa only [show (0:Nat)≠1 by decide, true_and, resetOut_gap_one] using h
   · obtain ⟨ht,hs⟩ := Prod.mk.inj (Option.some.inj he)
     subst t; subst s'
     rw [massPotential_front2 L R 3]
     have h := reset_mass (L.headD 0) (L.tail.headD 0) L.tail.tail R 3 (by decide)
-    cases R <;> by_cases ha : L.headD 0=0 <;> by_cases hb : L.tail.headD 0=0 <;>
-      simp [resetOut,ha,hb] at h ⊢ <;> omega
+    change _ + (if (3:Nat)≠1 ∧ (resetOut _ _ _ R).gap=1 then 1 else 0) ≤ _
+    simpa only [show (3:Nat)≠1 by decide, true_and, resetOut_gap_one] using h
   · rename_i n R'
     rw [massPotential_front L (n::R') 1]
     simp only [ne_eq,not_true_eq_false,false_and,ite_false,Nat.add_zero]
@@ -145,6 +149,10 @@ theorem resetFour_mass (a b : Nat) (L R : List Nat) :
     · have hL := tailWeight_le_leftWeight' (b+1) L (by omega)
       simp [massPotential,leftWeight,resetFour,ha,hz,tailWeight] at * <;> omega
 
+theorem resetFour_gap_one (a b : Nat) (L R : List Nat) :
+    (resetFour a b L R).gap=1 ↔ a≠0 ∧ b=0 := by
+  by_cases ha : a=0 <;> simp [resetFour,ha] <;> omega
+
 theorem extendedStep_mass {s s' : Section} {t : Nat}
     (he : extendedStep s=some (t,s')) :
     massPotential s + (if s.gap≠1 ∧ s'.gap=1 then 1 else 0) ≤ massPotential s' := by
@@ -158,8 +166,8 @@ theorem extendedStep_mass {s s' : Section} {t : Nat}
     subst g
     rw [massPotential_front2 L R 4]
     have h := resetFour_mass (L.headD 0) (L.tail.headD 0) L.tail.tail R
-    by_cases ha : L.headD 0=0 <;> by_cases hb : L.tail.headD 0=0 <;>
-      simp [resetFour,ha,hb] at h ⊢ <;> omega
+    change _ + (if (4:Nat)≠1 ∧ (resetFour _ _ _ R).gap=1 then 1 else 0) ≤ _
+    simpa only [show (4:Nat)≠1 by decide, true_and, resetFour_gap_one] using h
   · exact wholeStep_mass he
 
 #print axioms wholeStep_mass
