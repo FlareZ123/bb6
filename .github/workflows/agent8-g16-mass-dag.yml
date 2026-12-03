@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [search, cert, explicit, finite, head]
+        options: [search, cert, explicit, finite, head, native_rank]
         default: search
       depth:
         description: Certificate depth
@@ -119,3 +119,26 @@ jobs:
           path: |
             /tmp/result
             im-results/agent8-g16-stream/generated
+
+  native_rank:
+    if: inputs.mode == 'native_rank'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact compact rank search
+        env:
+          K: ${{ inputs.k }}
+          D: ${{ inputs.depth }}
+          CAP: ${{ inputs.cap }}
+          CHUNK: ${{ inputs.chunk }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/result /tmp/g16-ranks
+          g++ -O3 -std=c++20 -Wall -Wextra im-results/agent8-g16-stream/native-rank.cpp -o /tmp/g16-native-rank
+          /tmp/g16-native-rank "$K" "$D" "$CAP" "$CHUNK" /tmp/g16-ranks | tee /tmp/result/native-rank.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: g16-native-rank
+          path: /tmp/result
