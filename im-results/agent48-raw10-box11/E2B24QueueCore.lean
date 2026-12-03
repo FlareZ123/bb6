@@ -31,19 +31,19 @@ def F (l r : List Bool) : Z0 := ⟨5,l,r⟩
 
 theorem rot1 (n : Nat) (L : List Bool) :
     [true] ++ rep X n ++ L = rep Y n ++ [true] ++ L := by
-  simpa only [List.append_assoc] using
+  simpa only [X,Y,List.append_assoc,List.cons_append,List.nil_append] using
     congrArg (fun w : List Bool => w ++ L) (rotate true [false] n)
 
 theorem rot0 (n : Nat) (L : List Bool) :
     [false] ++ rep Y n ++ L = rep X n ++ [false] ++ L := by
-  simpa only [List.append_assoc] using
+  simpa only [X,Y,List.append_assoc,List.cons_append,List.nil_append] using
     congrArg (fun w : List Bool => w ++ L) (rotate false [true] n)
 
 theorem rot0end (n : Nat) (L : List Bool) :
     [false] ++ rep Y n ++ [true] ++ L = rep X (n+1) ++ L := by
   rw [rot0]
   have h := rep_snoc X n
-  simpa only [rep,List.append_assoc] using congrArg (fun w : List Bool => w ++ L) h
+  simpa only [rep,X,List.append_assoc,List.cons_append,List.nil_append] using congrArg (fun w : List Bool => w ++ L) h
 
 theorem c_sweep (alt : Bool) (n : Nat) (L R : List Bool) :
     run0 (table alt) (2*n) (C (rep Y n ++ L) R) = some (C L (rep Y n ++ R)) := by
@@ -76,7 +76,7 @@ theorem pushCore (alt : Bool) (k : Nat) (L R : List Bool) :
   rw [← he] at h
   have h2 : run0 (table alt) 2 (C ([true,true] ++ L) (rep Y k ++ ([true] ++ R))) =
       some (A L (rep Y (k+1) ++ [true] ++ R)) := by
-    cases alt <;> rfl
+    cases alt <;> simp only [rep,Y,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
   exact join0 h h2
 
 theorem push (alt : Bool) (k : Nat) (L R : List Bool) :
@@ -142,11 +142,13 @@ theorem bounce (alt : Bool) (u : Nat) (L : List Bool) :
       some (F (rep X u ++ [true] ++ L) [false,false,true]) := by cases alt <;> rfl
   have h3 := f_sweep alt u ([true] ++ L) [true]
   have h4 := finishF alt L (rep Y u ++ [true])
+  simp only [List.append_assoc,List.cons_append,List.nil_append] at h h2 h3 h4
   have H := join0 (join0 (join0 h h2) h3) h4
   rw [show 1+2*u+5+4*u+(1+extra alt)=6*u+7+extra alt by omega] at H
   have hr : [false] ++ rep Y u ++ [true] = rep X (u+1) := by
     simpa only [List.append_nil] using rot0end u []
-  rw [hr] at H
+  have he : false :: (rep Y u ++ [true]) = rep X (u+1) := hr
+  rw [he] at H
   exact H
 
 theorem skip (alt : Bool) (k : Nat) (L R : List Bool) :
@@ -164,11 +166,16 @@ theorem skip (alt : Bool) (k : Nat) (L R : List Bool) :
     have hr : rep Y k ++ [true,false,true] ++ R = rep Y (k+1) ++ [true] ++ R := by
       simpa only [rep,List.append_assoc,List.cons_append,List.nil_append] using
         congrArg (fun w : List Bool => w ++ [true] ++ R) (rep_snoc Y k)
-    simpa only [List.append_assoc,hr,List.cons_append,List.nil_append] using h2
+    have he : [false,false] ++ rep Y k ++ ([true,false,true] ++ R) = [false,false] ++ rep Y (k+1) ++ [true] ++ R := by
+      simpa only [List.append_assoc] using congrArg (fun w : List Bool => [false,false] ++ w) hr
+    rw [he] at h2
+    exact h2
   have h3 := finishF alt L (rep Y (k+1) ++ [true] ++ R)
   have H := join0 (join0 h h2') h3
   rw [show 6+4*k+(1+extra alt)=4*(k+1)+3+extra alt by omega] at H
-  rw [rot0end] at H
+  have hr : [false] ++ (rep Y (k+1) ++ [true] ++ R) = rep X (k+2) ++ R := by
+    simpa only [List.append_assoc] using rot0end (k+1) R
+  rw [hr] at H
   exact H
 
 theorem turn (alt : Bool) (R : List Bool) :
