@@ -141,3 +141,26 @@ The bound floor, plus exact parity branches and verified mass
 monotonicity, are intended to prevent reliance on empirical long-prefix
 survival. This dossier does not claim a completed H081 decision or
 any Canonical37 decrement.
+
+
+### Additional paper closure: even bottom m=14 mod 16
+
+Let n=2h, m=16q-2, h,q>=1, m divisible3. Two even sweeps,
+reset 00 and transfer 3 yield left 4,1^(8q-2),0,1^h at blank reset.
+The 4q-1 paired contractions give head 4q+3 and singleton right
+3(4q-1). The next reset exposes left 1^h, phase1, right
+[4q+3,12q] (since 3*(4q-1)+3=12q). Apply the accepted arbitrary-tail
+odd burst for n=4q+3, with second run 12q: it gives reset head
+13q+1 followed by 1^(h-1), singleton right 3(q+1).
+Finishing the unary block gives the pair
+
+    a=13q+1+floor((h-1)/2)
+    b=3(q+2+ceil((h-1)/2)).
+
+Both are positive and b divisible3. Direct comparison gives
+b<=3a+9 and 3a<=13b+9. Output mass increases by 7 if h odd,
+8 if h even; thus the mass floor is preserved. This closes the
+whole m=14 mod16 branch on paper using previously accepted timed
+macro identities; a new dedicated Lean composition has not been
+run. It should be the next small exact branch to formalize, then
+remove it from ResidualBalancedClosure.
