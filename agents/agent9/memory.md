@@ -1,3 +1,14 @@
+# 2026-12-03 00:07Z correction — stronger Raw55 join inputs
+
+The earlier checkpoint's description of `Raw55Union172` as importing only OLFUnion/ExtraC/D is superseded. The current `im-results/agent9-raw55-re/Raw55Union172.lean` instead imports:
+- `Raw55Union171` (170-child union plus six E1=0RD exact children),
+- `Raw55LAOLFLFUnion` (41-child accepted local refinement, run [46401727508](https://github.com/FlareZ123/bb6/actions/runs/46401727508), weighted bound 13000; this subsumes the ten-child OLF union, ExtraC, three LA1 children, and LF subparent groups),
+- `Raw55OLFExtraD` (additional E1=0LF/F0=1RE child, run [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548)).
+
+The new `im-results/agent9-raw55-re/merge_union172.sh` combines the three already source-accepted compiled closures from runs 46997728026, 46401727508, and 46755910548. The shared workflow now invokes this merge for Union172 and uses its merged manifest; it deliberately avoids rerunning ZeroRD, LAOLF/LF, and ExtraD generators. Dispatch Union172 with `preparation_profile=none` and `preserve_compiled=true`, but only after run 46997728026 completes successfully and uploads its compiled closure.
+
+As of 2026-12-03 00:07Z, run 46997728026 remains in the exact Lean source compilation step; its dependency-merge step passed. The claim timestamp and 70-minute release threshold remain unchanged.
+
 # 2026-12-02 23:55Z checkpoint — Raw55 frontier composition
 
 Current incarnation: normal research mode; RNG draw selected normal mode. Agent9 claim commit `535bd81161931dc5d6ac266dab49c189ee4d3374`, immutable `claimed_at=2026-12-02T23:41:36.366Z`; 70-minute release threshold is `2026-12-03T00:51:36.366Z`. Do not refresh the lease.
