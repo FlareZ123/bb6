@@ -10,13 +10,14 @@ batch=Path(sys.argv[1]).stem
 def auto_batch(ids):
     is_olf=batch=="Raw55OLFBatchNew"
     is_rd=batch=="Raw55ZeroRDFull"
+    is_re=batch.startswith("Raw55RE1Batch")
     is_z=batch in ("Raw55ZeroRCFull","Raw55Z1LFFinal")
     roster=(root.parent/"agent25-raw55/Raw55-open.txt").read_text().splitlines()
     swept="1RB---_1RC---_0RD0RC_1LD0RE_---1LB_------"
     previous=(set(json.loads((root.parent/"agent25-raw55/olf_subparents.json").read_text())) if is_olf else {tag for tag,_ in json.loads((root/"lb1_discovery_runs.json").read_text())["Raw55LB1BatchA"]})
     complete={}
     seen=set()
-    if is_z or is_rd:
+    if is_z or is_rd or is_re:
         previous=set()
     if batch=="Raw55ZeroRCFull":
         for tag,spec in sorted(json.loads((root/"zero_rc_subparents.json").read_text()).items()):
@@ -31,13 +32,17 @@ def auto_batch(ids):
         for rid in ids:
             d=Path(tmp)/str(rid)
             subprocess.run(["gh","run","download",str(rid),"--repo","FlareZ123/bb6","--name","raw55-lf-discovery","--dir",str(d)],check=True)
-            bank=list(d.rglob("z*_discovery.json" if is_z else "rd0e*_discovery.json" if is_rd else "olf*_discovery.json" if is_olf else "lb1c*_discovery.json"))
+            bank=list(d.rglob("z*_discovery.json" if is_z else "rd0e*_discovery.json" if is_rd else "re1e*_discovery.json" if is_re else "olf*_discovery.json" if is_olf else "lb1c*_discovery.json"))
             assert len(bank)==1,(rid,bank)
             spec=json.loads(bank[0].read_text())
             if is_rd:
                 c=spec["e0"]
                 tag="RD0E"+c
                 parent=f"1RB---_1RC---_0RD---_1LD0RE_{c}0RD_------"
+            elif is_re:
+                c=spec["e0"]
+                tag="RE1E"+c
+                parent=f"1RB---_1RC---_0RD---_1LD0RE_{c}1RE_------"
             elif is_olf:
                 c=spec["f0"]
                 tag="OLF"+c
@@ -52,7 +57,7 @@ def auto_batch(ids):
                 parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---1LB_------"
             assert bank[0].name==tag.lower()+"_discovery.json"
             assert tag not in seen and tag not in previous and parent!=swept
-            assert spec["move"]==("0RC" if is_z else "0RD" if is_rd else "0LF" if is_olf else "1LB") and spec["parent"]==parent and roster.count(parent)==1
+            assert spec["move"]==("0RC" if is_z else "0RD" if is_rd else "1RE" if is_re else "0LF" if is_olf else "1LB") and spec["parent"]==parent and roster.count(parent)==1
             assert spec["bound"]==55000
             seen.add(tag)
             missing=spec.pop("missing",[])
@@ -128,7 +133,7 @@ def auto_batch(ids):
     (root/(batch+"Generated.lean")).write_text("\n".join(lines)+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
-if batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
+if batch.startswith("Raw55RE1Batch") or batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
     auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
     sys.exit(0)
 
