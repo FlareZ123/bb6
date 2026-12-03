@@ -103,13 +103,15 @@ theorem cell_m_eval (c : Cell) (x y : Nat) :
 
 theorem cell_n_value (c : Cell) (x y : Nat) :
     value c.n x y=c.n0+c.ns*x := by
-  rw [value,cell_n_eval]
-  simp
+  unfold value
+  rw [cell_n_eval]
+  exact Int.toNat_ofNat _
 
 theorem cell_m_value (c : Cell) (x y : Nat) :
     value c.m x y=c.m0+c.ms*y := by
-  rw [value,cell_m_eval]
-  simp
+  unfold value
+  rw [cell_m_eval]
+  exact Int.toNat_ofNat _
 
 structure Certificate where
   cell : Cell
