@@ -14,6 +14,10 @@ on:
         description: Certify individual leaves without waiting for the large parent tree
         type: boolean
         default: false
+      home_upstream:
+        description: Check exact home-language FAR witnesses for the remaining 0RD leaves
+        type: boolean
+        default: false
       fresh_upstream:
         description: Complete newly discovered upstream residuals without rerunning enumeration
         type: boolean
@@ -204,6 +208,7 @@ jobs:
       MODULAR: ${{ inputs.modular_upstream }}
       LEARN: ${{ inputs.learn_upstream }}
       FRESH: ${{ inputs.fresh_upstream }}
+      HOME_MAP: ${{ inputs.home_upstream }}
       SOURCE_RUN: ${{ inputs.source_run_id }}
       REPLAY_DEEP: ${{ inputs.replay_deep }}
       BANK_ONLY: ${{ inputs.bank_only }}
@@ -237,7 +242,12 @@ jobs:
           test -n "$tool_script"
           cp -a "$(dirname "$tool_script")/." "$root/tools/"
           chmod +x "$root/tools/discover" "$root/tools/ngram"
-          if [[ "$FRESH" == true ]]; then
+          if [[ "$HOME_MAP" == true ]]; then
+            GH_TOKEN=${{ github.token }} gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
+            cp -a "$root/prior/data" "$root/data"
+            node "$d/check_home_map.js"
+            python "$d/home_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
+          elif [[ "$FRESH" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
             python "$d/fresh_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
@@ -282,7 +292,7 @@ jobs:
           done
           test "$(sha256sum im-results/agent32-raw59/FastBiDFA.lean | cut -d' ' -f1)" = 2fa5da4821b33a4ed50c850898f89dfb2fd1a7e981f392d97b4eb2a249640f6d
           test "$(sha256sum im-results/agent1-ngram/NGramCertificate.lean | cut -d' ' -f1)" = 2d39507b07b8c4173a929ce5b03c9267f4ad1ec939ef2048e6cd6d5a32f32b88
-          if [[ "$DEEP" == true || "$MODULAR" == true || "$LEARN" == true ]]; then
+          if [[ "$DEEP" == true || "$MODULAR" == true || "$LEARN" == true || "$HOME_MAP" == true ]]; then
             precompiled=()
             while IFS= read -r -d '' f; do
               module="$(basename "$f" .lean)"
@@ -298,6 +308,7 @@ jobs:
             generator=("$d/far_deep.py")
             if [[ "$MODULAR" == true ]]; then generator=("$d/modular_resume.py" "$d/modular_search.js"); fi
             if [[ "$LEARN" == true ]]; then generator=("$d/learn_resume.py" "$d/learn_far.js"); fi
+            if [[ "$HOME_MAP" == true ]]; then generator=("$d/home_resume.py" "$d/home_map_hits.json" "$d/check_home_map.js"); fi
             provenance=()
             for f in "${generator[@]}"; do provenance+=(--provenance-input "$f"); done
             python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" "${provenance[@]}" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
