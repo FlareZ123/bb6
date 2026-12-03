@@ -47,7 +47,7 @@ Each is a Lean theorem (`root_consume`, `root_expand`, `root_zero`), not a conje
 
 ## Scalar counter compression and authentic exception
 
-[CounterReturn.md](CounterReturn.md) derives an exact terminating scalar reduction from C(J)=D((10)^J1,0,U(1,5)) using the checked Double.lean rules. The authentic C seed is J=6 at step 141. Direct exceptions satisfy 3z+2k=2*3^(s+2); the prepared C(1461) follows this exact family and halts on query 2,571,104. It is not known blank-reachable. The primitive-table checker and arithmetic runner are in [counter_return.js](counter_return.js); the tested authentic prefix reaches C(36580), whose E(22454,25368) remains unresolved by the explicit stack budget. The paper-level acceleration is not yet kernel-formalized, and neither the prepared halt nor this finite replay is a machine decision.
+[CounterReturn.md](CounterReturn.md) derives an exact terminating scalar reduction from C(J)=D((10)^J1,0,U(1,5)) using the checked Double.lean rules. The authentic C seed is J=6 at step 141. Direct exceptions satisfy 3z+2k=2*3^(s+2); the prepared C(1461) follows this exact family and halts on query 2,571,104. It is not known blank-reachable. The primitive-table checker and arithmetic runner are in [counter_return.js](counter_return.js); the tested authentic prefix reaches C(36580), whose E(22454,25368) is now resolved by the [guarded edge-run evaluator](EdgeRunAcceleration.md): it returns to U(20950,32068) after 2,475,453,521 successful moves and then re-enters C(53015). The paper-level acceleration is not yet kernel-formalized, and neither the prepared halt nor this finite replay is a machine decision.
 
 ## Computational experiment
 
