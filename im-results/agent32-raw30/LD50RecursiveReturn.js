@@ -79,7 +79,7 @@ for(const [n,k,p] of [["P",3,"pWord"],["Q",4,"qWord"]])add(`theorem h${n}Rep (n 
   | succ n ih =>
     have e := h${n} (rep ${p} n ++ X) (rep ${p} n ++ Y) (t+48*n) ih
     rw [show t+48*(n+1)=t+48*n+48 by omega]
-    simpa only [rep,List.append_assoc,List.cons_append] using e`);
+    simpa only [rep,${p},List.append_assoc,List.cons_append,List.nil_append] using e`);
 add(`def frame (n : Nat) (X : List Bool) : Z0 := ⟨0,[],${fmt("00000000")} ++ (rep pWord n ++ X)⟩
 theorem rep_push (p : List Bool) (n : Nat) (X : List Bool) :
     rep p n ++ (p ++ X) = rep p (n+1) ++ X := by
