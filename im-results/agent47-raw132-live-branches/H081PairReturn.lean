@@ -125,7 +125,9 @@ theorem pair_double_even_prefix (h u : Nat) :
   rw [Nat.add_zero,boostRuns_succ] at h6
   have hj := live_join (live_join (live_join (live_join (live_join h1' h2') h3') h4') h5) h6
   refine ⟨(6*h+5)+(6*(2*u+1)+5)+8+15+pairCost 4 u+(9+6*(4+u)),by omega,?_⟩
-  simpa only [W,boostRuns,show u+1≠0 by omega,ite_false,Nat.add_zero] using hj (n m : Nat) (h : BalancedPair n m)
+  simpa only [W,boostRuns,show u+1≠0 by omega,ite_false,Nat.add_zero] using hj
+
+theorem balanced_double_even_return (n m : Nat) (h : BalancedPair n m)
     (hn : n%2=0) (hm : m%4=0) :
     ∃ t a b, 0<t ∧ BalancedPair a b ∧
       LiveAt t (sect [] 1 [n,m]) (sect [] 1 [a,b]) := by
