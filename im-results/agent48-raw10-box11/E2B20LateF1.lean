@@ -60,7 +60,7 @@ theorem sweepD (n : Nat) (L R : List Bool) :
     change run0 table (n+1) ⟨3,rep [true] n ++ false::L,false::R⟩ = _
     have h := ih (false::R)
     have hr : rep [false] n ++ false::R = rep [false] (n+1) ++ R := by
-      simpa only [rep,List.append_assoc,List.cons_append] using
+      simpa only [rep,List.append_assoc,List.cons_append,List.nil_append] using
         congrArg (fun x : List Bool => x ++ R) (rep_snoc [false] n)
     rw [← hr]
     exact h
