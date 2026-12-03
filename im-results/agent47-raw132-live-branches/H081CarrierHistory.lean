@@ -38,7 +38,7 @@ theorem stable_history_live {C ls D} (hh : StableHistory C ls D) (F : List Bool)
     ∃ t, LiveAt t (carrierState C .stable F)
       (carrierState D .stable (historyFlags ls F)) := by
   induction hh generalizing F with
-  | stop C => exact ⟨0,live_zero _⟩
+  | stop C => exact ⟨0,live_exact rfl⟩
   | @step l ls D hl hh ih =>
     let s := 2*l+1
     have hs : 2≤s := by omega
@@ -81,7 +81,7 @@ theorem history_emit_all (ls : List Nat) (F : List Bool) (R : List Nat)
     ∃ t, LiveAt t (sect ((historyFlags ls F).map flagDigit) 3 R)
       (sect (F.map flagDigit) 3 (historyStack ls R)) := by
   induction ls generalizing F R with
-  | nil => exact ⟨0,live_zero _⟩
+  | nil => exact ⟨0,live_exact rfl⟩
   | cons l ls ih =>
     have hl := hp l (by simp)
     obtain ⟨t,h1⟩ := ih (historyBlock l ++ F) R (fun x hx => hp x (by simp [hx]))
