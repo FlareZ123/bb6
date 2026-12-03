@@ -108,3 +108,20 @@ As above these are fixed opaque-prefix common scan/decoder calculations. The enc
 Run `node test-outer-collision.js` in this directory. The first-event formula was compared directly against the exact canonical 0RE map in 744 cases (depth 1..4, including every outer counter up to the threshold at depths 1..3 and edge ranges at depth4, two slack values). The full-event formula was compared in 2,304 cases across all nine literal variants, depth1..4, slack4 and11; 1,728 had no gate, 536 one gate, and 40 two gates. The comparisons checked no earlier even, no halt, gate gap, exact endpoint, successful primitive cost and return count. These are deterministic diagnostics of the symbolic derivation, not an original-source Lean check. No local shell/Python execution was available; the tests ran in tool JavaScript.
 
 This supplies a complete first-event clock on a substantially larger unbounded family than the fixed post-clean recurrence. The next mathematical target is the bounded slack 0..3 exceptions and then collision propagation through multiple underfunded inner counters, retaining the actual root ancestry. It does not settle any of the nine blank roots or add a global Cover.
+
+
+## Refined sufficient guards (2026-12-03)
+
+The global four-unit slack assumption for a full event is sufficient but not necessary. The first-event formula with slack >=1 already handles every non-gate row. For a direct or enclosed gap-3 gate, let Y be its local run length, W its stripped child suffix, r its remaining odd count, and write its exact even output 20 Q. Its remaining signed budget is D=3r+1-leading3(Q). All these quantities are available from the existing partial clocks. The same full-event formulas remain valid under the following **sufficient**, not claimed necessary, guards:
+
+| F0 variant | direct | enclosed |
+|---|---|---|
+|0RA,1RA,0RE,1LB|Y>=2|Y>=2|
+|1LA,0LE|Y>=4 and Y-2>=D|Y>=5 and Y-3>=D (direct guard after the second gate)|
+|0RB|Y>=3 and Y-1>=D|Y>=4 and Y-2>=D|
+|1LC|Y>=4 and Y-3>=D|Y>=2|
+|0LC|Y>=4|Y>=4 and Y-2>=D|
+
+Derivation: the base gate rows need Y>=2. For each normalized odd 200 suffix, require Z+1>=D, where Z=Y-3 (direct 1LA/0LE), Y-2 (direct 0RB), Y-4 (direct 1LC), or Y-3 (enclosed 0RB/0LC). The stated lower limits on Y retain the exact finite-prefix domains in section 4, including terminal W=2; direct 1LA/0LE at Y=3 is not assumed to normalize by the same table. Enclosed 1LC finishes by lead transport; direct 0LC gives an even endpoint immediately after its three normalization returns. Enclosed 1LA/0LE makes a direct second gate with Y-1, so that guard must also hold. These are precisely the new checks in outer-collision.js, which returns null rather than silently extending a formula outside its proven regime. The four-unit global case always passes the guards by the earlier inequalities.
+
+This strengthens the first-even coverage at slack 1..3 without invoking a new approximation. New regression test test-refined-guards.js checked 5,103 exact cases (all nine variants, depths 1..5, outer near both endpoints and midpoint): 4,805 accepted by the strengthened guard matched the independent signed driver exactly; 298 were deliberately left outside the formula. The separate [LowSlack1LC](LowSlack1LC.md) theorem covers a large unbounded class of the previously omitted 1LC residue-five cases.
