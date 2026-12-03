@@ -106,9 +106,16 @@ theorem growth (k : Nat) :
     have h2 := Oadd (k+4) (k+1)
     change O (k+4) ++ [true] = O (k+4+1) at h1
     rw [h1,h2] at H
-    simpa only [family,show k+4+1=1+k+4 by omega,
-      Nat.zero_add,show 2*(k+1)+4=(k+4+(k+1))+1 by omega,
-      O,rep,List.cons_append,List.nil_append] using H
+    have hL : O (k+4+1) = O (1+k+4) := by
+      rw [show k+4+1=1+k+4 by omega]
+    have hR : true::O (k+1) = O (0+k+2) := by
+      rw [show 0+k+2=k+1+1 by omega]
+      rfl
+    have hT : true::O (k+4+(k+1)) = O (2*(k+1)+4) := by
+      rw [show 2*(k+1)+4=k+4+(k+1)+1 by omega]
+      rfl
+    rw [hL,hR,hT] at H
+    exact H
   exact join0 (join0 (join0 (join0 a b) c) d) e
 
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
