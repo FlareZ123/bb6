@@ -19,6 +19,10 @@ function oddDrain(j,p,m){
  let h=j/2n;return [j%2n?0n:2n,p+3n*h+(j%2n?3n:1n),2n*r-2n*h-1n,t+ct(p,h)+6n*(p+3n*h)+(j%2n?18n:10n)]
 }
 function fast(g,l,a,r){
+ if(a&&r.b===0&&r.d===1){
+  let h=r.pair(g,0)/2n;
+  if(h){l.prepend(g,0,1,4n*h);r.drop(g,4n*h);return [l,1,r,14n*h,'transfer']}
+ }
  if(!a){let sh=parse(g,r);
  if(sh){let [z,p,m]=sh,zz=l.run(0);
  if(!z){
