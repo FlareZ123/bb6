@@ -111,7 +111,7 @@ theorem pair_double_even_prefix (h u : Nat) :
       | succ k ih => simp only [List.replicate_succ,List.cons_append,ih]
     simpa only [he,show 2*(2*u+1)+2=4*u+4 by omega,Nat.zero_add] using sect_gap1_even (2*u+1) 0 (0::W) []
   have h3 := sect_reset_blank_zero 0 (1::(List.replicate (2*u+1) 1 ++ 0::W))
-  have h3' := live_adjust (zeq_trans (zeq_symm (sect_blank_gap _ 1)) (sect_blank_gap _ 3))
+  have h3' := live_adjust (zeq_trans (zeq_symm (sect_blank_gap _ 3)) (sect_blank_gap _ 1))
     (zeq_refl _) h3
   have h4 := sect_gap2 1 3 (List.replicate (2*u+1) 1 ++ 0::W) []
   have h5 := sect_reset_pairs_any 4 u (1::0::W) []
