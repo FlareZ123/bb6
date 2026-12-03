@@ -1,4 +1,4 @@
-/* Exact affine sweep certificates for Raw30/ZeroRE/1LD rows 17,135,217,290,313.
+/* Exact affine sweep certificates for Raw30/ZeroRE/1LD rows 17,135,217,222,290,313.
  * Derived from LF34MultiSweep.js, with fixed literal specs and no untrusted certificate premises.
  * node LDPeriodicSweep.js OUTPUT.lean ROW
  */
@@ -57,6 +57,25 @@ const specs={
     "A": 620,
     "B": 1136,
     "seed": 435
+  },
+  "222": {
+    "table": "1RB0LC1RC0LE0RD0RE1LB1RF1LD0LA---1RB",
+    "start": [
+      2,
+      [
+        "01110111",
+        "11011101110111110111",
+        "0111110111011111011111011101110111110111011111011101111101110111110111011"
+      ],
+      [
+        "11011"
+      ]
+    ],
+    "A": 328,
+    "B": 1620,
+    "seed": 86686,
+    "packed": true,
+    "entryExponent": 19
   },
   "290": {
     "table": "1RB0LC1RC0RF0RD0RE1LB0RA1LD0LB---0LE",
@@ -191,7 +210,7 @@ function* nextMoves(b,a,z){
 let z=start,b=0,a=0,path=[];while(b<B||a<A){let next=nextMoves(b,a,z).next();if(next.done)break;let v=next.value;path.push(v.edge);b=v.b;a=v.a;z=v.z;}
 return {path:b===B&&a===A&&eq(norm(z),norm(goal))?path:null,maxb:b,maxa:a,visits:path.length,last:z};
 }
-function solve(){return [135,290].includes(Number(id))?solveGreedy():solveDFS();}
+function solve(){return [135,222,290].includes(Number(id))?solveGreedy():solveDFS();}
 const SUPPORT="import Agent46AutoPump\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace BB6.Agent32Raw30ZeroRELF34\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto\n\ndef w (s : String) : List Bool := s.toList.map (· == '1')\n\ntheorem stepBlock (p : PartialMachine) (k : Nat) (z z' : PZ)\n    (h : traceRun p (List.replicate k Action.step) z = some ⟨z',0,k⟩) (n : Nat) :\n    run0 p k (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.zero_mul,Nat.zero_add] using traceRun_sound p (List.replicate k Action.step) h n\n\ntheorem sweepBlock (p : PartialMachine) (op : Action) (k : Nat) (z z' : PZ)\n    (h : action p op z = some ⟨z',k,0⟩) (n : Nat) :\n    run0 p (k*n) (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.add_zero] using action_sound p op h n\n\ntheorem reframe (p : PartialMachine) (z z' : PZ) (h : z.norm = z'.norm) (n : Nat) :\n    run0 p 0 (z.eval n) = some (z'.eval n) := by\n  have H := congrArg (fun x : PZ => x.eval n) h\n  rw [PZ.norm_sound,PZ.norm_sound] at H\n  exact congrArg some H\n\n";
 
 function render(){
@@ -219,6 +238,44 @@ function render(){
   }
   const join=a=>a.reduce((x,y)=>"(join0 "+x+" "+y+")");
   lines.push("theorem advance (n : Nat) : run0 table (@A@*n+@B@) (start.eval n) = some (start.eval (1+n)) := by","  rw [← PZ.grow_sound start 1 n]","  rw [show @A@*n+@B@="+costs.join("+")+" by omega]","  exact "+join(hs));
+  if(spec.packed){
+  const pack=s=>{let n=0n;for(let i=s.length-1;i>=0;i--)n=2n*n+BigInt(s[i]);return n.toString()};
+  const pp=c=>' (⟨'+c[0]+','+pack(c[1])+','+pack(c[2])+'⟩ : P)';
+  let c=[0,"",""],seeds=[];
+  for(let i=0;i<spec.seed;){let begin=c,k=Math.min(250,spec.seed-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : runP table "+k+pp(begin)+" = some"+pp(c)+" := by decide");seeds.push(name);i+=k}
+  if(!eq(c,ev(start,spec.entryExponent)))throw Error("bad packed seed");
+  const joinP=a=>a.reduce((x,y)=>"(joinP "+x+" "+y+")");
+  lines.push("theorem first : runP table @SEED@ startP = some (encode0 (start.eval 19)) := by","  exact "+joinP(seeds),
+    "theorem growth (k : Nat) : run0 table (@A@*k+@B@) (start.eval k) = some (start.eval (k+1)) := by",
+    "  simpa only [Nat.add_comm 1 k] using advance k",
+    "theorem growthP (k : Nat) : runP table (@A@*k+@B@) (encode0 (start.eval k)) = some (encode0 (start.eval (k+1))) := by",
+    "  have h := encode0_run table (@A@*k+@B@) (start.eval k)",
+    "  rw [growth k] at h",
+    "  exact h.symm",
+    "theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by",
+    "  have arbitrary : ∀ k, ∃ t, k ≤ t ∧ runP table t startP = some (encode0 (start.eval (19+k))) := by",
+    "    intro k",
+    "    induction k with",
+    "    | zero => exact ⟨@SEED@,by omega,first⟩",
+    "    | succ k ih =>",
+    "      obtain ⟨t,ht,hr⟩ := ih",
+    "      exact ⟨t+(@A@*(19+k)+@B@),by omega,joinP hr (growthP (19+k))⟩",
+    "  intro n",
+    "  obtain ⟨t,ht,hr⟩ := arbitrary n",
+    "  have hz : (zrun table t BB6Coverage.Agent31Pump.start).map encode = some (encode0 (start.eval (19+n))) :=",
+    "    (encode_run table t BB6Coverage.Agent31Pump.start).trans hr",
+    "  cases h : zrun table t BB6Coverage.Agent31Pump.start with",
+    "  | none => simp [h] at hz",
+    "  | some z =>",
+    "    have H := zrun_sound table m hm t BB6Coverage.Agent31Pump.start z h",
+    "    rw [start_embed] at H",
+    "    rw [show t=n+(t-n) by omega,run_append] at H",
+    "    cases he : run m n blank with",
+    "    | none => simp [he] at H",
+    "    | some c => rfl",
+    "#print axioms never","end BB6.Agent32Raw30ZeroRELF34","");
+  return "import PackedZipper\n"+SUPPORT+"\nopen BB6Coverage.Agent13PackedZipper BB6Coverage.Agent50Zipper\n\ndef encode0 (z : Z0) : P := ⟨z.q,pack z.l,pack z.r⟩\n\ntheorem encode0_run (p : PartialMachine) (n : Nat) (z : Z0) :\n    (run0 p n z).map encode0 = runP p n (encode0 z) := by\n  let x : Z := ⟨z.q,0,z.l,z.r⟩\n  have hp := run_project p n x\n  have h := encode_run p n x\n  change (run0 p n (project x)).map encode0 = runP p n (encode x)\n  rw [← hp]\n  cases hx : zrun p n x\n  | none => simpa [hx,encode0,project,encode] using h\n  | some a => simpa [hx,encode0,project,encode] using h\n\n"+lines.join("\n");
+  }
   let c=[0,"",""],seeds=[];
   for(let i=0;i<spec.seed;){let begin=c,k=Math.min(80,spec.seed-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : run0 table "+k+" "+z(begin)+" = some "+z(c)+" := by decide");seeds.push(name);i+=k}
   if(!eq(c,ev(start,0)))throw Error("bad seed");

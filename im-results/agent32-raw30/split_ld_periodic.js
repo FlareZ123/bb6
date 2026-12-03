@@ -3,7 +3,7 @@ const src=fs.readFileSync(dir+"/"+base+".lean","utf8");
 const h=src.indexOf("theorem h0 "),a=src.indexOf("theorem advance "),seed=src.indexOf("theorem seed0 "),f=src.indexOf("theorem first ");
 if(!(0<h&&h<a&&a<seed&&seed<f))throw Error("bad split boundaries");
 const write=(name,body)=>fs.writeFileSync(dir+"/"+name+".lean",body);
-const pre=imports=>imports.map(n=>"import "+n).join("\n")+"\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace "+ns+"\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto\n";
+const pre=imports=>imports.map(n=>"import "+n).join("\n")+"\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace "+ns+"\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto\n"+(process.argv[3]==="222"?"open BB6Coverage.Agent13PackedZipper BB6Coverage.Agent50Zipper\n":"");
 const end="\nend "+ns+"\n";
 write(base+"Core",src.slice(0,h)+end);
 const blocks=s=>s.trim().split(/(?=^theorem )/m).filter(Boolean);
