@@ -5,6 +5,14 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  ZeroREOneLF)
+    python3 prepare_1LF_partial.py 1LF.json 1LF-partial
+    for mod in Raw30ZeroREAdditionalPumps Raw30ZeroREPacketGap Raw30ZeroREOneLF52_53 Raw30ZeroREOneLF59 Raw30ZeroREOneLF65_67 Raw30ZeroRELFAdapters; do
+      "$LEAN" -o "$mod.olean" "$mod.lean"
+    done
+    cat 1LF-partial/extra-child.manifest >> extra-child.manifest
+    cp 1LF-partial/block-hard.manifest block-hard.manifest
+    late_count=72 ;;
   ZeroREOneRD)
     python3 prepare_1RD_partial.py 1RD.json 1RD-partial
     test ! -s 1RD-partial/open-hard.tsv
@@ -593,14 +601,27 @@ done
 j=0
 while read -r table w l r; do
   name="${label}Block$j"
-  python3 block_pair_cert.py "$table" "$w" "$l" "$r" "$name"
-  "$LEAN" -o "Raw30$name.olean" "Raw30$name.lean"
-  echo "$table Raw30$name BB6.Agent32Raw30$name never" >> extra-child.manifest
+  receipt="$table Raw30$name BB6.Agent32Raw30$name never"
+  if [[ "$label" == ZeroREOneLF ]]; then
+    grep -Fxq "$receipt" lf-inputs/block-accepted.manifest
+    test -s "Raw30$name.olean"
+    test -s "Raw30$name.lean"
+  else
+    python3 block_pair_cert.py "$table" "$w" "$l" "$r" "$name"
+    "$LEAN" -o "Raw30$name.olean" "Raw30$name.lean"
+  fi
+  echo "$receipt" >> extra-child.manifest
   j=$((j+1))
 done < block-hard.manifest
 while read -r id table; do
   if ! grep -q "^$table " extra-child.manifest; then
-    ./discover "$table" 20000 8 late-candidate
+    limit=20000
+    if [[ "$label" == ZeroREOneLF ]]; then
+      query=$(awk -v t="$table" '$2 == t {print $3}' 1LF-partial/late-candidates.tsv)
+      [[ "$query" =~ ^[0-9]+$ ]]
+      limit=$((query+1))
+    fi
+    ./discover "$table" "$limit" 8 late-candidate
     test "$(wc -l < late-candidate.tsv)" = 1
     awk '$3 != 0 {print}' late-candidate.tsv >> "$prefix-late.tsv"
   fi
