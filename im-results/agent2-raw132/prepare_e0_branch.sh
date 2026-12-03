@@ -66,12 +66,14 @@ cat "$tag.final"
 hardmap="$ROOT/$prefix.hard.tsv"
 python3 emit_e0_branch.py --tag "$tag" --prefix "$prefix" --table "$table" --out proof --hard-map "$hardmap"
 mkdir -p hardproof
-# Resume two timed-out builds from their immutable, authenticated source-prefix
+# Resume timed-out builds from their immutable, authenticated source-prefix
 # artifacts. Discovery is still reconstructed and the hard-map gate still runs.
 resume=""
 case "$prefix" in
   Raw132E01LCD11LF) resume_id=15578662671; resume_sha=f63aca1bea9daaf145c190313a31b21d402c4a3bedc565b4598126e7fc63083a ;;
   Raw132E01LCD11RE) resume_id=15578916900; resume_sha=1d74835b625aa00b24b4e2671826819f34dfa83f88613f7793521cf1da204979 ;;
+  Raw132E01LCD11LE) resume_id=15710658888; resume_sha=c756958876f6272a1b879ab79b5571edf58da116239fd79faaad566c848f9637 ;;
+  Raw132E01LCD11RF) resume_id=15709908328; resume_sha=587cf72e4fd927ff9f3116bd63ccc6a2c23d8af4be077d4a8cd1517eeaa65179 ;;
   *) resume_id="" ;;
 esac
 if [[ -n "$resume_id" ]]; then
