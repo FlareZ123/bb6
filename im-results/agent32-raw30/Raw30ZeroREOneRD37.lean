@@ -30,14 +30,14 @@ def U (k : Nat) : List Bool := true::rep [false,true] k
 def short : List Bool := [true,true,false,true,false,true]
 def A0 (L R : List Bool) : Z0 := ⟨0,[false]++L,X++R⟩
 def A1 (L R : List Bool) : Z0 := ⟨0,[true]++L,J++R⟩
-def C (n : Nat) (R : List Bool) : Z0 := A0 [] (rep P n++R)
+def C (n : Nat) (R : List Bool) : Z0 := ⟨0,[],X++rep P n++R⟩
 
 theorem rightStep (L R : List Bool) :
     run0 table 27 (A0 L (P++R)) = some (A0 (p++L) R) := rfl
 theorem leftStep (L R : List Bool) :
     run0 table 19 (A1 (p++L) R) = some (A1 L (P++R)) := rfl
 theorem boundary (R : List Bool) :
-    run0 table 26 (A1 [] R) = some (A0 [] (P++R)) := rfl
+    run0 table 26 (A1 [] R) = some (C 1 R) := rfl
 theorem altEntry (L T : List Bool) :
     run0 table 51 (A0 (p++L) (a++T)) = some (A1 L (P++true::T)) := rfl
 theorem shortEntry (L : List Bool) :
@@ -50,6 +50,16 @@ theorem rightSweep (n : Nat) (L R : List Bool) :
       some (A0 (rep p n++L) R) := by
   simpa only [A0,List.append_assoc] using
     sweepR table 0 [false] X P p 27 (by intro L R; rfl) n L R
+
+-- A left move into the blank exterior uses the empty-list scanned-zero
+-- representation. The first right step agrees with an explicit false.
+theorem rightSweepStart (n : Nat) (R : List Bool) :
+    run0 table (27*(n+1)) (C (n+1) R) =
+      some (A0 (rep p (n+1)) R) := by
+  have h := rightSweep (n+1) [] R
+  rw [List.append_nil] at h
+  rw [show 27*(n+1)=27*n+26+1 by omega] at h ⊢
+  exact h
 
 theorem leftSweep (n : Nat) (L R : List Bool) :
     run0 table (19*n) (A1 (rep p n++L) R) =
@@ -73,7 +83,7 @@ theorem rightCount (n : Nat) (R : List Bool) : C n (P++R) = C (n+1) R := by
 theorem altReturn (n : Nat) (T : List Bool) :
     run0 table (46*(n+1)+58) (C (n+1) (a++T)) =
       some (C (n+2) (true::T)) := by
-  have h1 := rightSweep (n+1) [] (a++T)
+  have h1 := rightSweepStart n (a++T)
   simp only [rep,List.append_nil] at h1
   have h2 := altEntry (rep p n) T
   have h3 := finish n (P++true::T)
@@ -85,11 +95,12 @@ theorem altReturn (n : Nat) (T : List Bool) :
 theorem shortReturn (n : Nat) :
     run0 table (46*(n+1)+100) (C (n+1) short) =
       some (C (n+3) (U 0)) := by
-  have h1 := rightSweep (n+1) [] short
+  have h1 := rightSweepStart n short
   simp only [rep,List.append_nil] at h1
   have h2 := shortEntry (rep p n)
   have h3 := finish n (P++P++[true])
   have h := join0 (join0 h1 h2) h3
+  simp only [List.append_assoc] at h
   rw [rightCount,rightCount] at h
   rw [show 27*(n+1)+93+(19*n+26)=46*(n+1)+100 by omega] at h
   exact h
@@ -97,7 +108,7 @@ theorem shortReturn (n : Nat) :
 theorem endReturn (n : Nat) :
     run0 table (46*(n+3)+192) (C (n+3) (U 0)) =
       some (C (n+1) (U 14)) := by
-  have h1 := rightSweep (n+3) [] [true]
+  have h1 := rightSweepStart (n+2) [true]
   simp only [rep,List.append_nil,List.append_assoc] at h1
   have h2 := endEntry (rep p n)
   have h3 := finish n (U 14)
