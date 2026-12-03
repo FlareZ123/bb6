@@ -82,7 +82,8 @@ function render(){
   let lines=["def table : PartialMachine := fun s => match s.1.val,s.2 with"];
   for(let i=0;i<12;i++){let a=t[i];if(a==="---")continue;lines.push("  | "+(i>>1)+","+(i%2===1?"true":"false")+" => some (some ⟨"+(a[0]==="1"?"true":"false")+","+(a[1]==="R"?"true":"false")+","+(a.charCodeAt(2)-65)+"⟩)")}
   lines.push("  | _,_ => none");
-  const w=s=>s.endsWith("X")?'(w "'+s.slice(0,-1)+'" ++ U)':'(w "'+s+'")';
+  const bits=s=>'['+Array.from(s,c=>c==='1'?'true':'false').join(',')+']';
+  const w=s=>s.endsWith("X")?'('+bits(s.slice(0,-1))+' ++ U)':bits(s);
   const word=a=>a.length===1?'(.lit '+w(a[0])+')':'(.periodic '+w(a[0])+' '+w(a[1])+' '+word(a.slice(2))+')';
   const pz=z=>' (⟨'+z[0]+','+word(z[1])+','+word(z[2])+'⟩ : PZ)';
   const z=c=>'(⟨'+c[0]+','+w(c[1])+','+w(c[2])+'⟩ : Z0)';
@@ -100,10 +101,10 @@ function render(){
     if(!eq(prev,result.goal)){if(!eq(norm(prev),norm(result.goal)))throw Error("bad endpoint");chunks.push({kind:"frame",f:prev,g:result.goal})}
     let costs=[],hs=[],param=high?" (U : List Bool)":"";
     for(let i=0;i<chunks.length;i++){let x=chunks[i],f=pz(x.f),g=pz(x.g),h=name+"_"+i;hs.push("("+h+(high?" U":"")+" k)");
-      if(x.kind==="steps"){costs.push(""+x.k);lines.push("theorem "+h+param+" (k : Nat) : run0 table "+x.k+" ("+f+".eval k) = some ("+g+".eval k) :=","  stepBlock table "+x.k+f+g+" rfl k")}
-      else if(x.kind==="frame"){costs.push("0");lines.push("theorem "+h+param+" (k : Nat) : run0 table 0 ("+f+".eval k) = some ("+g+".eval k) :=","  reframe table"+f+g+" rfl k")}
+      if(x.kind==="steps"){costs.push(""+x.k);lines.push("theorem "+h+param+" (k : Nat) : run0 table "+x.k+" ("+f+".eval k) = some ("+g+".eval k) :=","  stepBlock table "+x.k+f+g+(high?" rfl k":" (by decide) k"))}
+      else if(x.kind==="frame"){costs.push("0");lines.push("theorem "+h+param+" (k : Nat) : run0 table 0 ("+f+".eval k) = some ("+g+".eval k) :=","  reframe table"+f+g+(high?" rfl k":" (by decide) k"))}
       else{let op=x.side===1?'(.left '+w(x.p)+' '+w(x.op)+' '+w(x.I)+' '+w(x.O)+' '+word(x.tail)+' '+word(x.ot)+' '+x.k+')':'(.right '+w(x.op)+' '+w(x.p)+' '+w(x.I)+' '+w(x.O)+' '+word(x.ot)+' '+word(x.tail)+' '+x.k+')';costs.push(x.k+"*k");
-        let proof=high?"(by\n    simp only [action]\n    split\n    · rfl\n    · rename_i h\n      exact False.elim (h (by repeat' first | rfl | exact True.intro | constructor)))":"rfl";
+        let proof=high?"(by\n    simp only [action]\n    split\n    · rfl\n    · rename_i h\n      exact False.elim (h (by repeat' first | rfl | exact True.intro | constructor)))":"(by decide)";
         lines.push("theorem "+h+param+" (k : Nat) : run0 table ("+x.k+"*k) ("+f+".eval k) = some ("+g+".eval k) :=","  sweepBlock table "+op+" "+x.k+f+g+" "+proof+" k")}
     }
     lines.push("theorem "+name+"Raw"+param+" (k : Nat) : run0 table ("+A+"*k+"+B+") ("+pz(result.start)+".eval k) = some ("+pz(result.goal)+".eval k) := by","  rw [show "+A+"*k+"+B+"="+costs.join("+")+" by omega]","  exact "+join(hs));
@@ -130,7 +131,7 @@ function render(){
     const [name,n,m,n2,m2,A,B]=spec;lines.push("    · refine ⟨"+A+"*k+"+B+","+n2+","+m2+"+2*k,by omega,by unfold Good; omega,?_⟩","      rw [en,h"+m+"]","      exact "+name+" k")
   }
   let c=[0,"",""],seeds=[];
-  for(let i=0;i<1151;){let begin=c,k=Math.min(80,1151-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : run0 table "+k+" "+z(begin)+" = some "+z(c)+" := rfl");seeds.push(name);i+=k}
+  for(let i=0;i<1151;){let begin=c,k=Math.min(80,1151-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : run0 table "+k+" "+z(begin)+" = some "+z(c)+" := by decide");seeds.push(name);i+=k}
   if(!eq(c,[0,"001","10".repeat(10)+"1".repeat(10)]))throw Error("bad seed");
   lines.push("theorem first : run0 table 1151 ⟨0,[],[]⟩ = some (C 10 10) := by","  exact "+join(seeds),
   "theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by",
