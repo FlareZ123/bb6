@@ -44,7 +44,9 @@ set_option maxRecDepth 100000 in
 set_option maxHeartbeats 1000000 in
 theorem markedPump_run (L : List Nat) :
     markedSectionRun 23 (markedPumpStart L) =
-      some (421,markedPumpStart (1::2::L)) := by rfl
+      some (421,markedPumpStart (1::2::L)) := by
+  simp [markedSectionRun, markedPumpStart, wholeStep, sweep1, mkGap, resetOut,
+    List.replicate_succ]
 
 theorem markedPump_live (L : List Nat) :
     LiveAt 421 (markedPumpStart L).encode
