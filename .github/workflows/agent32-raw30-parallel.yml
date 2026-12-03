@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -29,7 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
+    if: inputs.branch != 'ZeroRELF91SweepA' && inputs.branch != 'ZeroRELF91SweepB' && inputs.branch != 'ZeroRELF91SweepC' && inputs.branch != 'ZeroRELF91SweepD' && inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -326,7 +326,7 @@ jobs:
           retention-days: 30
 
   counter:
-    if: inputs.branch == 'ZeroRELF91' || inputs.branch == 'ZeroREPacketGap' || inputs.branch == 'ZeroREOneLF59' || inputs.branch == 'ZeroREOneLF52_53' || inputs.branch == 'ZeroREAdditionalPumps' || inputs.branch == 'ZeroREOneRD3133Growth' || inputs.branch == 'ZeroREOneRD77' || inputs.branch == 'ZeroREOneRD79' || inputs.branch == 'ZeroREOneRD37' || inputs.branch == 'ZeroREOneRD3133Sweep' || inputs.branch == 'ZeroREOneRD17' || inputs.branch == 'ZeroREOneRD45' || inputs.branch == 'ZeroREOneRD74' || inputs.branch == 'ZeroREOneRD90' || inputs.branch == 'ZeroREOneLF65_67' || inputs.branch == 'ZeroREOneLD57' || inputs.branch == 'ZeroREBinaryCounter' || inputs.branch == 'ZeroREOneRFCarry' || inputs.branch == 'ZeroREOneRFStack' || inputs.branch == 'ZeroREOneRFPump' || inputs.branch == 'ZeroREZeroLEPump' || inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || (inputs.branch == 'ZeroREOneLASweep' || inputs.branch == 'ZeroREOneLAPeriodThree')
+    if: inputs.branch == 'ZeroRELF91SweepA' || inputs.branch == 'ZeroRELF91SweepB' || inputs.branch == 'ZeroRELF91SweepC' || inputs.branch == 'ZeroRELF91SweepD' || inputs.branch == 'ZeroRELF91' || inputs.branch == 'ZeroREPacketGap' || inputs.branch == 'ZeroREOneLF59' || inputs.branch == 'ZeroREOneLF52_53' || inputs.branch == 'ZeroREAdditionalPumps' || inputs.branch == 'ZeroREOneRD3133Growth' || inputs.branch == 'ZeroREOneRD77' || inputs.branch == 'ZeroREOneRD79' || inputs.branch == 'ZeroREOneRD37' || inputs.branch == 'ZeroREOneRD3133Sweep' || inputs.branch == 'ZeroREOneRD17' || inputs.branch == 'ZeroREOneRD45' || inputs.branch == 'ZeroREOneRD74' || inputs.branch == 'ZeroREOneRD90' || inputs.branch == 'ZeroREOneLF65_67' || inputs.branch == 'ZeroREOneLD57' || inputs.branch == 'ZeroREBinaryCounter' || inputs.branch == 'ZeroREOneRFCarry' || inputs.branch == 'ZeroREOneRFStack' || inputs.branch == 'ZeroREOneRFPump' || inputs.branch == 'ZeroREZeroLEPump' || inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || (inputs.branch == 'ZeroREOneLASweep' || inputs.branch == 'ZeroREOneLAPeriodThree')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -350,6 +350,25 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-counter/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+          if [[ "${{ inputs.branch }}" == ZeroRELF91Sweep* ]]; then
+            case "${{ inputs.branch }}" in
+              ZeroRELF91SweepA) variants="0LA 0LC 0RA 0RE 1LB";;
+              ZeroRELF91SweepB) variants="1RA 1RB 1RC 1RD";;
+              ZeroRELF91SweepC) variants="0RB 0RC 1LA 1RE";;
+              ZeroRELF91SweepD) variants="0LB";;
+              *) exit 2;;
+            esac
+            cp im-results/agent46-raw13-cut/Agent46AutoPump.lean "$w/"
+            node "$d/LF91Sweep.js" "$w/Raw30ZeroRELF91Sweep.lean" $variants
+            cd "$w"
+            export LEAN_PATH=.:deps
+            lean -o SweepPumping.olean SweepPumping.lean
+            lean -o Agent46AutoPump.olean Agent46AutoPump.lean
+            lean -o Raw30ZeroRELF91Sweep.olean Raw30ZeroRELF91Sweep.lean 2>&1 | tee check.log
+            for v in $variants; do grep -E "'BB6[.]Agent32Raw30ZeroRELF91Sweep[.]D$v[.]never' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" check.log; done
+            if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+            exit 0
+          fi
           if [[ "${{ inputs.branch }}" == ZeroRELF91 ]]; then
             cp "$d/Raw30ZeroRELF91.lean" "$w/"
             cd "$w"
