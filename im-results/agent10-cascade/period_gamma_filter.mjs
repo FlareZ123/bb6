@@ -4,6 +4,13 @@ const pow=(x,n)=>x**BigInt(n);
 const abs=x=>x<0n?-x:x;
 function gcd(a,b){a=abs(a);b=abs(b);while(b){let t=a%b;a=b;b=t;}return a;}
 const lcm=(a,b)=>a/gcd(a,b)*b;
+// Largest simultaneous divisor pair with q/gcd(q,H)=r/gcd(r,D).
+export function denominatorCaps(C,V,H,D){
+ C=BigInt(C);V=abs(BigInt(V));H=BigInt(H);D=BigInt(D);
+ if(C<=0n||V<=0n||H<=0n||D<=0n)throw Error("positive denominator caps required");
+ const t=gcd(C/gcd(C,H),V/gcd(V,D));
+ return {qMax:gcd(C,H*t),rMax:gcd(V,D*t),sharedMax:t};
+}
 export function gammaFilter(a,base,high,b,q=null,r=null){
  if(!Number.isSafeInteger(b)||b<2||a.length===0||base.length!==a.length||high.length!==a.length)
    throw Error("invalid dimensions");
@@ -25,13 +32,17 @@ export function gammaFilter(a,base,high,b,q=null,r=null){
  }
  const Wb=abs(Vb)/gcd(Vb,J),betaDen=abs(V)/gcd(V,U);
  const liftedCap=BigInt(b)*BigInt(D)*H;
- let possible=liftedCap%Wb===0n;
+ const Q=pow(P,b)*pow(2n,D)-pow(R,b),C=gcd(Q,H*H);
+ const {qMax,rMax,sharedMax}=denominatorCaps(C,betaDen,H,D);
+ if(r!==null&&BigInt(r)!==betaDen)throw Error("inconsistent beta denominator");
+ let possible=liftedCap%Wb===0n&&rMax===betaDen&&qMax>1n&&lcm(qMax,betaDen)%Wb===0n;
  if(q!==null){
-   q=BigInt(q);r=r===null?betaDen:BigInt(r);
-   if(q<1n||r!==betaDen)throw Error("inconsistent denominator");
-   possible=possible&&lcm(q,r)%Wb===0n;
+   q=BigInt(q);
+   if(q<1n)throw Error("nonpositive slope denominator");
+   possible=possible&&q>1n&&qMax%q===0n&&
+     q/gcd(q,H)===betaDen/gcd(betaDen,BigInt(D))&&lcm(q,betaDen)%Wb===0n;
  }
- return {possible,Wb,J,U,P,R,V,Vb,H,D,h,weights,offsets,baseSum:pd,highSum:ph,betaDen};
+ return {possible,Wb,J,U,P,R,V,Vb,H,D,h,weights,offsets,baseSum:pd,highSum:ph,betaDen,qMax,rMax,sharedMax};
 }
 export function algebraRegression(){
  let cases=0,seed=123456789;

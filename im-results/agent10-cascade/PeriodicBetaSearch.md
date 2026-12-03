@@ -31,6 +31,8 @@ Discard g=1. Since q|g, q/gcd(q,G-1) divides smax. Equation (1) then bounds
     r | C = gcd(|P-R|, D_6*smax),
 where D_6 is D with all factors 2 and 3 removed. The quotient-gcd monotonicity and cap theorem are kernel checked in PeriodBetaDenominator.lean.
 
+The [joint denominator cap](JointDenominatorCaps.md) gives the unique greatest simultaneous compatible slope and beta divisor pair, by an exact gcd-only formula. Use it in subsequent searches instead of a loose numerical q bound.
+
 At least one phase has |y|<=B, computed without real logarithms. If P>R, use P/R=product(1+1/y_i); take the least integer m>=1 with (m+1)^L*R<=m^L*P and B=m. If P<R, use R/P=product |y_i|/(|y_i|-1), interchange P and R in this inequality and take B=m+1. For L>=2A, P>R and B=2 suffices, because 3^(A+L)<=2^(A+2L). This follows from 27<32 at L=2A and 3<4 for subsequent increments. These bounds ensure some phase is in a finite search interval.
 
 Lift each reduced r to a multiple C by multiplying its odd numerator by C/r, preserving the valuation and integer update. For each signed cap and bound, enumerate odd numerator magnitudes C+2,...,B*C. Follow the deterministic update only until returning to the start, falling below its magnitude, exceeding total valuation M(D), or exceeding length M(D)*(2D-2). Every relevant primitive y-cycle must be found from a minimum-magnitude phase. A larger cap with the same sign and at least the same bound subsumes all divisor caps. Reduce duplicates. The full token word may repeat a primitive y-cycle; test every repetition allowed by the A,L bounds.
