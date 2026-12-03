@@ -1,6 +1,6 @@
 # Exact affine return-cylinder exploration (H081 literal 2)
 
-This is a symbolic arithmetic experiment, not yet a Lean theorem or a complete H081 resolution. It supplements BALANCED_RENEWAL.md. Every successful leaf represents an infinite family, not a bounded set of sampled starting pairs.
+This is a symbolic arithmetic experiment, not itself a complete Lean theorem or a complete H081 resolution. It supplements BALANCED_RENEWAL.md. Every successful leaf represents an infinite family, not a bounded set of sampled starting pairs.
 
 Run `node affine_return.cjs 12` (or 16), use `--leaves` for the partition, and `--cell 24 64 129 192` for a transition trace. The cell [n0,ns,m0,ms] denotes n=n0+ns*x, m=m0+ms*y, for nonnegative integers x,y satisfying BalancedPair. BalancedPair implies n>=23, m>=21; m divisible by 3. Thus [23,1,21,3] covers the entire domain.
 
@@ -179,6 +179,11 @@ Depth 16:
 
 Weights refer to dyadic residue-cylinder measure (denominator 2^depth), not probability of halting or fraction of a specific orbit. No unresolved cylinder is claimed safe. The all-pairs closure remains open.
 
-Example: n=24+64x, m=129+192y, subject to BalancedPair, returns to (134+52x+156y,39+12x+36y), via three renewals. This cylinder lies outside the previously accepted bottom-one odd-leading case. The symbolic path can be inspected with the command above. It is an exact arithmetic derivation pending Lean certification, not a replacement for the existing source closure.
+Example: n=24+64x, m=129+192y, subject to BalancedPair, returns to (134+52x+156y,39+12x+36y), via three renewals. This cylinder lies outside the previously accepted bottom-one odd-leading case. The symbolic path can be inspected with the command above. This particular cylinder now has a kernel-checked original-machine proof in H081AffineExample.lean (run 47036204128).
 
 Next: handle affine boundary branches by explicit parameter restrictions, and generate kernel-checked LiveAt compositions for previously unresolved cylinders. A finite residue partition is insufficient unless every residual leaf is closed, possibly by a new inductive argument.
+
+## Adaptive partition and kernel certification (2026-12-03)
+The new adaptive_affine.cjs recursively handles a zero-length boundary by separating the parameter's zero slice and its positive successor slice, and uses the cone to prove vacuity of certain degenerate fixed-axis cells. At depth 16: 9427 nodes, 1983 return leaves, 2670 parity-cutoff leaves, 61 dead; positive dyadic weight 62866/65536 (95.9259%), 56 zero-weight successful leaves and no zero-weight unresolved. All boundary leaves were resolved in the symbolic arithmetic experiment. Weight is not an orbit probability. No complete closure follows.
+
+H081AffineArith/RLE/Rule/Trace prove soundness of checked affine inequalities, parity, tape canonicalization, each macro and chained certificates on the original machine. H081AffineExample.lean accepted source closure 47036204128 (a6aa5e875dd037c39136ecb51d60a4110733795e). Certificate generation uses per-rule reflexivity, not native_decide. H081AffineCover.lean accepted 47036788963 (59567e63ebccfc9ef71c5282fbd35cd983d9d2f9); its partial-tree semantics handles parity and zero-slice splits, sound empty cells and open leaves. It supplies never_of_affine_uncovered and never_of_closed_affine_tree. H081AffineBatchA.lean contains 32 generated certificates, with H081AffineBatchACover.lean composing them into a partial cover. Their source audit was not complete at 04:44 UTC. Do not equate 1983 symbolic returns with 1983 accepted Lean certificates.
