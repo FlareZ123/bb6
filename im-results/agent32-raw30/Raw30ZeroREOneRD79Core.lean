@@ -82,9 +82,9 @@ theorem purePrefix (n : Nat) (W : List Bool) (h : Pure W) : Pure (AA n++W) := by
     rw [← List.append_assoc,aaAppend]
     exact Pure.last (n+m) d
   | more m V hV =>
-    simpa only [List.append_assoc,aaAppend] using
-      (show Pure ((AA n++AA m)++b++a++V) by
-        rw [aaAppend]; exact Pure.more (n+m) V hV)
+    have H := Pure.more (n+m) V hV
+    rw [← aaAppend] at H
+    simpa only [List.append_assoc] using H
 
 theorem pureHead (W : List Bool) (h : Pure W) : W.headD false = false := by
   cases h with
@@ -308,7 +308,7 @@ theorem end3succ (n : Nat) (L : List Bool) (hL : Stack L) (d : Bool) :
     have H : run0 table 6 (E (OO (n+1)++true::false::true::true::L) (pad d)) =
         some (A (false::true::(OO n++true::false::true::true::L)) [true]) := by
       cases d <;> rfl
-    rw [ooShift] at H
+    rw [ooShift n] at H
     exact H
   have H : Live (A L (false::(AA (n+2)++pad d))) (A (Qe n L) [true]) := by
     refine ⟨4+2*(n+1)+6,by omega,?_⟩
