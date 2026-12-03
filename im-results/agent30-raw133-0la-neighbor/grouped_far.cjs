@@ -97,6 +97,7 @@ function learnChoices(choices,desc,limit=12000){
 }
 function descriptor(d,extra,sp){
   return sp[0]==="modStack"?extra.modStack(d,...sp.slice(1)):
+    sp[0]==="xorRle"?extra.xorRle(d,...sp.slice(1)):
     (d[sp[0]]??extra[sp[0]])(...sp.slice(1));
 }
 function choiceRows(rows,ids){

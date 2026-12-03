@@ -8,21 +8,16 @@
   "stats": {
     "cycle": 40614,
     "split": 2698,
-    "last": 14434,
-    "far": 7023,
-    "late": 21,
-    "unresolved": 7
+    "last": 14436,
+    "far": 7026,
+    "late": 23,
+    "unresolved": 2
   },
   "residual": [
-    "1RB0LF1RC---0RD0RB1LE1RD0LA0LE1LA0LC",
-    "1RB0LF1RC0LE0RD0RE1LE0RB0LA---0LE0LC",
-    "1RB0LF1RC0LD0RD0RE1LE0RC0LA1RA---0LC",
-    "1RB0LF1RC0RF0RD0RE1LE0RC0LA1RA---0LC",
     "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC",
-    "1RB0LF1RC0RB0RD1LD1LE1LA0LA---1RF0LC",
-    "1RB0LF1RC0LE0RD1RB1LE0RB0LA---0LE0LC"
+    "1RB0LF1RC0RB0RD1LD1LE1LA0LA---1RF0LC"
   ],
-  "maxQuery": 16132,
+  "maxQuery": 51056,
   "branches": [
     {
       "x": 0,
@@ -113,15 +108,12 @@
         "split": 294,
         "cycle": 3946,
         "last": 2201,
-        "far": 615,
-        "late": 3,
-        "unresolved": 1
+        "far": 616,
+        "late": 3
       },
       "maxQuery": 1160,
       "maxStates": 9343,
-      "residual": [
-        "1RB0LF1RC---0RD0RB1LE1RD0LA0LE1LA0LC"
-      ]
+      "residual": []
     },
     {
       "x": 8,
@@ -148,18 +140,15 @@
       "child": "1RB0LF1RC---0RD0RE1LE---0LA------0LC",
       "stats": {
         "split": 233,
-        "far": 1462,
+        "far": 1463,
         "cycle": 2390,
-        "last": 1504,
-        "unresolved": 4,
-        "late": 12
+        "last": 1506,
+        "unresolved": 1,
+        "late": 14
       },
-      "maxQuery": 16132,
-      "maxStates": 11387,
+      "maxQuery": 51056,
+      "maxStates": 26982,
       "residual": [
-        "1RB0LF1RC0LE0RD0RE1LE0RB0LA---0LE0LC",
-        "1RB0LF1RC0LD0RD0RE1LE0RC0LA1RA---0LC",
-        "1RB0LF1RC0RF0RD0RE1LE0RC0LA1RA---0LC",
         "1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC"
       ]
     },
@@ -274,15 +263,12 @@
         "split": 240,
         "cycle": 2389,
         "last": 1492,
-        "far": 1639,
-        "unresolved": 1,
+        "far": 1640,
         "late": 6
       },
       "maxQuery": 2115,
-      "maxStates": 8955,
-      "residual": [
-        "1RB0LF1RC0LE0RD1RB1LE0RB0LA---0LE0LC"
-      ]
+      "maxStates": 22222,
+      "residual": []
     },
     {
       "x": 20,
@@ -360,6 +346,50 @@
         1
       ],
       "states": 11130,
+      "limit": 30000
+    },
+    {
+      "t": "1RB0LF1RC---0RD0RB1LE1RD0LA0LE1LA0LC",
+      "spec": [
+        "xorRle",
+        1,
+        2,
+        2,
+        2
+      ],
+      "states": 960,
+      "limit": 30000
+    },
+    {
+      "t": "1RB0LF1RC0LE0RD0RE1LE0RB0LA---0LE0LC",
+      "spec": [
+        "positioned",
+        3,
+        6,
+        3
+      ],
+      "states": 26982,
+      "limit": 30000
+    },
+    {
+      "t": "1RB0LF1RC0LD0RD0RE1LE0RC0LA1RA---0LC",
+      "scan": 100000,
+      "firstHole": 51056
+    },
+    {
+      "t": "1RB0LF1RC0RF0RD0RE1LE0RC0LA1RA---0LC",
+      "scan": 100000,
+      "firstHole": 21192
+    },
+    {
+      "t": "1RB0LF1RC0LE0RD1RB1LE0RB0LA---0LE0LC",
+      "spec": [
+        "positioned",
+        3,
+        6,
+        3
+      ],
+      "states": 22222,
       "limit": 30000
     }
   ]

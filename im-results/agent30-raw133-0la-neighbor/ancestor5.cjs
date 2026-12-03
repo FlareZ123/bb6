@@ -58,11 +58,31 @@ function phaseSpecs(){
   for(let w=2;w<=4;w++)for(let n=1;n<=3;n++)for(let c=1;c<=2;c++)for(let m=1;m<=3;m++)out.push(["phaseBlocks",w,n,c,m]);
   return out.sort((a,b)=>a[1]*a[2]*(a[3]+a[4]-1)-b[1]*b[2]*(b[3]+b[4]-1)||a[1]-b[1]||a[2]-b[2]||a[3]-b[3]||a[4]-b[4]);
 }
+// The lagged XOR transform preserves the last lag source bits.  Blank
+// padding maps to a blank initial state and creates no spurious length.
+function xorRle(d,lag,n,cap,mod){
+  const x=d.rle(n,cap,mod);
+  return [[0,x[0]],([g,s],b)=>[(2*g+b)&((1<<lag)-1),
+    x[1](s,b^((g>>(lag-1))&1))],JSON.stringify];
+}
+// Whole-stack factor masks by position modulo m, measured from the first
+// nonblank bit in the far-to-near push order.  Unlike a bounded gram,
+// the record of an earlier pattern survives arbitrarily long homogeneous runs.
+function positioned(k,m,g){
+  const mask=(1<<g)-1,M=(1<<k)-1;
+  return [[0,0,false,Array(m).fill(0)],([v,p,z,cs],b)=>{
+    const x=(v*2+b)&mask,u=x&M;
+    if(!z&&!b)return [0,0,false,cs];
+    const a=cs.slice();a[p]|=1<<u;
+    return [x,(p+1)%m,true,a];
+  },JSON.stringify];
+}
+
 function buildBranch(d,x,opts={},previous=null){
   if(!Number.isInteger(x)||x<0||x>=24)throw Error("bad move");
   const rootLiteral=opts.root??ROOT, root=d.parse(rootLiteral), target=opts.target??TARGET, recipe={}, used=new Set(), far=[], open=[], residual=[], stats={};
   const replay=previous!==null, fallback=opts.fallback??LONG, limit=opts.limit??LIMIT;
-  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram,modStack:(...args)=>modStack(d,...args)};
+  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram,positioned,xorRle:(...args)=>xorRle(d,...args),modStack:(...args)=>modStack(d,...args)};
   const base=d.baseSpecs(), extra=d.extraSpecs().slice(0,opts.extraSpecCount), phases=phaseSpecs();
   let maxQuery=0, maxStates=0, longScans=0;
   const inc=k=>stats[k]=(stats[k]||0)+1;
@@ -175,7 +195,7 @@ function emitBranch(d,emitter,b,opts={}){
   out[(opts.branchPrefix??"Raw133A30A5Branch")+id+".lean"]=s;
   return out;
 }
-module.exports={ROOT,TARGET,BOUND,buildBranch,emitBranch,phaseBlocks,phaseSpecs,modGram,modSpecs,modStack,modStackSpecs};
+module.exports={ROOT,TARGET,BOUND,buildBranch,emitBranch,phaseBlocks,phaseSpecs,modGram,modSpecs,modStack,modStackSpecs,positioned,xorRle};
 if(require.main===module){
   const fs=require("node:fs"),path=require("node:path"),d=require("./discover.cjs"),emitter=require("./emit_ancestor.cjs");
   const x=Number(process.argv[2]),dir=process.argv[3]||path.join(__dirname,"generated-ancestor5-"+String(x).padStart(2,"0"));
