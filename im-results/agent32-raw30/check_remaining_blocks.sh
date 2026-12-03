@@ -5,6 +5,16 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  ZeroREOneRD)
+    python3 prepare_1RD_partial.py 1RD.json 1RD-partial
+    test ! -s 1RD-partial/open-hard.tsv
+    "$LEAN" -o SweepPumping.olean SweepPumping.lean
+    for mod in Raw30ZeroREOneRD17 Raw30ZeroREOneRD37 Raw30ZeroREOneRD45Core Raw30ZeroREOneRD45 Raw30ZeroREOneRD74 Raw30ZeroREOneRD77 Raw30ZeroREOneRD79Core Raw30ZeroREOneRD79 Raw30ZeroREOneRD90 Raw30ZeroREOneRD3133Sweep Raw30ZeroREOneRD3133Growth; do
+      "$LEAN" -o "$mod.olean" "$mod.lean"
+    done
+    cat 1RD-partial/extra-child.manifest >> extra-child.manifest
+    cp 1RD-partial/block-hard.manifest block-hard.manifest
+    late_count=39 ;;
   ZeroREOneLE)
     "$LEAN" -o SweepPumping.olean SweepPumping.lean
     "$LEAN" -o Raw30ZeroREBinaryCounter.olean Raw30ZeroREBinaryCounter.lean

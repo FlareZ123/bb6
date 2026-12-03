@@ -1,6 +1,6 @@
 # Raw30 / ZeroRE / 1RD rows 31 and 33: common seven-phase growth proof
 
-**Mathematical result:** both exact F1-hole partial tables never query F1 from blank, hence every compatible completion is nonhalting. The proof uses arbitrary-tail finite kernels, two independent inductive sweeps and seven fixed central rewrites. The paper derivation and 374 direct JS checks are complete. **Lean source prepared; kernel acceptance pending.** Do not count these as accepted Covers or a global roster decrement until the original-source gate passes and the parent is joined.
+**Mathematical result:** both exact F1-hole partial tables never query F1 from blank, hence every compatible completion is nonhalting. The proof uses arbitrary-tail finite kernels, two independent inductive sweeps and seven fixed central rewrites. The paper derivation and 374 direct JS checks are complete. **Both original-source nonhalting theorems are kernel-accepted in [47062866234](https://github.com/FlareZ123/bb6/actions/runs/47062866234), source 187b5e5ea264de60fe87099bff51b12fe2c77531, with standard axiom audit.** Do not count the complete parent Cover or a global roster decrement until the remaining witnesses are joined.
 
 - 31: `1RB1LB1RC0LD0RD0RE1LB0LA1RD0RF0LB---`
 - 33: `1RB1LB1RC0LD0RD0RE1LB0LA1RD1RF0RD---`
@@ -53,8 +53,8 @@ From C_i(n,T), initialization and n applications of the left kernel reach A(11 V
 ## Reproduction and handoff
 
 - `node im-results/agent32-raw30/ZeroREOneRD3133Growth.js` checks the opaque-tail kernels, 336 phase cases, 2 blank seeds and 16 complete cycles (374 checks total).
-- [Original-source Lean candidate](Raw30ZeroREOneRD3133Growth.lean), using the already accepted shared table from [Raw30ZeroREOneRD3133Sweep.lean](Raw30ZeroREOneRD3133Sweep.lean) and SweepPumping soundness. Exports `BB6.Agent32Raw30ZeroREOneRD3133Growth.Row31.never` and `...Row33.never`, each with the exact receiving table in its namespace. The blank entries use 300-transition chunks to avoid a giant reduction.
+- [Original-source Lean proof](Raw30ZeroREOneRD3133Growth.lean), using the already accepted shared table from [Raw30ZeroREOneRD3133Sweep.lean](Raw30ZeroREOneRD3133Sweep.lean) and SweepPumping soundness. Exports `BB6.Agent32Raw30ZeroREOneRD3133Growth.Row31.never` and `...Row33.never`, each with the exact receiving table in its namespace. The blank entries use 300-transition chunks to avoid a giant reduction.
 - Reuse the existing manual `agent32-raw30-parallel.yml` workflow, choice `ZeroREOneRD3133Growth`, on a pinned source revision. Standard-axiom audit is required for both never theorems.
-- If accepted, all nine originally hard unresolved 1RD leaves have manual source proofs. The other 45 block and 39 late-query candidates still need checked replay and the complete 1RD join. No unconditional parent Cover is claimed here.
+- All nine originally hard unresolved 1RD leaves have manual source proofs. The other 45 block and 39 late-query candidates still need checked replay and the complete 1RD join. No unconditional parent Cover is claimed here.
 
 The prior prefix-only and independent product-grammar searches failed because the transient central words require correlated left/right evolution. The return at the right blank boundary avoids that obstacle: both growing packets are exactly transferred by fixed kernels, while the central word undergoes a finite seven-phase cycle.

@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -83,6 +83,11 @@ jobs:
           if [[ "$CHILD" == OneLCOneRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCOneREFAR,Raw30OneLCOneREBinary}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCZeroLE ]]; then cp "$d/Raw30OneLCZeroLEFAR.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCZeroRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCZeroRERadix,Raw30OneLCZeroREBinary,Raw30OneLCZeroRESweep}.lean "$w/"; fi
+          if [[ "$CHILD" == ZeroREOneRD ]]; then
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+            cp "$d/"{Raw30ZeroREOneRD17,Raw30ZeroREOneRD37,Raw30ZeroREOneRD45Core,Raw30ZeroREOneRD45,Raw30ZeroREOneRD74,Raw30ZeroREOneRD77,Raw30ZeroREOneRD79Core,Raw30ZeroREOneRD79,Raw30ZeroREOneRD90,Raw30ZeroREOneRD3133Sweep,Raw30ZeroREOneRD3133Growth}.lean "$w/"
+            cp "$d/prepare_1RD_partial.py" "$d/discovery-46865799811/1RD.json" "$w/"
+          fi
           if [[ "$CHILD" == ZeroREOneLE ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
             cp "$d/Raw30ZeroREBinaryCounter.lean" "$w/"
