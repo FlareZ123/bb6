@@ -96,10 +96,10 @@ theorem run0_mono (p p' : PartialMachine)
   | succ n ih =>
     simp only [run0] at h ⊢
     cases hs : p (a.q,a.l.headD false) with
-    | none => simp only [step0,hs,Option.bind_some,id,Option.bind_none,Option.map_none] at h
+    | none => simp only [step0,hs,Option.bind_some,id,Option.bind_none,Option.map_none] at h; contradiction
     | some t =>
       cases t with
-      | none => simp only [step0,hs,Option.bind_some,id,Option.bind_none,Option.map_none] at h
+      | none => simp only [step0,hs,Option.bind_some,id,Option.bind_none,Option.map_none] at h; contradiction
       | some v =>
         have ht := ext (a.q,a.l.headD false) v hs
         simp only [step0,hs,Option.bind_some,id,Option.map_some] at h
