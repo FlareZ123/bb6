@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -29,7 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
+    if: inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -321,7 +321,7 @@ jobs:
           retention-days: 30
 
   counter:
-    if: inputs.branch == 'ZeroREOneLF65_67' || inputs.branch == 'ZeroREOneLD57' || inputs.branch == 'ZeroREBinaryCounter' || inputs.branch == 'ZeroREOneRFCarry' || inputs.branch == 'ZeroREOneRFStack' || inputs.branch == 'ZeroREOneRFPump' || inputs.branch == 'ZeroREZeroLEPump' || inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || (inputs.branch == 'ZeroREOneLASweep' || inputs.branch == 'ZeroREOneLAPeriodThree')
+    if: inputs.branch == 'ZeroREOneRD90' || inputs.branch == 'ZeroREOneLF65_67' || inputs.branch == 'ZeroREOneLD57' || inputs.branch == 'ZeroREBinaryCounter' || inputs.branch == 'ZeroREOneRFCarry' || inputs.branch == 'ZeroREOneRFStack' || inputs.branch == 'ZeroREOneRFPump' || inputs.branch == 'ZeroREZeroLEPump' || inputs.branch == 'ZeroLAZeroLECounter' || inputs.branch == 'ZeroREJoin' || inputs.branch == 'ZeroREZeroLDCounter' || (inputs.branch == 'ZeroREOneLASweep' || inputs.branch == 'ZeroREOneLAPeriodThree')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -362,6 +362,16 @@ jobs:
             lean -o SweepPumping.olean SweepPumping.lean
             lean -o Raw30ZeroREOneLF65_67.olean Raw30ZeroREOneLF65_67.lean 2>&1 | tee check.log
             for ns in LF65 LF67; do grep -F "'BB6.Agent32Raw30ZeroREOneLF65_67.$ns.never' depends on axioms:" check.log; done
+            if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+            exit 0
+          fi
+          if [[ "${{ inputs.branch }}" == ZeroREOneRD90 ]]; then
+            cp "$d/Raw30ZeroREOneRD90.lean" "$w/"
+            cd "$w"
+            export LEAN_PATH=.:deps
+            lean -o SweepPumping.olean SweepPumping.lean
+            lean -o Raw30ZeroREOneRD90.olean Raw30ZeroREOneRD90.lean 2>&1 | tee check.log
+            grep -F "'BB6.Agent32Raw30ZeroREOneRD90.never' depends on axioms:" check.log
             if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
             exit 0
           fi
