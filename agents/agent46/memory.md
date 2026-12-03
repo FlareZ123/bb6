@@ -787,3 +787,7 @@ Derived exact unbounded-depth two-even (all nine, odd depth) and four-even (0RE/
 
 ### 2026-12-03 third checkpoint: complete nine-variant depletion
 Extended even-depth post-clean macro to all nine machines using explicit F0=3 gate table, dirty A2 and common finite reset identities. See `PostCleanAll.md`, `post-clean-all.js`, `test-post-clean-all.js` in alternating-gap dossier. All 648 even-depth diagnostics passed, exact endpoints, costs, returns, gates. 0LC requires additional slack 3, 1LC slack 2, others slack 1. Insufficient-slack and arbitrary deficient counters still open. No source Lean or global decrement. Lease unchanged.
+
+
+### Odd-phase rank checkpoint (this invocation)
+Six standard variants: universal natural bigram rank on leading-3-stripped gap word. Strict drop >=1 except normalized 20, which grows forever. Exact finite weighted graph (28–34 states) plus natural-gap clamping proof. No source Lean or global coverage claim. See OddRank.md and odd-rank.js. Next: extend to defect/LC decoders; use rank to control even transfers or bound clock. Earlier empirical low-counter patterns not proved; don't promote them.
