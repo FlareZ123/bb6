@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Complete autonomous three-counter classification](ThreeCounterClassification.md): full natural parameter cube, 8,355 exact affine cells, 24-row forbidden-cylinder table, excludes autonomous F1 for every middle counter x>=18; includes halts after even returns. Not blank-root closure. [Executable](three-counter-affine.js).
+
 - [Counted gap/run laws](gap-run.md), [canonical return](section.md): complete paper-level derivation for 1RA,0RB,1LA,0RE,1LB,0RA. [section-rle.js](section-rle.js) and [section-affine.js](section-affine.js) implement exact compressed arithmetic.
 - [1LC extended F/B scan](section-1LC.md): complete seventh map with right runs up to length3, generalized counted decoder. [section-1LC.js](section-1LC.js) contains the implementation and literal reference.
 - [Double-gap normalization](section-defect.md): complete eighth and ninth maps with separations of one or two zeros; absorbs the unique 0LE early A1 path into a terminating left scan. [section-defect.js](section-defect.js) implements both and includes literal references.
