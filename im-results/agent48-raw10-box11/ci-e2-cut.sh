@@ -28,7 +28,7 @@ grep -F "cut' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E
 tar czf /tmp/box11-e2-output/E2HostedCut.tar.gz Box11E2Sweep.{lean,olean} Box11E2HostedCut.{lean,olean,log} Box11Core.{lean,olean} Box11BranchCore.{lean,olean}
 cp Box11E2HostedCut.log /tmp/box11-e2-output/
 
-if [[ "${TARGET:-}" == e2extend ]]; then
+if [[ "${TARGET:-}" == e2extend || "${TARGET:-}" == e2b22extend ]]; then
   while read -r b id hash; do
     z="/tmp/box11-zips/$id.zip"
     gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$z"
@@ -50,4 +50,20 @@ ARTIFACTS
   if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' Box11E2Extend.log; then exit 1; fi
   tar czf /tmp/box11-e2-output/E2Extend.tar.gz Box11E2Extend.{lean,olean,log}
   cp Box11E2Extend.log /tmp/box11-e2-output/
+fi
+
+if [[ "${TARGET:-}" == e2b22extend ]]; then
+  z="/tmp/box11-zips/15673074738.zip"
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15673074738/zip" > "$z"
+  echo "e979b5e0c3a08264370e259bbd0e4c026bf02f843ee71625840b00ff041e6ca6  $z" | sha256sum -c -
+  dir="$PWD/hosted-e2/B22"
+  mkdir -p "$dir"
+  unzip -p "$z" E2B22.tar.gz | tar xz -C "$dir"
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" "$dir/E2B22Cover.log"
+  export LEAN_PATH="$LEAN_PATH:$dir"
+  cp "$D/Box11E2B22Extend.lean" .
+  lean -j1 -o Box11E2B22Extend.olean Box11E2B22Extend.lean | tee Box11E2B22Extend.log
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2B22Extend.log
+  tar czf /tmp/box11-e2-output/E2B22Extend.tar.gz Box11E2B22Extend.{lean,olean,log}
+  cp Box11E2B22Extend.log /tmp/box11-e2-output/
 fi

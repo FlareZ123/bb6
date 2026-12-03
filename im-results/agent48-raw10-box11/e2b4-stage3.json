@@ -1,0 +1,37 @@
+{
+  "source": "e2b4-stage2.json",
+  "rows": [
+    {
+      "index": 1,
+      "table": 8,
+      "recipe": [
+        "last",
+        1302
+      ]
+    },
+    {
+      "index": 3,
+      "table": 8,
+      "recipe": [
+        "last",
+        1302
+      ]
+    },
+    {
+      "index": 15,
+      "table": 8,
+      "recipe": [
+        "last",
+        3497
+      ]
+    },
+    {
+      "index": 16,
+      "table": 8,
+      "recipe": [
+        "last",
+        1226
+      ]
+    }
+  ]
+}

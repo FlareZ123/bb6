@@ -38,10 +38,17 @@ python3 scan.py 2 200 "$B"
 python3 solve_e2.py "$B"
 python3 - "$B" <<'PY'
 import json,sys
-b=int(sys.argv[1]); n={3:110,8:73,12:108}[b]
+b=int(sys.argv[1]); n={1:14,3:110,8:73,12:108,13:4}[b]
+if b==13:
+    assert len(json.load(open(f'e2b{b}-solve.json'))['left'])==n
+    sys.exit(0)
 assert len(json.load(open(f'e2b{b}-solve.json'))['left'])==len(json.load(open(f'e2b{b}-wide.json')))==n
 PY
-python3 e2-wide.py "$B"
+if [[ "$B" == 13 ]]; then
+  python3 e2_blockcert.py
+else
+  python3 e2-wide.py "$B"
+fi
 python3 emit_e2.py "$B"
 # Group small hard certificates and joins; preserve all original kernel checks.
 python3 pack-e2.py "$B" Hard 4
