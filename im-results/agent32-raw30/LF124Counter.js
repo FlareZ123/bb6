@@ -103,7 +103,7 @@ function render(){
       if(x.kind==="steps"){costs.push(""+x.k);lines.push("theorem "+h+param+" (k : Nat) : run0 table "+x.k+" ("+f+".eval k) = some ("+g+".eval k) :=","  stepBlock table "+x.k+f+g+" rfl k")}
       else if(x.kind==="frame"){costs.push("0");lines.push("theorem "+h+param+" (k : Nat) : run0 table 0 ("+f+".eval k) = some ("+g+".eval k) :=","  reframe table"+f+g+" rfl k")}
       else{let op=x.side===1?'(.left '+w(x.p)+' '+w(x.op)+' '+w(x.I)+' '+w(x.O)+' '+word(x.tail)+' '+word(x.ot)+' '+x.k+')':'(.right '+w(x.op)+' '+w(x.p)+' '+w(x.I)+' '+w(x.O)+' '+word(x.ot)+' '+word(x.tail)+' '+x.k+')';costs.push(x.k+"*k");
-        let proof=high?"(by\n    simp only [action]\n    split\n    · rfl\n    · rename_i h\n      exact False.elim (h ⟨rfl,rfl,rfl⟩))":"rfl";
+        let proof=high?"(by\n    simp only [action]\n    split\n    · rfl\n    · rename_i h\n      exact False.elim (h (by repeat' first | rfl | exact True.intro | constructor)))":"rfl";
         lines.push("theorem "+h+param+" (k : Nat) : run0 table ("+x.k+"*k) ("+f+".eval k) = some ("+g+".eval k) :=","  sweepBlock table "+op+" "+x.k+f+g+" "+proof+" k")}
     }
     lines.push("theorem "+name+"Raw"+param+" (k : Nat) : run0 table ("+A+"*k+"+B+") ("+pz(result.start)+".eval k) = some ("+pz(result.goal)+".eval k) := by","  rw [show "+A+"*k+"+B+"="+costs.join("+")+" by omega]","  exact "+join(hs));
