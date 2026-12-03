@@ -4,6 +4,7 @@ import Box11BranchCore
 namespace BB6.Agent48E2B4EightSymbols
 open BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent50Zipper
 open BB6.Agent49Box6 BB6.Agent48Box11Branch
+set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
@@ -118,6 +119,9 @@ theorem shrinkEdge (p q : Pair) : small p = false → edge p q = true →
 theorem shrinkLast (p : Pair) : small p = false → last p = true → last (shrink p) = true := by
   rcases p with ⟨p,a⟩; cases p <;> cases a <;> decide
 
+theorem andTrue {a b : Bool} : (a && b) = true ↔ a = true ∧ b = true := by cases a <;> cases b <;> decide
+theorem falseOfNotTrue {a : Bool} (h : ¬ a = true) : a = false := by cases a <;> simp_all
+
 theorem updDecomp (z : Z) (xs : List Pair) : ∃ ys, upd z xs = headOut z xs :: ys := by
   cases xs with
   | nil => exact ⟨[],rfl⟩
@@ -139,23 +143,23 @@ theorem tailShrunk (p : Pair) (xs : List Pair) (hs : small p = false)
   cases xs with
   | nil => exact shrinkLast p hs ht
   | cons q qs =>
-    have H := Bool.and_eq_true.mp ht
-    exact Bool.and_eq_true.mpr ⟨shrinkEdge p q hs H.1,H.2⟩
+    have H := andTrue.mp ht
+    exact andTrue.mpr ⟨shrinkEdge p q hs H.1,H.2⟩
 
 theorem preserveTail (p : Pair) (xs : List Pair) (hs : small p = true)
     (ht : tailOK p xs = true) : path (upd (nextZ p) xs) = true := by
   induction xs generalizing p with
   | nil => exact lastOut p hs ht
   | cons q qs ih =>
-    have H := Bool.and_eq_true.mp ht
+    have H := andTrue.mp ht
     by_cases hq : small q = true
     · have hlink : edge (nextZ p,outLen q) (headOut (nextZ q) qs) = true := by
         cases qs with
         | nil => exact lastEdge p q hs H.1 hq H.2
-        | cons r rs => exact nextEdge p q r hs H.1 hq (Bool.and_eq_true.mp H.2).1
+        | cons r rs => exact nextEdge p q r hs H.1 hq (andTrue.mp H.2).1
       have hh := pathPrepend (nextZ p,outLen q) (nextZ q) qs hlink (ih q hq H.2)
-      simpa only [upd,hq,if_true] using hh
-    · have hf : small q = false := Bool.eq_false_of_not_eq_true hq
+      simpa only [upd,hq,ite_true] using hh
+    · have hf : small q = false := falseOfNotTrue hq
       have hh := stopEdge p q hs H.1 hf
       have hk := tailShrunk q qs hf H.2
       simp [upd,hq,path,tailOK,hh,hk]
@@ -164,15 +168,15 @@ theorem preserveGood (xs : List Pair) (h : good xs = true) : good (upd z1 xs) = 
   cases xs with
   | nil => rfl
   | cons p ps =>
-    have H := Bool.and_eq_true.mp h
+    have H := andTrue.mp h
     have hs := firstSmall p H.1
     have hf := firstOut p H.1
     have hlink : edge (z1,outLen p) (headOut (nextZ p) ps) = true := by
       cases ps with
       | nil => exact firstLastEdge p H.1 H.2
-      | cons q qs => exact firstNextEdge p q H.1 (Bool.and_eq_true.mp H.2).1
+      | cons q qs => exact firstNextEdge p q H.1 (andTrue.mp H.2).1
     have hp := pathPrepend (z1,outLen p) (nextZ p) ps hlink (preserveTail p ps hs H.2)
-    simp only [upd,hs,if_true]
+    simp only [upd,hs,ite_true]
     change first (z1,outLen p) && path ((z1,outLen p)::upd (nextZ p) ps) = true
     rw [hf,hp]
 
@@ -187,7 +191,7 @@ theorem pathValid (xs : List Pair) (h : path xs = true) : ∀ p ∈ xs, valid p 
       subst q
       exact lastValid p h
     | cons q qs =>
-      have H := Bool.and_eq_true.mp h
+      have H := andTrue.mp h
       intro r hr
       simp only [List.mem_cons] at hr
       rcases hr with rfl | hr
@@ -198,7 +202,7 @@ theorem goodValid (xs : List Pair) (h : good xs = true) : ∀ p ∈ xs, valid p 
   apply pathValid
   cases xs with
   | nil => rfl
-  | cons p ps => exact (Bool.and_eq_true.mp h).2
+  | cons p ps => exact (andTrue.mp h).2
 
 -- Exact one-pass machine semantics, with arbitrary tape tails.
 def table (u v : Bool) : PartialMachine := fun (q,b) => match q.val,b with
@@ -277,13 +281,13 @@ theorem bounce (u v : Bool) (xs : List Pair) (R : List Bool) (hv : ∀ x ∈ xs,
       have h0' : Reach u v (F (enc (x::xs)) ([false,false]++R)) (F (enc xs) ([false,false]++(frag x++R))) := by
         exact ⟨leftCost x,by simpa only [enc,List.append_assoc] using h0⟩
       have h := reachJoin (reachJoin h0' h1) ⟨_,h2⟩
-      simpa only [payload,hs,if_true] using h
-    · have hf : small x = false := Bool.eq_false_of_not_eq_true hs
+      simpa only [payload,hs,ite_true] using h
+    · have hf : small x = false := falseOfNotTrue hs
       have h0 := leftStop u v x (enc xs) R hf hx
       have h1 := rightTurn u v (enc (shrink x::xs)) R
       refine ⟨10,?_⟩
       have H := join0 h0 h1
-      simpa only [enc,payload,hs,if_false,List.cons_append,List.nil_append] using H
+      simpa [enc,payload,hf] using H
 
 theorem encodeUpd (z : Z) (xs : List Pair) :
     enc (upd z xs) = zeros z ++ [true,true] ++ payload xs := by
@@ -292,7 +296,7 @@ theorem encodeUpd (z : Z) (xs : List Pair) :
   | cons x xs ih =>
     rcases x with ⟨q,n⟩
     cases z <;> cases q <;> cases n <;>
-      simp only [upd,small,if_true,if_false,enc,payload,encOne,ih,chunk,outLen,nextZ,zeros,ones,zc,nc,
+      simp only [upd,small,ite_true,ite_false,enc,payload,encOne,ih,chunk,outLen,nextZ,zeros,ones,zc,nc,
         List.replicate,List.append_assoc,List.cons_append,List.nil_append] <;> rfl
 
 theorem grow (u v : Bool) (xs : List Pair) (hg : good xs = true) :
