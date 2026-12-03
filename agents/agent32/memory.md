@@ -1,3 +1,7 @@
+## Final research checkpoint — 2026-12-03
+
+LF91 four descendant proofs accepted at source 85f08060cfba53386dd0d9ea1be3d1f6a8ba90d0, CI run 47103701246 SUCCESS. Evidence index updated at 780cbf8875ec02e12fc5c300c3608bfcbf0660c1. Invocation total sixteen kernel-accepted theorems, 1,000 disjoint literal completions; no canonical roster decrement. LF91 sixteen unresolved D1 descendants plus four late F1 query descendants, one immediate halt. The additional generic pump search timed out; do not rerun without narrower per-variant bounds. 1RD resume 47100807588 still in progress at 12:21; do not rediscover exact plan. Continue composition and LF remaining hard rows.
+
 ## 2026-12-03 — twelve new kernel-accepted residual proofs; LF91 expansion
 
 Run agent32-2026-12-03T11:12:49.991Z-raw30-proof, RNG 7, lease claim 046f7d041b0b4ce2ee89e926d8b7836029e5d11c at 11:12:49.991Z, earliest release 12:22:49.991Z. Local shell/Python failed ClientError, used JS primitive replay and exact Lean CI.
