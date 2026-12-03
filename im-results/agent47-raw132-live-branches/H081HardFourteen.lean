@@ -23,7 +23,7 @@ theorem pair_even_bottom_two_prefix (h u : Nat) :
   have h6 := reset_out_live (4+(u+1)) 0 W (boostRuns (u+1) [])
   have h6' : LiveAt (8+(4+(u+1))+0) (sect ((4+(u+1))::0::W) 3 (boostRuns (u+1) []))
       (sect W 1 [u+5,3*(u+2)]) := by
-    simpa only [boostRuns,show u+1≠0 by omega,ite_false,resetOut,show 4+(u+1)≠0 by omega,
+    simpa only [boostRuns,show u+1≠0 by omega,ite_false,resetOut,show 4+(u+1)≠0 by omega,show u+5≠0 by omega,
       Section.encode,show 4+(u+1)=u+5 by omega,show 3*(u+1)+3=3*(u+2) by omega,Nat.zero_add] using h6
   have hj := live_join (live_join (live_join (live_join (live_join h1' h2) h3') h4) h5) h6'
   exact ⟨_,by omega,hj⟩
@@ -43,7 +43,7 @@ theorem balanced_bottom_fourteen_return (n m : Nat) (hb : BalancedPair n m)
     show (4*q+2)+5=4*(q+1)+3 by omega,
     show 3*((4*q+2)+2)= (12*(q+1)-1)+1 by omega,
     List.replicate_succ] at hl
-  have h2 := sect_odd_burst_three (q+1) (12*(q+1)-1) (List.replicate h 1) [] (by omega)
+  have h2 := sect_odd_burst_three (q+1) (12*(q+1)-1) (List.replicate h 1) []
   rw [show (12*(q+1)-1)+(q+1)+2=13*(q+1)+1 by omega] at h2
   simp only [boostRuns,show q+1+1≠0 by omega,ite_false] at h2
   let a := 13*(q+1)+1
