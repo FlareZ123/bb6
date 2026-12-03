@@ -180,6 +180,22 @@ theorem boundedRank_step (B : Nat) {s s' : Section} {t : Nat}
     exact Prod.Lex.right _ (extendedStep_plateau he heq)
   · exact Prod.Lex.left _ _ (by change B-massPotential s' < B-massPotential s; omega)
 
+theorem localLexWF {α β : Type} {r : α → α → Prop} {s : β → β → Prop}
+    (hr : WellFounded r) (hs : WellFounded s) : WellFounded (Prod.Lex r s) := by
+  constructor
+  intro p
+  rcases p with ⟨a,b⟩
+  induction a using hr.induction generalizing b with
+  | h a iha =>
+    induction b using hs.induction with
+    | h b ihb =>
+      apply Acc.intro
+      intro q hq
+      rcases q with ⟨a',b'⟩
+      cases hq
+      · apply iha; assumption
+      · apply ihb; assumption
+
 /-- No infinite trajectory of defined extended macros can have bounded mass.
 This is a property of the numeric dynamics, not an assertion that the
 authentic blank-root path has defined steps forever. -/
@@ -194,7 +210,7 @@ theorem mass_unbounded_of_path (S : Nat → Section)
     exact Nat.le_of_not_gt (fun hi => hex ⟨i,hi⟩)
   have wf : WellFounded (Prod.Lex (·<·) (Prod.Lex (·<·) (·<·)) :
       (Nat × (Nat × Nat)) → (Nat × (Nat × Nat)) → Prop) :=
-    Prod.lex_wf Nat.lt_wfRel.wf (Prod.lex_wf Nat.lt_wfRel.wf Nat.lt_wfRel.wf)
+    localLexWF Nat.lt_wfRel.wf (localLexWF Nat.lt_wfRel.wf Nat.lt_wfRel.wf)
   have impossible : ∀ r : Nat × (Nat × Nat), ∀ i, boundedRank B (S i)=r → False := by
     intro r
     induction r using wf.induction with
