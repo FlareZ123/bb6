@@ -52,10 +52,11 @@ theorem combination_sound {f u v : Form} {d l k r : Int} {x y : Nat}
   simp only [eval_scale,eval_add,eval_const] at hh
   have h1 := Int.mul_nonneg hl hu
   have h2 := Int.mul_nonneg hk hv
-  by_contra hn
-  have hn' : eval f x y < 0 := by omega
-  have h3 := Int.mul_neg_of_pos_of_neg hd hn'
-  omega
+  by_cases hn : 0≤eval f x y
+  · exact hn
+  · have hn' : eval f x y < 0 := by omega
+    have h3 := Int.mul_neg_of_pos_of_neg hd hn'
+    omega
 
 /-- Search one pair of constraints by Cramer's rule, then check the
 resulting identity independently. -/
@@ -151,7 +152,7 @@ theorem value_add {f g : Form} {x y : Nat}
 theorem value_scale {f : Form} {x y : Nat} (hf : 0≤eval f x y) (k : Nat) :
     value (scale (k:Int) f) x y = k*value f x y := by
   unfold value
-  rw [eval_scale,Int.toNat_mul]
+  rw [eval_scale,Int.toNat_mul (by omega : 0≤(k:Int)) hf]
   simp
 
 theorem value_sub {f g : Form} {x y : Nat} (hf : 0≤eval f x y) (hg : 0≤eval g x y) :
