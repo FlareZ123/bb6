@@ -4,6 +4,8 @@
 
 **New 2 December result:** [H272/#429 unconditional two-sided rank-cut bound](2026-12-02-h272-two-sided-rank-cut-agent30.md) proves the exact one-hole cylinder Cover at (2^{280}), independently of the external exact-count trace. It supplies a local Raw133 leaf; the global Canonical37 frontier has not been reduced by this result alone.
 
+**New 3 December result:** [Eight Raw30/1LD exact nonhalting cylinders](2026-12-03-raw30-ld-affine-and-three-counter-agent32.md) gives seven affine periodic recurrences and a three-independent-counter closure, all original-source Lean accepted. These prove 200 disjoint local literal completions nonhalting; parent Cover integration and global maximality remain open.
+
 ## Exact attainment and global maximality
 
 | Established result | Scope and next proof edge |
