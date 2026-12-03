@@ -1185,7 +1185,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent9-raw55-re/merge_union170.sh
-      - name: Join three accepted Raw55 closures for Union172
+      - name: Join four accepted Raw55 closures for Union172
         if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Union172.lean' }}
         env:
           GH_TOKEN: ${{ github.token }}
@@ -2725,7 +2725,8 @@ jobs:
             provenance+=(--provenance-input im-results/agent9-raw55-re/merge_union170.sh)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union172.lean" ]]; then
-            provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55Union171.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55Union170.lean)
+            provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55ZeroRDFull.lean)
             provenance+=(--provenance-input im-results/agent9-raw55-re/Raw55LAOLFLFUnion.lean)
             provenance+=(--provenance-input im-results/agent25-raw55/Raw55OLFExtraD.lean)
             provenance+=(--provenance-input im-results/agent9-raw55-re/merge_union172.sh)
