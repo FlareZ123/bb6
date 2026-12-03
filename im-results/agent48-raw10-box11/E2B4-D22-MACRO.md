@@ -30,4 +30,4 @@ of finite closure, plus the 59 exact local identities and seed.
 Reproduce with `node e2b4-d22-macro.cjs WORKDIR` and the focused
 `e2b4d22macro` gate. The generator is discovery only; its output is
 verified by `E2B4D22MacroCore.lean`.
-The source-weighted receiving gate is pending; no global decrement.
+The source-weighted receiving root [47187037428](https://github.com/FlareZ123/bb6/actions/runs/47187037428), artifact 15766815207, SHA256 835e5eb364d44126358d9cf941c9310ed63146f075c9b058ae9158c8dedcdaac, is accepted at unchanged cap 580812725. Four one-hole rows (100 literal tables) remain; no global decrement.
