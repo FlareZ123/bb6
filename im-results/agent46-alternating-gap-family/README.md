@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [1LC residue-five low-slack classification](LowSlack1LC.md): for k>=4, m=9q+5, q<=5^(k-1)-4, and all inner budgets met, first-phase halt iff both first and second inner slacks vanish. Exact first-event clock otherwise, 4,032 diagnostics. [Code](low-slack-1lc.js), [test](test-low-slack-1lc.js).
+
 - [Minimum-slack LC halting cylinders](MinimumSlackHalts.md): five exact infinite families (all ordinary inner budgets met), including an entire outer-counter arithmetic interval for 1LC, plus a prepared 1LA infinite odd phase. Exact clock [executable](minimum-slack-halts.js) and [tests](test-minimum-slack-halts.js). No authentic-root verdict.
 
 - [Arbitrary outer-counter collision clock](OuterCollision.md): exact modulo-nine deadline, all collision residues, complete first-even event for all nine with first-inner slack at least four; first-event theorem at slack one. Exact cost and endpoint, 3,048 deterministic diagnostics. [Executable](outer-collision.js), [test](test-outer-collision.js).
