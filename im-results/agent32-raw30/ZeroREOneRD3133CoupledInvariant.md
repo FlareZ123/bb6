@@ -1,6 +1,6 @@
-# 31/33 remaining hard-cut research: coupled tape invariant (2026-12-03)
+# 31/33 coupled tape experiments — historical obstruction
 
-Rows 31 and 33 remain unclassified; do not treat these experiments as nonhalting certificates. The already accepted common right sweep (Raw30ZeroREOneRD3133Sweep.lean) is the productive starting point. For row31, use A(L,R) with L nearest-first excluding scanned cell, R including it; omit trailing zeros.
+**Superseded mathematical approach:** see [joint seven-phase return proof](ZeroREOneRD3133Growth.md). Both rows have all-time paper proofs, with original-source Lean acceptance pending. The older experiments below did not decide either literal. The already accepted common right sweep (Raw30ZeroREOneRD3133Sweep.lean) is the productive starting point. For row31, use A(L,R) with L nearest-first excluding scanned cell, R including it; omit trailing zeros.
 
 Opaque-tail first-return rules for A0, using prefix replacement on L,R and preserving the remaining tails:
 | L,R before | L,R after | steps/state |
