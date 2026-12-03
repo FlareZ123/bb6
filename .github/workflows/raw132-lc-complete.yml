@@ -1,4 +1,4 @@
-name: Raw132 exact LD parent assembly (accepted children)
+name: Raw132 exact LC parent assembly (accepted children)
 run-name: Raw132 LC final Cover
 on:
   workflow_dispatch:
