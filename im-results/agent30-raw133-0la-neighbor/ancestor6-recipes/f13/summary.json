@@ -9,15 +9,10 @@
     "split": 3523,
     "cycle": 53328,
     "last": 24814,
-    "far": 2908,
-    "late": 4,
-    "unresolved": 3
+    "far": 2911,
+    "late": 4
   },
-  "residual": [
-    "1RB0LF1RC0LA0RD1RA1LE0RE0LA---0LD1LB",
-    "1RB0LF1RC0RD0RD1RD1LE0RE0LA0LC---1LB",
-    "1RB0LF1RC0RD0RD1RD1LE0RE0LA1LE---1LB"
-  ],
+  "residual": [],
   "maxQuery": 2873,
   "branches": [
     {
@@ -247,16 +242,13 @@
       "stats": {
         "split": 218,
         "cycle": 3573,
-        "far": 283,
+        "far": 284,
         "last": 1158,
-        "unresolved": 1,
         "late": 2
       },
       "maxQuery": 1973,
       "maxStates": 11376,
-      "residual": [
-        "1RB0LF1RC0LA0RD1RA1LE0RE0LA---0LD1LB"
-      ]
+      "residual": []
     },
     {
       "x": 19,
@@ -288,15 +280,11 @@
         "split": 359,
         "cycle": 4681,
         "last": 3421,
-        "far": 154,
-        "unresolved": 2
+        "far": 156
       },
       "maxQuery": 419,
-      "maxStates": 1021,
-      "residual": [
-        "1RB0LF1RC0RD0RD1RD1LE0RE0LA0LC---1LB",
-        "1RB0LF1RC0RD0RD1RD1LE0RE0LA1LE---1LB"
-      ]
+      "maxStates": 32878,
+      "residual": []
     },
     {
       "x": 22,
@@ -320,6 +308,41 @@
       "maxQuery": 337,
       "maxStates": 3541,
       "residual": []
+    }
+  ],
+  "extraResolutions": [
+    {
+      "id": "18",
+      "t": "1RB0LF1RC0LA0RD1RA1LE0RE0LA---0LD1LB",
+      "spec": [
+        "blockRle",
+        4,
+        3,
+        2,
+        3
+      ],
+      "limit": 30000,
+      "states": 363
+    },
+    {
+      "id": "21",
+      "t": "1RB0LF1RC0RD0RD1RD1LE0RE0LA0LC---1LB",
+      "spec": [
+        "gram",
+        12
+      ],
+      "limit": 100000,
+      "states": 32878
+    },
+    {
+      "id": "21",
+      "t": "1RB0LF1RC0RD0RD1RD1LE0RE0LA1LE---1LB",
+      "spec": [
+        "gram",
+        12
+      ],
+      "limit": 100000,
+      "states": 24263
     }
   ]
 }

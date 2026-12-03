@@ -5,11 +5,10 @@
     "split": 359,
     "cycle": 4681,
     "last": 3421,
-    "far": 154,
-    "unresolved": 2
+    "far": 156
   },
   "maxQuery": 419,
-  "maxStates": 1021,
+  "maxStates": 32878,
   "recipe": {
     "1RB0LF1RC0RE0RD1RD1LE0RE0LA0LB---1LB": [
       "far",
@@ -96,7 +95,12 @@
       20000
     ],
     "1RB0LF1RC0RD0RD1RD1LE0RE0LA0LC---1LB": [
-      "unknown"
+      "far",
+      [
+        "gram",
+        12
+      ],
+      100000
     ],
     "1RB0LF1RC1RB0RD1RD1LE0RE0LA0LC---1LB": [
       "far",
@@ -825,7 +829,12 @@
       20000
     ],
     "1RB0LF1RC0RD0RD1RD1LE0RE0LA1LE---1LB": [
-      "unknown"
+      "far",
+      [
+        "gram",
+        12
+      ],
+      100000
     ],
     "1RB0LF1RC1RB0RD1RD1LE0RE0LA1LE---1LB": [
       "far",
@@ -1340,8 +1349,5 @@
       20000
     ]
   },
-  "residual": [
-    "1RB0LF1RC0RD0RD1RD1LE0RE0LA0LC---1LB",
-    "1RB0LF1RC0RD0RD1RD1LE0RE0LA1LE---1LB"
-  ]
+  "residual": []
 }
