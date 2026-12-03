@@ -1,14 +1,14 @@
 # Exact primitive clock and score-bounded fatal-index reduction for #746
 
-**Status (2026-12-03): new paper proof and exact-integer regression; counted source bridge not yet kernel-accepted.** For the live literal `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` (community H484), if the blank-root computation ever halts at fatal reset index N, its standard primitive step score T obeys
+**Status (2026-12-03): source-accepted counted clock and conditional maximality reduction.** For the live literal `1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA` (community H484), if the blank-root computation ever halts at fatal reset index N, its standard primitive step score T obeys
 
     (64/3)(4^N-1) + 16*2^N - 2N + 12 <= T <= 48(N+6)4^N.
 
-The upper bound even allows one extra blank-delay step. It covers arbitrarily long finite reset trajectories, not merely a simulated prefix. On prepared fatal paths the order N*4^N is sharp. The exact reset clock below also permits evaluating the true primitive cost without executing its individual tape steps. These results reduce the weighted maximality obligation to excluding sufficiently *late* fatal indices, a weaker goal than nonhalting. No late-fatal exclusion, root verdict, weighted Cover, or global decrement follows yet.
+The upper bound even allows one extra blank-delay step. It covers arbitrarily long finite reset trajectories, not merely a simulated prefix. On prepared fatal paths the order N*4^N is sharp. The exact reset clock below also permits evaluating the true primitive cost without executing its individual tape steps. These results reduce the weighted maximality obligation to excluding sufficiently *late* fatal indices, a weaker goal than nonhalting. The stronger compulsory last-edge theorem gives T>=34*4^N at N>=5; the source-accepted conditional weighted Cover and final champion-stage comparison are in [ChampionScoreWindow.md](ChampionScoreWindow.md). No late-fatal exclusion, root verdict, unconditional weighted Cover, or global decrement follows yet.
 
 ## 1. Counted source macros
 
-Use the physical source configurations C(a,b) = 0^infty E> (10)^a 1^b 0^infty, where b is the actual positive number of trailing ones, not the shifted Lean constructor argument. The exact source is [Cryptids @ c86f1586](https://github.com/google-deepmind/cryptids/blob/c86f15861709b76042998c5211c7b2f83991621b/BusyBeaver/BB6/M_1RB0LF_1LC1RA_0RE0RD_HHH1LE_1LF1RC_1LC1LA.lean); its uncounted reachability rules are already checked by the upstream kernel. The present paper proof refines their actual tape paths to ordinary-transition counts. A missing D0 transition is counted separately as one final query for the standard BB step score.
+Use the physical source configurations C(a,b) = 0^infty E> (10)^a 1^b 0^infty, where b is the actual positive number of trailing ones, not the shifted Lean constructor argument. The exact source is [Cryptids @ c86f1586](https://github.com/google-deepmind/cryptids/blob/c86f15861709b76042998c5211c7b2f83991621b/BusyBeaver/BB6/M_1RB0LF_1LC1RA_0RE0RD_HHH1LE_1LF1RC_1LC1LA.lean); its uncounted reachability rules are already checked by the upstream kernel. The counted proof refines their actual tape paths to ordinary-transition counts. A missing D0 transition is counted separately as one final query for the standard BB step score.
 
 The four source shift lemmas have counts E-right=2a, B-right=2n, A-left=2n, F-01-left=4a, by inspecting one repeated pair and inducting over the number of pairs. For C(a,1), the E shift is followed by 3 fixed transitions, the F shift, and the 18-transition suffix whose queried slots are
 
@@ -108,12 +108,12 @@ Run `node primitive-clock.mjs` (no dependencies). Exact regression: 5,950 direct
 Local shell/Python execution failed with ClientError in this invocation; regression executed in connected JavaScript. The uncounted source macros and rank are existing verified results, but this refinement is presently paper arithmetic, not a counted Lean bridge. Next: formalize counted versions of the physical shift/P macros, connect the clock bound to the Raw10 one-hole weighted leaf, and find a genuine root-specific obstruction to terminal indices N>K. A finite check of the actual first crossing at astronomical K is not a useful certificate by itself.
 
 
-## 6. Counted source checkpoint
+## 6. Counted source semantics
 
-[PrimitiveClockSource.lean](PrimitiveClockSource.lean) and [PrimitiveClockArithmetic.lean](PrimitiveClockArithmetic.lean) now compile with local Lean 4.36.0-rc2 against a locally reconstructed Frontier module containing the exact relevant original definitions (Machine, Config, applyMove, rawStep, run, blank, HaltsAfter). The view_run and halts_iff theorems commute with that raw semantics for *every* step count, not just finite tests. All shift, C/P transitions, rootReset=19, evalC_sound, evalC_upper, high sweep and both b=3 parity formulas are kernel-checked; printed axioms are only propext, Quot.sound, and Classical.choice. Full original Frontier import and the first-reset / trajectory amortization remain separate next steps. The local shell recovered after the previous checkpoint; the downloaded zip actually contained a tar.zst and was successfully extracted.
+[PrimitiveClockSource.lean](PrimitiveClockSource.lean) and [PrimitiveClockArithmetic.lean](PrimitiveClockArithmetic.lean) now compile with local Lean 4.36.0-rc2 against a locally reconstructed Frontier module containing the exact relevant original definitions (Machine, Config, applyMove, rawStep, run, blank, HaltsAfter). The view_run and halts_iff theorems commute with that raw semantics for *every* step count, not just finite tests. All shift, C/P transitions, rootReset=19, evalC_sound, evalC_upper, high sweep and both b=3 parity formulas are kernel-checked; printed axioms are only propext, Quot.sound, and Classical.choice. The original Frontier import and full reset/trajectory amortization are now checked, see sections 7–8. The exact full source closure, including all subsequent proof modules, was accepted in CI 47074879956.
 
 
-## 7. Counted reset and full-run amortization — locally kernel checked
+## 7. Counted reset and full-run amortization — source accepted
 
 [PrimitiveClockReset.lean](PrimitiveClockReset.lean) proves the exact core and terminal clocks and the arbitrary-length odd drain, including its geometric quadratic budget. [PrimitiveClockPotential.lean](PrimitiveClockPotential.lean) replaces the paper rank sum with a single increasing potential. At band k put D=8*2^k+k-h, w=k+2-floor(log2 D), x=2h+5. The potential is
 
@@ -139,4 +139,4 @@ theorem blank_fatal_two_sided (n : Nat) (hh : HaltsAfter machine n) :
       16*4^N≤n+1 ∧ n+2≤scoreEnvelope N
 ```
 
-Thus any genuinely reachable fatal index N with 16*4^N>B is an actual counterexample to the proposed upper score B, not a prepared-state simulation. This closes the converse source bridge. The conditional one-hole Cover has an explicit, still-unproved arithmetic reachability premise and is not an accepted closure of Raw10/H484. The actual weighted blank-delay and precise full champion-score sandwich are next.
+Thus any genuinely reachable fatal index N with 16*4^N>B is an actual counterexample to the proposed upper score B, not a prepared-state simulation. This closes the converse source bridge. The conditional one-hole Cover has an explicit, still-unproved arithmetic reachability premise and is not an accepted closure of Raw10/H484. The actual weighted blank-delay adapter and final champion-score sandwich are now in [ChampionScoreWindow.md](ChampionScoreWindow.md).
