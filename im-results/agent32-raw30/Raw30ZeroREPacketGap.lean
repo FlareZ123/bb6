@@ -151,7 +151,7 @@ theorem popCore (v : Variant) (a : Nat) (S U : List Bool) :
       some ⟨0,O a ++ S,[false,false,false,true,true] ++ U⟩ := by cases v <;> rfl
   have h2 := aSweep v a S ([false,false,false,true,true] ++ U)
   have H := join0 h1 h2
-  simpa only [Z,repAdd,List.append_assoc] using H
+  simpa only [Z,repAdd,show rep [false] 3 = [false,false,false] from rfl,List.append_assoc] using H
 
 theorem popEmpty (v : Variant) (a : Nat) (S : List Bool) :
     run0 (table v) (11+a) ⟨0,P a ++ S,[]⟩ =
@@ -159,7 +159,7 @@ theorem popEmpty (v : Variant) (a : Nat) (S : List Bool) :
   have h1 : run0 (table v) 11 ⟨0,P a ++ S,[]⟩ =
       some ⟨0,O a ++ S,[false,false,false,true,true]⟩ := by cases v <;> rfl
   have H := join0 h1 (aSweep v a S [false,false,false,true,true])
-  simpa only [Z,repAdd,List.append_assoc] using H
+  simpa only [Z,repAdd,show rep [false] 3 = [false,false,false] from rfl,List.append_assoc] using H
 
 theorem splitMod (g n : Nat) (T : List Bool) (hT : Tail T) :
     ∃ (U : List Bool) (m : Nat) (V : List Bool),
