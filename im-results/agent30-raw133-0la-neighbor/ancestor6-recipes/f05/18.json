@@ -1,0 +1,47 @@
+{
+  "x": 18,
+  "child": "1RB0LF1RC---0RD---1LE---0LA---1RA0LF",
+  "stats": {
+    "split": 91,
+    "cycle": 1619,
+    "last": 471,
+    "far": 4
+  },
+  "maxQuery": 36,
+  "maxStates": 72,
+  "recipe": {
+    "1RB0LF1RC0RC0RD1LC1LE1LA0LA---1RA0LF": [
+      "far",
+      [
+        "gram",
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC---0RD1RC1LE1LD0LA0LD1RA0LF": [
+      "far",
+      [
+        "gram",
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC---0RD1LC1LE1RD0LA1LC1RA0LF": [
+      "far",
+      [
+        "gram",
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC---0RD1LC1LE1RD0LA1RC1RA0LF": [
+      "far",
+      [
+        "gram",
+        2
+      ],
+      20000
+    ]
+  },
+  "residual": []
+}

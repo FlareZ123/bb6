@@ -1,0 +1,11 @@
+{
+  "x": 23,
+  "child": "1RB0LF1RC---0RD---1LE---0LA---1RF0LF",
+  "stats": {
+    "state": 1
+  },
+  "maxQuery": 0,
+  "maxStates": 0,
+  "recipe": {},
+  "residual": []
+}

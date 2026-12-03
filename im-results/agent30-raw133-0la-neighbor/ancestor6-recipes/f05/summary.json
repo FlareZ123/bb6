@@ -1,0 +1,374 @@
+{
+  "root": "1RB0LF1RC---0RD---1LE---0LA------0LF",
+  "query": [
+    "hole",
+    7,
+    10
+  ],
+  "stats": {
+    "cycle": 30895,
+    "split": 1866,
+    "last": 9934,
+    "far": 2082,
+    "unresolved": 27,
+    "late": 3,
+    "state": 4
+  },
+  "residual": [
+    "1RB0LF1RC---0RD0RB1LE0RE0LA0RE0LC0LF",
+    "1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LF",
+    "1RB0LF1RC0LD0RD0RA1LE0RD0LA---0LD0LF",
+    "1RB0LF1RC0RA0RD0RA1LE0RD0LA---0LD0LF",
+    "1RB0LF1RC---0RD1RA1LE0LD0LA0LA0RA0LF",
+    "1RB0LF1RC---0RD1RB1LE0LD0LA0LA0RA0LF",
+    "1RB0LF1RC---0RD0RE1LE0LD0LA0LF0RA0LF",
+    "1RB0LF1RC---0RD1RA1LE0LD0LA0LF0RA0LF",
+    "1RB0LF1RC---0RD1RB1LE0LD0LA0LF0RA0LF",
+    "1RB0LF1RC---0RD1RA1LE0LD0LA1LC0RA0LF",
+    "1RB0LF1RC0LD0RD0RE1LE1LA0LA---0RA0LF",
+    "1RB0LF1RC---0RD1RB1LE0LD0LA0LF0RB0LF",
+    "1RB0LF1RC0LD0RD0RE1LE1LA0LA---0RB0LF",
+    "1RB0LF1RC---0RD0LE1LE0LB0LA0RA0RD0LF",
+    "1RB0LF1RC0RA0RD---1LE0LB0LA---1LA0LF",
+    "1RB0LF1RC0RA0RD0RE1LE0LF0LA---1LA0LF",
+    "1RB0LF1RC0RA0RD0RF1LE0RE0LA---1LA0LF",
+    "1RB0LF1RC0RA0RD1RA1LE0RE0LA---1LA0LF",
+    "1RB0LF1RC0RA0RD---1LE1RD0LA0LE1LA0LF",
+    "1RB0LF1RC0RA0RD1RA1LE1RE0LA---1LA0LF",
+    "1RB0LF1RC---0RD0RC1LE1RE0LA1RA1LD0LF",
+    "1RB0LF1RC0RA0RD1RB1LE1LB0LA---1LD0LF",
+    "1RB0LF1RC---0RD0RA1LE0LB0LA0LA1LE0LF",
+    "1RB0LF1RC---0RD0RA1LE0LB0LA0LF1LE0LF",
+    "1RB0LF1RC---0RD0RA1LE0LB0LA0RC1LE0LF",
+    "1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LF",
+    "1RB0LF1RC---0RD0RB1LE1RA0LA0RE1LE0LF"
+  ],
+  "maxQuery": 2723,
+  "branches": [
+    {
+      "x": 0,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0LA0LF",
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 1,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0LB0LF",
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 2,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0LC0LF",
+      "stats": {
+        "split": 110,
+        "cycle": 1878,
+        "last": 450,
+        "far": 201,
+        "unresolved": 2
+      },
+      "maxQuery": 707,
+      "maxStates": 15659,
+      "residual": [
+        "1RB0LF1RC---0RD0RB1LE0RE0LA0RE0LC0LF",
+        "1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LF"
+      ]
+    },
+    {
+      "x": 3,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0LD0LF",
+      "stats": {
+        "split": 132,
+        "cycle": 2386,
+        "last": 568,
+        "far": 81,
+        "unresolved": 2,
+        "late": 1
+      },
+      "maxQuery": 2723,
+      "maxStates": 4153,
+      "residual": [
+        "1RB0LF1RC0LD0RD0RA1LE0RD0LA---0LD0LF",
+        "1RB0LF1RC0RA0RD0RA1LE0RD0LA---0LD0LF"
+      ]
+    },
+    {
+      "x": 4,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0LE0LF",
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 5,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0LF0LF",
+      "stats": {
+        "state": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 6,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0RA0LF",
+      "stats": {
+        "split": 102,
+        "far": 133,
+        "cycle": 1586,
+        "last": 621,
+        "unresolved": 7
+      },
+      "maxQuery": 110,
+      "maxStates": 379,
+      "residual": [
+        "1RB0LF1RC---0RD1RA1LE0LD0LA0LA0RA0LF",
+        "1RB0LF1RC---0RD1RB1LE0LD0LA0LA0RA0LF",
+        "1RB0LF1RC---0RD0RE1LE0LD0LA0LF0RA0LF",
+        "1RB0LF1RC---0RD1RA1LE0LD0LA0LF0RA0LF",
+        "1RB0LF1RC---0RD1RB1LE0LD0LA0LF0RA0LF",
+        "1RB0LF1RC---0RD1RA1LE0LD0LA1LC0RA0LF",
+        "1RB0LF1RC0LD0RD0RE1LE1LA0LA---0RA0LF"
+      ]
+    },
+    {
+      "x": 7,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0RB0LF",
+      "stats": {
+        "split": 177,
+        "far": 280,
+        "last": 901,
+        "cycle": 2889,
+        "unresolved": 2
+      },
+      "maxQuery": 160,
+      "maxStates": 6569,
+      "residual": [
+        "1RB0LF1RC---0RD1RB1LE0LD0LA0LF0RB0LF",
+        "1RB0LF1RC0LD0RD0RE1LE1LA0LA---0RB0LF"
+      ]
+    },
+    {
+      "x": 8,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0RC0LF",
+      "stats": {
+        "split": 138,
+        "cycle": 2554,
+        "last": 554,
+        "far": 67
+      },
+      "maxQuery": 106,
+      "maxStates": 1333,
+      "residual": []
+    },
+    {
+      "x": 9,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0RD0LF",
+      "stats": {
+        "split": 105,
+        "cycle": 1767,
+        "last": 423,
+        "far": 225,
+        "unresolved": 1
+      },
+      "maxQuery": 159,
+      "maxStates": 1878,
+      "residual": [
+        "1RB0LF1RC---0RD0LE1LE0LB0LA0RA0RD0LF"
+      ]
+    },
+    {
+      "x": 10,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0RE0LF",
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 11,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---0RF0LF",
+      "stats": {
+        "state": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 12,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1LA0LF",
+      "stats": {
+        "split": 147,
+        "cycle": 2100,
+        "last": 877,
+        "far": 399,
+        "unresolved": 6
+      },
+      "maxQuery": 242,
+      "maxStates": 10044,
+      "residual": [
+        "1RB0LF1RC0RA0RD---1LE0LB0LA---1LA0LF",
+        "1RB0LF1RC0RA0RD0RE1LE0LF0LA---1LA0LF",
+        "1RB0LF1RC0RA0RD0RF1LE0RE0LA---1LA0LF",
+        "1RB0LF1RC0RA0RD1RA1LE0RE0LA---1LA0LF",
+        "1RB0LF1RC0RA0RD---1LE1RD0LA0LE1LA0LF",
+        "1RB0LF1RC0RA0RD1RA1LE1RE0LA---1LA0LF"
+      ]
+    },
+    {
+      "x": 13,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1LB0LF",
+      "stats": {
+        "split": 158,
+        "cycle": 2558,
+        "last": 917,
+        "far": 160
+      },
+      "maxQuery": 384,
+      "maxStates": 202,
+      "residual": []
+    },
+    {
+      "x": 14,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1LC0LF",
+      "stats": {
+        "split": 117,
+        "cycle": 2154,
+        "last": 485,
+        "far": 53
+      },
+      "maxQuery": 90,
+      "maxStates": 347,
+      "residual": []
+    },
+    {
+      "x": 15,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1LD0LF",
+      "stats": {
+        "split": 200,
+        "cycle": 3289,
+        "last": 1199,
+        "far": 111,
+        "late": 1,
+        "unresolved": 2
+      },
+      "maxQuery": 1064,
+      "maxStates": 19889,
+      "residual": [
+        "1RB0LF1RC---0RD0RC1LE1RE0LA1RA1LD0LF",
+        "1RB0LF1RC0RA0RD1RB1LE1LB0LA---1LD0LF"
+      ]
+    },
+    {
+      "x": 16,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1LE0LF",
+      "stats": {
+        "split": 160,
+        "cycle": 2440,
+        "last": 1016,
+        "far": 220,
+        "unresolved": 5,
+        "late": 1
+      },
+      "maxQuery": 481,
+      "maxStates": 11043,
+      "residual": [
+        "1RB0LF1RC---0RD0RA1LE0LB0LA0LA1LE0LF",
+        "1RB0LF1RC---0RD0RA1LE0LB0LA0LF1LE0LF",
+        "1RB0LF1RC---0RD0RA1LE0LB0LA0RC1LE0LF",
+        "1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LF",
+        "1RB0LF1RC---0RD0RB1LE1RA0LA0RE1LE0LF"
+      ]
+    },
+    {
+      "x": 17,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1LF0LF",
+      "stats": {
+        "state": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 18,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1RA0LF",
+      "stats": {
+        "split": 91,
+        "cycle": 1619,
+        "last": 471,
+        "far": 4
+      },
+      "maxQuery": 36,
+      "maxStates": 72,
+      "residual": []
+    },
+    {
+      "x": 19,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1RB0LF",
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 20,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1RC0LF",
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 21,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1RD0LF",
+      "stats": {
+        "split": 229,
+        "cycle": 3668,
+        "last": 1452,
+        "far": 148
+      },
+      "maxQuery": 92,
+      "maxStates": 2968,
+      "residual": []
+    },
+    {
+      "x": 22,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1RE0LF",
+      "stats": {
+        "cycle": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    },
+    {
+      "x": 23,
+      "child": "1RB0LF1RC---0RD---1LE---0LA---1RF0LF",
+      "stats": {
+        "state": 1
+      },
+      "maxQuery": 0,
+      "maxStates": 0,
+      "residual": []
+    }
+  ]
+}
