@@ -23,7 +23,7 @@ the blank-left phase-one right stack
 prepends a positive unary block followed by a zero to the preceding suffix.
 The 404-step feeder removes the initial 00 and leaves a suffix starting in 1.
 H081Feeder.lean contains the source-level exact statement and inductive
-composition. Source CI dispatched, acceptance pending.
+composition. Source closure accepted: GitHub Actions run 47012624815 at commit 09931df0aa807942488ba3c80d9ac08f04f5d60c, including conditional NeverHalts and the protected-closure counterexample.
 
 ## Protected renewal is not closed
 
