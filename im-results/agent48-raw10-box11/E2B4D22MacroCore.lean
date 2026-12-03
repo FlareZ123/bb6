@@ -75,7 +75,7 @@ theorem guard_pop (g : Graph) (pre : List Nat) (e : Bool)
       subst y
       have hh := List.all_eq_true.mp hg.2 j hedge
       obtain ⟨k,tail,hw,htail,hm,he⟩ := ih ht hh
-      refine ⟨k,tail,by simp [hw],htail,?_,he⟩
+      refine ⟨k,tail,by simp [hw,heq],htail,?_,he⟩
       exact List.mem_flatMap.mpr ⟨j,hedge,hm⟩
 
 /-- A reverse-edge hint is checked against the actual forward graph. -/
