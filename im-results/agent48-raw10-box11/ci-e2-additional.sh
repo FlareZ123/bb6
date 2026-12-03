@@ -82,9 +82,12 @@ if [[ "${TARGET:-}" == "e2b20late" ]]; then
   lean -j1 -o E2B20LateF1.olean E2B20LateF1.lean | tee E2B20LateF1.log
   grep -E "scan_sound' depends on axioms: " E2B20LateF1.log
   if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" E2B20LateF1.log; then exit 1; fi
+  cp "$D/E2B20LateF1Compressed.lean" .
+  lean -j1 -o E2B20LateF1Compressed.olean E2B20LateF1Compressed.lean | tee E2B20LateF1Compressed.log
+  if grep -E "sorryAx|Lean.ofReduceBool|Lean.trustCompiler" E2B20LateF1Compressed.log; then exit 1; fi
   node "$D/e2b20-late-f1.cjs" > E2B20LateF1.inventory.txt
   mkdir -p /tmp/box11-e2-output
-  cp E2B20LateF1.{lean,olean,log,inventory.txt} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
+  cp E2B20LateF1Compressed.{lean,olean,log} E2B20LateF1.{lean,olean,log,inventory.txt} RootShift.{lean,olean,log} SparseZipper.{lean,olean,log} SweepPumping.{lean,olean,log} /tmp/box11-e2-output/
   exit 0
 fi
 if [[ "${TARGET:-}" == "e2b20counter" ]]; then
