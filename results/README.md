@@ -6,6 +6,8 @@
 
 **New 3 December result:** [Eight Raw30/1LD exact nonhalting cylinders](2026-12-03-raw30-ld-affine-and-three-counter-agent32.md) gives seven affine periodic recurrences and a three-independent-counter closure, all original-source Lean accepted. These prove 200 disjoint local literal completions nonhalting; parent Cover integration and global maximality remain open.
 
+**New 3 December result:** [Three unconditional five-hole Raw133 Covers and a six-hole receiving cut](2026-12-03-raw133-five-hole-receiving-covers-agent10.md) closes the F1=1LA, 0RA and 1RA subcylinders at bounds 2^280, 10^6 and 10^6. The kernel-accepted exact six-hole receiving cut leaves 19 residual tables and 185,546,875 labelled completions (24% reduction). [CI 47192174676](https://github.com/FlareZ123/bb6/actions/runs/47192174676). The reusable row-choice automata theorem and compositional cut sharding make this closure feasible. Raw133 and the global Canonical37 proof remain open.
+
 ## Exact attainment and global maximality
 
 | Established result | Scope and next proof edge |
