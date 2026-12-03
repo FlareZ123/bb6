@@ -8,12 +8,11 @@ set_option maxHeartbeats 0
 
 def actualChild : PartialMachine := child ⟨false,true,1⟩
 def frontier := residuals actualChild 6 kid07
-theorem frontier_count : frontier.length = 8 := by decide +kernel
+theorem frontier_count : frontier.length = 7 := by decide +kernel
 def targetTables : List PartialMachine := [forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, some ⟨false,false,0⟩, some ⟨false,false,0⟩, none, some ⟨false,false,2⟩, some ⟨true,false,0⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, some ⟨false,false,0⟩, some ⟨false,false,0⟩, none, some ⟨false,true,2⟩, some ⟨true,false,0⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, some ⟨false,false,0⟩, some ⟨false,false,0⟩, none, some ⟨true,true,2⟩, some ⟨true,false,0⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨false,true,4⟩, some ⟨true,false,4⟩, some ⟨false,false,3⟩, some ⟨false,false,0⟩, some ⟨true,false,2⟩, none, some ⟨true,false,0⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨true,true,4⟩, some ⟨true,false,4⟩, some ⟨false,true,5⟩, some ⟨false,false,0⟩, none, some ⟨true,false,0⟩, some ⟨true,false,0⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, none, some ⟨true,false,4⟩, some ⟨true,false,3⟩, some ⟨false,false,0⟩, some ⟨true,false,0⟩, some ⟨true,true,2⟩, some ⟨true,false,0⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨true,true,1⟩, some ⟨true,false,4⟩, some ⟨true,true,2⟩, some ⟨false,false,0⟩, none, some ⟨false,false,3⟩, some ⟨true,false,0⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨false,true,0⟩, some ⟨true,false,4⟩, some ⟨true,true,4⟩, some ⟨false,false,0⟩, none, some ⟨false,true,3⟩, some ⟨true,false,0⟩])]

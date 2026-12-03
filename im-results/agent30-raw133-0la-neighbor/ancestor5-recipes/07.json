@@ -3,9 +3,9 @@
   "child": "1RB0LF1RC0RB0RD---1LE---0LA------1LA",
   "stats": {
     "split": 334,
-    "far": 511,
+    "far": 512,
     "cycle": 4402,
-    "unresolved": 8,
+    "unresolved": 7,
     "last": 2762,
     "late": 2
   },
@@ -2175,7 +2175,14 @@
       10000
     ],
     "1RB0LF1RC0RB0RD1RE1LE0RF0LA---1LA1LA": [
-      "unknown"
+      "far",
+      [
+        "modGram",
+        7,
+        7,
+        "value"
+      ],
+      20000
     ],
     "1RB0LF1RC0RB0RD0RA1LE1LA0LA---0LA1LA": [
       "far",
@@ -4206,7 +4213,6 @@
     "1RB0LF1RC0RB0RD0RE1LE0LA0LA---0RC1LA",
     "1RB0LF1RC0RB0RD0RE1LE0LA0LA---1RC1LA",
     "1RB0LF1RC0RB0RD0RE1LE0LD0LA1LC---1LA",
-    "1RB0LF1RC0RB0RD1RE1LE0RF0LA---1LA1LA",
     "1RB0LF1RC0RB0RD---1LE1LD0LA1LA1RC1LA",
     "1RB0LF1RC0RB0RD1RB1LE1RC0LA---0LD1LA",
     "1RB0LF1RC0RB0RD0RA1LE1RE0LA---0RD1LA"

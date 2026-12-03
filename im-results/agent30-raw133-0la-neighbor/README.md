@@ -46,6 +46,16 @@ The same exact modular learner and deterministic recipe replay discharged 134 ad
 
 Move 23 uses the larger odd modulus 15 for its final stack-value leaf. Moves 16, 19 and 23 now have empty candidate frontiers. Moves 14, 15 and 21 retain exact residuals in their recipe manifests. Do not equate any of these local discoveries with a global parent decrement.
 
+The five leftmost right-going zero-write siblings (moves 7–11) have a further 93 candidate residual eliminations. See [exact modular-refinement-07-11.json](modular-refinement-07-11.json).
+
+| B1 move index | Before | Discharged | Remaining |
+|---:|---:|---:|---:|
+| 7 | 8 | 1 | 7 |
+| 8 | 10 | 2 | 8 |
+| 9 | 28 | 17 | 11 |
+| 10 | 68 | 60 | 8 |
+| 11 | 16 | 13 | 3 |
+
 Local shell and Python execution returned ClientError before execution in this invocation. The exact JS learner/replay was run through the available runtime; Lean checking uses the existing manual shared source-closure workflow. No new workflow is needed.
 
 ## Reproduction

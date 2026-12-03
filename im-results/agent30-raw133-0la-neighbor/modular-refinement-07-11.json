@@ -1,0 +1,1098 @@
+{
+  "summary": [
+    {
+      "x": 7,
+      "before": 8,
+      "discharged": 1,
+      "after": 7,
+      "stats": {
+        "split": 334,
+        "far": 512,
+        "cycle": 4402,
+        "unresolved": 7,
+        "last": 2762,
+        "late": 2
+      }
+    },
+    {
+      "x": 8,
+      "before": 10,
+      "discharged": 2,
+      "after": 8,
+      "stats": {
+        "split": 372,
+        "cycle": 5321,
+        "last": 2776,
+        "far": 452,
+        "unresolved": 8,
+        "late": 3
+      }
+    },
+    {
+      "x": 9,
+      "before": 28,
+      "discharged": 17,
+      "after": 11,
+      "stats": {
+        "split": 227,
+        "cycle": 3296,
+        "last": 1631,
+        "far": 284,
+        "unresolved": 11
+      }
+    },
+    {
+      "x": 10,
+      "before": 68,
+      "discharged": 60,
+      "after": 8,
+      "stats": {
+        "split": 358,
+        "cycle": 4523,
+        "last": 3003,
+        "late": 5,
+        "unresolved": 8,
+        "far": 701
+      }
+    },
+    {
+      "x": 11,
+      "before": 16,
+      "discharged": 13,
+      "after": 3,
+      "stats": {
+        "split": 225,
+        "cycle": 3215,
+        "last": 1731,
+        "far": 227,
+        "unresolved": 3,
+        "late": 1
+      }
+    }
+  ],
+  "leaves": [
+    {
+      "branch": 7,
+      "t": "1RB0LF1RC0RB0RD1RE1LE0RF0LA---1LA1LA",
+      "spec": [
+        "modGram",
+        7,
+        7,
+        "value"
+      ],
+      "states": 190
+    },
+    {
+      "branch": 8,
+      "t": "1RB0LF1RC0RC0RD1LD1LE1RA0LA---0RD1LA",
+      "spec": [
+        "modGram",
+        6,
+        5,
+        "value"
+      ],
+      "states": 695
+    },
+    {
+      "branch": 8,
+      "t": "1RB0LF1RC0RC0RD1RB1LE1RE0LA---1RC1LA",
+      "spec": [
+        "modGram",
+        6,
+        9,
+        "value"
+      ],
+      "states": 311
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1LB0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 157
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1LF0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 166
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1RA0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        8,
+        2,
+        "ones"
+      ],
+      "states": 196
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE---0LA1RA0RA1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 124
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD1RC1LE1RE0LA---0RC1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 318
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1LB0LA---0RE1LA",
+      "spec": [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      "states": 140
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1RA0LA---0RE1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 194
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1RB0LA---0RE1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 198
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD---1LE1RE0LA0RD0RE1LA",
+      "spec": [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      "states": 214
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0LD1LE1RA0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        8,
+        2,
+        "ones"
+      ],
+      "states": 189
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1LB0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      "states": 132
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1RA0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 163
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD1RB1LE1RA0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 128
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1LB0LA---1RB1LA",
+      "spec": [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      "states": 132
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1RA0LA---1RB1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 183
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD0RE1LE1RB0LA---1RB1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 184
+    },
+    {
+      "branch": 9,
+      "t": "1RB0LF1RC0RD0RD---1LE1RE0LA0RD1RB1LA",
+      "spec": [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      "states": 176
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RE1LE0LA0LA---0LA1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 210
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RF1LE0LA0LA---0LA1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 210
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LA0LA---0LA1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 146
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RB1LE0LA0LA---0LA1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 187
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RE1LE0LA0LA---0LD1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 112
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RB1LE0LA0LA---0LD1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 98
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RE1LE0LA0LA---0RC1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 118
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LA0LA---0RC1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 317
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RB1LE0LA0LA---0RC1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 106
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RE1LE0LA0LA---1LC1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 215
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RF1LE0LA0LA---1LC1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 238
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LA0LA---1LC1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 148
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RB1LE0LA0LA---1LC1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 192
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LD0LA0LB---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 87
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LD0LA1LB---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 103
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RE1LE0LD0LA1LC---1LA",
+      "spec": [
+        "modGram",
+        2,
+        5,
+        "value"
+      ],
+      "states": 265
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LD0LA1RA---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 95
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LD0LA1RC---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 79
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0LD0LA1RE---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 98
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE0LF0LA---1RA1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 115
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE0LF0LA---1RA1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 91
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RE1LE0RB0LA---0LB1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 547
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0RB0LA---0LB1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 161
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE0RD0LA------1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 183
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LE1LE0RD0LA0RE---1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 183
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LE1LE0RD0LA1RB---1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 155
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1LB1LE0RD0LA0LA---1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 183
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE0RD0LA------1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 127
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE0RF0LA---0LB1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 127
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE0RF0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 199
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE0RF0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 143
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE0RF0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 183
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE0RF0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 127
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1LA0LA------1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 103
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LE1LE1LA0LA1RB---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 93
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RF1LE1LA0LA---0LB1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 92
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1LB1LE1LA0LA0LA---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 103
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE1LA0LA------1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 77
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1LA0LA------1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 83
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RF1LE1LA0LA---0RD1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 83
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE1LF0LA---0LD1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 95
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1LF0LA---0RF1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 112
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1LF0LA---0RF1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 92
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1LF0LA---1RB1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 103
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1LF0LA---1RB1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 83
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0RE1LE1RA0LA---1LD1LA",
+      "spec": [
+        "modGram",
+        8,
+        2,
+        "ones"
+      ],
+      "states": 584
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE1RC0LA---0LB1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 125
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1RD0LA0LA---1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 183
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1LB1LE1RD0LA0LA---1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 183
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1RD0LA0LA---1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 127
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1RD0LA1LB---1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 219
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1RD0LA1LB---1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 101
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1RD0LA1RA---1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 145
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE1RD0LA1RA---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 81
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1RD0LA1RA---1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 121
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RA1LE1RD0LA1RE---1LA",
+      "spec": [
+        "modGram",
+        4,
+        4,
+        "ones"
+      ],
+      "states": 83
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1RE0LA---0RC1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 217
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1RE0LA---0RC1LA",
+      "spec": [
+        "modGram",
+        6,
+        4,
+        "ones"
+      ],
+      "states": 161
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD0LB1LE1RE0LA---1RA1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 125
+    },
+    {
+      "branch": 10,
+      "t": "1RB0LF1RC0RE0RD1RC1LE1RE0LA---1RA1LA",
+      "spec": [
+        "modGram",
+        5,
+        4,
+        "ones"
+      ],
+      "states": 101
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE0LA0LA---0LA1LA",
+      "spec": [
+        "modGram",
+        4,
+        5,
+        "value"
+      ],
+      "states": 210
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE1LB0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 159
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE1LF0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 168
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE1RA0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        8,
+        2,
+        "ones"
+      ],
+      "states": 205
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE1RB0LA---0LC1LA",
+      "spec": [
+        "modGram",
+        8,
+        2,
+        "ones"
+      ],
+      "states": 460
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD1RA1LE1LD0LA---0RC1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 286
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD1RC1LE---0LA0RF0RE1LA",
+      "spec": [
+        "modGram",
+        8,
+        5,
+        "value"
+      ],
+      "states": 1178
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE---0LA0RD1LB1LA",
+      "spec": [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      "states": 148
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE0LA0LA---1LC1LA",
+      "spec": [
+        "modGram",
+        5,
+        5,
+        "value"
+      ],
+      "states": 262
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0LD1LE1RA0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        8,
+        2,
+        "ones"
+      ],
+      "states": 189
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE1LB0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        6,
+        2,
+        "ones"
+      ],
+      "states": 132
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD0RE1LE1RA0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 163
+    },
+    {
+      "branch": 11,
+      "t": "1RB0LF1RC0RF0RD1RB1LE1RA0LA---1LE1LA",
+      "spec": [
+        "modGram",
+        7,
+        2,
+        "ones"
+      ],
+      "states": 128
+    }
+  ]
+}
