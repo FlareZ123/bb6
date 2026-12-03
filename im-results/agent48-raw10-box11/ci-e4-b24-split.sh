@@ -31,7 +31,9 @@ if [[ "$stage" == package ]]; then
 fi
 : "${GH_TOKEN:?GitHub Actions token}"
 prep=/tmp/box11-b24-prepared
-[[ "$(cat "$prep/BRANCH")" == "$e/$b" ]]
+branch_record="$(cat "$prep/BRANCH")"
+# The exact pre-E2 prepare artifact stored only B; permit it only for a pinned E4 recovery.
+[[ "$branch_record" == "$e/$b" || ( "$branch_record" == "$b" && "$e" == 4 && -n "${EXPECTED_SOURCE_REV:-}" ) ]]
 [[ "$(cat "$prep/SOURCE_REV")" == "${EXPECTED_SOURCE_REV:-$(git -C "$ROOT" rev-parse HEAD)}" ]]
 [[ "$(sha256sum "$prep/prepared.tar.gz" | cut -d' ' -f1)" == "$(cat "$prep/PACKAGE.sha256")" ]]
 mkdir -p "$WORK/deps" "$Z"
