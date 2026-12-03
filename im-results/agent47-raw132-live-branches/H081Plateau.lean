@@ -194,7 +194,7 @@ theorem mass_unbounded_of_path (S : Nat → Section)
     exact Nat.le_of_not_gt (fun hi => hex ⟨i,hi⟩)
   have wf : WellFounded (Prod.Lex (·<·) (Prod.Lex (·<·) (·<·)) :
       (Nat × (Nat × Nat)) → (Nat × (Nat × Nat)) → Prop) :=
-    Prod.Lex.wf Nat.lt_wfRel.wf (Prod.Lex.wf Nat.lt_wfRel.wf Nat.lt_wfRel.wf)
+    Prod.lex_wf Nat.lt_wfRel.wf (Prod.lex_wf Nat.lt_wfRel.wf Nat.lt_wfRel.wf)
   have impossible : ∀ r : Nat × (Nat × Nat), ∀ i, boundedRank B (S i)=r → False := by
     intro r
     induction r using wf.induction with
