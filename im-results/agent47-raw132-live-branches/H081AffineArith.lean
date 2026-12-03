@@ -104,16 +104,16 @@ theorem pos_sound {cs : List Form} {f : Form} {x y : Nat}
   rw [eval_sub,eval_const] at hh
   omega
 
-def zero (cs : List Form) (f : Form) : Bool :=
-  ge cs f && ge cs (scale (-1) f)
+/-- Use syntactic affine zero for RLE normalization. This is sufficient
+for the emitted certificates and avoids an expensive failed Farkas search
+on every positive multiplicity. Incompleteness is safe: unmatched
+endpoints are rejected, not accepted. -/
+def zero (_cs : List Form) (f : Form) : Bool := decide (f=const 0)
 
 theorem zero_sound {cs : List Form} {f : Form} {x y : Nat}
-    (hc : Holds cs x y) (h : zero cs f=true) : eval f x y=0 := by
-  simp only [zero,Bool.and_eq_true] at h
-  have h1 := ge_sound hc h.1
-  have h2 := ge_sound hc h.2
-  rw [eval_scale] at h2
-  omega
+    (_hc : Holds cs x y) (h : zero cs f=true) : eval f x y=0 := by
+  have hf : f=const 0 := of_decide_eq_true h
+  rw [hf,eval_const]
 
 def half (f : Form) : Form := ⟨f.a/2,f.b/2,f.c/2⟩
 def odd (f : Form) : Nat := (f.c%2).toNat
