@@ -18,7 +18,7 @@ theorem triple_odd_return_general (v b c : Nat) (hv : v%2=1) (hb : 1<b) :
     have h1' := live_adjust (zeq_symm (sect_pad_left [] [4*q+1,m+1,c] 1 1)) (zeq_refl _) h1
     have h := live_join h1' (finish_odd m q [c] hm)
     refine ⟨_,by omega,?_⟩
-    rw [show v%4≠3 by omega,if_neg (by omega : ¬v%4=3),Nat.add_zero]
+    rw [if_neg (by omega : ¬v%4=3),Nat.add_zero]
     simpa only [boostRuns,← he,← hq,q,m] using h
   · have hq : v=4*q+3 := by omega
     have h1 := sect_gap1_odd_inner (2*q+1) m 0 [] [c]
@@ -72,7 +72,7 @@ theorem balanced_bottom_six_return (n m : Nat) (hb : BalancedPair n m)
       split <;> omega
     exact ⟨_,_,_,by omega,hbal,live_join (live_join hl h2') h3⟩
   · have hh : h=2*j+2 := by omega
-    rw [hh,List.replicate_succ,show 2*j+2-1=2*j+1 by omega] at hl
+    rw [hh,List.replicate_succ] at hl
     have h2 := finish_odd 1 j [13*q+6,3*(q+2)] (by decide)
     have h2' : LiveAt (pairCost 1 j+(9+6*(1+j))+(8+1+j))
         (sect (1::List.replicate (2*j+1) 1) 3 [13*q+6,3*(q+2)])

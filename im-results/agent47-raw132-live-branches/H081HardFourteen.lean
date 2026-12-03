@@ -50,14 +50,14 @@ theorem balanced_bottom_fourteen_return (n m : Nat) (hb : BalancedPair n m)
   let v := h/2
   by_cases he : h%2=0
   · have hh : h=2*v := by omega
-    rw [hh] at h2
+    rw [hh] at hl h2
     have h3 := finish_even a v [3*(q+1+1)] (by unfold a; omega)
     have hbal : BalancedPair (a+v) (3*(q+1+1)+3*(v+1)) := by
       unfold BalancedPair at *
       omega
     exact ⟨_,_,_,by omega,hbal,live_join (live_join hl h2) h3⟩
   · have hh : h=2*v+1 := by omega
-    rw [hh] at h2
+    rw [hh] at hl h2
     have h3 := finish_odd a v [3*(q+1+1)] (by unfold a; omega)
     have hbal : BalancedPair (a+v) (3*(q+1+1)+3*(v+2)) := by
       unfold BalancedPair at *
