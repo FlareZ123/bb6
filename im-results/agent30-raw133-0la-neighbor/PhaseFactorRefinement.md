@@ -1,6 +1,6 @@
 # Whole-stack phase-conditioned factor abstraction (Raw133 F1=0LC)
 
-**Status:** exact candidate discovery, not yet Lean source acceptance. Five of seven former F1=0LC open literals are discharged by reproducible candidates; two remain. No Canonical37 decrement or complete Raw133 Cover is claimed.
+**Status:** exact candidate discovery, not yet Lean source acceptance. Five of seven former F1=0LC open literals are discharged by reproducible candidates. Of the two still in the machine-readable open roster, one now has an [exact paper nonhalting proof](F02AlternatingGrowth.md) pending source acceptance; the other is unresolved. No Canonical37 decrement or complete Raw133 Cover is claimed.
 
 A stack descriptor `positioned(k,m,g)` stores a near-head gram of width g, an initialized flag, a length phase modulo m and m bitsets of occurring k-factors. Read the finite stack from its far end toward the head; leading zero padding does not initialize the phase. On appending a bit, record the new k-factor in the current phase bitset and increment phase. The update is deterministic; it remembers distant factors after an arbitrarily long homogeneous run. The ordinary two-sided FAR learner constructs the finite push/predecessor graph and its joint reachable closure. A certificate is checked by the existing sound FAR checker, with no new trusted semantic rule.
 
@@ -24,4 +24,4 @@ Remaining candidate open literals:
 - `1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC`
 - `1RB0LF1RC0RB0RD1LD1LE1LA0LA---1RF0LC`
 
-Next: discharge the remaining two literals, replay exact per-child recipes, and source-check the existing cut and FAR interfaces in the shared manual workflow. Do not equate candidate reduction with accepted weighted Cover.
+Next: formalize the alternating growth proof, discharge the last mathematically unresolved literal, replay exact per-child recipes, and source-check the existing cut and FAR interfaces in the shared manual workflow. Do not equate candidate reduction with accepted weighted Cover.
