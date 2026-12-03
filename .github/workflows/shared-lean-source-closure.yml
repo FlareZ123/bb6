@@ -2198,6 +2198,20 @@ jobs:
             provenance+=(--provenance-input "$base/ancestor$n-far.json")
             jobs=4
           fi
+          if [[ "$PROOF_ROOT" =~ ^im-results/agent30-raw133-0la-neighbor/Raw133A30A5Branch([0-9][0-9])\.lean$ ]]; then
+            id="${BASH_REMATCH[1]}"
+            base=im-results/agent30-raw133-0la-neighbor
+            dest="$base/generated-ancestor5-$id"
+            node "$base/ancestor5.cjs" "$((10#$id))" "$dest" "$base/ancestor5-recipes/$id.json"
+            cmp "$PROOF_ROOT" "$dest/Raw133A30A5Branch$id.lean"
+            rm "$dest/Raw133A30A5Branch$id.lean"
+            overrides+=(--source-root "$dest")
+            provenance+=(--provenance-input "$base/ancestor5.cjs")
+            provenance+=(--provenance-input "$base/discover.cjs")
+            provenance+=(--provenance-input "$base/emit_ancestor.cjs")
+            provenance+=(--provenance-input "$base/ancestor5-recipes/$id.json")
+            jobs=4
+          fi
           if [[ "$PREPARATION_PROFILE" == "g16-counted-rules" ]]; then
             for n in $(seq 2 16); do
               printf -v id '%02d' "$n"
