@@ -3,6 +3,11 @@
 set -euo pipefail
 D="$1"
 mkdir -p hosted-e2-reduced /tmp/box11-e2-output
+if [[ "${TARGET:-}" == e2parent ]]; then
+  id=15708736482
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "/tmp/box11-zips/$id.zip"
+  echo "45720cdcf348cf9c0d0acf1f674a9dc2ac04cfacfdeacd11cdfb16c99825a523  /tmp/box11-zips/$id.zip" | sha256sum -c -
+fi
 while read -r b id hash growthid growthhash; do
   dir="$PWD/hosted-e2-reduced/B$b"
   mkdir -p "$dir"
@@ -22,6 +27,10 @@ while read -r b id hash growthid growthhash; do
   fi
   unzip -qo "/tmp/box11-zips/$growthid.zip" -d "$dir"
   grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "$dir/E2B${b}Cover.log"
+  if [[ "${TARGET:-}" == e2parent ]]; then
+    unzip -p /tmp/box11-zips/15708736482.zip "E2B${b}Reduced.tar.gz" | tar xz -C "$dir"
+    continue
+  fi
   cp "$D/E2B${b}Reduced.lean" "$dir/"
   (cd "$dir"; export LEAN_PATH="$dir:$LEAN_PATH"; lean -j1 -o "E2B${b}Reduced.olean" "E2B${b}Reduced.lean" | tee "E2B${b}Reduced.log")
   grep -E "source_weighted' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" "$dir/E2B${b}Reduced.log"
@@ -33,3 +42,17 @@ done <<'ARTIFACTS'
 20 15677178467 f73bdc0662bca930b589ad28f16545d59353ccb17fdf79d1b3340e6d7789981b 15707831251 d6ed67ee2fcc81fe2b7952b168c42a70498bd0409d434a94e1700955158713a1
 24 15678357195 f22708f71c5262571fed8637c7e6eee777454ef630e313ac0650ec59ca61a633 15707434209 2224192a221042610b87d79440f8caaf1ff68638a962a804e6610789c1b40846
 ARTIFACTS
+
+if [[ "${TARGET:-}" == e2parent ]]; then
+  # The old branch dependencies have not changed. Reassemble only their
+  # small parent modules, then check the new common-bound theorem.
+  TARGET=e2triple bash "$D/ci-e2-cut.sh" "$D"
+  for dir in "$PWD"/hosted-e2/B* "$PWD"/hosted-e2-reduced/B*; do
+    export LEAN_PATH="$LEAN_PATH:$dir"
+  done
+  cp "$D/Box11E2Reduced.lean" .
+  lean -j1 -o Box11E2Reduced.olean Box11E2Reduced.lean | tee Box11E2Reduced.log
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2Reduced.log
+  if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' Box11E2Reduced.log; then exit 1; fi
+  cp Box11E2Reduced.{lean,olean,log} /tmp/box11-e2-output/
+fi
