@@ -1,6 +1,6 @@
 # Raw55 exact local frontier
 
-**Mathematical status (2 December 2026).** Raw55 is an unresolved Canonical37 representative, parent `1RB---_1RC---_0RD---_1LD0RE_------_------`. Its checked canonical cut has 274 five-hole residuals; three sweep certificates leave 271. The largest separately accepted group is the 93-child full E1 sibling refinement (271→178, weighted bound 100006). Other accepted groups below overlap neither it nor each other, except the already removed sweep in LB1A. Their simultaneous consumption is the [accepted exact join](Raw55Union169.lean), source gate [46965674055](https://github.com/FlareZ123/bb6/actions/runs/46965674055): 271→102 at weighted bound 100006.
+**Mathematical status (3 December 2026).** Raw55 is an unresolved Canonical37 representative, parent `1RB---_1RC---_0RD---_1LD0RE_------_------`. Its checked canonical cut has 274 five-hole residuals; three sweep certificates leave 271. The largest separately accepted group is the 93-child full E1 sibling refinement (271→178, weighted bound 100006). Other accepted groups below overlap neither it nor each other, except the already removed sweep in LB1A. Their simultaneous consumption is the [accepted exact join](Raw55Union169.lean), source gate [46965674055](https://github.com/FlareZ123/bb6/actions/runs/46965674055): 271→102 at weighted bound 100006.
 
 | Exact source group | New post-sweep rows | Source gate |
 |---|---:|---|
@@ -13,7 +13,7 @@
 
 Both reporting-count failures printed the exact refined theorem with only propext, Classical.choice and Quot.sound. No standalone success is attributed to them. The new join reuses their exact compiled dependency closures, type-checks the combined theorem, and independently compares the selected predicate against an E1/C1/F0 roster selector. Its accepted weighted bound is 100006. The kernel checked the exact selector agreement, count of 169 removed, count of 102 surviving, and refined theorem.
 
-### Remaining exact local obligations after the accepted join
+### Remaining exact local obligations after Union170 (before newer joins)
 
 | E1 | Rows |
 |---|---:|
@@ -29,7 +29,11 @@ Both reporting-count failures printed the exact refined theorem with only propex
 | 1RF | 17 |
 | **Total** | **101** |
 
-Z1LF/168 (`1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB`) is now solved by [an unbounded binary counter theorem](Raw55Z1LF168Counter.lean), source gate [46966791731](https://github.com/FlareZ123/bb6/actions/runs/46966791731). Its complete frozen child partition from 46849265353 passed [46966804338](https://github.com/FlareZ123/bb6/actions/runs/46966804338). The [170-child composition](Raw55Union170.lean) passed [46970335232](https://github.com/FlareZ123/bb6/actions/runs/46970335232): 101 residuals, and kernel-checked exhaustion of E1=0RC. Six E1=0RD exact children now have complete frozen discovery banks (905 FAR, 3 ngram, 10 BiDFA; all candidates covered) and are undergoing [Raw55ZeroRDFull](Raw55ZeroRDFull.lean) source replay. The other almost-complete child, OLF1RA/874 (`1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`), remains open from frozen run 46846668610. Do not repeat its discovery partition.
+Z1LF/168 (`1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB`) is solved by [an unbounded binary counter theorem](Raw55Z1LF168Counter.lean), source gate [46966791731](https://github.com/FlareZ123/bb6/actions/runs/46966791731). Its complete frozen child partition from 46849265353 passed [46966804338](https://github.com/FlareZ123/bb6/actions/runs/46966804338). The [170-child composition](Raw55Union170.lean) passed [46970335232](https://github.com/FlareZ123/bb6/actions/runs/46970335232): 101 residuals, with kernel-checked exhaustion of E1=0RC.
+
+Three additional source-accepted local closures are now available: [Raw55ZeroRDFull](Raw55ZeroRDFull.lean), run [46972174581](https://github.com/FlareZ123/bb6/actions/runs/46972174581), proves six E1=0RD children at weighted bound 55000; [Raw55LAOLFLFUnion](Raw55LAOLFLFUnion.lean), run [46401727508](https://github.com/FlareZ123/bb6/actions/runs/46401727508), proves 41 LA/OLF/LF children at bound 13000; and [Raw55OLFExtraD](../agent25-raw55/Raw55OLFExtraD.lean), run [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548), proves one additional E1=0LF/F0=1RE child at bound 7014. The six ZeroRD children intersect the 101-row Union170 remainder in exactly six entries, leaving 95 before the 41-child/ExtraD join.
+
+The new [four-source composition](Raw55Union172.lean) consumes the compiled closures from those four accepted runs (Union170, ZeroRDFull, LAOLFLFUnion, ExtraD) and computes overlaps by exact Lean list filtering; it does not add child counts as if the groups were disjoint. Source gate [47001332803](https://github.com/FlareZ123/bb6/actions/runs/47001332803) is in progress. Its `#eval` and kernel-checked partition theorem determine the final residual count. Until that gate passes, the 95-row post-ZeroRD frontier is the latest proven intermediate count. The other almost-complete child, OLF1RA/874 (`1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`), remains open from frozen run 46846668610. Do not repeat its discovery partition.
 
 The previous 46-child result, complete LF1LB affine/counter proofs, and all prior discovery witnesses remain unchanged; see the historical ledger below. The join uses a single manual shared dispatcher and six pinned artifacts via [merge_union169.sh](merge_union169.sh). No local Lean executable was available in this invocation (container and Python returned ClientError before execution), so source acceptance was performed in remote CI. No Raw55 Cover or universal BB(6) bound is claimed.
 
@@ -103,7 +107,7 @@ Three previously unclassified canonical five-hole children now have complete com
 | 0LD | 805 | 15,282 | 3,041 | 193 | 189 | 4 |
 | 1LC | 1,623 | 29,429 | 7,594 | 307 | 294 | 13 |
 
-The disjoint candidate witness assignment is complete for all 524 opens. Exact partition hashes, seed banks and n-gram widths/counts are in [la1_subparents.json](la1_subparents.json); the original-source consumer is [Raw55LA1Subparents.lean](Raw55LA1Subparents.lean). The generator accepts LA10RD, LA10LD, LA11LC and refines B1 (1,true) after E1=1LA. The existing shared manual Lean source-closure gate [46313541702](https://github.com/FlareZ123/bb6/actions/runs/46313541702), pinned to 5363c45bb79e5278c1021586f668398911accd81, is queued. If accepted, the theorem removes three exact entries of the 271 post-sweep baseline (29,296,875 literal completions), leaving 268 there; union-composition with other accepted children remains necessary. No source acceptance or global Canonical37 decrement follows from this candidate alone.
+The disjoint candidate witness assignment is complete for all 524 opens. Exact partition hashes, seed banks and n-gram widths/counts are in [la1_subparents.json](la1_subparents.json); the original-source consumer is [Raw55LA1Subparents.lean](Raw55LA1Subparents.lean). The generator accepts LA10RD, LA10LD, LA11LC and refines B1 (1,true) after E1=1LA. The original-source gate [46313541702](https://github.com/FlareZ123/bb6/actions/runs/46313541702), pinned to 5363c45bb79e5278c1021586f668398911accd81, succeeded. These three exact B1 children are included in the 41-child [Raw55LAOLFLFUnion](Raw55LAOLFLFUnion.lean) source gate [46401727508](https://github.com/FlareZ123/bb6/actions/runs/46401727508). Their overlap with the larger Union170/ZeroRD selection is accounted for only by the explicit Union172 filter; do not add their counts independently. This remains a local conditional refinement, not a global Canonical37 decrement.
 
 ### Final difficult B1=1LF leaf: exact two-phase sweep
 
