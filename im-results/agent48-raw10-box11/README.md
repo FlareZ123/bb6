@@ -230,3 +230,13 @@ Run 47008449825 accepted source roots (only standard axioms). Exact artifact ZIP
 - B21: 15674290234, sha256 4850f79a1aadd6d5e129291260f8b258590c741de89c2759d4b2702038470694; weighted 5005.
 
 B14/B15/B21 close three previously candidate-only disjoint B1 domains (29,296,875 literal tables), B17 upgrades prior local result. E2 parent still needs explicit consumption, no new parent or global decrement. 
+
+## E0=2 explicit residual parent — 2026-12-03
+
+The source-connected conditional theorem [Box11E2Reduced.lean](Box11E2Reduced.lean), at commit `5c7054c746c0ad311f418b46a5569dd296d44cdd`, passed the original-source Lean 4.36.0-rc2 gate [47087269181](https://github.com/FlareZ123/bb6/actions/runs/47087269181), artifact 15708104512 (SHA-256 `2dbc53ebf1a7cce9b9b2b052fffc9aa9589c2804c300d2101f9f9a29d291221a`). For **any common weighted cap B >= 27053**, it proves the entire E0=2 domain conditional only on weighted bounds at B for the 17 exact single-hole arrays in its residualCodes, not for three whole B1 branches. Both length 17 and the one-hole property are kernel-checked. Thus at most 425 literal completions remain as proof obligations in this 195,312,500-table subrectangle. This is a local conditional coverage theorem, not a global Canonical37 decrement.
+
+New mathematical results:
+- [D9 arbitrary-tail sweep growth](E2B20Growth.lean) (run [47082626070](https://github.com/FlareZ123/bb6/actions/runs/47082626070)): seed 959, return n -> n+3 in 2027+360n ordinary moves; all 25 completions of the exact one-hole table never halt.
+- [B24 queue recurrence](E2B24-QUEUE.md) (run [47085835509](https://github.com/FlareZ123/bb6/actions/runs/47085835509)): two exact nonhalting cylinders, 50 completions, with full [invariant and original-machine bridge](E2B24Queue.lean). Neither assumes a conjectural eventual period.
+
+The receiving gate [47086447085](https://github.com/FlareZ123/bb6/actions/runs/47086447085) also consumed two earlier accepted B4 residual proofs. It proves B24's entire 9,765,625-table subrectangle unconditionally at weighted 11691, while B4 and B20 retain 9 and 8 explicit one-hole arrays. Source objects and pinned dependency archives are recovered by [ci-e2-reduced.sh](ci-e2-reduced.sh); no broad leaf replay. E2 parent closure still requires the 17 cylinders.
