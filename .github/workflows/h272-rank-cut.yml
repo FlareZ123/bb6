@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate]
+        options: [sweep, integrate, integrate4]
         default: sweep
 permissions:
   contents: read
@@ -235,4 +235,71 @@ jobs:
         with:
           name: h272-raw133-joined
           path: /tmp/h272-joined/
+          retention-days: 14
+
+  integration4:
+    if: inputs.mode == 'integrate4'
+    name: Consume the exact three-hole Cover at the four-hole receiving cut
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE: im-results/agent30-h272-compressed-certificate
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46982043447
+          name: h272-raw133-joined
+          path: /tmp/h272-inputs/three
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46981386407
+          name: compiled-lean-source-closure
+          path: /tmp/h272-inputs/four
+      - name: Recreate exact sources and merge authenticated closures
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$BASE/generate_rank_cut_shards.py"
+          node "$NEIGHBOR/emit_ancestor.cjs" 4
+          python tools/merge_lean_closure_manifests.py /tmp/h272-inputs --expected-manifests 2 --output-dir /tmp/h272-integration/compiled --manifest /tmp/h272-integration/manifest.json
+      - name: Kernel-check unconditional four-hole Cover
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/h272-joined4/compiled
+          python tools/lean_compile_closure.py --jobs 2 \
+            --workdir /tmp/h272-joined4/compiled \
+            --source-root "$NEIGHBOR/generated-ancestor4" \
+            --precompiled-manifest /tmp/h272-integration/manifest.json \
+            --precompiled-dir /tmp/h272-integration/compiled \
+            --manifest /tmp/h272-joined4/manifest.json \
+            --theorem BB6.Agent30Raw133Join4.four_hole_cover \
+            "$NEIGHBOR/Raw133A30Bounded4.lean" 2>&1 | tee /tmp/h272-joined4/compile.log
+          python - <<'PY'
+          import json,pathlib,re
+          base=pathlib.Path("/tmp/h272-joined4")
+          m=json.loads((base/"manifest.json").read_text())
+          reused=set(m.get("precompiled_core",{}).get("reused_modules",[]))
+          assert {"Raw133A30Bounded","Raw133A30Ancestor4"}<=reused
+          matches=re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]",(base/"compile.log").read_text())
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for name in ("target_eq","four_hole_cover"):
+              full="BB6.Agent30Raw133Join4."+name
+              ax=[set(x.strip() for x in a.split(",") if x.strip()) for n,a in matches if n==full]
+              assert len(ax)==1 and ax[0]<=allowed,(full,ax)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: h272-raw133-joined4
+          path: /tmp/h272-joined4/
           retention-days: 14
