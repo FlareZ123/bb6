@@ -1,0 +1,1419 @@
+{
+  "x": 4,
+  "child": "1RB0LF1RC0LE0RD---1LE---0LA------1LA",
+  "stats": {
+    "split": 300,
+    "cycle": 3917,
+    "last": 2835,
+    "far": 149
+  },
+  "maxQuery": 363,
+  "maxStates": 461,
+  "recipe": {
+    "1RB0LF1RC0LE0RD0RF1LE---0LA0LB0RA1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0LA0LA0LB0RE1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        3,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0LF0LA0LB0RE1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        3,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE1RE0LA0LB0RE1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0LA0LA0LB1RB1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        3,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0LF0LA0LB1RB1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        3,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE1RE0LA0LB1RB1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LA0LA0LC---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LD0LA0LC---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RA0LA0LC---1LA": [
+      "far",
+      [
+        "blockRle",
+        3,
+        2,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1LB0LA0LC---1LA": [
+      "far",
+      [
+        "blockRle",
+        6,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RF1LE---0LA0LC0RA1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LC1LE1RD0LA0LC---1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LA0LA0LC---1LA": [
+      "far",
+      [
+        "rle",
+        4,
+        3,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LD0LA0LC---1LA": [
+      "far",
+      [
+        "rle",
+        4,
+        3,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RD1LE1RD0LA0LC---1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RA1LE1LF0LA0LD---1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LA1LE0LA0LA0RA---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RD1LE0LA0LA0RA---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LA0LA0RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LA0LA0RA---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0RB0LA0RA0LC1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0RB0LA0RA0LE1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        1,
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0RB0LA0RA1LE1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RD0LA0RA---1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0RD0LA0RA---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE1RC0LA0RA0LA1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE1RC0LA0RA0LD1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE1RC0LA0RA0RD1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE1RF0LA0RA0RD1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LD1LE1RA0LA0RC---1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RB1LE---0LA0RC0RD1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LE0LA0RC---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RE0LA0RC---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1RB0LA0RC---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RF1LE---0LA0RC0LA1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RF1LE---0LA0RC0RB1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LC1LE0RB0LA0RC---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        3,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LD1LE1RD0LA0RC---1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE---0LA0RC---1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RC1LE0RD0LA0RC---1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RC1LE1LA0LA0RC---1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RA1LE---0LA0RD---1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LA0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LC0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LE0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RD0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RE0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1LA0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1LE0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1RB0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RF1LE---0LA0RD0RE1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RF1LE---0LA0RD1RB1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LC1LE0RE0LA0RD---1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LA0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LC0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LE0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0RC0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0RD0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0RE0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1LA0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1LE0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1RB0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RD1LE0LA0LA0RD---1LA": [
+      "far",
+      [
+        "rle",
+        4,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RD1LE0RE0LA0RD---1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RD1LE1RB0LA0RD---1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RA1LE---0LA0RF0LC1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RB1LE---0LA0RF0RD1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE---0LA0RF0RD1LA": [
+      "far",
+      [
+        "gram",
+        7
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RA1LE---0LA0RF1LB1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RA1LE---0LA0RF1LE1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RD0LA1LC---1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0RD0LA1LC---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RF1LE1RD0LA1LC---1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LC1LE1RD0LA1LC---1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1RD0LA1LC---1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RC1LE0LD0LA1LD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RD0LA1LD---1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LA0LA1LE---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0RA0LA1LE---1LA": [
+      "far",
+      [
+        "blockRle",
+        3,
+        2,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1LB0LA1LE---1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        3,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RF1LE---0LA1LE0RA1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LC1LE1RD0LA1LE---1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LD1LE1RD0LA1LE---1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LA0LA1LE---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RD1LE1RD0LA1LE---1LA": [
+      "far",
+      [
+        "gram",
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE---0LA1LF0LC1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE1RC0LA1LF0LE1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE---0LA1LF1LE1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0RF0LA1LF1RD1LA": [
+      "far",
+      [
+        "gram",
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LE1LE0LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE0LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LB1LE0LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE0LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RA1LE0LD0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LB1LE0RD0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RC1LE0RD0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LB1LE1LA0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LE1LE1LA0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1LA0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LB1LE1LA0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RA1LE1LA0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1LA0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RC1LE1LA0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LE1LE1LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LB1LE1LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LD1LE1LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1LB0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LB1LE1RD0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        4,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LE1LE1RD0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1RD0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LB1LE1RD0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RA1LE1RD0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1RD0LA1RA---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RC1LE1RD0LA1RA---1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE---0LA1RC0RA1LA": [
+      "far",
+      [
+        "blockRle",
+        2,
+        1,
+        1,
+        1
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RB1LE---0LA1RC0RD1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0RB0LA1RD0LE1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        1,
+        3
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0RB0LA1RD1LE1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1LB0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1LB0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RC1LE1LB0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LA1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LB1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LD1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RD1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LA1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        1,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RD1LE1RA0LA1RD---1LA": [
+      "far",
+      [
+        "rle",
+        3,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RB1LE---0LA1RF0RD1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD---1LE0LA0LA1RF1LB1LA": [
+      "far",
+      [
+        "rle",
+        2,
+        2,
+        2
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LA1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LB1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LE1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0LF1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RD1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD0RE1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LA1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LB1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LE1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1LF1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RA1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        4
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RB1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RC1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RD1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RE1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        6
+      ],
+      20000
+    ],
+    "1RB0LF1RC0LE0RD1RF1LE---0LA1RF1RA1LA": [
+      "far",
+      [
+        "gram",
+        5
+      ],
+      20000
+    ]
+  },
+  "residual": []
+}
