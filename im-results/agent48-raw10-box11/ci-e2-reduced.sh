@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Receiving roots only: no rediscovery, no leaf recompilation.
+set -euo pipefail
+D="$1"
+mkdir -p hosted-e2-reduced /tmp/box11-e2-output
+while read -r b id hash growthid growthhash; do
+  dir="$PWD/hosted-e2-reduced/B$b"
+  mkdir -p "$dir"
+  for pair in "$id:$hash" "$growthid:$growthhash"; do
+    a="${pair%:*}"; h="${pair#*:}"; z="/tmp/box11-zips/$a.zip"
+    gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$a/zip" > "$z"
+    echo "$h  $z" | sha256sum -c -
+  done
+  z="/tmp/box11-zips/$id.zip"
+  unzip -p "$z" "E2B$b.tar.gz" | tar xz -C "$dir"
+  unzip -p "$z" "E2B$b-conditional-deps.tar.gz" | tar xz -C "$dir"
+  if unzip -Z1 "$z" | grep -Fxq "E2B$b-generic-deps.tar.gz"; then
+    unzip -p "$z" "E2B$b-generic-deps.tar.gz" | tar xz -C "$dir"
+  fi
+  if unzip -Z1 "$z" | grep -Fxq "E2B$b-sweep-deps.tar.gz"; then
+    unzip -p "$z" "E2B$b-sweep-deps.tar.gz" | tar xz -C "$dir"
+  fi
+  unzip -qo "/tmp/box11-zips/$growthid.zip" -d "$dir"
+  grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "$dir/E2B${b}Cover.log"
+  cp "$D/E2B${b}Reduced.lean" "$dir/"
+  (cd "$dir"; export LEAN_PATH="$dir:$LEAN_PATH"; lean -j1 -o "E2B${b}Reduced.olean" "E2B${b}Reduced.lean" | tee "E2B${b}Reduced.log")
+  grep -E "source_weighted' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" "$dir/E2B${b}Reduced.log"
+  if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$dir/E2B${b}Reduced.log"; then exit 1; fi
+  tar czf "/tmp/box11-e2-output/E2B${b}Reduced.tar.gz" -C "$dir" "E2B${b}Reduced.lean" "E2B${b}Reduced.olean" "E2B${b}Reduced.log"
+  cp "$dir/E2B${b}Reduced.log" /tmp/box11-e2-output/
+done <<'ARTIFACTS'
+4 15678047220 ca100315dbfce3db90f427b7d71083cd0a1d42392dbd3a1a51cd9152eccaa087 15688218693 bddd1c2a84badd042e29f651460c7e3791b5a81c8f9e7e69e0a5effe2e2daa15
+20 15677178467 f73bdc0662bca930b589ad28f16545d59353ccb17fdf79d1b3340e6d7789981b 15707831251 d6ed67ee2fcc81fe2b7952b168c42a70498bd0409d434a94e1700955158713a1
+24 15678357195 f22708f71c5262571fed8637c7e6eee777454ef630e313ac0650ec59ca61a633 15707434209 2224192a221042610b87d79440f8caaf1ff68638a962a804e6610789c1b40846
+ARTIFACTS

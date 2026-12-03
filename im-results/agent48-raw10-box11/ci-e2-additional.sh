@@ -54,6 +54,10 @@ if [[ "${TARGET:-}" == "e2cut" || "${TARGET:-}" == "e2extend" || "${TARGET:-}" =
   bash "$D/ci-e2-cut.sh" "$D"
   exit
 fi
+if [[ "${TARGET:-}" == "e2reduced" ]]; then
+  bash "$D/ci-e2-reduced.sh" "$D"
+  exit
+fi
 if [[ "${TARGET:-}" == "e2b24queue" ]]; then
   for src in "$ROOT/im-results/agent8-coverage-contract/RootShift.lean" "$ROOT/im-results/agent50-weighted-tnf-pilot/SparseZipper.lean" "$ROOT/im-results/agent31-three-hole-tnf/SweepPumping.lean"; do
     m="$(basename "$src" .lean)"
