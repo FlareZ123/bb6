@@ -1,0 +1,107 @@
+[
+  {
+    "type": "lower box",
+    "groups": [
+      [
+        5018,
+        0
+      ],
+      [
+        5030,
+        0
+      ]
+    ],
+    "seams": [
+      0.15616226,
+      0.11368148
+    ],
+    "period": 3,
+    "shift": "4",
+    "bits": "011011",
+    "maxPieces": 3
+  },
+  {
+    "type": "lower box",
+    "groups": [
+      [
+        14225,
+        2
+      ],
+      [
+        22687,
+        3
+      ]
+    ],
+    "seams": [
+      0.01598533,
+      0.03331993
+    ],
+    "period": 3,
+    "shift": "4",
+    "bits": "011011",
+    "maxPieces": 3
+  },
+  {
+    "type": "upper box",
+    "groups": [
+      [
+        5532,
+        1
+      ],
+      [
+        6197,
+        2
+      ]
+    ],
+    "seams": [
+      0.9306879,
+      0.86068341
+    ],
+    "period": 3,
+    "shift": "2",
+    "bits": "001001",
+    "maxPieces": 3
+  },
+  {
+    "type": "upper box",
+    "groups": [
+      [
+        7980,
+        3
+      ],
+      [
+        8645,
+        4
+      ]
+    ],
+    "seams": [
+      0.98324121,
+      0.96369008
+    ],
+    "period": 3,
+    "shift": "2",
+    "bits": "001001",
+    "maxPieces": 3
+  },
+  {
+    "type": "middle-image crossing",
+    "groups": [
+      [
+        5548,
+        0
+      ],
+      [
+        15376,
+        0
+      ]
+    ],
+    "seams": [
+      0.09094074,
+      0.06649141
+    ],
+    "period": 5,
+    "shift": "7",
+    "bits": "0110110111",
+    "maxPieces": 5
+  }
+]
