@@ -1,6 +1,6 @@
 # LD50: nested return-map proof of nonhalting
 
-**New paper-level all-time result, not yet Lean accepted.** The exact frozen Raw30/0RE/1LD discovery row 50 is `1RB0LA1RC1LA0RD0RE1LB1RF1LD0LD---0RA`, sole F0 hole. All 25 compatible completions are nonhalting if the source-connected derivation below is accepted. Unlike a finite trajectory scan, the proof uses arbitrary untouched tape suffixes and a closed positive-cost epoch. No full 1LD or Raw30 Cover or global Canonical37 decrement is claimed.
+**Original-source Lean accepted 2026-12-03.** The exact frozen Raw30/0RE/1LD discovery row 50 is `1RB0LA1RC1LA0RD0RE1LB1RF1LD0LD---0RA`, sole F0 hole. All 25 compatible completions are nonhalting. Unlike a finite trajectory scan, the proof uses arbitrary untouched tape suffixes and a closed positive-cost epoch. No full 1LD or Raw30 Cover or global Canonical37 decrement is claimed.
 
 ## Exact return calculus
 
@@ -47,7 +47,7 @@ Define (H_k(X)=R(00 R(0 R(0^kX)))), again only when all three returns are witnes
 | H2(ZX) | 0JX | 53 |
 | H1(JX) | ZWX | 149 |
 
-The identities were derived by symbolic prefix rewriting using the five exact return rules. For conditional rows the three component return calls of the supplied H witness are substituted at their exact arguments. No unknown suffix is inspected. A separate exact checker and Lean proof generator are forthcoming.
+The identities were derived by symbolic prefix rewriting using the five exact return rules. For conditional rows the three component return calls of the supplied H witness are substituted at their exact arguments. No unknown suffix is inspected. The generator `LD50RecursiveReturn.js` produces the exact source proof.
 
 ## Closed epoch and authentic entry
 
@@ -72,8 +72,10 @@ in precisely 48 left-blank returns and (4296+576n+192m) primitive transitions. T
 Independent primitive zipper replay from the blank machine reaches
 (S(13,6,T_0)) at step **24056**, head −164, with
 `T0=101100111011010110000011011111011011`.
-At the j-th epoch the cost is (12936+2688j), positive for every j≥0. This gives arbitrarily long assigned-transition runs from the authentic blank start, so no compatible completion can halt. This proof does not depend on the F0 choice. The primitive seed and finite symbolic kernels still need the exact original Lean source check before marking row 50 as accepted or consuming it in the parent audit.
+At the j-th epoch the cost is (12936+2688j), positive for every j≥0. This gives arbitrarily long assigned-transition runs from the authentic blank start, so no compatible completion can halt. This proof does not depend on the F0 choice. The exact primitive seed, symbolic kernels, epoch and nonhalting transport have passed Lean.
 
 ## Scope
 
-This addresses the last difficult 1LD discovery literal identified in ZeroRERemainingEight.md; 280/284 have a separate candidate packet proof. The result is a local nonhalting cylinder, not a decision for a community-listed total machine or a global maximality certificate. The broader 1LD proof must still integrate every exact exhaustive-cut occurrence, including late-query descendants and all other source-accepted certificates.
+This addresses the last difficult 1LD discovery literal identified in ZeroRERemainingEight.md; 280/284 have a separate accepted packet proof. The result is a local nonhalting cylinder, not a decision for a community-listed total machine or a global maximality certificate. The broader 1LD proof must still integrate every exact exhaustive-cut occurrence, including late-query descendants and all other source-accepted certificates.
+
+Acceptance: [run 47176379191](https://github.com/FlareZ123/bb6/actions/runs/47176379191), source `26c8fdba484c63676493dd4803200fd9db3858af`, artifact 15761461081, ZIP SHA256 `dd27052a31bbf5dc35b04b2cfb6924b465a0531249fce3f36b90115f7a2a3ba8`. Theorems `BB6.Agent32Raw30ZeroRELD50.epoch` and `.never` depend only on `propext, Quot.sound`.
