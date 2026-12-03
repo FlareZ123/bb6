@@ -1,6 +1,6 @@
 # Raw30 / ZeroRE / 1RD row 37: five-phase positive growth
 
-**Claim:** the exact partial table `1RB0LC1RC0LD0RD0RE1LB0LA1RD0RF1RC---` never queries its sole missing transition F1 from blank, so **every compatible completion is nonhalting**. This is an all-time paper proof, with seven opaque-tail finite computations independently checked by JavaScript. The Lean source is submitted for focused kernel checking; its acceptance and parent Cover integration are separate. No global decrement is claimed.
+**Claim:** the exact partial table `1RB0LC1RC0LD0RD0RE1LB0LA1RD0RF1RC---` never queries its sole missing transition F1 from blank, so **every compatible completion is nonhalting**. This is an all-time paper proof, with seven opaque-tail finite computations independently checked by JavaScript. Lean source accepted by [focused run 47050612400](https://github.com/FlareZ123/bb6/actions/runs/47050612400), pinned source 39fd74eb975f82bae5547d391e85cf6b6a8bc79e. Parent Cover integration is separate. No global decrement is claimed.
 
 ## Exact return law
 
@@ -51,7 +51,7 @@ Summing the five costs yields the displayed recurrence. Induct on the number of 
 
 ## Reproduction and integration
 
-- Candidate original-source module: [Raw30ZeroREOneRD37.lean](Raw30ZeroREOneRD37.lean). It imports the existing SweepPumping soundness bridge and ends in `BB6.Agent32Raw30ZeroREOneRD37.never` for every compatible machine.
+- Accepted original-source module: [Raw30ZeroREOneRD37.lean](Raw30ZeroREOneRD37.lean). It imports the existing SweepPumping soundness bridge and ends in `BB6.Agent32Raw30ZeroREOneRD37.never` for every compatible machine.
 - Run `node im-results/agent32-raw30/ZeroREOneRD37.js`.
 - Focused manual workflow: `agent32-raw30-parallel.yml`, branch input `ZeroREOneRD37`, pinned source.
-- After source acceptance, add this exact row to the 1RD manual proof roster, preserving separate block and late-query proof obligations. Remaining hard rows are 31,33,77,79; no need to redo row 37 discovery.
+- This exact row is now in the 1RD manual proof roster, preserving separate block and late-query proof obligations. Remaining hard rows are 31,33,77,79; no need to redo row 37 discovery.
