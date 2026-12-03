@@ -13,21 +13,23 @@ function affineCoverage(maxDepth=12,maxOps=600,focus=null) {
   function sign(a){if(zero(a))return 0;if(positive(a))return 1;fail("boundary",fmt(a))}
   function parity(a){if(a[0]%2n)fail("split",0);if(a[1]%2n)fail("split",1);return Number((a[2]%2n+2n)%2n)}
   function half(a){const p=parity(a);return[a[0]/2n,a[1]/2n,(a[2]-BigInt(p))/2n]}
-  let L=[],R=[N,M],g=1,maxR=2,renewals=0,events=[],op=0;
+  let L=[],R=[N,M],g=1,maxR=2,renewals=0,events=[],rules=[],op=0;
+  const fmtL=()=>L.map(p=>[fmt(p.v),fmt(p.k)]),fmtR=()=>R.map(fmt);
+  function emit(kind,args){if(trace)rules.push({kind,...args})}
   function snap(rule){if(trace)events.push({op,rule,g,L:L.map(x=>[fmt(x.v),fmt(x.k)]),R:R.map(fmt)})}
   function push(v,k=C(1)){if(!sign(k))return;if(!sign(v)&&!L.length)return;if(L.length&&eq(L[0].v,v))L[0]={v,k:add(L[0].k,k)};else L.unshift({v,k});}
   function pop(){if(!L.length)return C(0);const p=L[0],k=sub(p.k,C(1));if(sign(k))L[0]={v:p.v,k};else L.shift();return p.v;}
   function boost(q){let a=mul(q,3);if(R.length)R[0]=add(R[0],a);else if(sign(a))R=[a]}
   function checkPair(){const[a,b]=R;const fs=[sub(a,C(1)),sub(b,C(1)),sub(add(a,b),C(100)),add(sub(mul(a,3),b),C(9)),add(sub(mul(b,13),mul(a,3)),C(9))];if(b.some(v=>v%3n!==0n)||fs.some(x=>!ge(x)))fail("cone",{R:R.map(fmt),violations:fs.map(x=>[fmt(x),ge(x)])});}
   try{for(op=0;op<maxOps;op++){maxR=Math.max(maxR,R.length);
-   if(op&&g===1&&!L.length){renewals++;if(R.length===2){checkPair();snap("return");return {kind:"return",op,renewals,maxR,R:R.map(fmt),events}}}
+   if(op&&g===1&&!L.length){renewals++;if(R.length===2){checkPair();snap("return");return {kind:"return",op,renewals,maxR,R:R.map(fmt),events,rules}}}
    if(g===1&&R.length===3&&L.length&&eq(L[0].v,C(1))&&R.every((x,i)=>eq(x,C([6,24,6][i])))){snap("pump");return{kind:"pump",op,renewals,maxR,events}}
    if(g===0||g===3||g===4){
     if(g===0&&R.length)fail("halt","nonblank gap0");let a=pop(),ap=sign(a);
-    if(g!==4&&ap&&L.length&&eq(L[0].v,C(1))&&positive(sub(L[0].k,C(1)))){let p=L[0],q=half(p.k),k=sub(p.k,mul(q,2));if(sign(k))L[0]={v:p.v,k};else L.shift();push(add(a,q));boost(q);g=3;snap("pairs");continue;}
-    let b=pop();if(b[0]||b[1])fail("variable gap",fmt(b));if(g===4)R.unshift(C(3));else boost(C(1));if(ap)R.unshift(a);g=Number(b[2])+(ap?1:2);if(g>4)fail("gap",g);snap("reset");
-   }else if(g===2){if(!R.length)fail("empty2",null);let a=pop(),p=R.shift();if(!sign(p))fail("zero run",fmt(p));push(add(a,p));g=R.length?3:0;snap("transfer")}
-   else if(g===1){if(!R.length)fail("empty1",null);let a=pop(),p=R.shift();if(!sign(p))fail("zero run",fmt(p));let k=half(p),odd=parity(p);push(add(a,C(1)));if(!odd){push(C(1),sub(k,C(1)));push(C(0),C(2));g=R.length?1:0;snap("even")}else if(!R.length){push(C(1),k);push(C(0));push(C(1));g=0;snap("oddEnd")}else{let b=R.shift();if(!sign(b))fail("zero run",fmt(b));push(C(1),k);push(sub(b,C(1)));g=R.length?3:0;snap("oddInner")}}
+    if(g!==4&&ap&&L.length&&eq(L[0].v,C(1))&&positive(sub(L[0].k,C(1)))){let p=L[0],q=half(p.k),k=sub(p.k,mul(q,2));if(sign(k))L[0]={v:p.v,k};else L.shift();emit("pairs",{a:fmt(a),q:fmt(q),L:fmtL(),R:fmtR()});push(add(a,q));boost(q);g=3;snap("pairs");continue;}
+    let b=pop();if(b[0]||b[1])fail("variable gap",fmt(b));emit(ap?"resetPos":"resetZero",{a:fmt(a),b:Number(b[2]),L:fmtL(),R:fmtR(),four:g===4});if(g===4)R.unshift(C(3));else boost(C(1));if(ap)R.unshift(a);g=Number(b[2])+(ap?1:2);if(g>4)fail("gap",g);snap("reset");
+   }else if(g===2){if(!R.length)fail("empty2",null);let a=pop(),p=R.shift();if(!sign(p))fail("zero run",fmt(p));emit("transfer",{a:fmt(a),n:fmt(p),L:fmtL(),R:fmtR()});push(add(a,p));g=R.length?3:0;snap("transfer")}
+   else if(g===1){if(!R.length)fail("empty1",null);let a=pop(),p=R.shift();if(!sign(p))fail("zero run",fmt(p));let k=half(p),odd=parity(p),tail=fmtL();push(add(a,C(1)));if(!odd){emit("even",{k:fmt(sub(k,C(1))),a:fmt(a),L:tail,R:fmtR()});push(C(1),sub(k,C(1)));push(C(0),C(2));g=R.length?1:0;snap("even")}else if(!R.length){emit("oddEnd",{k:fmt(k),a:fmt(a),L:tail});push(C(1),k);push(C(0));push(C(1));g=0;snap("oddEnd")}else{let b=R.shift();if(!sign(b))fail("zero run",fmt(b));emit("oddInner",{k:fmt(k),m:fmt(sub(b,C(1))),a:fmt(a),L:tail,R:fmtR()});push(C(1),k);push(sub(b,C(1)));g=R.length?3:0;snap("oddInner")}}
    else fail("gap",g);
   }return{kind:"limit",op,renewals,maxR,events};}catch(e){if(!e.kind)throw e;return{...e,op,renewals,maxR,events};}
  }
