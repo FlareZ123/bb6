@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ZeroREOneLF, ZeroRELF124Split, ZeroRELF34Split, ZeroREOneLFBlocks, ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91CoverJoin, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ZeroRELD57, ZeroREOneLF, ZeroRELF124Split, ZeroRELF34Split, ZeroREOneLFBlocks, ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91CoverJoin, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -29,7 +29,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'ZeroRELF124Split' && inputs.branch != 'ZeroRELF34Split' && inputs.branch != 'ZeroREOneLFBlocks' && inputs.branch != 'ZeroRELF124' && inputs.branch != 'ZeroRELF34' && inputs.branch != 'ZeroRELF91SweepA' && inputs.branch != 'ZeroRELF91SweepB' && inputs.branch != 'ZeroRELF91SweepC' && inputs.branch != 'ZeroRELF91SweepD' && inputs.branch != 'ZeroRELF91SweepE' && inputs.branch != 'ZeroRELF91Cover' && inputs.branch != 'ZeroRELF91CoverJoin' && inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
+    if: inputs.branch != 'ZeroRELD57' && inputs.branch != 'ZeroRELF124Split' && inputs.branch != 'ZeroRELF34Split' && inputs.branch != 'ZeroREOneLFBlocks' && inputs.branch != 'ZeroRELF124' && inputs.branch != 'ZeroRELF34' && inputs.branch != 'ZeroRELF91SweepA' && inputs.branch != 'ZeroRELF91SweepB' && inputs.branch != 'ZeroRELF91SweepC' && inputs.branch != 'ZeroRELF91SweepD' && inputs.branch != 'ZeroRELF91SweepE' && inputs.branch != 'ZeroRELF91Cover' && inputs.branch != 'ZeroRELF91CoverJoin' && inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -1059,4 +1059,43 @@ jobs:
             /tmp/raw30-lf124/*.lean
             /tmp/raw30-lf124/*.olean
             /tmp/raw30-lf124/check.log
+          if-no-files-found: error
+
+  ld57:
+    if: inputs.branch == 'ZeroRELD57'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact LD57 nested unary descent
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30-ld57
+          mkdir -p "$w/deps"
+          gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > "$w/deps.zip"
+          echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-ld57/deps.zip' | sha256sum -c -
+          unzip -q "$w/deps.zip" -d "$w/deps"
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean im-results/agent32-raw30/Raw30ZeroRELD57.lean "$w/"
+          cd "$w"
+          export LEAN_PATH=.:deps
+          lean -o SweepPumping.olean SweepPumping.lean
+          lean -o Raw30ZeroRELD57.olean Raw30ZeroRELD57.lean 2>&1 | tee check.log
+          grep -E "'BB6[.]Agent32Raw30ZeroRELD57[.]never' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" check.log
+          if grep -Eq 'sorryAx|native_decide' check.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw30-ld57-complete
+          path: |
+            /tmp/raw30-ld57/Raw30ZeroRELD57.lean
+            /tmp/raw30-ld57/Raw30ZeroRELD57.olean
+            /tmp/raw30-ld57/check.log
           if-no-files-found: error
