@@ -67,7 +67,7 @@ theorem sect_odd_burst_one (q m : Nat) (L R : List Nat) (hm : 0<m) :
   have hs : (resetOut (m+q) 2 L (boostRuns q R)).encode =
       sect L 3 ((m+q)::boostRuns (q+1) R) := by
     rw [← boostRuns_succ]
-    cases hh : boostRuns q R <;> simp [resetOut,he,Section.encode,boostRuns,hh]
+    cases hh : boostRuns q R <;> simp only [resetOut,he,ite_false,Section.encode,boostRuns,Nat.mul_one,Nat.reduceAdd,Nat.one_ne_zero]
   rw [hs] at h3
   have h := live_join (live_join h1 h2) h3
   rw [show 2*(2*q)+1=4*q+1 by omega,
