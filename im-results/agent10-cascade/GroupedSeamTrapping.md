@@ -25,7 +25,7 @@ An ideal zero token is z->(z+1)/2. For a group of m zeros followed by a>0, put
 
 Its ordinary grouped map on 1/2<z<1 is f(z)=c(z+C) if c(z+C)<1, and f(z)=c(z+C)/2 if c(z+C)>1. Indeed the undivided grouped output is between 1/2 and 2, and c(C+1)=3^a/2^(a+d) lies strictly between 1 and 2. Equality at the seam is treated by the closed relation. A group is uniform precisely when c(C+1/2)>1 (equality impossible by parity), in which case every ordinary point uses the high branch. Otherwise its seam sigma=1/c-C lies strictly in (1/2,1) and it splits.
 
-This is an exact rational criterion, computable using bitlength(3^a)-1-a for d. The grouped low multiplier c is at most 2/3 (and c<2^-m). In particular a sufficient unbounded uniformity condition is
+This is an exact rational criterion, computable using bitlength(3^a)-1-a for d. In the split case the grouped low multiplier c is less than 2/3; in the uniform case the realized high multiplier c/2 is less than 1/2. In both cases c<2^-m. In particular a sufficient unbounded uniformity condition is
 
     2^(m+2) >= 3^a.
 
