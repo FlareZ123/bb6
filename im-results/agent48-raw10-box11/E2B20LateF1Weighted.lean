@@ -46,7 +46,7 @@ theorem weighted (B : Nat) (hB : 580812725 ≤ B)
           obtain ⟨mv,hv⟩ := htotal (readSlot a)
           simp [he,run,rawStep,hv]
     intro k d hk hd
-    exact hnever (k+1) hk.2
+    exact False.elim (hnever (k+1) hk.2)
 
 #print axioms weighted
 end BB6.Agent48LateF1
