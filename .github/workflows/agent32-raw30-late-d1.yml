@@ -3,6 +3,10 @@ run-name: "Raw30 late D1 source=${{ inputs.source_ref }}"
 on:
   workflow_dispatch:
     inputs:
+      rows:
+        type: string
+        default: '[101,117,179]'
+        description: JSON list of exact 1LD discovery row IDs
       source_ref:
         type: string
         required: true
@@ -17,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        row: [101,117,179]
+        row: ${{ fromJSON(inputs.rows) }}
         group: [0,1,2,3,4]
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +73,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        row: [101,117,179]
+        row: ${{ fromJSON(inputs.rows) }}
     steps:
       - uses: actions/checkout@v4
         with:
