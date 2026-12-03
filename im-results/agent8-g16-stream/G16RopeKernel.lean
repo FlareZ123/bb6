@@ -77,7 +77,7 @@ theorem BirthCert.sound {d : Nat} {w z : Word} {u t : Nat}
   induction h with
   | nil => exact .nil _ _
   | cons hh he hs hb ht ih =>
-    apply AdjacentChain.cons _ he.sound hs
+    refine AdjacentChain.cons ?_ he.sound hs ?_
     · rw [head_append_one]
       intro hbad
       exact hh (Option.some.inj hbad)
