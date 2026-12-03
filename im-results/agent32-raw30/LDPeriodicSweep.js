@@ -261,8 +261,8 @@ function render(){
   let c=[0,"",""],seeds=[];
   for(let i=0;i<spec.seed;){let begin=c,k=Math.min(250,spec.seed-i),name="seed"+seeds.length;for(let j=0;j<k;j++){c=step(c);if(!c)throw Error("seed hole")};lines.push("theorem "+name+" : runP table "+k+pp(begin)+" = some"+pp(c)+" := by decide");seeds.push(name);i+=k}
   if(!eq(c,ev(start,spec.entryExponent)))throw Error("bad packed seed");
-  const joinP=a=>a.reduce((x,y)=>"(joinP "+x+" "+y+")");
-  lines.push("theorem first : runP table @SEED@ startP = some (encode0 (start.eval 19)) := by","  exact "+joinP(seeds),
+  const joinP=a=>a.length===1?a[0]:"(joinP "+joinP(a.slice(0,Math.floor(a.length/2)))+" "+joinP(a.slice(Math.floor(a.length/2)))+")";
+  lines.push("theorem first : runP table @SEED@ startP = some (encode0 (start.eval 19)) := by","  change runP table @SEED@ "+pp([0,"",""])+" = some"+pp(c),"  exact "+joinP(seeds),
     "theorem growth (k : Nat) : run0 table (@A@*k+@B@) (start.eval k) = some (start.eval (k+1)) := by",
     "  simpa only [Nat.add_comm 1 k] using advance k",
     "theorem growthP (k : Nat) : runP table (@A@*k+@B@) (encode0 (start.eval k)) = some (encode0 (start.eval (k+1))) := by",
@@ -288,7 +288,7 @@ function render(){
     "    rw [start_embed] at H",
     "    rw [show t=n+(t-n) by omega,run_append] at H",
     "    cases he : run m n blank with",
-    "    | none => simp [he] at H",
+    "    | none => change run m n (emptyAt 0) = none at he; simp [he] at H",
     "    | some c => rfl",
     "#print axioms never","end BB6.Agent32Raw30ZeroRELF34","");
   return "import PackedZipper\n"+SUPPORT+"\nopen BB6Coverage.Agent13PackedZipper BB6Coverage.Agent50Zipper\n\ndef encode0 (z : Z0) : P := ⟨z.q,pack z.l,pack z.r⟩\n\ntheorem encode0_run (p : PartialMachine) (n : Nat) (z : Z0) :\n    (run0 p n z).map encode0 = runP p n (encode0 z) := by\n  let x : Z := ⟨z.q,0,z.l,z.r⟩\n  have hp := run_project p n x\n  have h := encode_run p n x\n  change (run0 p n (project x)).map encode0 = runP p n (encode x)\n  rw [← hp]\n  cases hx : zrun p n x with\n  | none => simpa [hx,encode0,project,encode] using h\n  | some a => simpa [hx,encode0,project,encode] using h\n\n"+lines.join("\n");
