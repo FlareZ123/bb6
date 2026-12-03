@@ -2,7 +2,7 @@
 
 **Source accepted, 2026-12-03.** This is an exact research handoff, not a global BB(6) proof.
 
-The five-hole table `1RB0LF1RC---0RD---1LE---0LA------1LA` queries B1. After Agent30's modular refinement, ordinary children 08, 10 and 21 had a total of five exact one-hole residual tables. This work supplies unconditional weighted Covers for all five. The existing conditional branch wrappers still need their receiving proof consumed.
+The five-hole table `1RB0LF1RC---0RD---1LE---0LA------1LA` queries B1. After Agent30's modular refinement, ordinary children 08, 10 and 21 had a total of five exact one-hole residual tables. This work supplies unconditional weighted Covers for all five. The source-accepted move21 consumer now exists; the remaining two receiving consumers and the complete 24-child parent are not yet source accepted.
 
 ## New witnesses
 
@@ -22,6 +22,8 @@ and right tape `1010101010101001`. Its exact first entry is 866 or 856 primitive
 
 ## Receiving consumers
 
-In the neighbor directory, batch2 is branch08, batch3 is branch10, batch4 is branch21. Each applies the original `child_cover_of_residuals` theorem to the new exact target tables, via definitional equality of literals, and exports `child_cover`. They are prepared by the existing shared source-closure workflow. Their source acceptance and the full five-hole parent join are tracked separately.
+In the neighbor directory, batch2 is branch08, batch3 is branch10, batch4 is branch21. Each applies the original `child_cover_of_residuals` theorem to the new exact target tables, via definitional equality of literals, and exports `child_cover`. They are prepared by the existing shared source-closure workflow. Move21's exact receiving consumer passed [47156851494](https://github.com/FlareZ123/bb6/actions/runs/47156851494). The other two receiving consumers and the five-hole parent remain unaccepted.
+
+The existing `h272-rank-cut.yml` manual dispatcher now has an `integrate5` mode. It checks the 14 still-unaccepted siblings independently (08 and 10 reuse the accepted XOR bank), imports the ten existing child closures using pinned run/artifact IDs and SHA-256 digests, then kernel-checks `BB6.Agent10Raw133Join5.five_hole_cover` against the exact 24-child receiving tree. The candidate parent bound is 2^280 over 25^5 = 9,765,625 labelled completions. [Runner and pins](../agent30-raw133-0la-neighbor/join5_ci.py) are prepared, not yet CI accepted. A successful parent proof would still be a local Raw133 subcylinder Cover, not a Canonical37 decrement.
 
 The growth module was renamed to avoid an existing Agent38 module basename collision; theorem bodies unchanged.

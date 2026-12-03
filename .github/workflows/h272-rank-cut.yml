@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4]
+        options: [sweep, integrate, integrate4, integrate5]
         default: sweep
 permissions:
   contents: read
@@ -302,4 +302,87 @@ jobs:
         with:
           name: h272-raw133-joined4
           path: /tmp/h272-joined4/
+          retention-days: 14
+
+  sibling5:
+    if: inputs.mode == 'integrate5'
+    name: Raw133 five-hole missing child ${{ matrix.move }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        move: ["01","07","08","10","12","13","14","15","16","17","19","20","22","23"]
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      MOVE: ${{ matrix.move }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Hydrate exact sources and check one missing child
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/join5_ci.py" branch "$MOVE" /tmp/raw133-sibling5 /tmp/raw133-common
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: h272-raw133-5child-${{ matrix.move }}
+          path: /tmp/raw133-sibling5/
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: h272-raw133-5child-${{ matrix.move }}-diagnostic
+          path: /tmp/raw133-sibling5/compile.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  integration5:
+    if: inputs.mode == 'integrate5'
+    needs: sibling5
+    name: Consume all 24 exact Raw133 five-hole child Covers
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: h272-raw133-5child-??
+          path: /tmp/raw133-new-children
+      - name: Merge exact checked children and prove five-hole parent Cover
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/join5_ci.py" join /tmp/raw133-new-children /tmp/raw133-merged /tmp/raw133-joined5
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: h272-raw133-joined5
+          path: /tmp/raw133-joined5/
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: h272-raw133-joined5-diagnostic
+          path: /tmp/raw133-joined5/compile.log
+          if-no-files-found: ignore
           retention-days: 14
