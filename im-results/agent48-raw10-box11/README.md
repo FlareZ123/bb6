@@ -16,7 +16,7 @@ Fixed codes: [8,25,11,25,17,13,11,25,25,25,25,25], with holes denoted by 25. B1 
 | 22 | 12,140 | 9,603,500 |
 | Total | 50,655 | 38,261,175 |
 
-The remaining counts refer to the frozen predecessor partition, not a new independent full-branch search. B8 has a complete candidate inventory; 13 width-one FAR witnesses were replaced by finite width-two closures and the whole-branch source gate [46926094440](https://github.com/FlareZ123/bb6/actions/runs/46926094440) is pending. B22 has a complete candidate inventory; the previous source run stopped with runner exit 143 after Hard118. The exact next partial table [8,3,11,22,17,13,11,20,4,25,8,22] has a reflected width-two witness with 3 states, 24 nodes and 84 events, substituted in the generator. B18 and B21 retain unresolved candidate leaves.
+The remaining counts refer to the frozen predecessor partition, not a new independent full-branch search. B8 has a **source-accepted whole-branch bound 764**: [run 46926094440](https://github.com/FlareZ123/bb6/actions/runs/46926094440), artifact 15632442114 (sha256:3f6a5e92282aeff8f22aeabf36e0d78f97e34e5ed246df061c6a7f0aefb12c11). The new [B8 extension](Box11E4B8Extend.lean) consumes that branch from the B24 successor without replaying the tree; its proposed residual is 37,688 cylinders / 28,745,600 literal tables. This parent projection remains unaccepted until the focused source gate succeeds. B22 has a complete candidate inventory; the previous source run stopped with runner exit 143 after Hard118. The exact next partial table [8,3,11,22,17,13,11,20,4,25,8,22] has a reflected width-two witness with 3 states, 24 nodes and 84 events, substituted in the generator. B18 and B21 retain unresolved candidate leaves.
 
 ### Accepted E4 proof chain
 

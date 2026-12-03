@@ -12,6 +12,10 @@ unzip -p "$E4_COUNTER_ROOT/15421679498.zip" ExtraFAR.tar.gz | tar xz -C "$E4_COU
 unzip -p "$E4_COUNTER_ROOT/15422413061.zip" ExtraFAR.tar.gz | tar xz -C "$E4_COUNTER_ROOT/far3"
 grep -F "source_weighted_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" "$E4_COUNTER_ROOT/b24/E4B24Cover.log"
 export LEAN_PATH="$E4_COUNTER_ROOT/b24:$E4_COUNTER_ROOT/far2:$E4_COUNTER_ROOT/far3:$LEAN_PATH"
+if [[ "${E4_B8_EXTEND:-0}" == 1 ]]; then
+  source "$D/recover-e4-b8-extend.sh"
+  return 0
+fi
 for m in E4B24Full Box11E4B24Extend; do
   cp "$D/$m.lean" "$WORK/"
   lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
