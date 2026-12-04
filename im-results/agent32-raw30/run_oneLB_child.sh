@@ -3,7 +3,7 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
-  OneREZeroLD) root="1RB---1RC---0RD1RE1LB---0LD---------"; nodes=566809; open=22374; ng=20522; runs=1811 ;;
+  OneREZeroLD) root="1RB---1RC---0RD1RE1LB---0LD---------"; nodes=566953; open=22468; ng=20622; runs=1811 ;;
   OneREZeroLE) root="1RB---1RC---0RD1RE1LB---0LE---------"; nodes=348169; open=8039; ng=7637; runs=400 ;;
   OneREOneLC) root="1RB---1RC---0RD1RE1LB---1LC---------"; nodes=435169; open=14687; ng=13853; runs=833 ;;
   OneREOneLE) root="1RB---1RC---0RD1RE1LB---1LE---------"; nodes=512065; open=9654; ng=9144; runs=503 ;;
@@ -81,6 +81,14 @@ if [[ "$label" == ZeroREOneRD || "$label" == ZeroREOneLE || "$label" == ZeroREOn
 if [[ "$label" == ZeroLAOneLA || "$label" == ZeroLAOneLE ]]; then bound=20000; fi
 if [[ "$label" == OneLCOneLE ]]; then bound=150000000000; fi
 if [[ "$label" == OneLCOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB || "$label" == OneLCOneLA || "$label" == OneLCOneRD ]]; then bound=20000; fi
+if [[ "$label" == OneREZeroLD ]]; then
+  while read -r ty t table; do
+    [[ "$ty" == 1 && "$table" == *---*---* ]] || continue
+    ./discover "$table" 200000 8 "$prefix-splice"
+    test "$(wc -l < "$prefix-splice.tsv")" = 25
+    python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$table"
+  done < OneREZeroLD-late.tsv
+fi
 if [[ "$label" == ZeroREZeroLF ]]; then
   late_split="1RB0LA1RC---0RD0RE1LB1RB0LF1RA1LA---"
   ./discover "$late_split" 20000 8 "$prefix-splice"
@@ -127,7 +135,7 @@ if [[ "$label" == OneREZeroLD ]]; then
 1RB---1RC0LB0RD1RE1LB1RF0LD1RD0RE0RA Raw30OneREZeroLDR4 BB6.Agent32Raw30OneREZeroLDR4 never
 EOF
   while read -r ty t table; do
-    [[ "$ty" == 0 ]] && continue
+    [[ "$ty" == 0 || "$table" == *---*---* ]] && continue
     ./discover "$table" 200000 8 "$prefix-single"
     test "$(wc -l < "$prefix-single.tsv")" = 1
     cat "$prefix-single.tsv" >> "$prefix-late.tsv"
