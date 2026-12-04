@@ -48,7 +48,7 @@ nonhalting contact types or the B halting type in section 3. Every admissible
 grammar step takes positive finite time and has the stated exact frontier
 update. The only possible exits are:
 
-* a gate E(2,k), a small-buffer exception to this grammar;
+* a gate E(2,k), a successful local return which can exit this parity grammar (section 5);
 * a gate whose first-contact depth is in the legacy prefix and whose
   admissible type or B status has not been established;
 * a B contact, giving an exact halt query;
@@ -270,9 +270,89 @@ the potentially dangerous B birth at H_end+3 occurs iff P even
 and equals J_b-W_O. These formulas encode the exceptional B
 positions as explicit historical arithmetic boundary labels.
 
-**Open:** prove genuine gate depths avoid the B labels, legacy
+**Open (refined in section 5):** prove genuine gate depths avoid the B labels, legacy
 defects and z=2 (or produce an exact halt or future-frame witness).
 The recurrence is much smaller than the original tape system, but
 it is not a periodic finite-state safety region. No monotonicity of
 gate depths, equidistribution, or asymptotic absence of exceptional
 hits has been proved. A long finite trajectory is not a substitute.
+
+## 5. Completed local small-gate return and legacy atlas (December 4)
+
+The separate small-buffer branch z=2 is **not itself halting**, for any
+even k>=4. [SmallGate.lean](SmallGate.lean) gives exact successful returns:
+ 
+| k | output root | successful moves |
+|---|---|---|
+| 4 | U(5,6) | 42 |
+| 6 | U(8,4) | 90 |
+| k>=8 | U(k+2,11) | 4k+403 |
+
+For the last row, the first 431 moves only need the first eight
+alternating pairs and the next zero. The output is D(0 L,1,U(9,11))
+for arbitrary remaining tail L. This is the axiom-free theorem
+`z2_prefix`; the rest is the all-parameter D1 transfer. These are
+successful returns, not necessarily *first* Good returns. The new
+[GuardedPath.lean](GuardedPath.lean) also certifies the protected
+depth 18 -> 1 for the fixed 431-step prefix using an executable
+guarded-run checker and its generic SafePath soundness theorem.
+For k>=8 the final root is at F+2, so the resulting right frontier
+W increases by nine relative to the preceding I root. In particular
+the W=3 mod 4 class changes to W=0, and the six-shape grammar is not
+closed under this branch. The evaluator reports the exact return
+and stops with `small-z2-parity-exit`; it does not pretend that the
+rest of the machine is safe. For direct distinguished small gates
+at level s, N=3^(s+2), k=N-3, the subsequent odd-unary expansion
+and even drain return to C(2N+22) when k>=8 (by the scalar rules in
+CounterReturn.md). The next parity phase, not this local gate,
+remains an open issue.
+
+The new [full_frontier.js](full_frontier.js) reconstructs the complete
+finite historical first-contact atlas. Long zero blocks remain interval
+records; the other fresh depths are singleton records from the terminal
+E000 path (E,A,B,C,D), the D11 path (C,D), and the root-zero introduction.
+Their right rays are recovered by removing the appropriate prepended
+bits, not by guessing from state alone. The code asserts that the sum
+of interval lengths plus singleton count equals the exact visited depth.
+The independent primitive-table check compares every one of the first
+1,605 distinct depths, arrival clock, control, scanned zero, blank
+left ray and full right ray in a 2.5-million-move prefix.
+
+At the seed in section 4 the atlas has 498 intervals and 3,165
+singletons, covering all F=32843922369902698377532289224471787145
+positive depths. Among depths d=3 mod 4 the interval records cover
+8210980592475674594383072306117945955 and singletons cover 831.
+Exactly 30427300601219528637326543 eligible depths are outside the
+admissible contact grammar, in 165 intervals and 191 singletons.
+The greatest such depth is
+
+    M = 84777925638819447086990706571.
+
+All eligible legacy depths above M are classified as one of the
+five admissible transfer types or B. Classification of a whole
+interval uses the d -> d+4 parity stability of its explicit
+linear p,m formulas. The eligible singleton classifications are
+96 B, 13 Eexpand, 117 D, 207 Ezero, and 207 T, with 191 defects.
+There may be halters among the nonadmissible depths; "defect"
+does not mean halt. The atlas is a finite computed certificate,
+not yet a fully formal authentic prefix proof.
+
+Reproduce with:
+ 
+    node full_frontier.js check 2500000
+    node full_frontier.js seed
+    node full_frontier.js run 100000 12000
+
+The remaining conditional task can now be stated sharply: after
+the stated seed, prove that all subsequent gate queries satisfy
+d>M and avoid the explicitly generated B positions, and that
+the small-z2 parity exit does not occur (or handle its new phase).
+A query past F is already a nonhalting certificate, subject to
+authentic source-path proof. No infinite avoidance claim follows
+from the finite atlas, and no global BB6 Cover is asserted.
+
+Kernel checks in this incarnation used Lean 4.36.0-rc2 with exact
+primitive-semantic slices of H023.lean and Double.lean, together
+with the actual frontier and new theorem declarations. They establish
+the new source lemmas with standard axioms only; they are not a
+fresh full repository build or CI acceptance.
