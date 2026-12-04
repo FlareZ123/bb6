@@ -66,7 +66,7 @@ function generate(f,d=5){
   if(E.tr[q][3]!==q||!E.acc[E.tr[q][2]])continue;
   const pre="([2,0] ++ List.replicate "+m+" 3 ++ [4] ++ List.replicate "+x+" 3 ++ [4] ++ List.replicate "+y+" 3 ++ [4] ++ List.replicate "+z+" 3)";
   const word="("+pre+" ++ List.replicate k 3 ++ [2])",state="(some (Fin.ofNat "+E.tr.length+" "+q+"))";
-  proofs.push("theorem targetCell"+i+" (k : Nat) : accepted T "+word+" = true := by\n  unfold accepted\n  rw [dRead_append]\n  rw [show dRead T (some T.start) "+pre+" = "+state+" by decide]\n  rw [dRead_append]\n  rw [dRead_replicate_loop T "+state+" 3 (by decide) k]\n  decide",
+  proofs.push("theorem targetCell"+i+" (k : Nat) : accepted T "+word+" = true := by\n  unfold accepted\n  rw [dRead_append, dRead_append]\n  rw [show dRead T (some T.start) "+pre+" = "+state+" by decide]\n  rw [dRead_replicate_loop T "+state+" 3 (by decide) k]\n  decide",
   "theorem excludedCell"+i+" (k : Nat) : ¬ LiveReach "+v+" [2,0,2] "+word+" := by\n  intro h\n  have he := rootExcluded _ h\n  rw [targetCell"+i+"] at he\n  contradiction",
   "theorem excludedIterate"+i+" (k j t : Nat) : iterate "+v+" j [2,0,2] ≠ .live t "+word+" := by\n  intro h\n  exact excludedCell"+i+" k (iterate_liveReach "+v+" j t _ _ h)");
  }
