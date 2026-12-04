@@ -1,42 +1,66 @@
 # Raw46 — Canonical37 residual Cover programme
 
-**Status (3 December 2026): Raw46 is not closed.** Raw46 is one of the 37 retained Canonical37 residual hypotheses. Its exact partial machine table is:
+**Status (4 December 2026): Raw46 is not yet closed.** The seven-hole parent is
 
 ```
 1RB---_1RC---_0RD---_1LD0LC_------_------
 ```
 
-The exact first unresolved query is C1. `Raw46Root.lean` closes ten first-level C1 children by translated-cycle witnesses and leaves ten child obligations at `WeightedBound 7014`. Four of those children now have source-accepted full Covers; two more have source-accepted residual refinements. The best source-accepted root interface leaves four whole-child Covers and the exact 0RE/1RA residual frontiers (run 46305893637). Its bound 7014 must be generalized before incorporating the newly discovered C1=1LE long-query candidates; see [the diagnostic frontier](C1OneLEOneRE.md). None of these conditional interfaces is a complete Raw46 Cover or a Canonical37 decrement.
+The exact first undefined transition is C1, after six live transitions. The root first-hole theorem closes the halt branch and ten canonical ordinary branches by translated-cycle witnesses. The other ten ordinary branches were Cover premises. Six of those ten now have full source-accepted Covers and have been consumed into a single exact parent theorem at weighted bound 120000. Only four whole-child Cover premises remain. No global Canonical37 decrement is claimed.
 
-## Current proof state
+## Strongest source-accepted parent interface
 
-| C1 child | Status | Evidence / remaining obligation |
+[Raw46PackedRootSix.lean](Raw46PackedRootSix.lean) proves
+
+```lean
+BB6.Agent12Raw46.cover_of_packed_four
+  (h : ∀ mv ∈ packedResidual, Cover (WeightedBound 120000) (child mv)) :
+  Cover (WeightedBound 120000) parent
+```
+
+where `packedResidual = [0LE,1LA,1LE,1RE]` as the literal ordered list of moves (proved by `packedResidual_exact`). [CI 47333515537](https://github.com/FlareZ123/bb6/actions/runs/47333515537), source revision `277e3bd7fa3d23a62f7741d63665b33f2e4a1510`, accepted the exact root, with standard Lean axioms only. The compiled and source-paired artifact `15841751560` (`raw46-packed-six-root`, ZIP SHA-256 `85b93c13584bd978198d23b189894119c5f06564718e7e1cc6eeabe386d26875`) includes the exact import graph and producer receipts. The two 0RE/1RA residual-frontier premises of the older 7014-bound interface (22,348 tables) are no longer premises at the larger bound.
+
+The parent bound is weighted, accounting for the normalized first-one delay; it is comfortably below the global floor 6,766,859. Do not equate this conditional interface with an unconditional Cover.
+
+## Exact child obligations
+
+| C1 child | Status | Evidence / next obligation |
 |---|---|---|
-| 0LE | Partial computational decomposition only | Prior cut summary: 30,996 residuals, weighted mass 21,037,500 (8.617% of the six-hole total); the 91.383% eliminated fraction is not source accepted. Runs 46244970713 and 46297539064 ended with runner shutdown; the latter reached AutoLeaf module 511. Depth-six/3050 discovery with context quotient is diagnostic; run 46316078884 was cancelled. The packed first-hole route now handles the sole reported late leaf using an exact 3044-step F0 query witness (see below). |
-| 0RA | **Full Cover accepted**, bound 7014 | Run [46285861665](https://github.com/FlareZ123/bb6/actions/runs/46285861665), pinned source `739f9b680eefad757c547043370bbd247caad089`; zero frontier count/mass, `parent_cover_emitted=true`, 24 declarations audited to standard Lean axioms. Artifact 15320786139, SHA-256 `bc46571a0b25dfdff36b05e8c26e7d9b7f8f44918dc5f1d2e3b78fdcbf659bf6`. |
-| 0RB | **Full Cover accepted**, bound 179 | Run 46249603122; 690 FAR/sweep-certified leaves and exact theorem axiom audit. Reuse Agent10's existing generator in `../agent10-raw46-c1rb/`. |
-| 0RE | **Residual refinement accepted**, not a full Cover | Run [46286707626](https://github.com/FlareZ123/bb6/actions/runs/46286707626), pinned source `739f9b6`. Lean proves `frontier_count = 10,638` and `frontier_mass = 6,648,750` (2.723% of its six-hole weighted mass); every residual element still requires a Cover. A deeper diagnostic cut now has 5,534 horizon leaves: 5,533 classified by finite automata and the last one proved nonhalting by a [restricted-digit counter invariant](ZeroREHexCounter.md). The counter theorem is source accepted in run 46929119310; parent-cut integration is pending. |
-| 1LA | Complete diagnostic classification; no Lean Cover accepted | [C1OneLA.md](C1OneLA.md): 5,602 horizon leaves classified (5,585 base FAR and 17 finite block-RLE automata; largest abstract reachable set 1,998 states). Prior source run 46295557524 attempt 2 ended with runner shutdown during AutoLeaf compilation and uploaded no artifacts. A two-worker source retry, [46306360683](https://github.com/FlareZ123/bb6/actions/runs/46306360683), was cancelled. A cut-4 packed first-hole assembly is now prepared; no new kernel acceptance is claimed. |
-| 1LB | **Full Cover accepted**, bound 2135 | Run 46241012064 passed exact-source validation, transitive compilation, axiom audit and claim receipt. Compiled closure artifact 15302543141; standalone closure 15302607535. Generator and census: `../agent12-raw46-oneLB/`. |
-| 1LE | Source adapter compiled; diagnostic frontier | 9,584 horizon leaves, four late one-hole arrivals at 115,248–115,674 and one unresolved candidate after extended discovery. Target bound 120000; see [diagnostic frontier](C1OneLEOneRE.md). |
-| 1RA | **Residual refinement accepted**, not a full Cover | Run [46286711637](https://github.com/FlareZ123/bb6/actions/runs/46286711637), pinned source `739f9b6`. Lean proves `frontier_count = 11,710` and `frontier_mass = 7,318,750` (2.998% of its six-hole weighted mass); every residual element still requires a Cover. |
-| 1RB | **Full Cover accepted**, bound 7014 | Run [46260921847](https://github.com/FlareZ123/bb6/actions/runs/46260921847), artifact 15312993700, SHA-256 `26a2308b838a2c080016901565a5c20a20d59641fc7fcdcd077653428ffe35d6`; zero frontier count/mass and standard-axiom audit. |
-| 1RE | Source adapter compiled; diagnostic frontier | 9,950 horizon leaves, one unresolved candidate after extended discovery. See [diagnostic frontier](C1OneLEOneRE.md). |
+| 0LE | Open; 10 exact branch certificates required | Recovery of branch 18 from 11 accepted shards: [47334172445](https://github.com/FlareZ123/bb6/actions/runs/47334172445). Remaining branches 5,6,10,11,12,13,17,22,23: [47332516848](https://github.com/FlareZ123/bb6/actions/runs/47332516848). Source pin `cea831a8fb0f1388b9c375c3eb81c5f22eaa4fc3`. |
+| 0RA | **Full Cover, 7014** | [46285861665](https://github.com/FlareZ123/bb6/actions/runs/46285861665), artifact 15320786139, SHA-256 `bc46571a0b25dfdff36b05e8c26e7d9b7f8f44918dc5f1d2e3b78fdcbf659bf6`. |
+| 0RB | **Full Cover, 179** | [46249603122](https://github.com/FlareZ123/bb6/actions/runs/46249603122); Agent10's generator in `../agent10-raw46-c1rb/`. |
+| 0RE | **Full Cover, 120000** | [46931303822](https://github.com/FlareZ123/bb6/actions/runs/46931303822), 15 checked branch Covers, empty frontier, join artifact 15636480630 (SHA-256 `22daee8a455f5f16022cf57fe5ae88fc84531d8d65ba9235edc3a1f4be4744f8`). The [restricted-digit counter](ZeroREHexCounter.md) closes the last diagnostic horizon leaf. |
+| 1LA | Open; 11 exact branch certificates required | [47332525911](https://github.com/FlareZ123/bb6/actions/runs/47332525911) at `cea831a8`; see [diagnostic classification](C1OneLA.md). |
+| 1LB | **Full Cover, 2135** | [46241012064](https://github.com/FlareZ123/bb6/actions/runs/46241012064), compiled closure 15302543141; standalone closure 15302607535. Generator/census: `../agent12-raw46-oneLB/`. |
+| 1LE | Open; 12 of 14 noncycle branches accepted | Original producer [46572192820](https://github.com/FlareZ123/bb6/actions/runs/46572192820); missing branches 12 and 17: [47332346003](https://github.com/FlareZ123/bb6/actions/runs/47332346003), [47332362288](https://github.com/FlareZ123/bb6/actions/runs/47332362288). Source pin `764b401a571ebb5135d7b79c5cb5f02dd49aa4ad`. |
+| 1RA | **Full Cover, 120000** | [46931307729](https://github.com/FlareZ123/bb6/actions/runs/46931307729), 11 checked branch Covers, empty frontier, join artifact 15633884449 (SHA-256 `db5e0b0568f44eaae89a6fdc4c2ae275b158a1aa274f34aeb515a04eee29919c`). |
+| 1RB | **Full Cover, 7014** | [46260921847](https://github.com/FlareZ123/bb6/actions/runs/46260921847), artifact 15312993700, SHA-256 `26a2308b838a2c080016901565a5c20a20d59641fc7fcdcd077653428ffe35d6`. |
+| 1RE | Open; 17 of 19 noncycle branches accepted | Original producer [46572158957](https://github.com/FlareZ123/bb6/actions/runs/46572158957); branch 13 accepted [47128181770](https://github.com/FlareZ123/bb6/actions/runs/47128181770). Branch 12 [47332369324](https://github.com/FlareZ123/bb6/actions/runs/47332369324); branch 23 recovery [47334250594](https://github.com/FlareZ123/bb6/actions/runs/47334250594) from 11 accepted shards of 47332377142. Source pin `764b401a571ebb5135d7b79c5cb5f02dd49aa4ad`. |
 
-The 0RE and 1RA refinements are not interchangeable with full Covers: they replace those two whole-child obligations only by their exact residual-frontier Cover assumptions. Their Lean-proved frontiers contain 22,348 residuals in total and have combined weighted mass 13,967,500 out of 488,281,250 (2.861% remains; 97.139% is eliminated). The denominator is exact: `openMass holes cut .unresolved = 25^holes` in `../agent46-raw13-cut/Agent46CanonicalCut.lean`, so each six-hole child has total mass `25^6 = 244,140,625`.
+The accepted 0RE and 1RA full joins have source pin `45e2d8abbf9fbb9c224aef14c77d1765e1e3302e`. Their earlier 7014-bound residual refinements (10,638 and 11,710 tables respectively) are superseded for the purpose of completing Raw46 at 120000; the earlier refinements remain valid.
 
-## Accepted root interfaces
+## Completion route — do not repeat already checked branches
 
-All statements below concern the same exact Raw46 parent table and bound 7014. They are conditional interfaces, not a complete parent Cover.
+The existing manual workflow `.github/workflows/agent46-raw13-cut.yml` supports:
+- `raw46Packed`: source-checked branches and a join for the selected branch roster.
+- `raw46PackedShard`: partition one exact branch into twelve import-closed proof shards, then assemble it.
+- `raw46PackedShardRecover`: use the exact source artifact of an interrupted sharded run, retain every accepted shard, split only the missing shard(s) into eight smaller import-closed batches, and reassemble the original source-bound proof. Inputs: parent, single branch, original source_ref, original producer in packed_run_ids. Recovery is not a new proof until the root axiom check succeeds.
+- `raw46PackedJoin`: use all original and recovered branch producers at the **same exact source pin**; no scan/compilation of already checked branches. Require a zero frontier and standard-axiom `cover` report for a full child.
+- `raw46PackedRootComplete`: after all four remaining child joins are accepted, consume the existing six-child root artifact and their exact imported source/objects, requiring byte-identical shared modules. Source [Raw46PackedRootComplete.lean](Raw46PackedRootComplete.lean) discharges all four premises of `cover_of_packed_four`; its intended exported theorem is `BB6.Agent12Raw46.cover`. This last source has not yet been compiled. Input packed_run_ids must include the complete joins **and** all their branch producers. Source_ref must pin the current complete-root implementation.
 
-| Interface | Exact theorem | Accepted evidence | Remaining obligations |
-|---|---|---|---|
-| After 1LB | `BB6.Agent12Raw46.cover_of_nine` | Run 46249595463; full 176-module closure, nine theorem axiom checks and claim receipt. Standalone artifact 15305571497; compiled closure 15305392057. | Nine whole-child Covers |
-| After 1LB + 0RB | `BB6.Agent12Raw46.cover_of_eight` | Run 46249603122; exact source, transitive closure, axiom audit and claim receipt. Standalone artifact 15305508659; compiled closure 15305967177. | Eight whole-child Covers |
-| After 1LB + 0RB + 0RA | `BB6.Agent12Raw46.cover_of_seven` | **Source accepted** in run [46289033140](https://github.com/FlareZ123/bb6/actions/runs/46289033140): 23 distinct declarations, standard Lean axioms only, exact claim receipt. | Seven whole-child Covers |
-| After 1LB + 0RB + 0RE/1RA refinements + 0RA + 1RB | `BB6.Agent12Raw46.cover_of_four` | **Source accepted** in run [46305893637](https://github.com/FlareZ123/bb6/actions/runs/46305893637): exact root compilation, 51-declaration standard-axiom audit and four-child claim receipt all passed. Standalone artifact 15329345776 and compiled closure artifact 15329281117 are available; run completed successfully. The earlier run 46297509130 failed only at the now-repaired fully-qualified type-string gate. | Four whole-child Covers (0LE, 1LA, 1LE, 1RE), plus the exact 0RE and 1RA residual-frontier Covers |
+Only a successful unconditional root, followed by literal Canonical37 (or later authenticated roster) membership and exact removal, counts as a global decrement. See the [research board](../../research/BOARD.md) for the current global integration path.
 
-The four-child source is `Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean`. The source-closure profile `raw46-after1lb0rb0ra1rb0re1ra` merges the 1LB, 0RA, 1RB, 0RE and 1RA closures and audits 51 declarations. The post-compile type gate was repaired in `.github/workflows/shared-lean-source-closure.yml` (commit `2c12ddce0f06c87416c0e1effae76cf4c2de23dd`).
+## Earlier accepted parent interfaces
+
+The following are useful historical proof interfaces at bound 7014:
+| Interface | CI | Remaining premises |
+|---|---|---|
+| `cover_of_nine` | 46249595463 | Nine children |
+| `cover_of_eight` | 46249603122 | Eight children |
+| `cover_of_seven` | 46289033140 | Seven children |
+| `cover_of_four` | 46305893637 | Four children, plus 22,348 exact 0RE/1RA frontier tables |
+
+The earlier four-child module `Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean` was accepted with the 51-declaration standard-axiom audit, artifact 15329281117 (SHA-256 `3dab968b5d9f69976e2252bda4a9f58cd1374075226332aef6d50e9c07282f3e`). This compiled source closure supplied the original four completed Covers to the now-accepted 120000-bound successor.
 
 ## Proof mechanisms and reproducibility
 
@@ -47,20 +71,11 @@ The four-child source is `Raw46RootAfter1LB0RB0RE1RA0RA1RB.lean`. The source-clo
 - `census_0ra.cjs` and `far_learner.cjs` reproduce the 0RA diagnostic census and finite-abstraction learner.
 - The 0LE and 1LA generators use the same original-source pipeline. Their shutdowns produced no accepted Cover artifacts. The 1LA retry uses two compiler workers to leave more runner headroom; this is a resource experiment, not mathematical evidence.
 
-## Packed completion route for 0LE and 1LA
+## Diagnostic and source-generation details for 0LE and 1LA
 
 The existing manual `raw46Packed` target now accepts `raw46_0le` and `raw46_1la`, avoiding the previously interrupted monolithic root compilation. Both use `MixedListCut` with a uniform weighted bound 120000, the existing independent finite-automata checker, and exact original parent adapters. The first-hole partition is computed by the exact source-transcribed scanner and is checked again by Lean; scanner results alone are not certificates.
 
 - **0LE:** initial cut 5, query E0 after 7 moves. Fourteen immediate translated-cycle candidates and ten remaining canonical branch IDs `5,6,10,11,12,13,17,18,22,23`. At the exact one-hole table `1RB1RA1RC0LF0RD0LE1LD0LC1RA1LE---1LB`, the scanner reaches F0 after 3044 executed primitive moves (the first undefined transition would be the 3045th). The packed scanner extends only this literal's horizon to 3050, checks its slot and hole count, and emits the existing `.last` certificate instead of an automata search. This preserves the 1000-move baseline for all other tables. The late witness was independently reported by Agent 1; the source checker still must accept it.
 - **1LA:** initial cut 4, query B1 after 8 moves. Nine immediate translated-cycle candidates and eleven canonical branch IDs `0,4,6,7,10,12,13,16,18,19,22`. The cut-4 reduction uses `Raw46_1LaBase.parent_support`, not an ad hoc E/F equivalence; the quotient includes the fresh E option and excludes redundant initial F labels. Both the branch emitter and join use B1, not E0.
 
-First validate a focused 0LE branch 18 (contains the late literal) using the existing workflow and exact source revision; expand only after the actual source checks succeed. The packed learner may still encounter unclassified leaves: its `missing` file is a hard failure, not a proof. No new complete 0LE or 1LA Cover is claimed. Remaining branch artifacts must be joined with exact source-table checks and audited axiom profiles. The local shell and Python execution were unavailable in this invocation (tool-level ClientError), so this new generator configuration is not locally kernel checked.
-
-## Next proof steps
-
-1. Generalize the 7014 root theorem to accommodate the new C1=1LE long-query candidates, retaining every exact residual premise. The four-child predecessor run 46305893637 completed successfully.
-2. Recover the 1LA proof via a source-checked replacement for cancelled run 46306360683. The downstream root is already prepared in `Raw46RootAfter1LB0RB0RE1RA0RA1RB1LA.lean`: it imports the four-child root and the 1LA child, and states `cover_of_three`. Once the 1LA and four-child artifacts are source accepted, run the prepared shared-workflow profile `raw46-after1lb0rb0ra1rb0re1ra1la` (inputs `raw46_four_child_run_id` and `raw46_1la_run_id`) to merge the four-child compiled closure with the 1LA artifact and audit this prepared theorem. The profile and its claim-receipt checks are now committed. It leaves three whole-child Covers (0LE, 1LE, 1RE) plus the 0RE/1RA residual-frontier Covers; do not recreate the existing root file.
-3. Use the packed branch route above for 0LE and 1LA. Consume the existing hard 1LE/1RE proofs and exact late-query witnesses in the remaining packed joins; do not repeat unchanged monolithic jobs.
-4. Discharge every remaining child and residual-frontier quantifier, source-accept the exact Raw46 parent Cover, and only then construct and verify the exact Canonical37 membership/removal edge.
-
-No Raw46 parent Cover, Canonical37-to-36 decrement, universal BB(6) upper bound, or exact BB(6) value is established here. Keep all intermediate material in `im-results/`; promote only a complete, academically publishable mathematical result to `results/`.
+The packed learner's `missing` file is a hard failure, not a proof. Use the exact branch completion/recovery runs in the current table rather than repeating the diagnostic scan. The local shell and Python execution were unavailable on 4 December (tool-level ClientError); source acceptance uses the pinned Lean CI route.
