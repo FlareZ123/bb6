@@ -55,3 +55,7 @@ At step 456 the blank run reaches B with empty left and right word (001)^7 01001
 
 ## Source-gate acceptance (2026-12-04)
 All seven exact residuals now have accepted original-source Lean nonhalting theorems. Pumps 47298222441; ternary 47299127507; two-counter row 0 47300317385; 28-phase row 2 47300514026. Parent child-cover integration is still required. No claim of global BB(6) closure.
+
+## Exhaustive child closure
+
+All 24 shards and final assembly passed in [47301172528](https://github.com/FlareZ123/bb6/actions/runs/47301172528) at source 7262286e9f9a312f18f333ce29f0a346d32f5ef7. Artifact raw30-packed-OneREOneLE ID 15825407726, ZIP SHA256 1140e80902ebb2cb4fab3f4a6a53da7cf118a3399b0e6ca6eae95dc3834e8b6c, weighted bound 2000. All seven manual proofs are integrated. The OneRE parent cut now has an accepted child; parent conditional composition is separately gated. No top-level Raw30 or global representative decrement.

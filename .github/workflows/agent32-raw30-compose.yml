@@ -5,7 +5,7 @@ on:
     inputs:
       parent:
         type: choice
-        options: [OneLB, ZeroLD, OneLC, ZeroLA]
+        options: [OneLB, ZeroLD, OneLC, ZeroLA, OneRE]
         default: OneLB
       source_ref:
         type: string
@@ -38,6 +38,7 @@ jobs:
           mkdir -p "$w/deps" "$w/objects"
           key="${PARENT,}"
           if [[ "$PARENT" == ZeroLA ]]; then key=zerola; fi
+          if [[ "$PARENT" == OneRE ]]; then key=onere; fi
           cp "$d/Raw30${PARENT}Join.lean" "$d/assemble_$key.py" "$d/$key-accepted.tsv" "$w/"
           if [[ "$PARENT" == OneLC ]]; then cp "$d/Raw30OneLCZeroLBGrowth.lean" "$w/"; fi
           cd "$w"
