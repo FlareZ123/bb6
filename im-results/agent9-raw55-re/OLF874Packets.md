@@ -1,6 +1,6 @@
 # OLF1RA/874: packet section reduction
 
-Target: Raw55 frozen hard leaf `1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`, missing C1. The current result is an exact unbounded local reduction, including exhaustive positive- and zero-alternating-tail follower transport through the residue-zero carry; it is **not** a proof of nonhalting or a global cover. Stack words below are nearest-cell-first, left word includes the scanned cell. The source module [Raw55OLF874Packets.lean](Raw55OLF874Packets.lean) extends [Raw55OLF874Macro.lean](Raw55OLF874Macro.lean).
+Target: Raw55 frozen hard leaf `1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`, missing C1. **Solved leaf:** the authentic 34-phase growth cycle and exact blank entry are original-source Lean accepted, proving every completion nonhalting in [run 47419156357](https://github.com/FlareZ123/bb6/actions/runs/47419156357). See [the complete mathematical result](../../results/2026-12-04-raw55-olf874-34-phase-growth-agent9.md). Raw55 remains open. The following structural packet calculus supplies useful general exact transitions independently of the completed authentic-orbit proof. Stack words below are nearest-cell-first, left word includes the scanned cell. The source module [Raw55OLF874Packets.lean](Raw55OLF874Packets.lean) extends [Raw55OLF874Macro.lean](Raw55OLF874Macro.lean).
 
 ## General packets
 
@@ -35,11 +35,11 @@ Let K_k=111111(01)^k00. Exact choices for the tail L yield the following section
 
 These identities are exact for all n,k. Local Lean 4.36.0-rc2 accepted all 17 reported theorem axiom checks in a harness with the copied exact table, zipper-step, run and sweep definitions (no axiomatized hypotheses; reported propext and Quot.sound only). Original repository source-closure gate [47218400544](https://github.com/FlareZ123/bb6/actions/runs/47218400544) passed at 1207bca82408e7fc6c92d9e736b869e6dafd79a2. The source module was committed at 1a8e4f1f17754b66c680f58e8889b1bbd08f2a22.
 
-## Remaining mathematical obstacle
+## Historical obstacle: independent regular stack abstractions
 
 The blank computation reaches a right-blank H-prefixed B section, but the listed cases do not cover every left tail. In particular runs followed by multiple alternating pairs require preserving correlations with the right packet stream. A right-only abstraction permitting an arbitrary word over {01,000} during the left sweep is not sound as a *safety proof*: it allows a spurious path of B/0 right words (implicit zero padding)
 `0 → 0000000101 → 0100000101 → 00101 → 01101 → 1`.
-The actual computation has not been shown to follow this path. Broad independent run-grammar and earlier finite matrix searches likewise do not supply closure. Next derive alternating-tail transfer kernels and a closed section language, then use the existing padding/live-prefix bridge to establish the hard leaf. Do not mark the leaf or Raw55 decided on the basis of these local identities.
+The actual computation has not been shown to follow this path. Broad independent run-grammar and earlier finite matrix searches likewise do not supply closure. The exact authentic-cycle proof bypasses this broad closure obligation by keeping the two stack correlations through a symbolic section trace. The local identities alone would not have decided the leaf.
 
 ## Heterogeneous cluster substitution and flagged turns
 
@@ -81,7 +81,7 @@ Thus the combined exact transition is
 
 The new file [Raw55OLF874ZeroCarry.lean](Raw55OLF874ZeroCarry.lean) proves this as `cascade` for all natural k,m,t and all arbitrary finite tails. The proof factors into (i) the residue-zero transfer `left0`, (ii) an alternating right bounce through 001 and a parity-dependent feed, (iii) the existing 65-step entry and 60-step pump per three pairs, (iv) six fixed boundary computations, and (v) the word rotation (01) W^n X=S^(n+1). The extra six input ones induce 12 extra pair-sweep steps and 60 pump steps, giving the 72-step increment without finite extrapolation.
 
-**Evidence boundary:** Lean 4.36.0-rc2 accepted `left0`, `consume`, and `cascade` in a copied-definition harness with the exact primitive table, move0/step0/run0, sweep and prior alternating lemmas (all proved, not axiomatized). Each reported only propext and Quot.sound. Source blob 2ed5e486c8a0d2cc9b70462bb239f35b5af940a6 matches the locally checked module byte for byte. Original-repository dependency-closure acceptance is not yet established. The new rules advance the previously uncovered multi-cluster transport case; they stop at a general B or F carry, not at a restored H-section, and do not establish nonhalting.
+**Evidence boundary:** Lean 4.36.0-rc2 accepted `left0`, `consume`, and `cascade` in a copied-definition harness with the exact primitive table, move0/step0/run0, sweep and prior alternating lemmas (all proved, not axiomatized). Each reported only propext and Quot.sound. Source blob 2ed5e486c8a0d2cc9b70462bb239f35b5af940a6 matches the locally checked module byte for byte. Original-repository dependency-closure acceptance subsequently passed in [47284691238](https://github.com/FlareZ123/bb6/actions/runs/47284691238). The new rules advance the previously uncovered multi-cluster transport case; they stop at a general B or F carry, not at a restored H-section, and do not establish nonhalting.
 
 ## Exhaustive positive alternating follower transport
 
@@ -123,6 +123,8 @@ Let A=(01), S=011001, W=100101, K0=001. Define
 
 The suffix S^t K0 R is retained. For n=5+3u+j, the continuation cost is f_d+60u+(e_j−5), q=F, P=E_j A W^u T_d S^t K0, where (f_0,f_1,f_2)=(64,64,74) and (T_0,T_1,T_2)=(100101001001,10010101001001,1001011000001001).
 
-The general lemma `expand` turns two finite arbitrary-tail caps plus the existing exact 60-step pump into an unbounded residue-class theorem, so no extrapolation from numerical samples is used. `positiveFollower` formally proves that the four parameterizations exhaust all positive a,b. The local Lean 4.36.0-rc2 run used copied exact table/zipper/run/sweep definitions and proved all dependencies used in the harness, not axiomatized hypotheses. Nine exported axiom audits have only propext and Quot.sound (smallF uses propext alone). Source blob **832ca2127b710b4035975e41908d2f675d49e733** is byte-identical to the locally checked module, commit **99001f15e5a0700caaa56e71507f57ea3cb45f70**. Original-repository source closure is not yet accepted.
+The general lemma `expand` turns two finite arbitrary-tail caps plus the existing exact 60-step pump into an unbounded residue-class theorem, so no extrapolation from numerical samples is used. `positiveFollower` formally proves that the four parameterizations exhaust all positive a,b. The local Lean 4.36.0-rc2 run used copied exact table/zipper/run/sweep definitions and proved all dependencies used in the harness, not axiomatized hypotheses. Nine exported axiom audits have only propext and Quot.sound (smallF uses propext alone). Source blob **832ca2127b710b4035975e41908d2f675d49e733** is byte-identical to the locally checked module, commit **99001f15e5a0700caaa56e71507f57ea3cb45f70**. Original-repository source closure subsequently passed in [47358255829](https://github.com/FlareZ123/bb6/actions/runs/47358255829).
 
-**Next mathematical edge:** the two-cluster transport no longer has a missing positive-follower length case. The unresolved quantifier is closure of the subsequent B/F carry grammar (or a full closed authentic section language), including return to the exact coded right-stack frame. Do not equate F with B or infer a blank-root decision from local transport. Use the existing exact macro/padding bridge to obtain an all-completions leaf Cover only after full closure.
+## Carry-drain refinement and authentic closure
+
+[Raw55OLF874CarryDrain.lean](Raw55OLF874CarryDrain.lean) supplies 21 exact restored-section families (six zero-tail and fifteen small positive-follower cases), accepted in [47414036622](https://github.com/FlareZ123/bb6/actions/runs/47414036622). General B/F carry language closure is not required for the solved leaf: the separate 34-phase growth certificate closes the exact authentic section orbit, with the original right stack preserved and all padding justified.
