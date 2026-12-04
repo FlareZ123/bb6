@@ -28,15 +28,15 @@ jobs:
           cp im-results/agent8-coverage-contract/{Frontier,Symmetry,RootShift}.lean /tmp/a46-gap/
           cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/a46-gap/
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/a46-gap/
-          cp im-results/agent46-alternating-gap-family/{GapKernel,GapSpan,GapOrbit,GapSource,GapRegular,GapIndexed,GapLift}.lean /tmp/a46-gap/
+          cp im-results/agent46-alternating-gap-family/{GapKernel,GapSpan,GapOrbit,GapSource,GapRegular,GapIndexed,GapLift,GapBorrow}.lean /tmp/a46-gap/
           node im-results/agent46-alternating-gap-family/gap-indexed-certificate.js 0RE 5 > /tmp/a46-gap/GapExample.lean
           cd /tmp/a46-gap
           export LEAN_PATH="$PWD"
           lean --version
-          for m in Frontier Symmetry RootShift SparseZipper SweepPumping GapKernel GapSpan GapOrbit GapSource GapRegular GapIndexed GapLift GapExample; do
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping GapKernel GapSpan GapOrbit GapSource GapRegular GapIndexed GapLift GapBorrow GapExample; do
             lean -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
           done
-          if grep -E 'sorryAx|declaration uses .sorry.|native_decide' GapKernel.log GapSpan.log GapOrbit.log GapSource.log GapRegular.log GapIndexed.log GapLift.log GapExample.log; then
+          if grep -E 'sorryAx|declaration uses .sorry.|native_decide' GapKernel.log GapSpan.log GapOrbit.log GapSource.log GapRegular.log GapIndexed.log GapLift.log GapBorrow.log GapExample.log; then
             exit 1
           fi
           grep -F 'BB6Coverage.Agent46Gap.canonical_live' GapKernel.log
@@ -50,6 +50,8 @@ jobs:
           grep -F 'BB6Coverage.Agent46Gap.five_lift_inner' GapLift.log
           grep -F 'BB6Coverage.Agent46Gap.four_lift_even_inner' GapLift.log
           grep -F 'BB6Coverage.Agent46Gap.four_lift_halt_inner' GapLift.log
+          grep -F 'BB6Coverage.Agent46Gap.CreditTrace.lift' GapBorrow.log
+          grep -F 'BB6Coverage.Agent46Gap.doubleRay_halt' GapBorrow.log
       - name: Preserve proof transcript and source closure
         uses: actions/upload-artifact@v4
         with:
