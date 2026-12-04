@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed, raw46PackedShard, raw46PackedJoin, raw46PackedRoot, raw133REDiscovery, raw133OneRdSharded]
+        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed, raw46PackedShard, raw46PackedJoin, raw46PackedRoot, raw46PackedShardRecover, raw133REDiscovery, raw133OneRdSharded]
         default: core
       branches:
         description: Catalogue keys for branchBatch (max 4); oneLA selects the Raw19 0LA/1LA mixedCut
@@ -40,7 +40,7 @@ permissions:
   contents: write
 jobs:
   check:
-    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed' && inputs.target != 'raw46PackedShard' && inputs.target != 'raw46PackedJoin' && inputs.target != 'raw46PackedRoot' && inputs.target != 'raw133REDiscovery' && inputs.target != 'raw133OneRdSharded'
+    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed' && inputs.target != 'raw46PackedShard' && inputs.target != 'raw46PackedJoin' && inputs.target != 'raw46PackedRoot' && inputs.target != 'raw46PackedShardRecover' && inputs.target != 'raw133REDiscovery' && inputs.target != 'raw133OneRdSharded'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1713,5 +1713,75 @@ jobs:
             /tmp/raw46-packed-parent/manifest.json
             /tmp/raw46-packed-parent/producer-receipts.json
             /tmp/raw46-packed-parent/compiled/
+          retention-days: 30
+          if-no-files-found: error
+
+  raw46-packed-recover-parts:
+    if: inputs.target == 'raw46PackedShardRecover'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check one recovery subtree batch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR: ${{ inputs.packed_run_ids }}
+          PIN: ${{ inputs.source_ref }}
+          PARENT: ${{ inputs.parent }}
+          BRANCH: ${{ inputs.branches }}
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          MV=${PARENT#raw46_}; MV=${MV^^}
+          python im-results/agent12-raw46/recover_packed_shard.py --work /tmp/r46-recovery --prior "$PRIOR" --mv "$MV" --branch "$BRANCH" --pin "$PIN" --stage "$PART"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw46-recovery-part-${{ matrix.part }}
+          path: /tmp/r46-recovery/part/
+          retention-days: 30
+          if-no-files-found: error
+
+  raw46-packed-recover-assembly:
+    if: inputs.target == 'raw46PackedShardRecover'
+    needs: raw46-packed-recover-parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw46-recovery-part-*
+          path: /tmp/r46-recovery-parts
+      - name: Reassemble original source-bound proof with old accepted shards
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIOR: ${{ inputs.packed_run_ids }}
+          PIN: ${{ inputs.source_ref }}
+          PARENT: ${{ inputs.parent }}
+          BRANCH: ${{ inputs.branches }}
+        run: |
+          set -euo pipefail
+          MV=${PARENT#raw46_}; MV=${MV^^}
+          python im-results/agent12-raw46/recover_packed_shard.py --work /tmp/r46-recovery --prior "$PRIOR" --mv "$MV" --branch "$BRANCH" --pin "$PIN" --stage assembly --parts /tmp/r46-recovery-parts
+          echo "MV=$MV" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw46-packed-${{ env.MV }}-k${{ inputs.branches }}
+          path: /tmp/r46-recovery/source/packed-${{ env.MV }}-${{ inputs.branches }}/
           retention-days: 30
           if-no-files-found: error
