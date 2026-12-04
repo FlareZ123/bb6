@@ -29,3 +29,7 @@ Both runs eventually stopped for local resource limits, not terminal guards. The
 ## Remaining proof obligation
 
 The prepared bad configurations A(154014,[]) for H013 and A(200,[]) for H369 already disprove safety of all good words. Consequently the actual orbit's nested counter/marker invariant, including overflow and exceptional branches, must be proved; the source bridge then supplies the exact receiving one-hole Cover. No source-connected universal nonhalting or long finite halting witness is claimed in this checkpoint.
+
+## Arbitrary farther blocks
+
+NestedCarry extends the exact geometric range to an arbitrary good-word suffix T, unchanged during nonoverflowing increments. When the current block 14(00)^a T reaches its maximum even value, the remaining carry is explicitly delegated to the next block: if D(T,[]) normalizes in k steps to C(M,[]), D(14(00)^a T,[]) normalizes to F(1 4^(a+1) M,[]) in 28+10a+k; if the next block returns E(M,[]), the exact endpoint is C(4^(a+2) M,[0]) in 25+10a+k. This is a compositional carry propagation theorem over arbitrary farther words, not only a fixed-size example. The other boundary modes still need a genuine orbit invariant. Initial source gate 47402367439 checked both PairRange theorems with only propext, Classical.choice, Quot.sound, but failed in the later C++ compile step due to missing Boost headers; the workflow now installs libboost-dev. Overflow source CI 47401880072 passed.

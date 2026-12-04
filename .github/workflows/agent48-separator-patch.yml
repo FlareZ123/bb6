@@ -20,11 +20,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
-          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange; do
+          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H013NestedCarry H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange H369NestedCarry; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
@@ -38,6 +38,12 @@ jobs:
           grep -F "H369Separator.overflow_three_pairs' depends on axioms:" H369Overflow.log
           grep -F "H013Separator.feed_binary_range' depends on axioms:" H013PairRange.log
           grep -F "H369Separator.feed_binary_range' depends on axioms:" H369PairRange.log
+          grep -F "H013Separator.feed_binary_range_tail' depends on axioms:" H013NestedCarry.log
+          grep -F "H369Separator.feed_binary_range_tail' depends on axioms:" H369NestedCarry.log
+      - name: Install Boost multiprecision headers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libboost-dev
       - name: Compile and compare the two independent evaluation schedules
         run: |
           set -euo pipefail
