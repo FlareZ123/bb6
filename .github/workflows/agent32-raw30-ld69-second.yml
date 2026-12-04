@@ -6,6 +6,10 @@ on:
       source_ref:
         type: string
         required: true
+      mode:
+        type: choice
+        options: [affine, block]
+        default: affine
 permissions:
   contents: read
   actions: read
@@ -17,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        group: [0,1,2,3,4,5,6,7]
+        group: ${{ fromJSON(inputs.mode == 'block' && '["root","0LF","1LF","0RF","1RF"]' || '[0,1,2,3,4,5,6,7]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +44,10 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-ld-late/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean im-results/agent46-raw13-cut/Agent46AutoPump.lean "$w/"
+          if [[ "${{ inputs.mode }}" == block ]]; then
+            bash "$d/build_ld69_block.sh" "$PWD" "$w" "$GROUP"
+            exit 0
+          fi
           node "$d/LD69Second.js" "$GROUP" "$w"
           cp "$w/discovery.json" "$w/accepted/"
           cd "$w"
@@ -60,3 +68,54 @@ jobs:
           name: raw30-ld69-second-${{ matrix.group }}
           path: /tmp/raw30-ld-late/accepted/
           if-no-files-found: warn
+  assemble:
+    if: inputs.mode == 'block'
+    needs: parts
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw30-ld69-second-*
+          path: /tmp/ld69-parts
+      - name: Join exact three-hole Cover
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30-ld-late
+          mkdir -p "$w/deps" "$w/accepted"
+          gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > "$w/deps.zip"
+          echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-ld-late/deps.zip' | sha256sum -c -
+          unzip -q "$w/deps.zip" -d "$w/deps"
+          cd "$w"
+          export LEAN_PATH=.:deps
+          for p in /tmp/ld69-parts/raw30-ld69-second-*; do
+            for f in "$p"/*; do
+              b="$(basename "$f")"
+              if [[ -e "$b" ]]; then
+                if [[ "$b" == *.lean ]]; then cmp "$b" "$f"; fi
+              else
+                cp "$f" "$b"
+              fi
+            done
+          done
+          mod=Raw30ZeroRELDLate69Cover
+          lean -o "$mod.olean" "$mod.lean" 2>&1 | tee "$mod.log"
+          grep -F "'BB6.Agent32$mod.cover' depends on axioms:" "$mod.log"
+          grep -E 'depends on axioms: \[(propext, )?(Classical.choice, )?Quot.sound\]' "$mod.log"
+          if grep -Eq 'sorryAx|native_decide|error:' "$mod.log"; then exit 1; fi
+          cp ./*.lean ./*.olean ./*.log ./blocks-*.tsv accepted/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw30-ld69-block-cover
+          path: /tmp/raw30-ld-late/accepted/
+          if-no-files-found: error
