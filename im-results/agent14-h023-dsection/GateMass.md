@@ -1,6 +1,6 @@
 # H023: gate mass and bounded historical-atlas obstruction
 
-**Result.** Any infinite chain of admissible nested large E gates (C/E/T contacts only, no intervening distinguished or ordinary-unary return) must request unbounded historical depths, unless a T self-contact or an already available future-frame certificate establishes nonhalting. In particular a chain confined to any fixed historical atlas cannot be an unresolved infinite computation. The arithmetic core, including the arbitrary-base lacunary obstruction, is kernel checked in [GateMass.lean](GateMass.lean), Lean 4.36.0-rc2 with standard axioms only. Transfer from the H023 original-table grammar uses the existing local source identities, not a new fully checked blank-source path. No authentic machine decision or global Cover follows.
+**Scope (superseded for phase termination by [NestedPhaseTermination](NestedPhaseTermination.md)).** The following exact mass laws and bounded-atlas theorem remain valid, but the newer chronological replay theorem removes the bounded-depth hypothesis. Any infinite chain of admissible nested large E gates (C/E/T contacts only, no intervening distinguished or ordinary-unary return) must request unbounded historical depths, unless a T self-contact or an already available future-frame certificate establishes nonhalting. In particular a chain confined to any fixed historical atlas cannot be an unresolved infinite computation. The arithmetic core, including the arbitrary-base lacunary obstruction, is kernel checked in [GateMass.lean](GateMass.lean), Lean 4.36.0-rc2 with standard axioms only. Transfer from the H023 original-table grammar uses the existing local source identities, not a new fully checked blank-source path. No authentic machine decision or global Cover follows.
 
 ## Exact mass equations
 
@@ -47,7 +47,7 @@ The full arithmetic obstruction is `H023.GateMass.no_infinite_bounded_outputs`, 
 
 A nested gate evaluator confined to an already built atlas has a mathematically terminating classification task: it must exit the nested C/E/T phase, query beyond the cap, hit a small/legacy/B case, or exhibit a T/future-frame certificate. An infinite unresolved chain would have to consult arbitrarily deep records rather than reuse only a fixed prefix. The gate mass equations also give exact cheap consistency checks for future accelerated transitions and isolate scale changes from the historical base.
 
-This does **not** show that the authentic chain stays in a fixed atlas, that all nested phases return to distinguished counters, or that B contacts are impossible. The next decisive question is whether newly generated records can be required infinitely often in a single nested phase, or whether the mass/scale identities and frontier geometry preclude that escape. The actual source path and shared repository semantic bridge remain open.
+This does **not** show that the authentic chain stays in a fixed atlas, that all nested phases return to distinguished counters, or that B contacts are impossible. The newer [nested-phase termination theorem](NestedPhaseTermination.md) precludes the unbounded newly generated record escape by chronological replay and mantissa descent. The actual distinguished-return safety problem, source path and shared repository semantic bridge remain open.
 
 ## Verification
 

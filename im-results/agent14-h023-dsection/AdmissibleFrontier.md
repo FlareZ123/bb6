@@ -59,7 +59,7 @@ exits (the fourth is already a decisive safety branch) suffices to prove
 nonhalting. A halt along the arithmetic trajectory is authentic, conditional
 on the genuine seed and the exact prior contact records. This is a reduction
 to an ordered, self-referential arithmetic recurrence, not a finite-state
-periodic safety invariant. In particular it does not conflict with the
+periodic safety invariant. The [nested-phase termination theorem](NestedPhaseTermination.md) now shows that even unbounded historical C/E/T redirects cannot sustain an infinite unresolved gate-only phase. Every admissible distinguished counter reaches a larger distinguished counter or one of the stated exits/certificates in finite time. In particular it does not conflict with the
 prepared-halting density obstruction in results/.
 
 ## 2. Source steps and frontier births
