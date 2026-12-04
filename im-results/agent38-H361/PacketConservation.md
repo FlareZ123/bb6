@@ -73,8 +73,9 @@ carry on vector (25,13,14,15,11,0) returns C/z5 with vector
 is false. Prepared C/z4 on (16,6,10,13,0) returns C/z5 with
 (207,86). Also a carry may return C/z4 with terminal zero:
 C/z3 on (17,12,4,13,15,0) returns C/z4 (7,73,48,0).
-These examples are exact evaluator outputs, not universal proofs
-or counterexamples to actual-root nonhalting. The invariant
+Independent primitive framed replay confirms these three outcomes at
+138819, 109837, and 18809 primitive transitions respectively. These
+are prepared-state counterexamples, not actual-root nonhalting decisions. The invariant
 needed to exclude the unsafe z>=7 encoding case must distinguish
 continuation context and depleted-tail structure. The conservation
 law above removes all nondepleted packet arithmetic from that

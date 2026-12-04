@@ -4,7 +4,14 @@ Status: elementary symbolic proof of a new exact safe return on a restricted
 section language. **Not a decision of any of the three holdouts, not a Cover,
 and not yet kernel-checked.** The terminal-zero and irregular interior cases
 remain open. The common reduction and exact root seeds are from upstream;
-the counted run-length recurrence below is the new contribution.
+the counted run-length recurrence below is the first new contribution.
+
+## Follow-on results
+
+- [RecursiveFrontier.md](RecursiveFrontier.md): exact recursive one-cell right-exit model, ordinary/carry branches, even packet bulk laws.
+- [PacketArithmetic.md](PacketArithmetic.md): all six sufficient-capacity B/C/D parity cases.
+- [PacketConservation.md](PacketConservation.md): conservation law, mixed-packet cumulative exact clock and single-pass algorithm; prepared counterexamples to overbroad carry-mode invariants.
+- `counted-frontier.js` and `batch-run.json`: reproducible 351 primitive comparisons and finite authentic-root prefixes. No unconditional verdict.
 
 ## Machine and scope
 
