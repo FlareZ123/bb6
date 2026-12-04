@@ -140,6 +140,13 @@ def generate():
                 cert[i] = f".proven {ns}.{kind}.table {ns}.{kind}.never"
                 modules[i] = PREFIX+kind if i in (149,380,610) else PREFIX+"Counter"
                 continue
+            if TAG == "RE1E1LF":
+                expected=dict([[1050,"1RB0LA1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1051,"1RB0LF1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1052,"1RB0RF1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1054,"1RB1RA1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1055,"1RB1RB1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1057,"1RB1RF1RC---0RD1LC1LD0RE1LF1RE1RA0LF"]])
+                assert i in expected and table==expected[i] and kind==f"M{i}"
+                ns="BB6.Agent9Raw55RE1E1LF"
+                cert[i]=f".proven ({ns}.table .m{i}) ({ns}.never .m{i})"
+                modules[i]="Raw55RE1E1LFCounter"
+                continue
             if TAG == "RE1E1LB":
                 assert (i,kind,table)==(314,"Counter314","1RB---1RC0LF0RD0RA1LD0RE1LB1RE0LE0LF")
                 ns = "BB6.Agent9Raw55RE1LB314"

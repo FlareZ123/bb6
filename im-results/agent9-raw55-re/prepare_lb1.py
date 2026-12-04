@@ -73,6 +73,14 @@ def auto_batch(ids):
                 assert missing==[[874,literal]] and "874" not in spec["counters"]
                 spec["counters"]["874"]=[literal,"Growth874"]
                 missing=[]
+            if batch=="Raw55RE1BatchD":
+                assert tag=="RE1E1LF" and rid==47223840423
+                expected=[[1050,"1RB0LA1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1051,"1RB0LF1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1052,"1RB0RF1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1054,"1RB1RA1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1055,"1RB1RB1RC---0RD1LC1LD0RE1LF1RE1RA0LF"],[1057,"1RB1RF1RC---0RD1LC1LD0RE1LF1RE1RA0LF"]]
+                assert sorted(missing)==expected
+                for i,literal in expected:
+                    assert str(i) not in spec["counters"]
+                    spec["counters"][str(i)]=[literal,f"M{i}"]
+                missing=[]
             if batch=="Raw55RE1BatchC":
                 assert tag=="RE1E1LB" and rid==47223825104
                 literal="1RB---1RC0LF0RD0RA1LD0RE1LB1RE0LE0LF"
