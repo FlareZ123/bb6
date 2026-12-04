@@ -263,10 +263,7 @@ def make_seg_engine(v,call_cap=200000,seg_cap=50000,bulk=True):
             if pr.startswith('100'):
                 if v==0:p,u,n=0,t.drop(3).pre('101'),5;break
                 if v==2:p,u,n=1,t.drop(3).pre('101'),5;break
-                prr=terminal(v,t.string(),cap=300000)
-                if prr[0] is None:raise ValueError(('prepared halt',t))
-                if prr[0]==-1:raise TimeoutError
-                p,u,n=prr[0],SW.from_str(word(prr[1])),prr[2];break
+                frames.append(('Z',1));w=t.drop(3);continue
             if pr.startswith('1011'):raise ValueError(('prepared F1',t))
             if pr=='10100':p,u,n=2,t.drop(5).pre('01011'),19;break
             if pr=='10101':frames.append(('J',1));w=t.drop(5);continue
@@ -274,7 +271,8 @@ def make_seg_engine(v,call_cap=200000,seg_cap=50000,bulk=True):
         cost=n
         for typ,a in reversed(frames):
             if typ=='X':p,u,n=xwrap(p,u,a);cost+=n
-            else:p,u,n=jwrap(p,u);cost+=n
+            elif typ=='J':p,u,n=jwrap(p,u);cost+=n
+            else:p,u,n=ms(p,u,'110');cost+=n+3
         return p,u,cost
     def ms(p,u,w):
         cost=0
@@ -324,7 +322,7 @@ def authentic_s(v,seed,cap=100,call_cap=200000,seg_cap=50000,wall=30):
 def check():
     rng=random.Random(43)
     primitive=patterns=0
-    for v in (0,2):
+    for v in (0,1,2):
         for i in range(300):
             w=''.join(rng.choices(['01','10101'],k=rng.randrange(9)))+rng.choice(['1','01','00','101'])
             p,u,n=terminal(v,w,200000)
