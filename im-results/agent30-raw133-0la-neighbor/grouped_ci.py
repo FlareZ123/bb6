@@ -46,7 +46,7 @@ def compile_sources(roots,out,source_dirs,precompiled,provenance_inputs,theorems
     return data
 
 def plan(family,src,core,inputs,github_output):
-    assert family in ("a5","a5-rest","f1ra","f06","f07","f13","f02")
+    assert family in ("a5","a5-rest","f1ra","f06","f07","f13","f02","f05")
     src.mkdir(parents=True,exist_ok=True)
     branches={}
     shards=[]
@@ -62,11 +62,14 @@ def plan(family,src,core,inputs,github_output):
             namespace=f"BB6.Agent30Raw133A5X{move}"
         else:
             expected = {"10": ["1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC"], "15": ["1RB0LF1RC0RB0RD1LD1LE1LA0LA---1RF0LC"]}.get(move, []) if family == "f02" else []
+            if family=="f05":
+                roster=json.loads((HERE/"ancestor6-recipes/f05/summary.json").read_text())
+                expected=roster["branches"][int(move)]["residual"]
             assert data["residual"] == expected, data
-            tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13","f02":"F02"}[family]
+            tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13","f02":"F02","f05":"F05"}[family]
             root=f"Raw133A10{tag}Branch"+move
             namespace=f"BB6.Agent10Raw133{tag}X{move}"
-            theorem=namespace+".child_cover"
+            theorem=namespace+(".child_cover_of_remaining" if family=="f05" and move in ("02","12","15","16") else ".child_cover")
         bank=sorted(directory.glob("*Far*.lean"))
         groups=[]
         current=[]
@@ -132,19 +135,19 @@ def join_child(src,core,move,inputs,merged,out):
 
 def join_parent(src,inputs,merged,out):
     p=load(src);family=p["family"]
-    assert family in ("f1ra","f06","f07","f13","f02")
-    tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13","f02":"F02"}[family]
+    assert family in ("f1ra","f06","f07","f13","f02","f05")
+    tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13","f02":"F02","f05":"F05"}[family]
     for move in IDS:
         directory=inputs/f"raw133-grouped-{family}-child-{move}"
         base.assert_root(directory,p["branches"][move]["root"])
     base.run("python3","tools/merge_lean_closure_manifests.py",inputs,"--expected-manifests",24,
              "--output-dir",merged/"compiled","--manifest",merged/"manifest.json")
-    theorem=f"BB6.Agent10Raw133{tag}.cover"
+    theorem=f"BB6.Agent10Raw133{tag}."+("cover_of_remaining" if family=="f05" else "cover")
     sources=[src/m for m in IDS]
     prov=[x for m in IDS for x in provenance(family,m)]
     data=compile_sources([HERE/f"Agent10Raw133{tag}.lean"],out,sources,base.bundle(merged),list(dict.fromkeys(prov)),[f"BB6.Agent10Raw133{tag}.children",theorem],jobs=2)
     assert {p["branches"][m]["root"] for m in IDS}<=set(data["precompiled_core"]["reused_modules"])
-    print("CLOSED FIVE-HOLE CYLINDER",family,25**5,"labelled completions")
+    print("CONDITIONAL FIVE-HOLE COVER",family,"7 residuals" if family=="f05" else "0 residuals")
 
 if __name__=="__main__":
     cmd=sys.argv[1]

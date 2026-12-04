@@ -5,7 +5,7 @@ on:
       mode:
         description: Rank-cut sweep or reuse accepted closures for parent integration
         type: choice
-        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest, grouped06, grouped07, grouped13, grouped02, join06, join6, join6-v2, join6-v3, join6-v4]
+        options: [sweep, integrate, integrate4, integrate5, grouped5, grouped5-rest, grouped1ra, join5, repair5, repair5-rest, grouped06, grouped07, grouped13, grouped02, grouped05, join06, join6, join6-v2, join6-v3, join6-v4]
         default: sweep
 permissions:
   contents: read
@@ -388,7 +388,7 @@ jobs:
           retention-days: 14
 
   grouped_plan:
-    if: inputs.mode == 'grouped5' || inputs.mode == 'grouped5-rest' || inputs.mode == 'grouped1ra' || inputs.mode == 'grouped06' || inputs.mode == 'grouped07' || inputs.mode == 'grouped13' || inputs.mode == 'grouped02'
+    if: inputs.mode == 'grouped5' || inputs.mode == 'grouped5-rest' || inputs.mode == 'grouped1ra' || inputs.mode == 'grouped06' || inputs.mode == 'grouped07' || inputs.mode == 'grouped13' || inputs.mode == 'grouped02' || inputs.mode == 'grouped05'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
@@ -396,7 +396,7 @@ jobs:
       branches: ${{ steps.plan.outputs.branches }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped05' && 'f05' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -435,7 +435,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.shards) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped05' && 'f05' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
       MOVE: ${{ matrix.move }}
       PART: ${{ matrix.part }}
     steps:
@@ -478,7 +478,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.branches) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
+      FAMILY: ${{ inputs.mode == 'grouped5' && 'a5' || inputs.mode == 'grouped5-rest' && 'a5-rest' || inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped05' && 'f05' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
       MOVE: ${{ matrix.move }}
     steps:
       - uses: actions/checkout@v4
@@ -600,13 +600,13 @@ jobs:
           retention-days: 30
 
   grouped_parent:
-    if: inputs.mode == 'grouped06' || inputs.mode == 'grouped07' || inputs.mode == 'grouped13' || inputs.mode == 'grouped02' || inputs.mode == 'grouped1ra'
+    if: inputs.mode == 'grouped06' || inputs.mode == 'grouped07' || inputs.mode == 'grouped13' || inputs.mode == 'grouped02' || inputs.mode == 'grouped05' || inputs.mode == 'grouped1ra'
     needs: grouped_child
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
+      FAMILY: ${{ inputs.mode == 'grouped06' && 'f06' || inputs.mode == 'grouped07' && 'f07' || inputs.mode == 'grouped13' && 'f13' || inputs.mode == 'grouped05' && 'f05' || inputs.mode == 'grouped02' && 'f02' || 'f1ra' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean

@@ -4,8 +4,8 @@ const fs=require("node:fs"),path=require("node:path"),d=require("./discover.cjs"
       grouped=require("./grouped_far.cjs");
 function generate(family,move,dest,cutBudget){
   const id=String(move).padStart(2,"0");
-  if(!/^(a5|f1ra|f06|f07|f13|f02)$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
-  const opts=family==="a5"?{}:family==="f1ra"?{...require("./ancestor6_1ra.cjs").opts}:family==="f02"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LC",query:12,prefix:"Raw133A10F02X",namespace:"BB6.Agent10Raw133F02X",branchPrefix:"Raw133A10F02Branch"}:family==="f13"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------1LB",query:8,prefix:"Raw133A10F13X",namespace:"BB6.Agent10Raw133F13X",branchPrefix:"Raw133A10F13Branch"}:family==="f06"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RA",prefix:"Raw133A10F06X",namespace:"BB6.Agent10Raw133F06X",branchPrefix:"Raw133A10F06Branch"}:{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RB",slot:7,prefix:"Raw133A10F07X",namespace:"BB6.Agent10Raw133F07X",branchPrefix:"Raw133A10F07Branch"};
+  if(!/^(a5|f1ra|f06|f07|f13|f02|f05)$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
+  const opts=family==="a5"?{}:family==="f1ra"?{...require("./ancestor6_1ra.cjs").opts}:family==="f05"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LF",slot:10,query:7,prefix:"Raw133A10F05X",namespace:"BB6.Agent10Raw133F05X",branchPrefix:"Raw133A10F05Branch"}:family==="f02"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LC",query:12,prefix:"Raw133A10F02X",namespace:"BB6.Agent10Raw133F02X",branchPrefix:"Raw133A10F02Branch"}:family==="f13"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------1LB",query:8,prefix:"Raw133A10F13X",namespace:"BB6.Agent10Raw133F13X",branchPrefix:"Raw133A10F13Branch"}:family==="f06"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RA",prefix:"Raw133A10F06X",namespace:"BB6.Agent10Raw133F06X",branchPrefix:"Raw133A10F06Branch"}:{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RB",slot:7,prefix:"Raw133A10F07X",namespace:"BB6.Agent10Raw133F07X",branchPrefix:"Raw133A10F07Branch"};
   if(cutBudget)opts.cutBudget=cutBudget;
   let summary=null;
   opts.emitBank=(batch,prefix,namespace,d)=>{
@@ -33,6 +33,25 @@ function generate(family,move,dest,cutBudget){
       "  apply child_cover_of_residuals B hb\n"+
       "  intro t ht\n  simp only [targetTables,List.mem_singleton] at ht\n  subst t\n"+
       "  exact "+leaf[2]+".cover B\n#print axioms child_cover\n"+tail;
+  }
+  if(family==="f05" && b.residual.length){
+    const roster=JSON.parse(fs.readFileSync(path.join(__dirname,"ancestor6-recipes/f05/summary.json"),"utf8")).residual;
+    const solved=new Set([2,3,4,5,6,7,8,9,10,11,12,13,16,17,19,20]);
+    const remaining=b.residual.filter(t=>!solved.has(roster.indexOf(t)));
+    if(b.residual.some(t=>!roster.includes(t)))throw Error("unexpected F05 frontier");
+    const file=opts.branchPrefix+id+".lean",ns=opts.namespace+id,tail="end "+ns+"\n";
+    const tb=t=>"forgetHaltRows (literal ["+d.parse(t).map(x=>x<0?"none":"some ⟨"+(x>=12)+","+(x%12>=6)+","+(x%6)+"⟩").join(", ")+"])";
+    const tactics=b.residual.map(t=>{
+      const i=roster.indexOf(t),p=String(i).padStart(2,"0");
+      return solved.has(i)?"exact BB6.Agent10F05"+(i<=10?"B":"TG")+".p"+p+"_cover B":"exact hs _ (by simp [remainingTables])";
+    });
+    const name=remaining.length?"child_cover_of_remaining":"child_cover";
+    out[file]="import F05BCounterProof\nimport F05TernaryGrowthProof\n"+out[file].slice(0,-tail.length)+
+      "def remainingTables : List PartialMachine := ["+remaining.map(tb).join(",\n")+"]\n"+
+      "theorem "+name+" (B : Nat) (hb : 1000000 ≤ B) "+(remaining.length?"(hs : ∀ t ∈ remainingTables, Cover (WeightedBound B) t) ":"")+": Cover (WeightedBound B) actualChild := by\n"+
+      "  apply child_cover_of_residuals B hb\n  intro t ht\n  simp only [targetTables,List.mem_cons,List.mem_singleton] at ht\n"+
+      (b.residual.length===1?"  subst t\n  "+tactics[0]+"\n":"  rcases ht with "+b.residual.map(()=> "h").join("|")+"\n"+tactics.map(s=>"  · subst t\n    "+s+"\n").join(""))+
+      "#print axioms "+name+"\n"+tail;
   }
   fs.mkdirSync(dest,{recursive:true});
   for(const [name,source] of Object.entries(out))fs.writeFileSync(path.join(dest,name),source);
