@@ -33,7 +33,7 @@ theorem cycleGrowth (x : Nat) (L R : List Bool) :
     show rep fiveZeros 34 = List.replicate 170 false from rfl,
     show 1768*(106+17*x)+66172+6580*x = cycleCost x from by unfold cycleCost; omega] at h
   unfold familyLeft
-  rw [show 106+17*(x+1) = (106+17*x)+17 by omega, rep_add]
+  rw [show 106+17*(x+1) = (106+17*x)+17 by omega, rep_add P (106+17*x) 17]
   simpa only [List.append_assoc] using h
 
 /-- No trust in a finite orbit extrapolation: the two independent
