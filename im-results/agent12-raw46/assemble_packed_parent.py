@@ -75,6 +75,12 @@ def extract(archive, target):
             names.add(i.filename)
         z.extractall(target)
 
+def fetch_extract(work, ident, digest, dest):
+    """Keep the authenticated source/object tree, not duplicate ZIP storage."""
+    archive = download(work, ident, digest)
+    extract(archive, dest)
+    archive.unlink()
+
 def one(root, name):
     hits = list(root.rglob(name))
     require(len(hits) == 1, f"expected one {name} under {root}; got {hits[:5]}")
@@ -238,14 +244,14 @@ def main():
     old_meta = gh(f"{API}/runs/{predecessor_run}")
     require(old_meta["conclusion"] == "success", "older parent producer did not succeed")
     old_dir = work/"old"
-    extract(download(work, *predecessor), old_dir)
+    fetch_extract(work, *predecessor, old_dir)
     old = prior_graph(old_dir, predecessor_roots, predecessor_theorem, predecessor_bound, predecessor_run)
     if complete:
         require(sha(old["Raw46PackedRootSix"][0]) == sha(HERE/"Raw46PackedRootSix.lean"),
                 "six-child predecessor source changed")
 
     for ident, digest, dirname in BASE:
-        extract(download(work, ident, digest), work/dirname)
+        fetch_extract(work, ident, digest, work/dirname)
     base_dirs = [work/"packed", work/"accepted"/"tmp"/"a46-raw13", work/"bulkdeps"]
     require(all(x.is_dir() for x in base_dirs), "fixed dependency archive layout mismatch")
     producer_receipts = []
@@ -256,7 +262,7 @@ def main():
             require(meta["conclusion"] == "success", f"join producer failed: {meta['id']}")
         digest = art.get("digest", "").removeprefix("sha256:")
         folder = work/"artifacts"/name
-        extract(download(work, art["id"], digest), folder)
+        fetch_extract(work, art["id"], digest, folder)
         producer_receipts.append({"name": name, "run_id": meta["id"], "artifact_id": art["id"],
                                   "digest": art["digest"], "workflow_head_sha":meta["head_sha"]})
         return folder
