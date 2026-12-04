@@ -101,7 +101,7 @@ theorem rotatePackets (k : Nat) :
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [rep,rep,← List.append_assoc,ih]
+    rw [rep,rep,List.append_assoc,ih]
     rfl
 
 /-- A run of 3*(k+1)+2 ones followed by 011 is transformed into
@@ -122,7 +122,7 @@ theorem onePacketReturn (k : Nat) (L : List Bool) :
       some ⟨3,dframe++(seven++L),rep rotated k++[false,true]⟩ := by
     have hh := ejoin L (rep rotated k++[false,true])
     rw [rep, List.append_assoc, rotatePackets]
-    simpa only [List.append_assoc] using hh
+    exact hh
   have z := join0 (join0 (join0 a b) e) (dreturn k (seven++L))
   rw [show 28+10*k = 7+5*(k+1)+10+(5*k+6) by omega]
   simpa only [List.append_assoc] using z
