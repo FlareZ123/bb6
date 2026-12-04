@@ -154,7 +154,7 @@ theorem initialGap_right_exit (v : Variant) (b : Nat)
       obtain ⟨n,hn⟩ := scan_wrapJ v h (scan_J_alt_B v m)
       exact ⟨n,hn⟩
     | true =>
-      have hm := hb rfl
+      have hm : 2 ≤ m := hb rfl
       have hs := scan_J_alt_A_long v (m-2)
       rw [show m-2+2=m by omega] at hs
       obtain ⟨n,hn⟩ := scan_wrapJ v h hs
@@ -185,6 +185,7 @@ theorem reserve_le (isA : Bool) (ts : List WrapToken) :
     simp only [reserve, List.length_cons]
     omega
 
+#print axioms initialGap_right_exit
 #print axioms reserve_right_exit
 #print axioms long_terminal_right_exit
 #print axioms reserve_le
