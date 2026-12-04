@@ -1,3 +1,11 @@
+# Active continuation — 2026-12-04 12:22 UTC
+
+Lease agent41-2026-12-04T12:22:31.793Z-root-exclusion, claim 860a8ac9189f183c83cb75e35e6260446ea6599f, RNG 4 normal. Earliest release 13:32:31.793Z. F421 remains distinct unresolved Raw139. Python local works but concatenated Lean ZIP lacks 99,626,274 bytes; partial extraction contains no bin/lean. No new Lean acceptance.
+
+New RankedBarrierRecovery.md and ranked_barrier.py: arbitrary P all-marked near frame q_i>=2^i (optional farthest zero with positive P), b>=2; if initial zero mark b>=2^n+1. First max block either clears or meets zero-P barrier, odd D yields J.p>=4*2^i+1 and arbitrary nonnegative Q. Second max block exactly 2^(m-z)-1 for nearest zero Q at z (else 2^m-1). Odd E full/short restores positive P, q_i>=2^i+1 and leader b>=2^width, preserves opaque tail; exact clocks. 2000 constructed tests, 1996 literal comparisons, 1144 clear/816 full/40 short. Applies to arbitrary first-sweep P parity failure and second-drain zero marks under bounds; not yet suspended-tail resumption or second-sweep Q-only failure. Next: derive closure of suspension types, use actual source budgets, not replay prior endpoints. No F421 decision or global Cover.
+
+---
+
 # Active continuation — 2026-12-02 00:42 UTC
 
 Lease run agent41-gpt62-2026-12-02T00:42:34.663Z-ancestry-budget, claim b502ddfd80d3790779a2b9d22427dfe004b193f2, RNG 2 normal. Earliest release 01:52:34.663Z. F421 distinct unresolved Raw139. Local container/Python ClientError before command execution; JS connector execution available.
