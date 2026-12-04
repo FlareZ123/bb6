@@ -78,15 +78,15 @@ theorem run_zeroes {n : Nat} (d : DFA n)
     run d d.start (bits (List.replicate k false)) = d.start := by
   induction k with
   | zero => rfl
-  | succ k ih => simpa [List.replicate_succ,bits,bit,run,hz] using ih
+  | succ k ih => simpa [List.replicate_succ,bits,bit,CorrelatedSection.run,hz] using ih
 
 theorem accept_pad {n : Nat} (d : DFA n)
     (hz : d.next d.start .zero = d.start) (l r : List Bool)
     (hl : l ≠ []) (k : Nat) (ha : accepts d (encode l r) = true) :
     accepts d (encode (l++List.replicate k false) r) = true := by
   rw [encode,mark_append _ _ hl,List.reverse_replicate]
-  simp only [List.append_assoc,accepts,run_append,run_zeroes d hz]
-  simpa [encode,accepts,run_append] using ha
+  simp only [List.append_assoc,accepts,CorrelatedSection.run_append,run_zeroes d hz]
+  simpa [encode,accepts,CorrelatedSection.run_append] using ha
 
 def longRule (c : Macro) : Rule :=
   ⟨mark c.li ++ bits c.ri, mark c.lf ++ bits c.rf,true,c.safe,true⟩
