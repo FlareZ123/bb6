@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ ZeroRELD280, ZeroRELD50, ZeroRELD243, ZeroRELDPeriodic, ZeroRELD57, ZeroREOneLD, ZeroREOneLDBlocks, ZeroREOneLF, ZeroRELF124Split, ZeroRELF124Recovery, ZeroRELF34Split, ZeroREOneLFBlocks, ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91CoverJoin, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [ ZeroRELD280, ZeroRELD50, ZeroRELD243, ZeroRELDPeriodic, ZeroRELD57, ZeroREOneLD, ZeroREOneLDBlocks, ZeroREOneLF, ZeroRELF124Split, ZeroRELF124Recovery, ZeroRELF124Join, ZeroRELF34Split, ZeroREOneLFBlocks, ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91CoverJoin, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -33,7 +33,7 @@ permissions:
   actions: read
 jobs:
   prepare:
-    if: inputs.branch != 'ZeroRELD280' && inputs.branch != 'ZeroRELD50' && inputs.branch != 'ZeroRELD243' && inputs.branch != 'ZeroRELDPeriodic' && inputs.branch != 'ZeroRELD57' && inputs.branch != 'ZeroRELF124Split' && inputs.branch != 'ZeroRELF124Recovery' && inputs.branch != 'ZeroRELF34Split' && inputs.branch != 'ZeroREOneLFBlocks' && inputs.branch != 'ZeroREOneLDBlocks' && inputs.branch != 'ZeroRELF124' && inputs.branch != 'ZeroRELF34' && inputs.branch != 'ZeroRELF91SweepA' && inputs.branch != 'ZeroRELF91SweepB' && inputs.branch != 'ZeroRELF91SweepC' && inputs.branch != 'ZeroRELF91SweepD' && inputs.branch != 'ZeroRELF91SweepE' && inputs.branch != 'ZeroRELF91Cover' && inputs.branch != 'ZeroRELF91CoverJoin' && inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
+    if: inputs.branch != 'ZeroRELD280' && inputs.branch != 'ZeroRELD50' && inputs.branch != 'ZeroRELD243' && inputs.branch != 'ZeroRELDPeriodic' && inputs.branch != 'ZeroRELD57' && inputs.branch != 'ZeroRELF124Split' && inputs.branch != 'ZeroRELF124Recovery' && inputs.branch != 'ZeroRELF124Join' && inputs.branch != 'ZeroRELF34Split' && inputs.branch != 'ZeroREOneLFBlocks' && inputs.branch != 'ZeroREOneLDBlocks' && inputs.branch != 'ZeroRELF124' && inputs.branch != 'ZeroRELF34' && inputs.branch != 'ZeroRELF91SweepA' && inputs.branch != 'ZeroRELF91SweepB' && inputs.branch != 'ZeroRELF91SweepC' && inputs.branch != 'ZeroRELF91SweepD' && inputs.branch != 'ZeroRELF91SweepE' && inputs.branch != 'ZeroRELF91Cover' && inputs.branch != 'ZeroRELF91CoverJoin' && inputs.branch != 'ZeroRELF91' && inputs.branch != 'ZeroREPacketGap' && inputs.branch != 'ZeroREOneLF59' && inputs.branch != 'ZeroREOneLF52_53' && inputs.branch != 'ZeroREAdditionalPumps' && inputs.branch != 'ZeroREOneRD3133Growth' && inputs.branch != 'ZeroREOneRD77' && inputs.branch != 'ZeroREOneRD79' && inputs.branch != 'ZeroREOneRD37' && inputs.branch != 'ZeroREOneRD3133Sweep' && inputs.branch != 'ZeroREOneRD17' && inputs.branch != 'ZeroREOneRD45' && inputs.branch != 'ZeroREOneRD74' && inputs.branch != 'ZeroREOneRD90' && inputs.branch != 'ZeroREOneLF65_67' && inputs.branch != 'ZeroREOneLD57' && inputs.branch != 'ZeroREBinaryCounter' && inputs.branch != 'ZeroREOneRFCarry' && inputs.branch != 'ZeroREOneRFStack' && inputs.branch != 'ZeroREOneRFPump' && inputs.branch != 'ZeroREZeroLEPump' && inputs.branch != 'OneLCOneLEHalter' && inputs.branch != 'ZeroLAZeroLECounter' && inputs.branch != 'ZeroREJoin' && inputs.branch != 'ZeroREZeroLDCounter' && inputs.branch != 'ZeroREOneLASweep' && inputs.branch != 'ZeroREOneLAPeriodThree'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     outputs:
@@ -1138,7 +1138,7 @@ jobs:
           path: /tmp/raw30-lf124/Raw30ZeroRELF124Part${{ matrix.group }}*.olean
           if-no-files-found: error
   lf124_join:
-    if: inputs.branch == 'ZeroRELF124Split' || inputs.branch == 'ZeroRELF124Recovery'
+    if: always() && (inputs.branch == 'ZeroRELF124Join' || ((inputs.branch == 'ZeroRELF124Split' || inputs.branch == 'ZeroRELF124Recovery') && needs.lf124_parts.result == 'success'))
     needs: lf124_parts
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -1151,6 +1151,7 @@ jobs:
           curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: actions/download-artifact@v4
+        if: inputs.branch != 'ZeroRELF124Join'
         with:
           pattern: raw30-lf124-part-*
           merge-multiple: true
@@ -1159,7 +1160,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           LEAN_NUM_THREADS: 1
-          RECOVERY: ${{ inputs.branch == 'ZeroRELF124Recovery' }}
+          RECOVERY: ${{ inputs.branch == 'ZeroRELF124Recovery' || inputs.branch == 'ZeroRELF124Join' }}
+          JOIN_ONLY: ${{ inputs.branch == 'ZeroRELF124Join' }}
         run: |
           set -euo pipefail
           w=/tmp/raw30-lf124
@@ -1179,7 +1181,7 @@ jobs:
               echo "$digest  $w/prior-$id.zip" | sha256sum -c -
               unzip -q "$w/prior-$id.zip" -d "$w"
               rm "$w/prior-$id.zip"
-            done < "$d/lf124-recovery-parts.tsv"
+            done < <(cat "$d/lf124-recovery-parts.tsv"; if [[ "$JOIN_ONLY" == true ]]; then cat "$d/lf124-accepted-parts12.tsv"; fi)
           fi
           cd "$w"
           export LEAN_PATH=.:deps

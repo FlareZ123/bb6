@@ -128,12 +128,18 @@ function render(shortOpen=false){
   "  induction k with","  | zero => rfl","  | succ k ih =>","    rw [show 2*(k+1)=2+2*k by omega, ← rep_add (w \"1\") 2 (2*k)]","    change w \"11\" ++ rep (w \"11\") k = rep (w \"1\") 2 ++ rep (w \"1\") (2*k)","    rw [ih]","    rfl",
   "theorem high (k m : Nat) : run0 table (16*k+192) (C (4+k) (8+m)) = some (C (9+k) m) := by",
   "  unfold C","  rw [← rep_add (w \"10\") 4 k, ← rep_add (w \"1\") 8 m, ← rep_add (w \"10\") 9 k]",
-  "  simpa only [PZ.eval,Word.eval,List.append_assoc] using highRaw (rep (w \"1\") m) k");
+  "  have h := highRaw (rep (w \"1\") m) k",
+  "  simp only [PZ.eval,Word.eval,List.append_assoc,List.append_nil,List.nil_append] at h",
+  "  change run0 table (16*k+192) ⟨0,"+bits("001")+","+bits("10".repeat(4))+" ++ (rep "+bits("10")+" k ++ ("+bits("1".repeat(8))+" ++ rep (w \"1\") m))⟩ = some ⟨0,"+bits("001")+","+bits("10".repeat(9))+" ++ (rep "+bits("10")+" k ++ rep (w \"1\") m)⟩",
+  "  exact h");
   for(const spec of specs.slice(1)){
     const [name,n,m,n2,m2,A,B]=spec;
     lines.push("theorem "+name+" (k : Nat) : run0 table ("+A+"*k+"+B+") (C (6+k) "+m+") = some (C "+n2+" ("+m2+"+2*k)) := by",
     "  unfold C","  rw [← rep_add (w \"10\") 6 k, ← rep_add (w \"1\") "+m2+" (2*k), ← rep_two k]",
-    "  simpa only [PZ.eval,Word.eval,List.append_assoc,List.append_nil] using "+name+"Raw k");
+      "  have h := "+name+"Raw k",
+    "  simp only [PZ.eval,Word.eval,List.append_assoc,List.append_nil,List.nil_append] at h",
+    "  change run0 table ("+A+"*k+"+B+") ⟨0,"+bits("001")+","+bits("10".repeat(6))+" ++ (rep "+bits("10")+" k ++ "+bits("1".repeat(m))+")⟩ = some ⟨0,"+bits("001")+","+bits("10".repeat(n2)+"1".repeat(m2))+" ++ rep "+bits("11")+" k⟩",
+    "  simpa only [List.append_nil] using h");
   }
   lines.push("def Good (n m : Nat) : Prop := 6 ≤ n ∨ (4 ≤ n ∧ 8 ≤ m)",
   "theorem nextGood (n m : Nat) (hg : Good n m) : ∃ t n' m', 0<t ∧ Good n' m' ∧ run0 table t (C n m) = some (C n' m') := by",
