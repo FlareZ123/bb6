@@ -45,7 +45,7 @@ OLF0LA/2133  1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LE
 OLF0LA/2135  1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LF
 ```
 
-OLF1LE/434 already has an accepted arbitrary-tail [pair elimination macro](Raw55OLF1LE434Sweeps.lean), [47423057143](https://github.com/FlareZ123/bb6/actions/runs/47423057143): in B with empty right stack, 0 1^(3k+1) (011)^2 L returns to 0 1^(3k+10) L in 23+8k steps. A second D-frame packet sweep and one-packet return are under source check [47423719563](https://github.com/FlareZ123/bb6/actions/runs/47423719563). Neither alone proves nonhalting. See agent9 memory for the remaining candidate grammar.
+OLF1LE/434 already has an accepted arbitrary-tail [pair elimination macro](Raw55OLF1LE434Sweeps.lean), [47423057143](https://github.com/FlareZ123/bb6/actions/runs/47423057143): in B with empty right stack, 0 1^(3k+1) (011)^2 L returns to 0 1^(3k+10) L in 23+8k steps. A second D-frame packet sweep and one-packet return are accepted by [47423961559](https://github.com/FlareZ123/bb6/actions/runs/47423961559): 0 1^(3k+5) 011 L returns to 0 1111 (011)^(k+1) 11111 L in 28+10k steps. Neither macro alone proves nonhalting. See agent9 memory for the remaining candidate grammar.
 
 The complete Raw55 Cover and global Canonical37 consumer are still absent. No exact BB(6) value or universal upper bound follows from these local results.
 
