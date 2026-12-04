@@ -10,7 +10,7 @@ The exact theorem `BB6.Agent10F02Correlated.cover` is kernel accepted with only 
 
 Both leaves are consumed by the exact 24-child receiving theorem `BB6.Agent10Raw133F02.cover : Cover (WeightedBound 1000000) parent` in [47261180749](https://github.com/FlareZ123/bb6/actions/runs/47261180749). The parent is `1RB0LF1RC---0RD---1LE---0LA------0LC`. The updated [six-hole V4 receiving cut](../im-results/agent30-raw133-0la-neighbor/Agent10Raw133Join6V4.lean) is accepted in [47263188839](https://github.com/FlareZ123/bb6/actions/runs/47263188839), commit b318cbea1a36d389b6a2d0c7ddf6409259f36220. The checked residual count is 17 and residual labelled mass is 166015625, down from 18 and 175781250 in V3. The reduction of 9765625 is local, not a global Canonical37 decrement.
 
-## F1=0LF: sixteen exact counter Covers
+## F1=0LF: 23 exact counter and correlated-language Covers
 
 Three parametric families replace long simulations by finite local transition lemmas plus structural induction:
 - Ternary carry on arbitrary finite digit lists, with width-two and width-three codes and a second B-state boundary representation. A finite carry prefix leaves an arbitrary untouched suffix. Nine exact Covers are accepted in [47263560149](https://github.com/FlareZ123/bb6/actions/runs/47263560149). Sources: [A core](../im-results/agent30-raw133-0la-neighbor/TernaryCounterCore.lean), [A proof](../im-results/agent30-raw133-0la-neighbor/F05TernaryProof.lean), [B core](../im-results/agent30-raw133-0la-neighbor/TernaryBCounterCore.lean), [B proof](../im-results/agent30-raw133-0la-neighbor/F05BCounterProof.lean).
@@ -21,6 +21,8 @@ All are `Cover (WeightedBound B)` for arbitrary B, proving nonhalting for every 
 
 | Index | Literal | Accepted declaration |
 |---:|---|---|
+| 0 | `1RB0LF1RC---0RD0RB1LE0RE0LA0RE0LC0LF` | `BB6.Agent10F05SharedRegular.p0_cover` |
+| 1 | `1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LF` | `BB6.Agent10F05SharedRegular.p1_cover` |
 | 2 | `1RB0LF1RC---0RD1RA1LE0LD0LA0LA0RA0LF` | `BB6.Agent10F05B.p02_cover` |
 | 3 | `1RB0LF1RC---0RD1RB1LE0LD0LA0LA0RA0LF` | `BB6.Agent10F05B.p03_cover` |
 | 4 | `1RB0LF1RC---0RD0RE1LE0LD0LA0LF0RA0LF` | `BB6.Agent10F05B.p04_cover` |
@@ -33,25 +35,23 @@ All are `Cover (WeightedBound B)` for arbitrary B, proving nonhalting for every 
 | 11 | `1RB0LF1RC---0RD0LE1LE0LB0LA0RA0RD0LF` | `BB6.Agent10F05TG.p11_cover` |
 | 12 | `1RB0LF1RC0RA0RD---1LE0LB0LA---1LA0LF` | `BB6.Agent10F05TG.p12_cover` |
 | 13 | `1RB0LF1RC0RA0RD0RE1LE0LF0LA---1LA0LF` | `BB6.Agent10F05TG.p13_cover` |
+| 14 | `1RB0LF1RC0RA0RD0RF1LE0RE0LA---1LA0LF` | `BB6.Agent10F05NineBit.p14_cover` |
+| 15 | `1RB0LF1RC0RA0RD1RA1LE0RE0LA---1LA0LF` | `BB6.Agent10F05NonzeroCarry.p15_cover` |
 | 16 | `1RB0LF1RC0RA0RD---1LE1RD0LA0LE1LA0LF` | `BB6.Agent10F05TG.p16_cover` |
 | 17 | `1RB0LF1RC0RA0RD1RA1LE1RE0LA---1LA0LF` | `BB6.Agent10F05TG.p17_cover` |
+| 18 | `1RB0LF1RC0RA0RD1RB1LE1LB0LA---1LD0LF` | `BB6.Agent10F05IndependentCounters.p18_cover` |
 | 19 | `1RB0LF1RC---0RD0RA1LE0LB0LA0LA1LE0LF` | `BB6.Agent10F05TG.p19_cover` |
 | 20 | `1RB0LF1RC---0RD0RA1LE0LB0LA0LF1LE0LF` | `BB6.Agent10F05TG.p20_cover` |
+| 21 | `1RB0LF1RC---0RD0RA1LE0LB0LA0RC1LE0LF` | `BB6.Agent10F05Mixed.p21_cover` |
+| 22 | `1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LF` | `BB6.Agent10F05CoupledBudget.p22_cover` |
 
-The exact receiving-cut implementation at 596c0d8b2ca672ae7d62a84d4ae170a310f98368 imports all sixteen proofs, and conditionally requires only the following seven literals. The full receiving audit [47265505354](https://github.com/FlareZ123/bb6/actions/runs/47265505354) is pending; **no additional parent-level reduction is claimed here**.
+### Further parametric and regular-language proofs
 
-- 0: `1RB0LF1RC---0RD0RB1LE0RE0LA0RE0LC0LF`
-- 1: `1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LF`
-- 14: `1RB0LF1RC0RA0RD0RF1LE0RE0LA---1LA0LF`
-- 15: `1RB0LF1RC0RA0RD1RA1LE0RE0LA---1LA0LF`
-- 18: `1RB0LF1RC0RA0RD1RB1LE1LB0LA---1LD0LF`
-- 21: `1RB0LF1RC---0RD0RA1LE0LB0LA0RC1LE0LF`
-- 22: `1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LF`
+- Index 21: the [mixed-block proof](../im-results/agent30-raw133-0la-neighbor/F05MixedCounterProof.lean) treats an arbitrary list of 001/011 blocks on the left and arbitrary binary word after a two-zero separator on the right. Right carry is independent; left restoration transfers leading blocks, rewrites the first 011, then restores the transferred blocks. Blank boundary grows the word. [Kernel audit 47266147199](https://github.com/FlareZ123/bb6/actions/runs/47266147199).
+- Index 15: the [nonzero ternary carry](../im-results/agent30-raw133-0la-neighbor/F05NonzeroCarryProof.lean) uses digits 000,001,010, where 0 stops and both nonzero digits recurse, cycling 1 to 2 and 2 to 0. [47268776212](https://github.com/FlareZ123/bb6/actions/runs/47268776212).
+- Index 14: a [six-return ternary counter](../im-results/agent30-raw133-0la-neighbor/F05NineBitCounterProof.lean) uses nine-bit digit words, phase-dependent rewrites and four end phases. [47270220332](https://github.com/FlareZ123/bb6/actions/runs/47270220332).
+- Index 18: [independent counters](../im-results/agent30-raw133-0la-neighbor/F05IndependentCountersProof.lean) use binary 000/001 on the right and mixed 01/11 pairs on the left. Both arbitrary words, including the end cases, have positive returns. [47269986074](https://github.com/FlareZ123/bb6/actions/runs/47269986074).
+- Index 22: the [coupled arithmetic budget](../im-results/agent30-raw133-0la-neighbor/F05CoupledBudgetProof.lean) uses a left n-bit binary value b and right word U^u V^v Z^z, with U=0010, V=0011, Z=0001 and v in {0,1}. At the A0 section the invariant is n>0, 2z+v <= b and u+b <= 2^n-2+z. Decrement and right-word growth preserve both inequalities; b=0 forces z=v=0. The wrap increases n by one, sets b'=2^(n+1)-3, z'=u, u'=0, and preserves the inequalities. Entry is checked at step 52. This proves positive recurrence over unbounded tape lengths. [47272119805](https://github.com/FlareZ123/bb6/actions/runs/47272119805).
+- Indices 0 and 1: the [shared regular-language certificate](../im-results/agent30-raw133-0la-neighbor/F05SharedRegularProof.lean) checks a single 360-state DFA on the joint marked tape, allowing arbitrary exterior blank padding. The complete prefix tree has 78 leaves, 29 safe and 49 excluded by the language. There are 83 nontrivial suffix-inclusion pairs. The exact execution counts differ between the machines; the induced rewrites agree. The [generic closure theorem](../im-results/agent30-raw133-0la-neighbor/CorrelatedBlankCore.lean) proves that each accepted configuration returns to the language in positive time, with arbitrary unchanged tails. Packed base-512 transition columns permit efficient exact kernel evaluation. The DFA was discovered by widening a k=24 factor language; that discovery is untrusted, and the proof checks the final finite certificate. [47274281406](https://github.com/FlareZ123/bb6/actions/runs/47274281406).
 
-Source-level acceptance, not simulation, establishes the leaf results. The seven-table conditional parent requires its own successful receiving proof; the remaining seven machines are not classified by this report.
-
-## Additional mixed-block theorem (accepted)
-
-Index 21, `1RB0LF1RC---0RD0RA1LE0LB0LA0RC1LE0LF`, also has an unconditional Cover for every B. The [source](../im-results/agent30-raw133-0la-neighbor/F05MixedCounterProof.lean) (cea831a8fb0f1388b9c375c3eb81c5f22eaa4fc3) is accepted in [47266147199](https://github.com/FlareZ123/bb6/actions/runs/47266147199). Its section permits an arbitrary list of 001/011 blocks on the left and arbitrary binary word after a two-zero separator on the right. Right carry uses the previously established sweep. Left restoration transfers leading 001 blocks out, rewrites the first 011 to 001, and restores the transferred blocks as 011; the blank boundary grows the word by one. The two independent lists need not be numerically correlated. This yields positive return for every member of the section and therefore nonhalting on every compatible completion. The accepted F05 count is now 17/23; unsolved indices are 0,1,14,15,18,22.
-
-The first conditional receiving audit 47265505354 failed on a generated list-membership tactic and a runner interruption (03/04); 16 exact child Covers and all but one FAR bank passed. Corrected source 5644289374eeba0f83d86c4cf526e21bfe538a6a uses `List.mem_nil_iff, or_false` and consumes the mixed-counter theorem. Targeted repair [47266632371](https://github.com/FlareZ123/bb6/actions/runs/47266632371) reuses the 16 accepted children and all completed FAR banks, checking only interrupted shard 03/04 and eight failed child roots before the six-table conditional parent. The parent is not yet accepted.
+All 23 literal residual Covers are now accepted. The [conditional five-hole receiving audit 47273841184](https://github.com/FlareZ123/bb6/actions/runs/47273841184) accepted every exact child and the six-table conditional parent, reusing already checked banks. Its one interrupted large bank was decomposed into independent state-symbol row certificates using [FARReuseRows](../im-results/agent30-raw133-0la-neighbor/FARReuseRows.lean) and [split_far_bank.py](../im-results/agent30-raw133-0la-neighbor/split_far_bank.py). The six conditional obligations are precisely the now-proved indices 0,1,14,15,18,22. No residual classification relies on a simulation timeout. The unconditional parent composition and its six-hole V5 receiver are submitted in [47274574586](https://github.com/FlareZ123/bb6/actions/runs/47274574586); no receiver reduction is claimed until acceptance.
