@@ -67,6 +67,12 @@ def auto_batch(ids):
                 assert missing==[[168,literal]] and "168" not in spec["counters"]
                 spec["counters"]["168"]=[literal,"Counter168"]
                 missing=[]
+            if batch=="Raw55RE1BatchC":
+                assert tag=="RE1E1LB" and rid==47223825104
+                literal="1RB---1RC0LF0RD0RA1LD0RE1LB1RE0LE0LF"
+                assert missing==[[314,literal]] and "314" not in spec["counters"]
+                spec["counters"]["314"]=[literal,"Counter314"]
+                missing=[]
             if missing:
                 print("INCOMPLETE",tag,rid,json.dumps(missing),flush=True)
                 continue
