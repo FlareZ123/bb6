@@ -53,6 +53,7 @@ Each is a Lean theorem (`root_consume`, `root_expand`, `root_zero`), not a conje
 
 - [Counter contacts at a fixed ternary scale](CounterContacts.md): mandatory first reset after a completed historical C contact, normalized same-level affine dynamics, and a kernel-checked logarithmic bound for fixed-reset phases. Conditional arithmetic, not an authentic orbit verdict.
 - [T-contact nonhalting certificate](TContactLoop.md): source-level arbitrary-tail replay, positive-time expanding gate-family loop, and strict descent of non-self historical T redirects. Conditional on certified first-contact geometry; no authentic reachability claim.
+- [Gate mass and bounded historical-atlas obstruction](GateMass.md): exact arbitrary-counter mass and scale laws, plus kernel-checked impossibility of an infinite nested C/E/T chain confined to a fixed atlas unless a T/future-frame nonhalting certificate occurs. The open case requires unbounded contact depths or a return/exception; no authentic verdict.
 
 ## Computational experiment
 
