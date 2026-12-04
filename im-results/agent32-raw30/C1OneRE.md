@@ -1,0 +1,19 @@
+# Raw30 C1=1RE, E0=0LE: spaced counter invariant
+
+Two exact one-hole literals remain in the local 500-step first-hole / side-cycle, asymmetric 1..8 NGram and symmetric run-block discovery for this six-hole root:
+
+- `1RB---1RC0LF0RD1RE1LB1RA0LE1RD0RA0LF`
+- `1RB---1RC0LF0RD1RE1LB1RA0LE1RD0RB0LF`
+
+Both have an A1 hole; F0 is 0RA or 0RB. Let b=4 for 0RA and b=3 for 0RB, and E(m,R) denote E with nearest-first left tape 1^m 0 and right R. The following exact positive returns hold for arbitrary untouched R:
+
+- E(b,0R) -> E(b+1,R), cost 13 or 11.
+- E(b+k+1,0R) -> E(b,0^(k+1)1R), cost 2b+k+7.
+- E(n+1,100000R) -> E(n+6,0R), cost 9.
+- E(n+1,100001R) -> E(n+7,R), cost 8.
+
+The reset is proved by an F1 unary left sweep and a bounded rebuild; the carry rules are direct reductions. Encode bit pairs (a,b) as a b 0000. In the first phase m=b+6k and the current pair first bit is zero; in the second phase m=b+6k+1 and the next bit is arbitrary. Bottom first advances to second; a zero above bottom clears the unary register, restoring k zero pairs and changing the current digit to one. A one in second phase consumes the four-zero separator and advances to the next pair, in first phase if its first bit is zero and second phase if one. At the finite word boundary a zero pair is safely appended by the exact pointwise zero-padded tape equivalence PE/ZE and the generic run_equiv lemma. This is a genuine all-time closure, not an extrapolation from the observed 10^6 moves. Exact seeds: 35 steps (0RA) or 20 (0RB) yield E(b,01). By induction there are arbitrarily long successful primitive runs, ruling out A1 for every compatible completion.
+
+Local Lean 4.36.0-rc2 checked the entire invariant through prefixes against copied original zipper definitions (no axioms or sorry in the counter core). The repository source import and original-machine compatibility theorem are separately gated by OneREZeroLECounter in the existing manual parallel workflow. The parent Cover is not claimed before the exhaustive original-source cut and finite certificates are compiled.
+
+Local discovery candidate counts for E0=0LE: 8,039 open leaves, 7,637 NGram, 400 symmetric run-block, 2 hard. For E0=1LC: 14,687 open, 13,853 NGram, 833 symmetric, one hard (`1RB0LD1RC---0RD1RE1LB1LF1LC0RE0LA0LE` queries B1 after 1,222 moves); E0=1LE: 9,654 open, 9,144 NGram, 503 symmetric, 7 hard. These counts derive from local independent discovery, not checked repository source manifests; compare to the production scanner before integration.
