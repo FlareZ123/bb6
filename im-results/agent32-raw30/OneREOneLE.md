@@ -6,7 +6,7 @@ The existing first-query scanner gives 512065 nodes: 9654 open, 102232 bounded, 
 |---|---|---|
 | 0 | `1RB1LA1RC0RF0RD1RE1LB0LB1LE0LA---0RE` | exact two-counter invariant (source gate pending) |
 | 1 | `1RB0LA1RC1LA0RD1RE1LB1RF1LE0LB0RA---` | source-accepted opaque-tail pump |
-| 2 | `1RB---1RC0LC0RD1RE1LB0RF1LE0LF0LB0RA` | open |
+| 2 | `1RB---1RC0LC0RD1RE1LB0RF1LE0LF0LB0RA` | exact 28-phase recurrence (source gate pending) |
 | 3 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RA1LF` | source-accepted ternary invariant |
 | 4 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RB1LF` | source-accepted ternary invariant |
 | 5 | `1RB---1RC0LB0RD1RE1LB0LD1LE0RF0RA1RD` | source-accepted opaque-tail pump |
@@ -48,3 +48,7 @@ Define S_a(n,m) as E at the right boundary, left word 0^a 1^n 0 1^m, right empty
 | S_1(5,m), m>=8 | S_0(m-3,10) | 20m+38 |
 
 The union of S_0(n>=5,m>=8) and S_1(n>=3,m>=8) is forward closed under these positive returns. The high-n rules follow from one A left transfer and one C right transfer plus a fixed bridge; they were checked with the exact copied zipper core locally. The two low-n resets are independent arbitrary-exponent symbolic certificates produced by adapting the existing LDPeriodicSweep generator to a different endpoint, checked by Agent46AutoPump's soundness theorem rather than affine interpolation. Source gate pending. This leaves row 2 as the only hard literal without a proposed unbounded proof. No global decrement claimed.
+
+## Row 2: 28-phase affine epoch
+
+At step 456 the blank run reaches B with empty left and right word (001)^7 0100100101. Define C(k) with right (001)^(7+28k) 0100100101. The 28 individual left-edge returns each advance the 001-prefix length by one and change the finite suffix according to a fixed cycle. Odd and even prefix lengths use different kernels. In each phase an extra two 001 blocks are transferred by one 12-step rightward kernel and one 10-step leftward kernel. A complete epoch, allowing an arbitrary extra pair count j, increases the prefix exponent 7+2j to 35+2j and costs 616j+7926. Consequently C(k) -> C(k+1) costs 8624k+7926. The proof generator OneREOneLER2.js derives 28 separate finite symbolic traces, each with a certified variable-length sweep, not merely a fit to sample epochs. Raw30OneREOneLER2.lean composes the phases and authentic seed into a nonhalting proof for the literal A1-hole table. Source acceptance pending. All seven original hard rows now have proposed unbounded proofs; five source-accepted already. This is not yet a full child Cover.
