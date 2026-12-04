@@ -65,7 +65,7 @@ int primitive(S& s,bool h369){
  throw runtime_error("bad q");
 }
 struct Rule{
- S a,b; bool cl=false,cu=false,terminal=false; Z n=0,c=0; uint64_t id=0;
+ S a,b; bool cl=false,cu=false,terminal=false; Z n=0,c=0; uint64_t id=0; size_t level=0;
 };
 using RP=shared_ptr<Rule>;
 bool starts(const string&a,const string&b){return a.size()>=b.size()&&a.compare(0,b.size(),b)==0;}
@@ -176,6 +176,7 @@ bool contains(const Rule&r){
  return r.a.q==r.b.q&&!r.terminal&&r.c>0&&
      match(r.b.l,r.a.l,r.cl)&&match(r.b.u,r.a.u,r.cu);
 }
+#ifndef BB6_PATCH_CORE_ONLY
 struct Adaptive{
  vector<Cache> caches;vector<uint64_t>calls,misses;vector<size_t>ks;bool h369;size_t cap;Writer& writer;
  Adaptive(vector<size_t> widths,bool h,size_t cap,Writer& w):caches(widths.size()+1),calls(widths.size()+1),misses(widths.size()+1),ks(widths),h369(h),cap(cap),writer(w){}
@@ -218,3 +219,5 @@ int main(int argc,char**argv){
  cerr<<"jumps "<<jumps<<endl;
  for(size_t i=0;i<pow.caches.size();++i)if(pow.calls[i]>1)cerr<<i<<": "<<pow.calls[i]<<" "<<pow.misses[i]<<" "<<pow.caches[i].count<<endl;
 }
+
+#endif
