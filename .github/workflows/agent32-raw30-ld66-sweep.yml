@@ -1,5 +1,5 @@
-name: Raw30 row66 affine-level source proofs
-run-name: "Raw30 row66 affine source=${{ inputs.source_ref }}"
+name: Raw30 row66 and row69 affine-level source proofs
+run-name: "Raw30 LD late affine source=${{ inputs.source_ref }}"
 on:
   workflow_dispatch:
     inputs:
@@ -48,7 +48,11 @@ jobs:
             bash "$d/build_ld66_cover.sh" "$PWD" "$w"
             exit 0
           fi
-          node "$d/LD66Sweep.js" "$GROUP" "$w"
+          if [[ "$GROUP" == 69D* ]]; then
+            node "$d/LD69Sweep.js" "$GROUP" "$w"
+          else
+            node "$d/LD66Sweep.js" "$GROUP" "$w"
+          fi
           cd "$w"
           export LEAN_PATH=.:deps
           lean -o SweepPumping.olean SweepPumping.lean
