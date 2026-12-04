@@ -50,10 +50,22 @@ def Gd(u,n):
         return A(q,3*k),6*k+h,13*k+9*k*(k-1)+L+3*k*h,8*k+S,3*k+D
     if rs and rs[0][:2]==(0,2) and (n is None or n>=4):
         a=rs[0][2];T=(rs[1:],t)
-        want=None if n is None else n//4
-        v,k,L,S,D=Fd(T,want)
+        # A nonliteral (symbolic) budget can be sufficient without dividing it.
+        if n is not None and not isinstance(n,int):
+            z=Fd(T,None)
+            if 4*z[1]<=n:want=None;v,k,L,S,D=z
+            else:want=n//4;v,k,L,S,D=Fd(T,want)
+        else:
+            want=None if n is None else n//4
+            v,k,L,S,D=Fd(T,want)
         if D>=a:
             lo=0;hi=k
+            # Find a constant crossing bracket without dividing an affine hi.
+            if not isinstance(hi,int):
+                hi=1
+                while Fd(T,hi)[4]<a:
+                    lo=hi;hi*=2
+                    if hi>k:hi=k;break
             while hi-lo>1:
                 mid=(hi+lo)//2;z=Fd(T,mid)
                 if z[4]>=a:hi=mid
