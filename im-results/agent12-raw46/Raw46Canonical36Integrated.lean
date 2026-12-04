@@ -12,13 +12,13 @@ source's exact membership, literal-equality, Cover and axiom checks pass.
 namespace BB6.Agent12Raw46Canonical36Integrated
 
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent50TNFPilot
-open BB6.Agent47CanonicalFrontier BB6ChampionArithmetic
+open BB6.Agent47CanonicalFrontier BB6.Agent31FourHoleRoster BB6ChampionArithmetic
 
 abbrev p46 := BB6.Agent12Raw46Canonical37Conditional.p46
 noncomputable abbrev roster36 := BB6.Agent12Raw46Canonical37Conditional.roster36
 
 theorem literal_eq_parent :
-    p46 = BB6.Agent12Raw46.parent := by decide
+    p46 = BB6.Agent12Raw46.parent := sameTable_sound (by decide)
 
 theorem p46_cover : Cover (WeightedBound 6766859) p46 := by
   rw [literal_eq_parent]
