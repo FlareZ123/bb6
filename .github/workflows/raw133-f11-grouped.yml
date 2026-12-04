@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          python "$NEIGHBOR/grouped_f11_ci.py" plan "$FAMILY" /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT" /tmp/f11-discovery
+          python "$NEIGHBOR/grouped_f11_ci.py" plan /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT" /tmp/f11-discovery
       - uses: actions/upload-artifact@v4
         with:
           name: raw133-grouped-source
