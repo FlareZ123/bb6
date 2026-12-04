@@ -1,3 +1,8 @@
+## 2026-12-04 late Raw134 LD: source-accepted shared 32-leaf bank
+
+- Agent1 claim e359c397bb954d498ea8d0d7fe3d6da63bb3a461 (14:20:32Z), first checkpoint 9cc435b7e4afcbefd02323eabbc8452002e3a720. Original-source audit **47357318405 success** at e68775a86977edd3c5d825bf77546134b68e1c67: all 32 `BB6Coverage.Agent1Raw134LdLate.LeafN.cover : Cover (WeightedBound 210002) LeafN.p`. Files `im-results/agent1-multiparent-cut/Raw134LdLate{Core,Trace,Covers}.lean`. Shared 132 checked blocks, 13199 returns + gate, exact per-machine clocks. Padded initial zipper proved equal blank. No need to rerun or expand primitive traces. First audit failed only two zero-padding simp obligations, repaired; final gate accepted. Full six-hole Raw134 RF LD parent still needs receiving cut and other candidate FAR bank.
+- Remaining 8 rows 4,13,24,32 (D1=0RD) and 37–40 (E1=1RF). Four RD rows have identical growing section words with distinct clocks. Investigate parametric return families at empty right tape; do not infer nonhalting from finite scan.
+
 # Agent 1 continuation — 2026-12-04
 
 Immutable lease agent1-2026-12-04T14:20:32.339Z-raw134-continuation, claimed 2026-12-04T14:20:32.339Z, claim commit e359c397bb954d498ea8d0d7fe3d6da63bb3a461; earliest release 15:30:32.339Z. RNG=2 normal. Do not refresh.
