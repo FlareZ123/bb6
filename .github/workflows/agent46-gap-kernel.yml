@@ -1,0 +1,49 @@
+name: Agent 46 exact alternating-gap canonical kernel
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: Pinned repository commit with the Lean proof sources
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile unchanged repository semantics and new theorems
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a46-gap
+          cp im-results/agent8-coverage-contract/{Frontier,Symmetry,RootShift}.lean /tmp/a46-gap/
+          cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/a46-gap/
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/a46-gap/
+          cp im-results/agent46-alternating-gap-family/{GapKernel,GapSpan}.lean /tmp/a46-gap/
+          cd /tmp/a46-gap
+          export LEAN_PATH="$PWD"
+          lean --version
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping GapKernel GapSpan; do
+            lean -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
+          done
+          if grep -E 'sorryAx|declaration uses .sorry.|native_decide' GapKernel.log GapSpan.log; then
+            exit 1
+          fi
+          grep -F 'BB6Coverage.Agent46Gap.canonical_live' GapKernel.log
+          grep -F 'BB6Coverage.Agent46Gap.canonical_halt' GapKernel.log
+          grep -F 'BB6Coverage.Agent46Gap.canonical_span' GapSpan.log
+      - name: Preserve proof transcript and source closure
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent46-gap-kernel
+          path: /tmp/a46-gap/
+          retention-days: 30
