@@ -30,6 +30,18 @@ def Gd(u,n):
     h=head(u)
     if h is None or h not in (0,2):return cat(2,u),0,0,0,0
     rs,t=u
+    # Exact cluster normalizer, proved by a 24-call periodic prefix identity.
+    if len(rs)>=2 and rs[0][:2]==(2,2) and rs[1][:2]==(0,2):
+        b=rs[0][2];a=rs[1][2]
+        if b>=2:
+            base=2+(b-2)%3;m=(b-base)//3
+            k0,p0,L0,S0,q0={2:(10,5,33,14,1),3:(24,12,164,34,2),4:(20,10,118,30,1)}[base]
+            k=k0+24*m;p=p0+12*m;L=L0+m*(166+12*k0)+144*m*(m-1);S=S0+36*m
+            if a>=q0 and (n is None or n>=k):
+                tail=A((rs[2:],t),a-q0)
+                v=cat(pair(2,2,2),tail) if base!=4 else cat(pair(2,2),pair(0,2),pair(2,2),tail)
+                w,h,L2,S2,D=Fd(v,rem(n,k))
+                return A(w,p),k+h,L+L2+p*h,S+S2,p+max(0,D)
     # Six-call collision block: 2 B A^a T -> A^3 2 B A^(a-1) T.
     if len(rs)>=2 and rs[0]==(2,2,1) and rs[1][:2]==(0,2) and (n is None or n>=6):
         a=rs[1][2];k=a if n is None else min(a,n//6)
