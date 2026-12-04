@@ -91,3 +91,9 @@ The reproducible compiled-mode experiment H215Demo.lean (lean --run with the com
 ### Concrete blank-root certificate generator
 
 H215WalkJoin and H215Generate282 generate 330 literal checkpoint definitions from compiled evaluation, then independently kernel-check every 100-event chunk (last 25) with ordinary `decide`, compose all chunks, and require the exact expected endpoint and 130177570855276769999 clock by definitional equality. certify282.sh compiles the 33 independent block modules, then H215Certified282. The generator is untrusted: the final theorem depends only on the kernel-checked chunk equations and proved soundness. The existing manual workflow has an opt-in certify282 input; the default remains source-only. First ten chunks passed local checking. Full concrete replay pending; no claim of its acceptance yet.
+
+## Parity-complete defect phase and nominal mass identity
+
+H215Parity.lean unifies the previous even-defect branches. With d>=3, arbitrary l, and d+q=2a+r, the prepared section A0(11 P^(2d) J^q 00 l;1 blank) maps to A0(11 P^(3a+3) 1^(d-3) l;1 Z^r blank), at exact cost 10+(12d+9)q+d(6d+15)+21+14a. For A0(11 P^(2d+1) J^q 110 l;1 blank), use d+q+1=2a+r and cost 10+(12d+15)(q+1)+d(6d+15)+21+14a, with the same output. Choose r=0 or 1. Both identities increase the nominal explicit word length (counting residual right triples and a common untouched tail) by exactly one. This is not a global tape-support invariant; explicit terminal zeros may be implicit. The r=1 endpoint is not yet a full edge return.
+
+For odd P^(2d+1) with zero residual unary, write d+2=3e+s. A0(11 P^(2d+1) J^q 00 l;1 blank) maps to C0(1^s l;Z^(e+d+q+2) blank), cost 10+(12d+15)q+d(6d+21)+16+9e. This groups all three unary residuals of the odd-defect phase and leaves only the terminal C0 exit. Local interface preflight passed. Source CI pending. No global closure claimed.

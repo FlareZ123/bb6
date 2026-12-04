@@ -42,6 +42,7 @@ jobs:
           lean -o /tmp/h215/H215Cert.olean im-results/agent12-h215-counted-section/H215Cert.lean 2>&1 | tee /tmp/h215/H215Cert.log
           lean -o /tmp/h215/H215Evaluator.olean im-results/agent12-h215-counted-section/H215Evaluator.lean 2>&1 | tee /tmp/h215/H215Evaluator.log
           lean -o /tmp/h215/H215EvaluatorTransport.olean im-results/agent12-h215-counted-section/H215EvaluatorTransport.lean 2>&1 | tee /tmp/h215/H215EvaluatorTransport.log
+          lean -o /tmp/h215/H215Parity.olean im-results/agent12-h215-counted-section/H215Parity.lean 2>&1 | tee /tmp/h215/parity.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
       - name: Optional kernel replay of literal checkpoint chain
         if: inputs.certify282
