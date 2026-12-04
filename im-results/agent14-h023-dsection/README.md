@@ -84,3 +84,30 @@ The extra-zero root maps via root_zero and root_consume to root((10)^3 110 U(q,m
 ## First-contact halting cylinders (2026-12-04)
 
 [FirstContact.md](FirstContact.md) gives a locally kernel-checked arbitrary-tail transfer theorem (primitive-semantic slice) and an exact compressed frontier classifier. The independent 11-million-step check finds a second universal prepared halting buffer, z=3390. The compressed prefix yields 210 distinct infinite first-contact counter-halting families. These do not resolve blank reachability.
+
+## Admissible frontier recurrence and exact remaining obstruction
+
+[AdmissibleFrontier.md](AdmissibleFrontier.md) is the current research
+entry point. After a computed authentic seed, H023 reduces to six
+arithmetic shapes with exact first-contact intervals and five local
+transfer types (plus B halt). The new [complete legacy atlas](full_frontier.js)
+covers all depths at that seed; every eligible legacy depth above
+84777925638819447086990706571 has an admissible label or B status.
+[SmallGate.lean](SmallGate.lean) proves successful local returns
+for every even k>=4 with z=2, although this may exit the parity
+class. The open task is avoidance of B births, legacy defects,
+and the small-buffer parity exit (or closure of the new phase).
+An actual gate depth beyond the visited frontier would be a
+nonhalting witness by [FrameRenewal.lean](FrameRenewal.lean) and
+[AdmissibleFrontier.lean](AdmissibleFrontier.lean). Neither such
+a witness nor an authentic halt has been found.
+
+The new [ProtectedBlocks.lean](ProtectedBlocks.lean) gives arbitrary-size
+guarded zero-block and marker-transplant proofs; [DBlockRun.lean](DBlockRun.lean)
+bounds the consecutive same-level same-block D chain by exact
+divisibility. These are source-local kernel results, not a fully
+formal authentic prefix or repository-wide Cover. Reproduce
+the arithmetic recurrence via `node full_frontier.js seed`,
+`node full_frontier.js check 2500000`, and
+`node full_frontier.js run 100000 12000`. The finite prefix
+does not by itself prove nonhalting or change the BB6 bound.
