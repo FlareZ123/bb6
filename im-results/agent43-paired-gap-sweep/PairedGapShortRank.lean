@@ -12,7 +12,7 @@ theorem prependAlts_input (a : Nat) (c : CarryCode) :
     (prependAlts a c).input = xs a++c.input := by
   induction a with
   | zero => rfl
-  | succ a ih => simp only [prependAlts,CarryCode.input,ih,xs,List.cons_append]
+  | succ a ih => simp only [prependAlts,CarryCode.input,ih,xs,List.cons_append,List.nil_append]
 
 theorem prependAlts_rank (a : Nat) (c : CarryCode) :
     (prependAlts a c).crossCount = c.crossCount := by
@@ -40,13 +40,13 @@ theorem shortCode_spec (a : Nat) (gs : List Nat) :
   induction gs generalizing a with
   | nil =>
     simp only [shortCode,prependAlts_input,prependAlts_rank,prependAlts_ending,
-      CarryCode.input,CarryCode.crossCount,CarryCode.ending,sepWord,sepBody,xs,List.length_nil]
+      CarryCode.input,CarryCode.crossCount,CarryCode.ending,sepWord,sepBody,xs,List.length_nil, and_self]
   | cons g gs ih =>
     obtain ⟨hi,hr,he⟩ := ih g
     simp only [shortCode,prependAlts_input,prependAlts_rank,prependAlts_ending,
       CarryCode.input,CarryCode.crossCount,CarryCode.ending,hi,hr,he,
       List.length_cons,true_and]
-    simp only [sepWord,sepBody,j_eq,xs,List.cons_append,List.append_assoc]
+    simp [sepWord,sepBody,j_eq,xs,List.cons_append]
 
 /-- Short B0 calls are strictly lower-rank terminal calls, rather than
     recursive calls on a longer word of the original rank. -/
