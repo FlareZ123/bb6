@@ -42,11 +42,10 @@ if(m===0||last>=1){let n=BigInt(base)+4n*BigInt(S)+18n*BigInt(m),u;
 // Exact left scan: P-mode prefix, all interior Q blocks, terminal-zero one step.
 let n=2n*BigInt(S)+BigInt(m)+BigInt(mode==="A"?3:mode==="C"?9:10);
 let s=consume({q:2,L:{z:0,v:[]},n:0n},0,"00",depth+1);
-for(let i=v.length-2;i>=1;){let x=v[i],r=1;
- if(s.q===2&&s.L.z===3&&s.L.v.length>=2&&s.L.v[0]>=2&&good(s.L.v)&&x>=4&&x%2===0&&s.L.v.at(-1)>=2*x){
-   let lim=Math.floor(s.L.v.at(-1)/(2*x));while(r<lim&&i-r>=1&&v[i-r]===x)r++;
-   s=evenPackets(s,x,r);i-=r;
- }else{s=packet(s,x,depth+1);i--}}
+for(let i=v.length-2;i>=1;){
+ let p=packetPrefix(s,v,i);if(p.i<i){s=p.s;i=p.i}
+ else{s=packet(s,v[i],depth+1);i--}}
+
 let p=mode==="A"?[first+1,"0"]:mode==="C"?[first-2,"001100101"]:[first+3,""];
 s=consume(s,p[0],p[1],depth+1);return {q:s.q,L:s.L,n:n+s.n}}
 
@@ -90,6 +89,31 @@ function fullPacket(s,x){
  return {q:qq,L:{z:zz,v:out},n:s.n+cost};
 }
 
+// Consume maximal sufficient-capacity Q prefix, reading input exponents backwards.
+// No growing-vector copy until the entire prefix is finished.
+function packetPrefix(s,input,i){
+ let {q,L}=s,{z,v}=L,m=v.length-1,first=v[0],t=v.at(-1),b=q===1?1:0;
+ if(m<1||!good(v)||!((q===1&&z===0&&first>=3)||(q===2&&z===3&&first>=2)))return {s,i};
+ const b0=b,J=4n*BigInt(sum(v))+18n*BigInt(m-b)+28n;
+ let K=0n,weighted=0n,Bsum=0n,count=0,added=[];
+ while(i>=1){
+   let x=input[i];if(!Number.isSafeInteger(x)||x<2)throw Error("bad packet exponent");
+   let bn=x%2?1-b:b,d=2*x+2*(bn-b);
+   if(!Number.isSafeInteger(d)||t<d)break;
+   let F=BigInt(d)/2n;K+=F;weighted+=BigInt(count)*F;Bsum+=BigInt(b);
+   if(!b){if(bn){added.push(first,4*x-5);first=9}else{added.push(first);first=4*x}}
+   else {if(bn){added.push(first+4*x-9);first=9}else first+=4*x-4}
+   if(!Number.isSafeInteger(first)||!added.slice(-2).every(Number.isSafeInteger))throw Error("unsafe exponent");
+   b=bn;t-=d;i--;count++;
+   if(v.length+added.length>2000000)throw Error("vector cap");
+ }
+ if(!count)return {s,i};
+ let out=[first,...added.reverse(),...v.slice(1,-1),t];sum(out);
+ let n=K*J+4n*K*K+18n*weighted+5n*BigInt(count)+24n*Bsum+20n*BigInt(b-b0);
+ stats.packetCycles+=count;
+ return {s:{q:b?1:2,L:{z:b?0:3,v:out},n:s.n+n},i};
+}
+
 function packet(s,x,depth){if(s.q===0&&s.L.z===1&&s.L.v.length){let v=s.L.v;return {q:0,L:{z:1,v:[2,x-2+v[0],...v.slice(1)]},n:s.n+BigInt(2*x+17)}}
 if(s.q===2&&s.L.z===3&&s.L.v.length>=2&&s.L.v[0]>=2&&good(s.L.v)&&x>=4&&x%2===0&&s.L.v.at(-1)>=2*x)return evenPackets(s,x,1);
 return fullPacket(s,x)||consume(s,x-2,"00110",depth)}
@@ -111,7 +135,12 @@ for(let [q,a,z] of [[0,1,1],[2,0,3],[2,0,4],[2,0,5],[2,0,6],[1,0,0]])for(let v o
 for(let x of [4,6,8,10])for(let r of [1,2,3]){let L={z:3,v:[4,5,2*x*r+4]},s={q:2,L,n:0n},y=s;for(let j=0;j<r;j++){for(let b of "01".repeat(x-2)+"00110"){let z=rawExit(y.q,+b,y.L);y={q:z.q,L:z.L,n:y.n+z.n}}}eq(evenPackets(s,x,r),y);tested++}
 for(let k of [1,2,5]){let L={z:4,v:[5,4,4*k+2]},s={q:2,L,n:0n},y=s;for(let b of "01".repeat(2*k)){let z=rawExit(y.q,+b,y.L);y={q:z.q,L:z.L,n:y.n+z.n}}eq(consume(s,2*k,"",0),y);tested++}
 for(let [q,z] of [[1,0],[2,3],[2,4]])for(let x=2;x<=14;x++)for(let v of [[40],[3,40],[5,4,40],[7,2,3,4,40],[3,2*x],[4,2*x+2]]){let s={q,L:{z,v},n:0n},got=fullPacket(s,x);if(!got)continue;let e=s;for(let b of "01".repeat(x-2)+"00110"){let t=rawExit(e.q,+b,e.L);e={q:t.q,L:t.L,n:e.n+t.n}}eq(got,e);tested++}
+for(let [q,z] of [[1,0],[2,3]])for(let a of [3,7])for(let seq of [[2,3,4,5],[5,7,3],[2,2,2,2],[8,3,10],[3,4,5,6,7]])for(let t of [4,20,100]){
+ let s={q,L:{z,v:[a,3,t]},n:0n},input=[0,...seq.slice().reverse()],got=packetPrefix(s,input,seq.length),e=s;
+ for(let j=seq.length;j>got.i;j--){let x=input[j];for(let b of "01".repeat(x-2)+"00110"){let z=rawExit(e.q,+b,e.L);e={q:z.q,L:z.L,n:e.n+z.n}}}
+ eq(got.s,e);tested++;
+}
 return tested}
 
 if (require.main===module) { console.log('checks',check()); for(const root of [0,1,3]) console.log(JSON.stringify(runRoot(root, Number(process.argv[2]||100000),Number(process.argv[3]||500)))); }
-module.exports={exitR,packet,consume,evenPackets,fullPacket,runRoot,check};
+module.exports={exitR,packet,consume,evenPackets,fullPacket,packetPrefix,runRoot,check};
