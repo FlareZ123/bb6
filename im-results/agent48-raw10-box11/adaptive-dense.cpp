@@ -51,6 +51,7 @@ struct RadixCache{
  }
 };
 
+#ifndef BB6_RADIX_CORE_ONLY
 struct GlobalAdaptive{
  RadixCache bank,bases;
  vector<uint64_t>calls,misses;vector<size_t>ks;bool h369;size_t cap;Writer& writer;
@@ -94,3 +95,5 @@ int main(int argc,char**argv){
  cerr<<"jumps "<<jumps<<" bank "<<pow.bank.count<<" bases "<<pow.bases.count<<endl;
  for(size_t i=0;i<pow.calls.size();++i)if(pow.calls[i]>1)cerr<<i<<": "<<pow.calls[i]<<" "<<pow.misses[i]<<endl;
 }
+
+#endif

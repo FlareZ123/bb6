@@ -20,11 +20,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
-          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow; do
+          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
@@ -36,6 +36,19 @@ jobs:
           grep -F "H369Separator.compressed_binary_range' depends on axioms:" H369BinaryCarry.log
           grep -F "H013Separator.overflow_three_pairs' depends on axioms:" H013Overflow.log
           grep -F "H369Separator.overflow_three_pairs' depends on axioms:" H369Overflow.log
+          grep -F "H013Separator.feed_binary_range' depends on axioms:" H013PairRange.log
+          grep -F "H369Separator.feed_binary_range' depends on axioms:" H369PairRange.log
+      - name: Compile and compare the two independent evaluation schedules
+        run: |
+          set -euo pipefail
+          cd im-results/agent48-raw10-box11
+          g++ -O3 -std=c++17 adaptive-dense.cpp -o /tmp/dense
+          g++ -O3 -std=c++17 separator-stream.cpp -o /tmp/stream
+          for m in 013 369; do
+            /tmp/dense "$m" 135 | cut -d' ' -f1-5 > /tmp/dense-$m
+            /tmp/stream "$m" 135 | cut -d' ' -f1-5 > /tmp/stream-$m
+            diff -u /tmp/dense-$m /tmp/stream-$m
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: separator-patch-adapters
