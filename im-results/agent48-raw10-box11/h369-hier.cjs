@@ -26,10 +26,10 @@ function step(q,L,U){
     if(x===0)return [F,[1,...L],u,1];
     if(x===1)return [C,[4,...L],u,2];
     if(x===2)return [E,[1,...L],u,3];
-    return [B,L,[2,1,x-3,...u],7];
+    return [D,L,[2,1,x-3,...u],7];
   }
   if(q===F){
-    if(x===undefined)return [B,L,[2],5];
+    if(x===undefined)return [D,L,[2],5];
     if(x===0)return null;
     if(x===1)return [C,[0,...L],u,2];
     if(x===2){
@@ -39,7 +39,7 @@ function step(q,L,U){
       if(y===2)return [E,[2,...L],v,6];
       return [D,[2,...L],[1,y-3,...v],7];
     }
-    return [B,L,[2,x-3,...u],5];
+    return [D,L,[2,x-3,...u],5];
   }
   throw Error('bad mode');
 }

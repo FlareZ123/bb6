@@ -135,9 +135,9 @@ def next (s : State) : Option (Nat × State) :=
     | 0::us => out 1 F (1::l) us
     | 1::us => out 2 C (4::l) us
     | 2::us => out 3 E (1::l) us
-    | (k+3)::us => out 7 B l (2::1::k::us)
+    | (k+3)::us => out 7 D l (2::1::k::us)
   | F => match u with
-    | [] => out 5 B l [2]
+    | [] => out 5 D l [2]
     | 0::us => none
     | 1::us => out 2 C (0::l) us
     | 2::[] => out 4 A (2::l) []
@@ -145,7 +145,7 @@ def next (s : State) : Option (Nat × State) :=
     | 2::1::us => out 5 C (5::l) us
     | 2::2::us => out 6 E (2::l) us
     | 2::(k+3)::us => out 7 D (2::l) (1::k::us)
-    | (k+3)::us => out 5 B l (2::k::us)
+    | (k+3)::us => out 5 D l (2::k::us)
 
 /-- The newly extracted left-alphabet invariant. -/
 def allowed (d : Nat) : Prop := d = 0 ∨ d = 1 ∨ d = 2 ∨ d = 4 ∨ d = 5

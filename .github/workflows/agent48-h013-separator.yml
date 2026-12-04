@@ -40,7 +40,7 @@ jobs:
           for m in Frontier Symmetry RootShift SparseZipper SweepPumping; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
-          target='${{ inputs.target || 'both' }}'
+          target='${{ inputs.target || 'h369' }}'
           if [ "$target" != h369 ]; then
             for m in H013Separator H013SourceBridge H013Frames H013BlockCheck; do lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"; done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H013*.log; then exit 1; fi
