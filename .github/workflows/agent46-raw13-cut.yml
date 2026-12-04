@@ -1305,6 +1305,9 @@ jobs:
           for run in runs:
               meta=doc(f"{repo}/runs/{run}")
               assert meta["status"]=="completed", (run,meta["status"])
+              assert meta["path"]==".github/workflows/agent46-raw13-cut.yml", (run,meta["path"])
+              pin=re.search(r" source=([0-9a-f]{40})$",meta["display_title"])
+              assert pin, (run,"no exact producer source pin")
               # A failed whole run may still contain accepted independent branch jobs.
               for page in range(1,100):
                   rows=doc(f"{repo}/runs/{run}/artifacts?per_page=100&page={page}")["artifacts"]
@@ -1312,11 +1315,12 @@ jobs:
                       name=a["name"]
                       if name in wanted and not a["expired"]:
                           assert name not in found, ("duplicate producer",name)
-                          found[name]=a
+                          found[name]=(a,run,pin.group(1))
                   if len(rows)<100: break
               else: raise RuntimeError("artifact pagination exceeded")
           assert set(found)==wanted, ("missing exact branches",sorted(wanted-set(found)))
-          for name,a in sorted(found.items()):
+          receipts={}
+          for name,(a,run,pin) in sorted(found.items()):
               data=api(f"{repo}/artifacts/{a['id']}/zip")
               assert a.get("digest","")==("sha256:"+hashlib.sha256(data).hexdigest()), ("artifact digest",name)
               root=pathlib.Path("/tmp/r46-branches")/name
@@ -1324,7 +1328,10 @@ jobs:
               with zipfile.ZipFile(io.BytesIO(data)) as z:
                   assert all(not pathlib.PurePosixPath(n).is_absolute() and ".." not in pathlib.PurePosixPath(n).parts for n in z.namelist())
                   z.extractall(root)
-              print(name,a["id"],flush=True)
+              assert (root/"source-ref.txt").read_text().strip()==pin, (name,"producer source pin mismatch")
+              receipts[name]={"artifact_id":a["id"],"digest":a["digest"],"run_id":int(run),"source_ref":pin}
+              print(name,a["id"],pin,flush=True)
+          (pathlib.Path("/tmp/r46-branches")/"branch-receipts.json").write_text(json.dumps(receipts,indent=2,sort_keys=True)+"\n")
           PY
       - name: Assemble exact checked branches and report residuals
         env:
@@ -1342,9 +1349,16 @@ jobs:
           bash "$D/prepare_packed_raw46.sh" "$MV" common /tmp/r46-work /tmp/r46-zips/15220979453.zip /tmp/r46-zips/15298585428.zip /tmp/r46-zips/15320786139.zip
           export LEAN_PATH="$(cat /tmp/r46-work/lean-path.txt)"
           mapfile -t branches < <(python -c 'import json,os;print(*json.loads(os.environ["SELECTED"]),sep="\n")')
+          MIXED=0
           for k in "${branches[@]}"; do
             P="/tmp/r46-branches/raw46-packed-$MV-k$k"
-            cmp /tmp/raw46-source-ref "$P/source-ref.txt"
+            if ! cmp -s /tmp/raw46-source-ref "$P/source-ref.txt"; then MIXED=1; fi
+          done
+          if [[ "$MIXED" == 1 ]]; then
+            python "$D/validate_packed_branch_revisions.py" --root /tmp/r46-branches --mv "$MV" --selected "$SELECTED" --current "$(cat /tmp/raw46-source-ref)"
+          fi
+          for k in "${branches[@]}"; do
+            P="/tmp/r46-branches/raw46-packed-$MV-k$k"
             (cd "$P"; sha256sum -c SHA256SUMS >/dev/null)
             grep -F "'BB6.Agent12Packed.R46${MV}K${k}.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" "$P/R46${MV}K${k}Root.log"
             export LEAN_PATH="$P:$LEAN_PATH"
@@ -1352,6 +1366,9 @@ jobs:
           mkdir -p /tmp/r46-join
           python "$D/join_packed_raw46.py" "$MV" /tmp/r46-join "${branches[@]}"
           cp /tmp/raw46-source-ref /tmp/r46-join/source-ref.txt
+          for f in branch-receipts.json common-source-identities.json; do
+            if [[ -f "/tmp/r46-branches/$f" ]]; then cp "/tmp/r46-branches/$f" /tmp/r46-join/; fi
+          done
           printf '%s\n' "$SELECTED" > /tmp/r46-join/branches.json
           cd /tmp/r46-join
           NAME="Raw46Packed${MV}Join"

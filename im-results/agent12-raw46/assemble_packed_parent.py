@@ -284,13 +284,31 @@ def main():
         exact_axioms((join_root/(module+".log")).read_text(),
                      f"BB6.Agent12Raw46Packed{mv}.cover")
         common = one(join, "MixedListCut.olean").parent
+        receipt_path = join_root/"branch-receipts.json"
+        branch_receipts = json.loads(receipt_path.read_text()) if receipt_path.is_file() else {}
+        expected_names = {f"raw46-packed-{mv}-k{k}" for k in roster}
+        require(not branch_receipts or set(branch_receipts) == expected_names, "join branch receipt roster mismatch")
+        if branch_receipts:
+            pins = {v["source_ref"] for v in branch_receipts.values()}
+            if pins != {pin}:
+                common_ids = json.loads((join_root/"common-source-identities.json").read_text())
+                require(common_ids["join_source_ref"] == pin and set(common_ids["branch_source_refs"]) == pins,
+                        "mixed-source common identity receipt mismatch")
         branches = []
         for k in roster:
-            branch = fetch_named(f"raw46-packed-{mv}-k{k}")
+            branch_name = f"raw46-packed-{mv}-k{k}"
+            branch = fetch_named(branch_name)
             prefix = f"R46{mv}K{k}Root"
             folder = one(branch, prefix+".olean").parent
             verify_sums(folder)
-            require((folder/"source-ref.txt").read_text().strip()==pin, f"branch source pin mismatch {mv}/{k}")
+            branch_pin = pin
+            if branch_receipts:
+                rec = branch_receipts[branch_name]
+                art, meta = catalog[branch_name]
+                require(rec["artifact_id"] == art["id"] and rec["digest"] == art["digest"]
+                        and rec["run_id"] == meta["id"], f"branch producer identity mismatch {mv}/{k}")
+                branch_pin = rec["source_ref"]
+            require((folder/"source-ref.txt").read_text().strip()==branch_pin, f"branch source pin mismatch {mv}/{k}")
             exact_axioms((folder/(prefix+".log")).read_text(), f"BB6.Agent12Packed.R46{mv}K{k}.cover")
             branches.append(folder)
         # In the join job, each branch directory was prepended in increasing
