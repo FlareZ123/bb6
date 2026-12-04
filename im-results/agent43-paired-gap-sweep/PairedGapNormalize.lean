@@ -8,11 +8,11 @@ theorem LeftPath.cat {q p t : Q} {L R W T : List Bool} {n m : Nat}
     LeftPath q t (L++W) (T++R) (n+m) := by
   induction h with
   | nil => simpa using hs
-  | bx h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.bx ih
-  | byEdge h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.byEdge ih
-  | dx h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.dx ih
-  | fx h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.fx ih
-  | fy h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.fy ih
+  | bx h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.bx (ih hs)
+  | byEdge h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.byEdge (ih hs)
+  | dx h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.dx (ih hs)
+  | fx h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.fx (ih hs)
+  | fy h ih => simpa only [List.append_assoc,Nat.add_assoc] using LeftPath.fy (ih hs)
 
 theorem path_alts_B (k : Nat) :
     LeftPath B B (xs k) (xs k) (2*k) := by
@@ -135,10 +135,9 @@ theorem normal_B_zero_gap (v : Variant) (a : Nat) (gs : List Nat) (b : Nat) :
     obtain ⟨p,R,n,h⟩ := path_gaps_D gs b
     have h1 := (path_alts_B a).cat (LeftPath.byEdge h)
     refine ⟨.special,p,_,_,_,h1,?_⟩
-    simp only [zeroWord,LeftInit.word,xs,List.cons_append,List.append_assoc,List.nil_append,
-      show a+1+2=(a+1)+2 by rfl]
-    rw [show xs (a+1)=xs a++x from (xs_snoc a).symm]
-    simp only [List.append_assoc,List.cons_append,List.nil_append]
+    rw [show xs (a+1+2)=xs (a+2)++x from (xs_snoc (a+2)).symm]
+    simp only [zeroWord,LeftInit.word,xs,List.cons_append,List.append_assoc,List.nil_append]
+    rfl
 
 #print axioms normal_B_gap
 #print axioms normal_A_gap
