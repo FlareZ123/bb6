@@ -89,6 +89,53 @@ theorem dreturn (k : Nat) (L : List Bool) :
   exact join0 a (dend (rep doutput k++L))
 
 
+
+def seven : List Bool := [true,true,true,true,true,true,true]
+
+theorem ejoin (L R : List Bool) :
+    run0 table 10 ⟨4,[true,true,false,true,true]++L,[true,false,false,true]++R⟩ =
+      some ⟨3,dframe++seven++L,R⟩ := by rfl
+
+theorem rotatePackets (k : Nat) :
+    rep packet k++endPacket = true::(rep rotated k++[false,true]) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [rep,rep,← List.append_assoc,ih]
+    rfl
+
+/-- A run of 3*(k+1)+2 ones followed by 011 is transformed into
+    four leading ones and k+1 packets, before seven ones and the old tail
+    (the last packet includes the first two of those seven ones). -/
+theorem onePacketReturn (k : Nat) (L : List Bool) :
+    run0 table (28+10*k)
+      ⟨1,false::(rep tri (k+1)++[true,true,false,true,true]++L),[]⟩ =
+      some ⟨1,false::(four++false::(rep doutput k++seven++L)),[]⟩ := by
+  have a := enter (rep tri (k+1)++[true,true,false,true,true]++L)
+  have b : run0 table (5*(k+1))
+      ⟨4,rep tri (k+1)++[true,true,false,true,true]++L,endPacket⟩ =
+      some ⟨4,[true,true,false,true,true]++L,rep packet (k+1)++endPacket⟩ := by
+    simpa only [List.nil_append,List.append_assoc] using
+      sweepL table 4 [] [] tri packet 5 gather (k+1) ([true,true,false,true,true]++L) endPacket
+  have e : run0 table 10
+      ⟨4,[true,true,false,true,true]++L,rep packet (k+1)++endPacket⟩ =
+      some ⟨3,dframe++(seven++L),rep rotated k++[false,true]⟩ := by
+    have hh := ejoin L (rep rotated k++[false,true])
+    rw [rep, List.append_assoc, rotatePackets]
+    simpa only [List.append_assoc] using hh
+  have z := join0 (join0 (join0 a b) e) (dreturn k (seven++L))
+  rw [show 28+10*k = 7+5*(k+1)+10+(5*k+6) by omega]
+  simpa only [List.append_assoc] using z
+
+theorem bsecond (L R : List Bool) :
+    run0 table 4 ⟨4,[true,false,true,true]++L,R⟩ =
+      some ⟨1,L,[true,false,true,false]++R⟩ := by rfl
+
+theorem bgather (L R : List Bool) :
+    run0 table 5 ⟨1,tri++L,true::R⟩ =
+      some ⟨1,L,true::([false,true,false]++R)⟩ := by rfl
+
+#print axioms onePacketReturn
 #print axioms pairReturn
 #print axioms dreturn
 end BB6.Agent9Raw55OLF1LE434
