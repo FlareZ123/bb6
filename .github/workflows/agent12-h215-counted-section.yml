@@ -27,4 +27,6 @@ jobs:
           lean -o /tmp/h215/H215Contraction.olean im-results/agent12-h215-counted-section/H215Contraction.lean 2>&1 | tee /tmp/h215/contraction.log
           lean -o /tmp/h215/H215Branch.olean im-results/agent12-h215-counted-section/H215Branch.lean 2>&1 | tee /tmp/h215/branch.log
           lean -o /tmp/h215/H215Obstruction.olean im-results/agent12-h215-counted-section/H215Obstruction.lean 2>&1 | tee /tmp/h215/obstruction.log
+          lean -o /tmp/h215/H215Nested.olean im-results/agent12-h215-counted-section/H215Nested.lean 2>&1 | tee /tmp/h215/nested.log
+          lean -o /tmp/h215/H215NestedTransport.olean im-results/agent12-h215-counted-section/H215NestedTransport.lean 2>&1 | tee /tmp/h215/nestedtransport.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
