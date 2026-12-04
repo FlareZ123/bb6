@@ -6,7 +6,9 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
-- [Counted double-ray clocks and nonregularity](DoubleRayWrapper.md): source-accepted arbitrary-length CreditTrace and OddTrace lifts, exact quadratic halting and first-even counts for six standard variants. The formal finite-DFA impossibility theorem is locally kernel-checked; source acceptance tracked in [GapLean.md](GapLean.md). This restricts unrestricted prepared classifiers, not root-specific invariants.
+- [Deep finite replay](DeepReplay.md): six standard variants, 10^214–10^240 exact canonical returns, reproducible endpoint hashes and separate diagnostic tests. No all-time verdict.
+
+- [Counted double-ray clocks and nonregularity](DoubleRayWrapper.md): source-accepted arbitrary-length CreditTrace and OddTrace lifts, exact quadratic halting and first-even counts for six standard variants. The finite-DFA impossibility theorem is [source accepted](https://github.com/FlareZ123/bb6/actions/runs/47301948826). This restricts unrestricted prepared classifiers, not root-specific invariants.
 
 - [Source-accepted canonical kernel and raw halting equivalence](GapLean.md): six standard literal variants, arbitrary finite natural gaps, exact counts, monotone span and full raw halting/nonhalting iff. [Accepted source run](https://github.com/FlareZ123/bb6/actions/runs/47276131004).
 
