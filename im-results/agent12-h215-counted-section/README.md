@@ -25,7 +25,7 @@ Close a parametric return system at A0(11 L; 1 blank). Actual first such edge oc
 
 Reproduce with `g++ -O3 -std=c++17 rope.cpp -o rope && ./rope macro 100000000000000000000 1000000000 120`. The reference raw mode executes individual steps. The fixed-horizon endpoint and macro counters are in horizon.txt. The hash field is not computed beyond two million support cells (nor for sig(false)); the default printed value is not a tape hash in those cases. Use only finite horizons within the 64-bit tape-length/head and 128-bit clock limits. This is a research simulator, not a certified evaluator.
 
-## Parametric section returns (local Lean accepted, source CI in progress)
+## Parametric section returns (original-source CI accepted)
 
 First source CI [47375237692](https://github.com/FlareZ123/bb6/actions/runs/47375237692) accepted the counted shuttles and generic transport against the actual tracked Frontier.lean. New H215Section.lean proves, with only propext and Quot.sound:
 - P(k)=A0(11 (01)^k;1 blank), R(k)=A0(11 (01)^k 001;1 blank). P(6n+5) -> R(6n+7), cost (3n+2)(18n+33)+37n+85.
@@ -33,4 +33,14 @@ First source CI [47375237692](https://github.com/FlareZ123/bb6/actions/runs/4737
 - A0(11 (01)^(4n+8) 00 U;1 blank) -> A0(11 (01)^(3n+9) 1^(2n+1) U;1 blank), cost (2n+4)(12n+39)+14n+59, arbitrary untouched infinite U.
 - Blank reaches R(4) after exactly 104 ordinary steps (axiom-free relative source theorem).
 
-H215SectionTransport.lean lifts all of these to the original absolute source semantics. Local compilation succeeded using the exact copied Frontier definitions; a second source CI checks the new modules. The section rules are infinite families, not a proof of infinite iteration of the actual seed. In particular R(4) itself is outside the arbitrary-tail 4n+8 domain, and other branches are open.
+H215SectionTransport.lean lifts all of these to the original absolute source semantics. Local compilation succeeded using the exact copied Frontier definitions; [Second source CI 47376456788](https://github.com/FlareZ123/bb6/actions/runs/47376456788) accepted these modules at commit d4ccbb6545fe7335bbb35cb7b72936ac01649a44. The section rules are infinite families, not a proof of infinite iteration of the actual seed. In particular R(4) itself is outside the arbitrary-tail 4n+8 domain, and other branches are open.
+
+## Two-parameter sections and transverse contraction
+
+H215Higher.lean extends the fixed-residue returns. Put a=n+2 >=2, b>=0, with arbitrary untouched U. Exact rules:
+- A0(11 P^(4a) 1^(6b) 00 U;1 blank) -> A0(11 P^(3(a+b+1)) 1^(2a-3) U;1 blank). Cost 10+(24a+9)(2b)+2a(12a+15)+21+14(a+b).
+- A0(11 P^(4a+1) 1^(6b+5) 0 U;1 blank) -> A0(11 P^(3(a+b+2)) 1^(2a-3) U;1 blank). Cost 10+(6(4a+1)+9)(2b+2)+2a(12a+15)+21+14(a+b+1).
+
+The second rule uses the new residue-two shuttle B1(P^(k+1) 110 U; K W) -> B1(P^k 00 U; K Z W), exact 6(k+1)+9 moves.
+
+For U=blank, if the second rule's output again has the same branch parameters a',b', its parameter equations are 4a'+1=3(a+b+2), 6b'+5=2a-3. Define d=5(a-3b)-21. Then 4d'=-d and 4a'+3b'=4a+3b+1. As d is never zero on integers, any t consecutive such parameter links obey 4^t | |d0| and 4^t <= |d0|. Therefore this branch alone cannot be an infinite affine regime. H215Contraction.lean formalizes the arithmetic (including the universal no-infinite-chain theorem). The link is a statement about repeated parameter equations, not a proof of closure or classification of every tape shape. Local Lean accepted both modules, standard axioms only; CI extends the previous source workflow to check them. No global decrement claimed.
