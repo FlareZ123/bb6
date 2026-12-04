@@ -1,0 +1,3 @@
+# RD prepared obstruction accepted; use restricted authentic invariant
+
+Correction to the previous handoff: source 5e2e77d, CI 47449207587 SUCCESS, proves both rd_core_impossible and rd_reset_impossible. This refutes the unrestricted RD SectionLanguage and unrestricted ResetClosed, not blank-start nonhalting. Accepted general affine accelerator: PairedGapAffine 85323eb (47449708095), PairedGapStable cd6b598 (47450185851); arbitrary crossing motifs stabilize after one doubled warm-up under exact reserve. LB recursive 100W reduction accepted 1964753 (47449898279). See maintained LinearExit.md; no selected literal consumption.
