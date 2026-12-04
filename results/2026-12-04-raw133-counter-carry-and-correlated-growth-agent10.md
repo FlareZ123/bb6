@@ -49,3 +49,9 @@ The exact receiving-cut implementation at 596c0d8b2ca672ae7d62a84d4ae170a310f983
 - 22: `1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LF`
 
 Source-level acceptance, not simulation, establishes the leaf results. The seven-table conditional parent requires its own successful receiving proof; the remaining seven machines are not classified by this report.
+
+## Additional mixed-block theorem (accepted)
+
+Index 21, `1RB0LF1RC---0RD0RA1LE0LB0LA0RC1LE0LF`, also has an unconditional Cover for every B. The [source](../im-results/agent30-raw133-0la-neighbor/F05MixedCounterProof.lean) (cea831a8fb0f1388b9c375c3eb81c5f22eaa4fc3) is accepted in [47266147199](https://github.com/FlareZ123/bb6/actions/runs/47266147199). Its section permits an arbitrary list of 001/011 blocks on the left and arbitrary binary word after a two-zero separator on the right. Right carry uses the previously established sweep. Left restoration transfers leading 001 blocks out, rewrites the first 011 to 001, and restores the transferred blocks as 011; the blank boundary grows the word by one. The two independent lists need not be numerically correlated. This yields positive return for every member of the section and therefore nonhalting on every compatible completion. The accepted F05 count is now 17/23; unsolved indices are 0,1,14,15,18,22.
+
+The first conditional receiving audit 47265505354 failed on a generated list-membership tactic and a runner interruption (03/04); 16 exact child Covers and all but one FAR bank passed. Corrected source 5644289374eeba0f83d86c4cf526e21bfe538a6a uses `List.mem_nil_iff, or_false` and consumes the mixed-counter theorem. Targeted repair [47266632371](https://github.com/FlareZ123/bb6/actions/runs/47266632371) reuses the 16 accepted children and all completed FAR banks, checking only interrupted shard 03/04 and eight failed child roots before the six-table conditional parent. The parent is not yet accepted.
