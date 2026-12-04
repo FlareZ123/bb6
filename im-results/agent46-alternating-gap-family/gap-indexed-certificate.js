@@ -58,8 +58,20 @@ function emitDisjoint(name,D,E,W){let n=D.tr.length,l=E.tr.length,m=W.Q.length;r
 function generate(f,d=5){
  let D=ex.range(ex.build(f),d),R=require("./depth-three-range-"+f+".json"),cells=R.targets.filter(t=>t.kind==="bounded"&&t.depth!==null&&t.depth<=d),E=cells.map(t=>rect(t.xs)).reduce(ex.union);
  let W=closure(f,D),U=disjoint(D,E),v={"0RA":".ra0","1RA":".ra1","0RE":".re0","1LA":".la1"}[f];
- let source=["import GapIndexed","namespace BB6Coverage.Agent46Gap","set_option maxRecDepth 1000000","set_option maxHeartbeats 0",emitDFA("R",D),emitDFA("T",E),emitClosure("W",D,W),emitDisjoint("U",D,E,U),"theorem closed : indexedOK "+v+" R W (terminalClosed "+v+" R) = true := by decide","theorem separated : disjointOK R T U = true := by decide","theorem rootAccepted : accepted R [2,0,2] = true := by decide","theorem rootExcluded (G : List Nat) (h : LiveReach "+v+" [2,0,2] G) : accepted T G = false := root_exclusion "+v+" R W T U closed rootAccepted separated G h","#print axioms rootExcluded","end BB6Coverage.Agent46Gap"].join("\n");
- return {source,stats:{f,d,cells:cells.length,rangeStates:D.tr.length,targetStates:E.tr.length,closureStates:W.Q.length,disjointStates:U.Q.length}}
+ let proofs=[];
+ for(let i=0;i<cells.length;i++){
+  const xs=cells[i].xs;
+  if(xs.slice(0,3).some(x=>x[1])||!xs[3][1])continue;
+  const [m,x,y,z]=xs.map(t=>t[0]),P=[2,0,...Array(m).fill(3),4,...Array(x).fill(3),4,...Array(y).fill(3),4,...Array(z).fill(3)],q=read(E,0,P);
+  if(E.tr[q][3]!==q||!E.acc[E.tr[q][2]])continue;
+  const pre="([2,0] ++ List.replicate "+m+" 3 ++ [4] ++ List.replicate "+x+" 3 ++ [4] ++ List.replicate "+y+" 3 ++ [4] ++ List.replicate "+z+" 3)";
+  const word="("+pre+" ++ List.replicate k 3 ++ [2])",state="(some (Fin.ofNat "+E.tr.length+" "+q+"))";
+  proofs.push("theorem targetCell"+i+" (k : Nat) : accepted T "+word+" = true := by\n  unfold accepted\n  rw [dRead_append]\n  rw [show dRead T (some T.start) "+pre+" = "+state+" by decide]\n  rw [dRead_append]\n  rw [dRead_replicate_loop T "+state+" 3 (by decide) k]\n  decide",
+  "theorem excludedCell"+i+" (k : Nat) : ¬ LiveReach "+v+" [2,0,2] "+word+" := by\n  intro h\n  have he := rootExcluded _ h\n  rw [targetCell"+i+"] at he\n  contradiction",
+  "theorem excludedIterate"+i+" (k j t : Nat) : iterate "+v+" j [2,0,2] ≠ .live t "+word+" := by\n  intro h\n  exact excludedCell"+i+" k (iterate_liveReach "+v+" j t _ _ h)");
+ }
+ let source=["import GapIndexed","namespace BB6Coverage.Agent46Gap","set_option maxRecDepth 1000000","set_option maxHeartbeats 0",emitDFA("R",D),emitDFA("T",E),emitClosure("W",D,W),emitDisjoint("U",D,E,U),"theorem closed : indexedOK "+v+" R W (terminalClosed "+v+" R) = true := by decide","theorem separated : disjointOK R T U = true := by decide","theorem rootAccepted : accepted R [2,0,2] = true := by decide","theorem rootExcluded (G : List Nat) (h : LiveReach "+v+" [2,0,2] G) : accepted T G = false := root_exclusion "+v+" R W T U closed rootAccepted separated G h","theorem dRead_replicate_loop (D : GapDFA n K) (q : Option (Fin n)) (g : Nat) (h : dNext D q g = q) (k : Nat) : dRead D q (List.replicate k g) = q := by\n  induction k with\n  | zero => rfl\n  | succ k ih => simp [List.replicate_succ,dRead,h,ih]",...proofs,"#print axioms rootExcluded","end BB6Coverage.Agent46Gap"].join("\n");
+ return {source,stats:{f,d,cells:cells.length,explicitCells:proofs.length/3,rangeStates:D.tr.length,targetStates:E.tr.length,closureStates:W.Q.length,disjointStates:U.Q.length}}
 }
 module.exports={generate,closure,disjoint,rect};
 if(require.main===module){let r=generate(process.argv[2]||"0RE",Number(process.argv[3]||5));console.error(JSON.stringify(r.stats));console.log(r.source)}
