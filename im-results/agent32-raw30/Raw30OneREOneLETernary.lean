@@ -1,6 +1,6 @@
 import SweepPumping
 namespace BB6.Agent32Raw30OneREOneLETernary
-open BB6Coverage BB6Coverage.Agent31Pump
+open BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent50Zipper
 def table (v : Bool) : PartialMachine := fun s => match s.1.val,s.2 with
   | 0,false => some (some ⟨true,true,1⟩)
   | 0,true => some (some ⟨true,true,4⟩)
