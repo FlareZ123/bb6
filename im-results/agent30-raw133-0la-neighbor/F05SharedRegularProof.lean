@@ -325,7 +325,7 @@ def tree1 : Tree :=
     (.leaf ⟨[false],[true],[],[],0,false⟩))
   (.leaf ⟨[true],[],[],[],0,false⟩)
 
-/-- Each column is a base-512 natural number. Its q-th digit
+/- Each column is a base-512 natural number. Its q-th digit
 is exactly the old transition at state q. Kernel Nat division avoids
 rebuilding a 360-row array on every transition. -/
 set_option exponentiation.threshold 20000
