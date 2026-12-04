@@ -51,3 +51,5 @@ A useful conjectural dimension-independent form is C_r=24535*4^{r-1}+3451156, R_
 Two more dimensions were checked by the same exact local polynomial execution, r=7 and r=11, now included in symbolic_cycle.py. Thus the proved family dimensions are 7 through 11 inclusive (not all r). For r=7 bounds [1000000000,32868,8292,2148,612,228,132], C=103946516, R=311778108, K=215032411661472657, Q=[11228288644,553110,138390,34710,8790,2310,690]. For r=11 bounds [10000000000000,8388708,2097252,524388,131172,32868,8292,2148,612,228,132], C=25730263316, R=77175061308, K=13248113127398040204777, Q=[2779396920964,141557910,35389590,8847510,2211990,553110,138390,34710,8790,2310,690]. The conjectural dimension-independent formulas agree here too.
 
 The exact numeric continuation from event 6023 to 6073, followed by 531 admissible r=8 cycles, reaches event 14038, still odd-3, at a 529-digit primitive clock. See frontier14038.json for both jump endpoints. No verdict.
+
+Conjectural clock constant, interpolated from the five proved dimensions: with h=4^(r-1), K_r=12046150044*h^2+3081104985506*h+311344384241527+150*r. This is only a fit, not a dimension-independent proof.
