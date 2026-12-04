@@ -3,6 +3,9 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
+  OneREZeroLE) root="1RB---1RC---0RD1RE1LB---0LE---------"; nodes=348169; open=8039; ng=7637; runs=400 ;;
+  OneREOneLC) root="1RB---1RC---0RD1RE1LB---1LC---------"; nodes=435169; open=14687; ng=13853; runs=833 ;;
+  OneREOneLE) root="1RB---1RC---0RD1RE1LB---1LE---------"; nodes=512065; open=9654; ng=9144; runs=503 ;;
   ZeroREOneLD) root="1RB---1RC---0RD0RE1LB---1LD---------"; nodes=1173961; open=50911; ng=47946; runs=2644 ;;
   ZeroREOneLF) root="1RB---1RC---0RD0RE1LB---1LF---------"; nodes=1320721; open=61162; ng=59095; runs=1900 ;;
   ZeroREOneRD) root="1RB---1RC---0RD0RE1LB---1RD---------"; nodes=719593; open=28835; ng=27231; runs=1511 ;;
@@ -110,7 +113,32 @@ test "$(wc -l < "$prefix.ngram")" = "$ng"
 test "$(wc -l < "$prefix.run")" = "$runs"
 : > "$prefix-late.tsv"
 : > extra-child.manifest
-if [[ "$label" == OneLBOneLD ]]; then
+if [[ "$label" == OneREOneLE ]]; then
+  for mod in SweepPumping Agent46AutoPump Raw30OneREOneLEPumps Raw30OneREOneLETernary Raw30OneREOneLER0Low3 Raw30OneREOneLER0Low5 Raw30OneREOneLER0 Raw30OneREOneLER2 Raw30OneREOneLEAdapters; do
+    "$LEAN" -o "$mod.olean" "$mod.lean"
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB1LA1RC0RF0RD1RE1LB0LB1LE0LA---0RE Raw30OneREOneLER0 BB6.Agent32Raw30OneREOneLER0 never
+1RB0LA1RC1LA0RD1RE1LB1RF1LE0LB0RA--- Raw30OneREOneLEPumps BB6.Agent32Raw30OneREOneLEPumps.R1 never
+1RB---1RC0LC0RD1RE1LB0RF1LE0LF0LB0RA Raw30OneREOneLER2 BB6.Agent32Raw30OneREOneLER2 never
+1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RA1LF Raw30OneREOneLEAdapters BB6.Agent32Raw30OneREOneLEAdapters.R3 never
+1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RB1LF Raw30OneREOneLEAdapters BB6.Agent32Raw30OneREOneLEAdapters.R4 never
+1RB---1RC0LB0RD1RE1LB0LD1LE0RF0RA1RD Raw30OneREOneLEPumps BB6.Agent32Raw30OneREOneLEPumps.R5 never
+1RB0LA1RC---0RD1RE1LB1RA1LE1LF1RA0LC Raw30OneREOneLEPumps BB6.Agent32Raw30OneREOneLEPumps.R6 never
+EOF
+elif [[ "$label" == OneREZeroLE ]]; then
+  for mod in SweepPumping Raw30OneREZeroLECounter Raw30OneREZeroLEAdapters; do
+    "$LEAN" -o "$mod.olean" "$mod.lean"
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB---1RC0LF0RD1RE1LB1RA0LE1RD0RA0LF Raw30OneREZeroLEAdapters BB6.Agent32Raw30OneREZeroLEAdapters.RA never
+1RB---1RC0LF0RD1RE1LB1RA0LE1RD0RB0LF Raw30OneREZeroLEAdapters BB6.Agent32Raw30OneREZeroLEAdapters.RB never
+EOF
+elif [[ "$label" == OneREOneLC ]]; then
+  ./discover "1RB0LD1RC---0RD1RE1LB1LF1LC0RE0LA0LE" 2000 8 "$prefix-single"
+  test "$(wc -l < "$prefix-single.tsv")" = 1
+  cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+elif [[ "$label" == OneLBOneLD ]]; then
   "$LEAN" -o Raw30OneLBOneLDGrowth.olean Raw30OneLBOneLDGrowth.lean
   cat > extra-child.manifest <<'EOF'
 1RB0RF1RC1LD0RD1LB1LB0LE0LA1LA0RC--- Raw30OneLBOneLDGrowth BB6.Agent32Raw30OneLBOneLDGrowth never

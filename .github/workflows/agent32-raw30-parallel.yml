@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [ OneREOneLER2, OneREOneLER0, OneREOneLETernary, OneREOneLEPumps, OneREZeroLECounter, ZeroRELD280, ZeroRELD50, ZeroRELD243, ZeroRELDPeriodic, ZeroRELD57, ZeroREOneLD, ZeroREOneLDBlocks, ZeroREOneLF, ZeroRELF124Split, ZeroRELF124Recovery, ZeroRELF124Join, ZeroRELF34Split, ZeroREOneLFBlocks, ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91CoverJoin, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
+        options: [OneREOneLE, OneREZeroLE, OneREOneLC,  OneREOneLER2, OneREOneLER0, OneREOneLETernary, OneREOneLEPumps, OneREZeroLECounter, ZeroRELD280, ZeroRELD50, ZeroRELD243, ZeroRELDPeriodic, ZeroRELD57, ZeroREOneLD, ZeroREOneLDBlocks, ZeroREOneLF, ZeroRELF124Split, ZeroRELF124Recovery, ZeroRELF124Join, ZeroRELF34Split, ZeroREOneLFBlocks, ZeroRELF124, ZeroRELF34, ZeroRELF91SweepA, ZeroRELF91SweepB, ZeroRELF91SweepC, ZeroRELF91SweepD, ZeroRELF91SweepE, ZeroRELF91Cover, ZeroRELF91CoverJoin, ZeroRELF91, ZeroREPacketGap, ZeroREOneLF59, ZeroREOneLF52_53, ZeroREAdditionalPumps, ZeroREOneRD, ZeroREOneRD3133Growth, ZeroREOneRD77, ZeroREOneRD79, ZeroREOneRD37, ZeroREOneRD3133Sweep, ZeroREOneRD17, ZeroREOneRD45, ZeroREOneRD74, ZeroREOneRD90, ZeroREOneLF65_67, ZeroREOneLD57, ZeroREOneLE, ZeroREBinaryCounter, ZeroREOneRF, ZeroREOneRFCarry, ZeroREOneRFStack, ZeroREOneRFPump, ZeroREZeroLE, ZeroREZeroLEPump, ZeroREZeroRF, ZeroREOneLC, ZeroREOneLA, ZeroREOneLASweep, ZeroREOneLAPeriodThree, ZeroREZeroLD, ZeroREZeroLF, ZeroREZeroLDCounter, ZeroREJoin, ZeroLAZeroLE, ZeroLAZeroRE, ZeroLAOneLE, ZeroLAZeroLECounter, ZeroLAZeroLB, ZeroLAOneLB, ZeroLAOneLD, ZeroLAOneRD, ZeroLAOneLA, ZeroLAOneRE, ZeroLAZeroLD, ZeroLAOneLC, OneLBZeroLE, OneLBOneLE, ZeroLDOneRE, ZeroLDOneLA, ZeroLDZeroLE, ZeroLDOneLE, OneLCZeroRA, OneLCZeroRB, OneLCOneRB, OneLCOneLA, OneLCOneRA, OneLCOneRD, OneLCZeroRE, OneLCZeroLE, OneLCOneRE, OneLCOneLE, OneLCOneLEHalter]
         required: true
       source_ref:
         type: string
@@ -87,6 +87,15 @@ jobs:
           if [[ "$CHILD" == OneLCOneRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCOneREFAR,Raw30OneLCOneREBinary}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCZeroLE ]]; then cp "$d/Raw30OneLCZeroLEFAR.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCZeroRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCZeroRERadix,Raw30OneLCZeroREBinary,Raw30OneLCZeroRESweep}.lean "$w/"; fi
+          if [[ "$CHILD" == OneREOneLE ]]; then
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+            cp im-results/agent46-raw13-cut/Agent46AutoPump.lean "$w/"
+            cp "$d/"{Raw30OneREOneLEPumps,Raw30OneREOneLETernary,Raw30OneREOneLER0Low3,Raw30OneREOneLER0Low5,Raw30OneREOneLER0,Raw30OneREOneLER2,Raw30OneREOneLEAdapters}.lean "$w/"
+          fi
+          if [[ "$CHILD" == OneREZeroLE ]]; then
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+            cp "$d/"{Raw30OneREZeroLECounter,Raw30OneREZeroLEAdapters}.lean "$w/"
+          fi
           if [[ "$CHILD" == ZeroREOneLD ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
             cp im-results/agent46-raw13-cut/Agent46AutoPump{,N}.lean "$w/"
