@@ -1,5 +1,6 @@
 import Raw30ZeroREPacketGap
 import Raw30ZeroRELDLate66Cover
+import Raw30ZeroRELDLate69Cover
 import Raw30ZeroRELDLate101Cover
 import Raw30ZeroRELDLate117Cover
 import Raw30ZeroRELDLate118Cover
@@ -21,6 +22,13 @@ theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 100000 m :=
   intro k d hk hd
   exact Nat.le_trans (BB6.Agent32Raw30ZeroRELDLate66Cover.safe m hm k d hk hd) (by decide)
 end LD66
+
+namespace LD69
+abbrev table := BB6.Agent32Raw30ZeroRELDLate69Cover.parent
+theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 100000 m := by
+  intro k d hk hd
+  exact Nat.le_trans (BB6.Agent32Raw30ZeroRELDLate69Cover.safe m hm k d hk hd) (by decide)
+end LD69
 
 namespace LD101
 abbrev table := BB6.Agent32Raw30ZeroRELDLate101Cover.parent
@@ -50,6 +58,7 @@ theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 100000 m :=
   exact Nat.le_trans (BB6.Agent32Raw30ZeroRELDLate118Cover.safe m hm k d hk hd) (by decide)
 end LD118
 
+#print axioms LD69.safe
 #print axioms LD118.safe
 #print axioms LD8.never
 #print axioms LD101.safe
