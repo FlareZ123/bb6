@@ -82,7 +82,12 @@ class Grammar{
   // Internal even transfer yields the exception E(z,k).
   let k=P+q+1n,z=m-1n,K=k-1n,entry=2n*P+2n+7n*q+3n*m+18n;
   assert(k>=4n&&!odd(k)&&z%4n===2n,'invalid even gate');
-  if(z===2n){this.stop={kind:'small-z2',k,z,clock:t+entry,F:H};return;}
+  if(z===2n){
+   // SmallGate.lean proves these successful returns; their frontier parity
+   // need not remain in the admissible class, so stop rather than extrapolate.
+   let ret=k===4n?{p:5n,m:6n,dt:42n}:k===6n?{p:8n,m:4n,dt:90n}:{p:k+2n,m:11n,dt:4n*k+403n};
+   this.stop={kind:'small-z2-parity-exit',k,z,clock:t+entry,F:H,return:ret,returnClock:t+entry+ret.dt};return;
+  }
   let d=z-3n;
   if(d>H){
    // The S -> buffered S prefix leaves at least H zero cells.
