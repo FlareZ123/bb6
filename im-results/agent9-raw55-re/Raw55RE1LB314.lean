@@ -187,6 +187,7 @@ theorem section_progress (m : Machine) (hm : compatible table m)
     rw [hq,hl,hr]
     simp only [List.replicate_succ,List.replicate_zero,List.append_nil,List.append_assoc]
     rw [hW, List.append_assoc (ones k) [false] T]
+    rfl
   have h : (zrun table (16*n+2*k+42) zp).map project =
       some (B [] (rep P (n+3)++[false,false]++zeros k++[true]++T)) := by
     rw [run_project,hp]
