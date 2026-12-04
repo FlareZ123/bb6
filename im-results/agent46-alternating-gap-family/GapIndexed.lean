@@ -239,6 +239,7 @@ theorem iterate_liveReach (v : Variant) (k n : Nat) (G H : List Nat)
     | halted t => rw [he] at h; contradiction
     | live t J =>
       rw [he] at h
+      change addReturn t (iterate v k J) = .live n H at h
       cases hj : iterate v k J with
       | halted u => rw [hj] at h; contradiction
       | live u L =>
