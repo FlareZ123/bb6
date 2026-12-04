@@ -26,14 +26,15 @@ jobs:
           cp im-results/agent8-coverage-contract/{Frontier,Symmetry,RootShift}.lean /tmp/h013-check/
           cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/h013-check/
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/h013-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,SourceBridge,Frames}.lean /tmp/h013-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,SourceBridge,Frames,BlockCheck}.lean /tmp/h013-check/
           cd /tmp/h013-check
           export LEAN_PATH="$PWD"
           lean --version
-          for m in Frontier Symmetry RootShift SparseZipper SweepPumping H013Separator H013SourceBridge H013Frames; do
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping H013Separator H013SourceBridge H013Frames H013BlockCheck; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H013*.log; then exit 1; fi
           grep -F "H013Separator.exact_clock' depends on axioms: [propext, Classical.choice, Quot.sound]" H013Separator.log
           grep -F "BB6.Agent48H013.never' depends on axioms:" H013SourceBridge.log
           grep -F "H013Separator.alphabet_bad_halt' depends on axioms: [propext, Classical.choice, Quot.sound]" H013Frames.log
+          grep -F "H013Separator.evalFrame_sound' depends on axioms: [propext, Classical.choice, Quot.sound]" H013BlockCheck.log
