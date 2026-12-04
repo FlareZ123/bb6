@@ -186,7 +186,7 @@ theorem section_progress (m : Machine) (hm : compatible table m)
     change (⟨z.q,z.l++List.replicate 0 false,z.r++List.replicate 1 false⟩ : Z0) = _
     rw [hq,hl,hr]
     simp only [List.replicate_succ,List.replicate_zero,List.append_nil,List.append_assoc]
-    rw [← hW]
+    rw [hW, List.append_assoc (ones k) [false] T]
   have h : (zrun table (16*n+2*k+42) zp).map project =
       some (B [] (rep P (n+3)++[false,false]++zeros k++[true]++T)) := by
     rw [run_project,hp]
@@ -199,7 +199,7 @@ theorem section_progress (m : Machine) (hm : compatible table m)
     have hrun := zrun_sound table m hm (16*n+2*k+42) zp z' hz
     rw [show embed zp = embed z from BB6.Agent9Raw55OLF874Macro.embed_padded z 0 1] at hrun
     refine ⟨16*n+2*k+42,z',by omega,hrun,n+2,zeros k++[true]++T,congrArg Z0.q he,congrArg Z0.l he,?_⟩
-    simpa only [List.append_assoc] using congrArg Z0.r he
+    simpa only [project, B, show n+2+1 = n+3 by omega, List.append_assoc] using congrArg Z0.r he
 
 /-- All completions of the missing A1 transition are nonhalting. -/
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by
