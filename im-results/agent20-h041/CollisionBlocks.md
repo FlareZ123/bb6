@@ -6,9 +6,7 @@ Use A=02, B=22, C=00, P=C2, and G(U)=F-normalization of 2U (as in Deficit.md).
 
 For arbitrary suffix T and g>=1, the exact six-call block
     F^6(2 B A^g T)=A^3 2 B A^{g-1} T
-holds. In binary digits (2 represented by 1), it is the literal prefix trace
-    11101 -> 0010011 -> 0110011 -> 0100111 -> 0101111
-where the last displayed transition is not the complete six-call trace; the authoritative verification is the finite-prefix checker below, which performs all six calls on 11101 and obtains 010101111. No scan goes beyond the displayed prefix. The block has L=13,S=8, and leading prefix grows by 3. Thus g blocks cost 6g calls, L=13g+9g(g-1), S=8g; adding a residual evaluation of h calls contributes 3gh to L. The prefix deficit advances by 3g.
+holds. The six calls are verified on the five-digit finite prefix (2,2,2,0,2) by the checker below; no scan goes beyond that prefix. The block has L=13,S=8, and leading prefix grows by 3. Thus g blocks cost 6g calls, L=13g+9g(g-1), S=8g; adding a residual evaluation of h calls contributes 3gh to L. The prefix deficit advances by 3g.
 
 ## Multiple adjacent defects
 
