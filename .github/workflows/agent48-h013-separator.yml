@@ -9,7 +9,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [h013, h369, both]
+        options: [h013, h369, both, f0]
         default: both
 permissions:
   contents: read
@@ -34,6 +34,7 @@ jobs:
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/h013-check/
           cp im-results/agent48-raw10-box11/H013{Separator,SourceBridge,Frames,BlockCheck}.lean /tmp/h013-check/
           cp im-results/agent48-raw10-box11/H369{Separator,SourceBridge,Frames,BlockCheck,LowScan}.lean /tmp/h013-check/
+          cp im-results/agent48-raw10-box11/F0BlankRight.lean /tmp/h013-check/
           cd /tmp/h013-check
           export LEAN_PATH="$PWD"
           lean --version
@@ -41,6 +42,13 @@ jobs:
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           target='${{ inputs.target || 'h369' }}'
+          if [ "$target" = f0 ]; then
+            lean -j1 -o F0BlankRight.olean F0BlankRight.lean | tee F0BlankRight.log
+            if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' F0BlankRight.log; then exit 1; fi
+            grep -F "BB6.Agent48F0BlankRight.batchClosed' depends on axioms: [propext, Quot.sound]" F0BlankRight.log
+            grep -F "BB6.Agent48F0BlankRight.longGapReturn' depends on axioms: [propext, Quot.sound]" F0BlankRight.log
+            exit 0
+          fi
           if [ "$target" != h369 ]; then
             for m in H013Separator H013SourceBridge H013Frames H013BlockCheck; do lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"; done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H013*.log; then exit 1; fi
