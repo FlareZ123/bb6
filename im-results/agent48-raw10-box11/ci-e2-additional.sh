@@ -54,6 +54,37 @@ if [[ "${TARGET:-}" == "e2cut" || "${TARGET:-}" == "e2extend" || "${TARGET:-}" =
   bash "$D/ci-e2-cut.sh" "$D"
   exit
 fi
+if [[ "${TARGET:-}" == "e2waveparent" ]]; then
+  # Reconstruct the previously accepted import graph, without rerunning the F0
+  # BiDFA or the traveling wave. Consume the checked artifacts by exact digest.
+  [[ "${WAVE_ARTIFACT:-}" =~ ^[0-9]+$ ]]
+  [[ "${WAVE_DIGEST:-}" =~ ^[a-f0-9]{64}$ ]]
+  TARGET=e2d22parent bash "$D/ci-e2-reduced.sh" "$D"
+  for dir in "$PWD"/hosted-e2/B* "$PWD"/hosted-e2-reduced/B*; do
+    export LEAN_PATH="$LEAN_PATH:$dir"
+  done
+  z="/tmp/box11-zips/15799316037.zip"
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15799316037/zip" > "$z"
+  echo "91b9680048bff7e438f1ff8acfb65d421fb56b6492cd15d20d8c10f703d65fdb  $z" | sha256sum -c -
+  unzip -jo "$z" "BiDFA.*" "E2B20F0BiDFA.*" "Box11E2ReducedF0.*" -d "$PWD"
+  cmp "$D/Box11E2ReducedF0.lean" Box11E2ReducedF0.lean
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2ReducedF0.log
+  z="/tmp/box11-zips/$WAVE_ARTIFACT.zip"
+  gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$WAVE_ARTIFACT/zip" > "$z"
+  echo "$WAVE_DIGEST  $z" | sha256sum -c -
+  unzip -jo "$z" "F0*.olean" "F0*.lean" "F0*.log" -d "$PWD"
+  cmp "$D/F0BlankRight.lean" F0BlankRight.lean
+  mkdir -p wave-regenerated
+  python3 "$D/f0-wave-generate.py" wave-regenerated
+  for f in wave-regenerated/F0Wave*.lean; do cmp "$f" "$(basename "$f")"; done
+  grep -E "never' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" F0Wave.log
+  cp "$D/Box11E2ReducedF0Wave.lean" .
+  lean -j1 -o Box11E2ReducedF0Wave.olean Box11E2ReducedF0Wave.lean | tee Box11E2ReducedF0Wave.log
+  if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' Box11E2ReducedF0Wave.log; then exit 1; fi
+  grep -F "source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2ReducedF0Wave.log
+  cp Box11E2ReducedF0Wave.{lean,olean,log} /tmp/box11-e2-output/
+  exit 0
+fi
 if [[ "${TARGET:-}" == "e2f0parent" ]]; then
   TARGET=e2d22parent bash "$D/ci-e2-reduced.sh" "$D"
   for dir in "$PWD"/hosted-e2/B* "$PWD"/hosted-e2-reduced/B*; do
