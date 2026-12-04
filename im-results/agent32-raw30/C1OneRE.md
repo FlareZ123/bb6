@@ -21,3 +21,5 @@ Local discovery candidate counts for E0=0LE: 8,039 open leaves, 7,637 NGram, 400
 ## Accepted exact child covers, 4 December 2026
 
 The full E0=0LE child cover has passed all shards and final assembly in [47304070586](https://github.com/FlareZ123/bb6/actions/runs/47304070586), source 7262286e9f9a312f18f333ce29f0a346d32f5ef7, artifact 15826381917, bound 2000. E0=1LE passed 47301172528 and is consumed into the parent in 47305617959 (artifact 15824689777). The accepted-manifest now pins both; fresh composition required to consume the second. See OneREAdditionalCensus.md. No global decrement claimed.
+
+Two-child composition [47306337526](https://github.com/FlareZ123/bb6/actions/runs/47306337526) SUCCESS at 1a49a272bdad63e909f42dd5332d2b126d94af9e; artifact 15826593655, SHA256 f8239cd3a35aeb53482ccb00a02be63c9462799a9af356711ef59d4181b710ae. Remaining exact moveCodes [0,2,4,6,10,12,14,15,20,21,22,23], literal mass 2929687500. Parent conditional at floor20000; not a full cover. 1LC child run 47306365922 queued.

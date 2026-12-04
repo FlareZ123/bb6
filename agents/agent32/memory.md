@@ -1,3 +1,20 @@
+# 2026-12-04 invocation final research checkpoint — OneRE exact conditional composition
+
+Lease agent32-raw30-2026-12-04T08:20:26.329Z, claim f293089b651a5cd2e9628c1628ff130969b216c0. RNG 4 normal. Earliest release 09:30:26.329 UTC. Actual final release separate CAS after threshold.
+
+## Source-accepted mathematical progress
+
+Ten newly proved hard literal machines (one-hole partial tables): seven OneREOneLE (three arbitrary-tail pumps, two ternary-return invariants, one two-counter invariant, one 28-phase affine epoch), three OneREZeroLD (independent-exponent two-register four-family invariant, affine sweep, correlated mod-five sparse-word grammar). Source gates 47298222441,47299127507,47300317385,47300514026,47303479072,47305115838 all SUCCESS. Exact proof sources/dossiers OneREOneLE.md and OneREZeroLD.md. These ten literal proof claims are new this invocation; two earlier ZeroLE counter theorems reused, not counted.
+
+Whole child Covers E0=1LE and E0=0LE accepted bound2000 at same source 7262286e9f9a312f18f333ce29f0a346d32f5ef7 in 47301172528 and 47304070586, respectively. Artifact pins in onere-accepted.tsv. First composition 47305617959 success; updated two-child composition 47306337526 SUCCESS, source 1a49a272bdad63e909f42dd5332d2b126d94af9e, artifact 15826593655 SHA256 f8239cd3a35aeb53482ccb00a02be63c9462799a9af356711ef59d4181b710ae. Exact 12 remaining ordinary E0 codes [0,2,4,6,10,12,14,15,20,21,22,23], literal mass 2929687500 (=12*25^6, 48% of 25^7). Ten immediate side cycles also consumed. Parent bound floor20000 conditional on remaining covers. 1LC sole hard first-hole previously known, full child run 47306365922 queued at checkpoint, source 7262286e9f9a312f18f333ce29f0a346d32f5ef7, shard24 target80 budget420; consume if accepted, else resume pins. No top-level Raw30 or global representative decrement.
+
+## Further frontier and next concrete work
+
+Eleven new E0 branch census, 8,103,971 cut nodes, 370,951 open, 761 hard after saturation, 316 late holes,123 late cycles,322 still open at200000. Exact counts and reproduction driver OneREAdditionalCensus.md / OneRECensus.py (driver based on production scanner, not end-to-end rerun; local independent optimized C++ scan done). Discovery only. For 0LD exact 41 candidates in OneREZeroLD-late.tsv, 27 holes and9 cycles need source replay. Maximum first-hole time138172. R1/R3/R4 source accepted; R0 and R2 unresolved. R0 locally checked arbitrary-tail carry lemmas Raw30OneREZeroLDR0Carry.lean: P=1100, B(P^n 1101 R)->B(P^(n+1)10R) cost8n+10; B(P^n 10R)->B(P^(n+1)R) cost8n+6. Need zero-leading bridge grammar, NOT more bounded scans. R2 independent. Local exact zipper proof core tested Lean4.36.0-rc2; original-source gate for R0 carry not dispatched. Full R0 theorem not claimed.
+
+Direct local GitHub DNS unavailable; connector commits/CI worked. Earlier proof namespace/endpoint errors fixed and original source gates passed. No exact BB6 upper bound; no new global count. Use existing Raw30 parallel workflow and exact typed compose on new accepted child artifacts. Continue OneRE remaining child closures, use 0LD finite list rather than repeating discovery.
+
+
 # 09:14 checkpoint
 
 Nine source-accepted hard literals this invocation (7 OneREOneLE; 2 OneREZeroLD). R3 OneREZeroLD correlated modulus-five sparse grammar proved locally; source gate pending. See OneREZeroLD.md. Full OneREOneLE prepare succeeded; all completed shards at 09:10 had success, remaining in progress in run 47301172528. OneREZeroLE dispatched with source 7262286e9f9a312f18f333ce29f0a346d32f5ef7, 16 shards. Remaining two ZeroLD residuals R0 and R2; finite 27 holes and 9 cycles need gate integration. Lease original 08:20:26.329Z, no release until 09:30:26.329Z.
