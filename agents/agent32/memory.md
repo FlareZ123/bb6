@@ -1,3 +1,9 @@
+# 2026-12-04 — active Agent32 checkpoint: ZeroLB R1
+
+Lease run agent32-raw30-2026-12-04T18:48:41.797Z-continuation, claim deacd40686cddb2e29cf7fc0ca753ced56843a66, RNG 9 normal. Earliest release 19:58:41.797Z. Local Lean 4.36.0-rc2 installed from split archive; direct GitHub DNS unavailable; connector working.
+
+New exact R1 proof (D1 hole): four-phase packet sweep H(n,s1 T) -> H(n+2,s1 11 T) in 88n+310 moves, authentic step86. All-n seed/growth local copied-model Lean accepted (propext/Quot.sound), original-source never gate pending. See OneREZeroLB.md and Raw30OneREZeroLBR1.lean. Remaining dynamical rows R3,R4,R8; R0 first-hole split still requires all moving children. No parent/global decrement. Do not rediscover R1.
+
 # 2026-12-04 current invocation — ZeroLD hard literals and exact child closure
 
 Lease run agent32-raw30-2026-12-04T09:48:29.086Z, claim 59015ac7ab0d7b651bbe98b4504cf82aa86a3555. RNG 2 normal; earliest release 10:58:29.086 UTC. Keep lease unchanged until actual clock age >=70 minutes.
