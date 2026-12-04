@@ -87,6 +87,12 @@ jobs:
           if [[ "$CHILD" == OneLCOneRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCOneREFAR,Raw30OneLCOneREBinary}.lean "$w/"; fi
           if [[ "$CHILD" == OneLCZeroLE ]]; then cp "$d/Raw30OneLCZeroLEFAR.lean" "$w/"; fi
           if [[ "$CHILD" == OneLCZeroRE ]]; then cp "$d/"{Raw30OneLCOneRDCounter,Raw30OneLCZeroRERadix,Raw30OneLCZeroREBinary,Raw30OneLCZeroRESweep}.lean "$w/"; fi
+          if [[ "$CHILD" == ZeroREOneLD ]]; then
+            cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+            cp im-results/agent46-raw13-cut/Agent46AutoPump{,N}.lean "$w/"
+            cp "$d/Raw30ZeroRELDAdapters.lean" "$d/prepare_1LD_partial.py" "$d/discovery-46865799811/1LD.json" "$w/"
+            bash "$d/fetch_ld_inputs.sh" "$w" "$d"
+          fi
           if [[ "$CHILD" == ZeroREOneLF ]]; then
             cp "$d/"{Raw30ZeroREAdditionalPumps,Raw30ZeroREPacketGap,Raw30ZeroREOneLF52_53,Raw30ZeroREOneLF59,Raw30ZeroREOneLF65_67,Raw30ZeroRELFAdapters}.lean "$w/"
             cp "$d/prepare_1LF_partial.py" "$d/discovery-46865799811/1LF.json" "$w/"

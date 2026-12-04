@@ -5,6 +5,15 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  ZeroREOneLD)
+    python3 prepare_1LD_partial.py 1LD.json 1LD-partial
+    test ! -s 1LD-partial/open-hard.tsv
+    for mod in SweepPumping Agent46AutoPump Agent46AutoPumpN; do
+      "$LEAN" -o "$mod.olean" "$mod.lean"
+    done
+    cat 1LD-partial/extra-child.manifest >> extra-child.manifest
+    cp 1LD-partial/block-hard.manifest block-hard.manifest
+    late_count=154 ;;
   ZeroREOneLF)
     python3 prepare_1LF_partial.py 1LF.json 1LF-partial
     for mod in Raw30ZeroREAdditionalPumps Raw30ZeroREPacketGap Raw30ZeroREOneLF52_53 Raw30ZeroREOneLF59 Raw30ZeroREOneLF65_67 Raw30ZeroRELFAdapters; do
@@ -591,19 +600,24 @@ EOF
     late_count=1 ;;
   *) echo "unsupported label: $label" >&2; exit 1 ;;
 esac
-for w in $(cut -d' ' -f2 block-hard.manifest | sort -un); do
+for w in $({ cut -d' ' -f2 block-hard.manifest; if [[ "$label" == ZeroREOneLD ]]; then printf '%s\n' 2 4 5 6 7; fi; } | sort -un); do
   python3 specialize.py "$w"
   sed "s/WIDTH/$w/g" BlockPair.template.lean > "BlockPair$w.lean"
   for mod in "BlockMacro$w" "BlockFAR$w" "BlockFARBridge$w" "BlockPair$w"; do
     "$LEAN" -o "$mod.olean" "$mod.lean"
   done
 done
+if [[ "$label" == ZeroREOneLD ]]; then
+  "$LEAN" -o Raw30ZeroRELDAdapters.olean Raw30ZeroRELDAdapters.lean
+fi
 j=0
 while read -r table w l r; do
   name="${label}Block$j"
   receipt="$table Raw30$name BB6.Agent32Raw30$name never"
-  if [[ "$label" == ZeroREOneLF ]]; then
-    grep -Fxq "$receipt" lf-inputs/block-accepted.manifest
+  if [[ "$label" == ZeroREOneLD || "$label" == ZeroREOneLF ]]; then
+    input=lf-inputs
+    if [[ "$label" == ZeroREOneLD ]]; then input=ld-inputs; fi
+    grep -Fxq "$receipt" "$input/block-accepted.manifest"
     test -s "Raw30$name.olean"
     test -s "Raw30$name.lean"
   else
@@ -616,8 +630,10 @@ done < block-hard.manifest
 while read -r id table; do
   if ! grep -q "^$table " extra-child.manifest; then
     limit=20000
-    if [[ "$label" == ZeroREOneLF ]]; then
-      query=$(awk -v t="$table" '$2 == t {print $3}' 1LF-partial/late-candidates.tsv)
+    if [[ "$label" == ZeroREOneLD || "$label" == ZeroREOneLF ]]; then
+      input=1LF-partial
+      if [[ "$label" == ZeroREOneLD ]]; then input=1LD-partial; fi
+      query=$(awk -v t="$table" '$2 == t {print $3}' "$input/late-candidates.tsv")
       [[ "$query" =~ ^[0-9]+$ ]]
       limit=$((query+1))
     fi
