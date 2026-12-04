@@ -44,3 +44,10 @@ The authenticated computational path from event 38 used exact numeric normalizat
 The terminal configurations at these endpoints are recorded in frontier.json (arbitrary precision integers, parse with Python or another lossless parser). Event 6023 is still odd-3. Its clock has 238 decimal digits. The leading gap has 118 digits. No actual F0 halt has been found.
 
 A useful conjectural dimension-independent form is C_r=24535*4^{r-1}+3451156, R_r=73590*4^{r-1}+10353468, Q_{r,0}=2650284*4^{r-1}+372725380, Q_{r,i}=540*4^{r-1-i}+150 for i>0. These formulas agree with the three proved dimensions; general r is NOT proved. The remaining substantive obstruction is a global invariant covering collisions when a tail gap crosses its lower bound. The 15-cycle alone does not close an invariant because its tail gaps decrease. In particular neither this finite clock nor the exponential growth implies a weighted Cover or nonhalting.
+
+
+## Final extension
+
+Two more dimensions were checked by the same exact local polynomial execution, r=7 and r=11, now included in symbolic_cycle.py. Thus the proved family dimensions are 7 through 11 inclusive (not all r). For r=7 bounds [1000000000,32868,8292,2148,612,228,132], C=103946516, R=311778108, K=215032411661472657, Q=[11228288644,553110,138390,34710,8790,2310,690]. For r=11 bounds [10000000000000,8388708,2097252,524388,131172,32868,8292,2148,612,228,132], C=25730263316, R=77175061308, K=13248113127398040204777, Q=[2779396920964,141557910,35389590,8847510,2211990,553110,138390,34710,8790,2310,690]. The conjectural dimension-independent formulas agree here too.
+
+The exact numeric continuation from event 6023 to 6073, followed by 531 admissible r=8 cycles, reaches event 14038, still odd-3, at a 529-digit primitive clock. See frontier14038.json for both jump endpoints. No verdict.
