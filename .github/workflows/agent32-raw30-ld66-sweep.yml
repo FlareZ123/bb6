@@ -44,6 +44,10 @@ jobs:
           echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30-ld-late/deps.zip' | sha256sum -c -
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean im-results/agent46-raw13-cut/Agent46AutoPump.lean "$w/"
+          if [[ "$GROUP" == 66Cover ]]; then
+            bash "$d/build_ld66_cover.sh" "$PWD" "$w"
+            exit 0
+          fi
           node "$d/LD66Sweep.js" "$GROUP" "$w"
           cd "$w"
           export LEAN_PATH=.:deps

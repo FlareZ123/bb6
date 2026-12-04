@@ -8,7 +8,7 @@ const lf=fs.readFileSync(path.join(directory,"LF91Sweep.js"),"utf8");
 const multi=fs.readFileSync(path.join(directory,"LDPeriodicSweep.js"),"utf8");
 const all=[]; for(const b of ["0","1"])for(const d of ["L","R"])for(const s of "ABCDEF")all.push(b+d+s);
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-function baseOf(i){const r=rows.find(x=>x.i===i);if(!r||![69,101,117,118,179].includes(i))throw Error("unsupported parent");const t=r.table.match(/.../g);if(t[7]!=="---")throw Error("expected D1 hole");return t}
+function baseOf(i){const r=rows.find(x=>x.i===i);if(!r||![66,69,101,117,118,179].includes(i))throw Error("unsupported parent");const t=r.table.match(/.../g);if(t[7]!=="---")throw Error("expected D1 hole");return t}
 function engine(base){return new Function("base",lf.slice(lf.indexOf("const cases="),lf.indexOf("if(typeof require"))+"\nreturn {solve,step,makeModule};")(base)}
 function discover(base, code, step, limit=45000) {
   const t=base.slice(); t[7]=code;
@@ -43,6 +43,17 @@ function discover(base, code, step, limit=45000) {
 }
 function classify(i,base,code,step){
   const t=base.slice();t[7]=code;
+  if(i===66){
+    const late={"0LF":636,"0RF":633,"1RA":634,"1RF":633};
+    if(Object.hasOwn(late,code)){
+      let c=[0,"",""];
+      for(let k=0;k<late[code];k++){c=step(c,t);if(!c)throw Error("premature row66 hole "+code);}
+      const slot=c[0]*2+(c[1][0]==="1"?1:0);
+      if(slot!==11||step(c,t)!==null)throw Error("row66 first-query mismatch "+code);
+      return {kind:"query",k:late[code],slot,c};
+    }
+    return {kind:"block"};
+  }
   if(code==="0RD")return {kind:"multi",spec:{table:t.join(""),start:[3,["10","01","00111011101110111011101110111011101110111011101110111"],[""]],A:0,B:10,seed:i===117?1878:1940}};
   if(code==="1LE"&&i===118)return {kind:"universal"};
   if(code==="1LE"&&i!==118)return {kind:"multi",spec:{table:t.join(""),start:[3,["1"+"0111".repeat(11),"0111",""],["1011","0111","00111"]],A:64,B:i===117?804:832,seed:i===117?2146:2228}};
@@ -89,8 +100,9 @@ function cover(i,out){
   if(r.holes!==2)throw Error("only exactly two holes in cover generator");
   const results=all.map(code=>({code,...classify(i,base,code,e.step)}));
   if(results.some(a=>a.kind==="unknown"))throw Error("unclassified child; cannot make cover");
-  const limit=2000;
+  const limit=i===66?650:2000;
   let lines=results.filter(a=>a.kind!=="query").map(a=>"import "+name(i,a.code));
+  if(i===66)lines.push("import SweepPumping");
   lines.push("import SparseBlankDelay","import FARCheck","set_option maxRecDepth 100000","set_option maxHeartbeats 0","","namespace BB6.Agent32Raw30ZeroRELDLate"+i+"Cover","open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent13BlankDelay","open BB6Coverage.Agent50Zipper (zrun zrun_sound embed read_embed)","def w (s : String) : List Bool := s.toList.map (· == '1')","def parent : PartialMachine := "+tableLit(base),"theorem root : parent initialSlot = some (some ⟨true,true,1⟩) := rfl","theorem holeD : parent (3,true) = none := rfl","theorem holeF : parent "+slot(hole)+" = none := rfl");
   // Use the accepted LF91 compatibility/weighted transport, with the exact remaining slot substituted.
   const template=fs.readFileSync(path.join(directory,"Raw30ZeroRELF91Cover.lean"),"utf8");
