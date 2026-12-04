@@ -1,10 +1,16 @@
 # Raw134 E0=0RF / F0=1LD: concentrated hard family and exact section equations
 
-**Status:** discovery and local copied-model Lean check, not an accepted Cover. The seven open F0 children in the accepted Raw134Rf cut (run 46228103708) include this branch. Do not interpret the following candidate counts as source-checked reductions or community holdout decisions.
+**Status:** a new shared counted-section computation resolves **32 of the 40** hard C1-hole discovery residuals at the exact first-query level. Each hits C1 after 157,796–209,996 ordinary steps; independently reproduced with an absolute-coordinate primitive tape and a separate section/bit-stack simulation. Source-level Lean acceptance of this new finite bank and the full six-hole parent remain open. The seven open F0 children in the accepted Raw134Rf cut (run 46228103708) include this branch. No global decrement or community holdout decision is claimed.
 
 Parent `1RB---1RC---0RD---1RE---0RF---1LD---`, six holes, 25^6=244140625 physical completions; first query E1 at step 7. Exact literal filter against the 1094-table 29 November community list found no literal extending this parent. This is an internal exhaustive-classification obligation, not an independent rediscovery of a known community machine.
 
-## Discovery
+## Shared counted section trace (4 December)
+
+The 32 rows in `raw134_ld_late.py` all synchronize at the **same 13,200 section transitions** (including the terminal query arrival), starting at C0 after two ordinary steps. Every one reaches the same terminal tape and head (C1 at absolute head 26, 231 ones, support -302 through 35). The independent primitive simulation and the common macro replay agree exactly on every count. The latter records a constant cost adjustment per rule for every variant. The canonical row 7 has 6,450 Z sweeps, 97 B sweeps (all right prefix 11), 407 R11, 6,142 R101, 103 R1000 and one terminal 001001 gate, and 157,990 ordinary steps in total. The largest popped left-one run is 8. The 32 actual one-hole cylinders have combined mass 800. Each halt fill has the reported ordinary count plus one halt query; any ordinary fill makes the table total and hence nonhalting. A common conservative weighted bound is **210,002** (max ordinary count + 6), rather than the old discovery bound 20,000.
+
+Reproduce with `python3 raw134_ld_late.py` (the `--open-steps` option is a separate finite experiment). The remaining rows are 4, 13, 24, 32 (D1=0RD) and 37–40 (E1=1RF). A separate accelerated bit-stack scan through 3,000,000 macro/primitive events per row found no query or repeated state in the retained prefix; these are not decisions. The new source proof should use one shared macro trace with per-table checked local return costs, not 32 full primitive replays. The preceding 40-row roster remains the pinned discovery roster; do not remove rows from the receiving cut until the new Covers are source accepted.
+
+## Discovery (historical finite cut)
 
 Independent reproduction of the existing side scanner, with boundary scanning enabled:
 
@@ -41,4 +47,4 @@ For L=1^n ending at implicit blank, the sweep output left is [1]. Implicit right
 
 Raw134LdSection.lean contains 13 exact lemmas (entry, local returns/gates, arbitrary finite B sweep). All compiled in Lean 4.36.0-rc2 against a local reproduction of the computational SweepPumping definitions and its sweep theorem. Axiom output [propext] for local returns and [propext, Quot.sound] for sweeps. Original-source dependency closure has not yet been checked. Primitive simulation matched 2999 successive section returns for each variant. No unbounded exclusion follows from this.
 
-A right-only overapproximation allowing arbitrary sweep lengths gives spurious forbidden prefixes; coupling to left-run lengths matters. Several thousand finite primitive/macro descriptor combinations failed on the two variants. Next mathematical task: derive an inductive coupled language or source-faithful arithmetic recurrence with a terminal exclusion, then generalize across the 40-table roster. No global decrement.
+A right-only overapproximation allowing arbitrary sweep lengths gives spurious forbidden prefixes; coupling to left-run lengths matters. Several thousand finite primitive/macro descriptor combinations failed on the two variants. The new common trace **reaches a terminal gate**, so a nonhalting invariant for these two rows cannot exist. The remaining eight require separate mathematical analysis; do not reuse the false all-time safety target. No global decrement.

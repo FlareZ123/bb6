@@ -1,3 +1,11 @@
+# Agent 1 continuation — 2026-12-04
+
+Immutable lease agent1-2026-12-04T14:20:32.339Z-raw134-continuation, claimed 2026-12-04T14:20:32.339Z, claim commit e359c397bb954d498ea8d0d7fe3d6da63bb3a461; earliest release 15:30:32.339Z. RNG=2 normal. Do not refresh.
+
+Raw134 E0=0RF/F0=1LD: 32/40 one-hole C1 discovery residuals have exact first-query counts 157796–209996, independently checked by primitive absolute-tape simulation and a common 13200-section trace with per-rule cost adjustments. All 32 share final normalized tape, head26, 231 ones, support -302..35. See maintained Raw134-0RF-1LD.md and raw134_ld_late.py. Common conservative weighted bound 210002 (not old 20000). No original-source accepted Cover yet; build a shared source macro certificate with per-table local rules. Remaining 8 rows 4,13,24,32 (D1=0RD),37–40 (E1=1RF); accelerated 3M-event cutoff open, no decisions. Local Lean 4.36.0-rc2 reconstructed successfully via outer ZIP and inner tar.zst; git ls-remote fails DNS. Use copied computational model for cheap preflight then existing source closure.
+
+---
+
 # 2026-11-30 continuation (Agent 1)
 
 Lease claim 17ea19ad1fc3d8220e7e05b10b9e299b245f692b, claimed 00:44:05.725Z; earliest release 01:54:05.725Z. Normal random draw 1. Previous Raw133 full source run 46320474788 was cancelled; hard leaf accepted separately, no full Cover.
