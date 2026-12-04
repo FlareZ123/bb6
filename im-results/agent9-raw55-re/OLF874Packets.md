@@ -1,6 +1,6 @@
 # OLF1RA/874: packet section reduction
 
-Target: Raw55 frozen hard leaf `1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`, missing C1. The current result is an exact unbounded local reduction, including a six-phase nonneutral carry through a following zero-tail cluster; it is **not** a proof of nonhalting or a global cover. Stack words below are nearest-cell-first, left word includes the scanned cell. The source module [Raw55OLF874Packets.lean](Raw55OLF874Packets.lean) extends [Raw55OLF874Macro.lean](Raw55OLF874Macro.lean).
+Target: Raw55 frozen hard leaf `1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`, missing C1. The current result is an exact unbounded local reduction, including exhaustive positive- and zero-alternating-tail follower transport through the residue-zero carry; it is **not** a proof of nonhalting or a global cover. Stack words below are nearest-cell-first, left word includes the scanned cell. The source module [Raw55OLF874Packets.lean](Raw55OLF874Packets.lean) extends [Raw55OLF874Macro.lean](Raw55OLF874Macro.lean).
 
 ## General packets
 
@@ -56,7 +56,7 @@ A second unbounded class handles a residue-two cluster followed by a flagged run
     C(2k+4,3m+2) 10 1^(2s+3)00 L
         -> C(6,k) C(4,0)^m C(9,s) 111 L
 
-The respective core turn costs are 4k+156+68m+4s and 4k+162+68m+4s; add 55 plus the heterogeneous neutral-prefix cost to obtain full section cost. These are `coreEven` and `coreOdd` in [Raw55OLF874FlagTurn.lean](Raw55OLF874FlagTurn.lean). The second case requires two zero bits after the odd flagged run. Local harness compiled all modules with ordinary Lean axioms only. This is still partial: flagged odd runs followed by alternating tails need more transports. The residue-zero branch now has the exact two-cluster carry below. No coverage decrement is asserted.
+The respective core turn costs are 4k+156+68m+4s and 4k+162+68m+4s; add 55 plus the heterogeneous neutral-prefix cost to obtain full section cost. These are `coreEven` and `coreOdd` in [Raw55OLF874FlagTurn.lean](Raw55OLF874FlagTurn.lean). The second case requires two zero bits after the odd flagged run. Local harness compiled all modules with ordinary Lean axioms only. This is still partial: flagged odd runs followed by alternating tails need more transports. The residue-zero branch now has the exact two-cluster carry below, including all positive alternating followers. No coverage decrement is asserted.
 
 
 ## Positive residue-zero carry and six-phase follower
@@ -83,4 +83,46 @@ The new file [Raw55OLF874ZeroCarry.lean](Raw55OLF874ZeroCarry.lean) proves this 
 
 **Evidence boundary:** Lean 4.36.0-rc2 accepted `left0`, `consume`, and `cascade` in a copied-definition harness with the exact primitive table, move0/step0/run0, sweep and prior alternating lemmas (all proved, not axiomatized). Each reported only propext and Quot.sound. Source blob 2ed5e486c8a0d2cc9b70462bb239f35b5af940a6 matches the locally checked module byte for byte. Original-repository dependency-closure acceptance is not yet established. The new rules advance the previously uncovered multi-cluster transport case; they stop at a general B or F carry, not at a restored H-section, and do not establish nonhalting.
 
-**Next mathematical edge:** extend these six carry states across arbitrary subsequent clusters (including positive alternating tails) or prove a closed language for the authentic section orbit. In particular the r=5 F control must not be conflated with a B control. Use the existing exact macro/section bridge; the ultimate objective remains a complete all-completions leaf Cover.
+## Exhaustive positive alternating follower transport
+
+The previous zero-tail cascade is now complemented by [Raw55OLF874PositiveCarry.lean](Raw55OLF874PositiveCarry.lean). For **every** a,b≥1 and arbitrary finite left/right suffixes L,R, the configuration
+
+    B(1 C(a,b) L, Y R)
+
+has a positive exact run to q(L, P R), where q is B or F and P is given by the four disjoint families below. This consumes the complete follower, including its delimiter, without inspecting either external suffix. Composing with `left0` yields the two-cluster carry for every a≥1,b≥1; the preceding six-phase theorem handles b=0.
+
+Let A=(01), S=011001, W=100101, K0=001. Define
+
+| d | E_d | e_d | O_d | o_d |
+|---:|---|---:|---|---:|
+| 0 | 101001001 | 61 | 10101001001 | 63 |
+| 1 | 10101001001 | 69 | 1010101001001 | 71 |
+| 2 | 0001000001001 | 69 | 100001000001001 | 71 |
+
+**Even a=2h+2.** For b=1, q=F, P=0001001 A^h Y, cost 2(h+1)+19. For b=2+3t+d, q=F, P=E_d S^t A^h Y, cost 2(h+1)+e_d+60t.
+
+**Odd a=6t+2d+1.** The first alternating pair and the entire odd run are consumed at cost 4d+17+o_d+72t, producing F(A^(b−1)00L, O_d S^t K0 R). For n=b−1 in 0..4, the exact finite continuation is:
+
+| d | n | Cost | q | Additional right prefix |
+|---:|---:|---:|---|---|
+| 0 | 0 | 40 | B | 0100001001001 |
+| 0 | 1 | 18 | F | 000100101001001 |
+| 0 | 2 | 60 | F | 10100100101001001 |
+| 0 | 3 | 68 | F | 1010100100101001001 |
+| 0 | 4 | 68 | F | 000100000100101001001 |
+| 1 | 0 | 84 | B | 010101001001001 |
+| 1 | 1 | 18 | F | 00010010101001001 |
+| 1 | 2 | 60 | F | 1010010010101001001 |
+| 1 | 3 | 68 | F | 101010010010101001001 |
+| 1 | 4 | 68 | F | 00010000010010101001001 |
+| 2 | 0 | 18 | F | 10101001000001001 |
+| 2 | 1 | 18 | F | 0001000001000001001 |
+| 2 | 2 | 70 | F | 101001001011000001001 |
+| 2 | 3 | 78 | F | 10101001001011000001001 |
+| 2 | 4 | 78 | F | 0001000001001011000001001 |
+
+The suffix S^t K0 R is retained. For n=5+3u+j, the continuation cost is f_d+60u+(e_j−5), q=F, P=E_j A W^u T_d S^t K0, where (f_0,f_1,f_2)=(64,64,74) and (T_0,T_1,T_2)=(100101001001,10010101001001,1001011000001001).
+
+The general lemma `expand` turns two finite arbitrary-tail caps plus the existing exact 60-step pump into an unbounded residue-class theorem, so no extrapolation from numerical samples is used. `positiveFollower` formally proves that the four parameterizations exhaust all positive a,b. The local Lean 4.36.0-rc2 run used copied exact table/zipper/run/sweep definitions and proved all dependencies used in the harness, not axiomatized hypotheses. Nine exported axiom audits have only propext and Quot.sound (smallF uses propext alone). Source blob **832ca2127b710b4035975e41908d2f675d49e733** is byte-identical to the locally checked module, commit **99001f15e5a0700caaa56e71507f57ea3cb45f70**. Original-repository source closure is not yet accepted.
+
+**Next mathematical edge:** the two-cluster transport no longer has a missing positive-follower length case. The unresolved quantifier is closure of the subsequent B/F carry grammar (or a full closed authentic section language), including return to the exact coded right-stack frame. Do not equate F with B or infer a blank-root decision from local transport. Use the existing exact macro/padding bridge to obtain an all-completions leaf Cover only after full closure.
