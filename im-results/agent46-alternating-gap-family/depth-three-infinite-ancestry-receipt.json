@@ -85,6 +85,57 @@
           "root": false
         }
       ]
+    },
+    {
+      "lo": 75,
+      "hi": 79,
+      "rangeDepth": 12,
+      "count": 8,
+      "ok": true,
+      "log": [
+        {
+          "i": 0,
+          "m": 79,
+          "n": 150,
+          "root": false
+        },
+        {
+          "i": 1,
+          "m": 40,
+          "n": 16895,
+          "root": false
+        },
+        {
+          "i": 2,
+          "m": 14,
+          "n": 7849,
+          "root": false
+        },
+        {
+          "i": 3,
+          "m": 34,
+          "n": 4259,
+          "root": false
+        },
+        {
+          "i": 4,
+          "m": 9,
+          "n": 761,
+          "root": false
+        },
+        {
+          "i": 5,
+          "m": 21,
+          "n": 457,
+          "root": false
+        },
+        {
+          "i": 6,
+          "m": -1,
+          "n": 1,
+          "root": false
+        }
+      ]
     }
   ]
 }
