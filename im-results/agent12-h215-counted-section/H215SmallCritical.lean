@@ -67,7 +67,7 @@ theorem critical_small_zero : run 2027 (critical 0) = some (markedEdge 25) := by
   rw [Compressed.criticalC_sem] at h
   simpa only [Compressed.smallZeroTarget,Compressed.sem,Compressed.read_c11,
     Compressed.read_cp,Compressed.read_czz,Compressed.read_co_one,Compressed.read_nil,
-    markedEdge,A0] using h
+    markedEdge,A0,ZZ,pre] using h
 
 theorem critical_small_one : run 10028 (critical 1) =
     some (A0 (pre [true,true] (P 44 (Ones 16 blank))) (cons true (Z 1 blank))) := by
@@ -75,7 +75,7 @@ theorem critical_small_one : run 10028 (critical 1) =
   rw [Compressed.criticalC_sem] at h
   simpa only [Compressed.smallOneTarget,Compressed.sem,Compressed.read_c11,
     Compressed.read_cp,Compressed.read_co_one,Compressed.read_co,Compressed.read_cz,
-    Compressed.read_nil,A0] using h
+    Compressed.read_nil,A0,Ones,rep,pre] using h
 
 #print axioms critical_small_zero
 #print axioms critical_small_one
