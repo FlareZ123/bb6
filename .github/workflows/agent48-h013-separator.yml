@@ -9,14 +9,14 @@ on:
     inputs:
       target:
         type: choice
-        options: [h013, h369, both, f0]
+        options: [h013, h369, both, f0, f0wave]
         default: both
 permissions:
   contents: read
 jobs:
   source:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -42,6 +42,16 @@ jobs:
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           target='${{ inputs.target || 'h369' }}'
+          if [ "$target" = f0wave ]; then
+            python3 "$GITHUB_WORKSPACE/im-results/agent48-raw10-box11/f0-wave-generate.py" .
+            lean -j1 -o F0BlankRight.olean F0BlankRight.lean | tee F0BlankRight.log
+            lean -j1 -o F0WaveBase.olean F0WaveBase.lean
+            printf '%s\n' F0WaveSeed*.lean F0WaveLoop*.lean | xargs -P 3 -I {} bash -c 'set -euo pipefail; f="$1"; m="${f%.lean}"; lean -j1 -o "$m.olean" "$f" >"$m.log" 2>&1 || { cat "$m.log"; exit 1; }; echo "checked $m"' _ {}
+            lean -j1 -o F0Wave.olean F0Wave.lean | tee F0Wave.log
+            if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' F0Wave*.log; then exit 1; fi
+            grep -E "never' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" F0Wave.log
+            exit 0
+          fi
           if [ "$target" = f0 ]; then
             lean -j1 -o F0BlankRight.olean F0BlankRight.lean | tee F0BlankRight.log
             if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' F0BlankRight.log; then exit 1; fi
@@ -64,3 +74,13 @@ jobs:
             grep -F "BB6.Agent48H369.never' depends on axioms:" H369SourceBridge.log
             grep -F "H369Separator.low_scan' depends on axioms:" H369LowScan.log
           fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ inputs.target == 'f0wave' }}
+        with:
+          name: box11-f0-wave-checked
+          path: |
+            /tmp/h013-check/F0*.lean
+            /tmp/h013-check/F0*.olean
+            /tmp/h013-check/F0*.log
+          if-no-files-found: error
+          retention-days: 90
