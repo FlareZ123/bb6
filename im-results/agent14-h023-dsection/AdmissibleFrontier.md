@@ -356,3 +356,46 @@ primitive-semantic slices of H023.lean and Double.lean, together
 with the actual frontier and new theorem declarations. They establish
 the new source lemmas with standard axioms only; they are not a
 fresh full repository build or CI acceptance.
+
+## 6. Symbolic protected paths and local affine gate chains
+
+[ProtectedBlocks.lean](ProtectedBlocks.lean) proves SafePath
+composition and protected-depth weakening, guarded D01/D11 sweeps,
+triple and arbitrary-size zero blocks. It goes beyond mere endpoint
+run equality: `pre_C_boundary` reaches B0 immediately before the
+first C contact, with protected depth zero; `first_C_boundary`
+reaches C0 immediately before the first D contact, also with
+protected depth zero. Therefore `C_marker_boundary` and
+`D_marker_boundary` transplant an arbitrary marker-1 suffix into
+the specified zero block and prove the exact resulting C1/D1 state,
+right word and clock. These proofs do not expand the symbolic block
+size. This is an important certificate component for constructing
+an authentic SafePath proof of a historical gate, including the
+future-frame criterion. It is not yet a full protected path for
+all six grammar types or a formal origin certificate.
+
+One further simplification applies to consecutive direct
+distinguished gates at a fixed reset level s hitting the same
+historical even-unary block. If that block eventually returns
+to C(J_b), put A=2J_b+2s+11. The formula at the end of section 4
+is equivalent to
+
+    2*d_next + A = 3*d.
+
+For a positive gap X=A-d, this is 2*X_next=3*X. Such a gate
+has s even because the distinguished J is even and its final
+counter residual is even. The historical even-unary block has
+J_b even, hence A=3 mod 4. In the actual frontier W is positive
+and the entire V block lies at depths <=2J_b+4-W < A.
+For n transitions staying on this same level/block and with
+the endpoint still eligible (d_n=3 mod 4), induction gives
+
+    2^n X_n = 3^n X_0,
+    2^(n+2) divides X_0.
+
+The second relation follows because X_n=0 mod 4 and 2,3
+are coprime. Thus n+2 <= floor(log2(X_0)), with a sharper
+2-adic valuation bound. [DBlockRun.lean](DBlockRun.lean)
+kernel-checks these arithmetic statements. The block boundary
+may force an earlier exit; the result gives no global
+bound on level changes or on the complete H023 orbit.
