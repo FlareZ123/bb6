@@ -56,7 +56,7 @@ theorem prepareZ (bs : List Bool) (u z : Nat) :
   have g : run0 p22 7 ⟨0,false::(rep V u++enc bs),Z++rep Z z⟩ =
       some ⟨5,rep V u++enc bs,false::(V++rep Z z)⟩ := rfl
   have j := popV u (enc bs) (V++rep Z z)
-  exact live_exact p22 (by omega) (by
+  exact live_exact p22 (n:=4*u+7+4*u) (by omega) (by
     simpa [cfg,data,rep,List.append_assoc] using join0 (join0 h g) j)
 
 theorem prepareV (bs : List Bool) (u z : Nat) :
@@ -65,7 +65,7 @@ theorem prepareV (bs : List Bool) (u z : Nat) :
   have g : run0 p22 9 ⟨0,false::(rep V u++enc bs),V++rep Z z⟩ =
       some ⟨5,rep V u++enc bs,false::(U++rep Z z)⟩ := rfl
   have j := popV u (enc bs) (U++rep Z z)
-  exact live_exact p22 (by omega) (by
+  exact live_exact p22 (n:=4*u+9+4*u) (by omega) (by
     simpa [cfg,data,rep,List.append_assoc,← List.append_assoc (rep U u) U (rep Z z),rep_snoc U u] using join0 (join0 h g) j)
 
 theorem prepareBlank (bs : List Bool) (u : Nat) :
@@ -75,7 +75,7 @@ theorem prepareBlank (bs : List Bool) (u : Nat) :
       some ⟨5,rep V u++enc bs,false::X⟩ := rfl
   have j := popV u (enc bs) X
   have hj : Live p22 (cfg bs u false 0) ⟨5,enc bs,false::(rep U u++X)⟩ :=
-    live_exact p22 (by omega) (by simpa [cfg,data,rep] using join0 (join0 h g) j)
+    live_exact p22 (n:=4*u+7+4*u) (by omega) (by simpa [cfg,data,rep] using join0 (join0 h g) j)
   apply live_target p22 hj
   refine ⟨rfl,stack_refl _,?_⟩
   have e : false::data (u+1) false 0 = (false::(rep U u++X))++[false] := by
@@ -238,7 +238,7 @@ theorem p22_cover (B : Nat) : Cover (WeightedBound B) p22 := by
   intro m hm
   apply weighted_never B m
   apply BB6.Agent10F02Correlated.never_of_section p22 Inv 52 _ entry _ _ m hm
-  · exact ⟨[false,true],0,false,0,by decide,z_refl _⟩
+  · exact ⟨[false,true],0,false,0,by unfold Good; decide,z_refl _⟩
   · intro w hw
     obtain ⟨bs,u,v,z,hg,he⟩ := hw
     obtain ⟨cs,u',v',z',hg',g⟩ := advance bs u v z hg
