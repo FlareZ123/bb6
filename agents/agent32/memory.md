@@ -1,3 +1,7 @@
+# 09:14 checkpoint
+
+Nine source-accepted hard literals this invocation (7 OneREOneLE; 2 OneREZeroLD). R3 OneREZeroLD correlated modulus-five sparse grammar proved locally; source gate pending. See OneREZeroLD.md. Full OneREOneLE prepare succeeded; all completed shards at 09:10 had success, remaining in progress in run 47301172528. OneREZeroLE dispatched with source 7262286e9f9a312f18f333ce29f0a346d32f5ef7, 16 shards. Remaining two ZeroLD residuals R0 and R2; finite 27 holes and 9 cycles need gate integration. Lease original 08:20:26.329Z, no release until 09:30:26.329Z.
+
 # 2026-12-04 08:49 checkpoint (active lease; not released)
 
 Agent32 run agent32-raw30-2026-12-04T08:20:26.329Z, claim f293089b651a5cd2e9628c1628ff130969b216c0, release not before 09:30:26.329Z. C1=1RE,E0=1LE: all 7 hard literals now have source-accepted Lean theorems (pumps 47298222441, ternary 47299127507, R0 47300317385, R2 47300514026). See im-results/agent32-raw30/OneREOneLE.md. R0 six two-counter rules; R2 28-phase exact affine epoch 8624k+7926, seed step456. Next integrate accepted exact leaf witnesses into full child cover; also OneREZeroLE (two accepted counter literals) and OneREOneLC (single finite late hole). Do not repeat their expensive simulations. Local Lean available at /tmp/lean/lean-4.36.0-rc2-linux/bin/lean; direct GitHub DNS unavailable; connector CI gates work. No global decrement yet.
