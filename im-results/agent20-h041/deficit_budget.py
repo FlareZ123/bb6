@@ -53,7 +53,7 @@ def Gd(u,n):
         # A nonliteral (symbolic) budget can be sufficient without dividing it.
         if n is not None and not isinstance(n,int):
             z=Fd(T,None)
-            if 4*z[1]<=n:want=None;v,k,L,S,D=z
+            if 4*z[1]+2<=n:want=None;v,k,L,S,D=z
             else:want=n//4;v,k,L,S,D=Fd(T,want)
         else:
             want=None if n is None else n//4
