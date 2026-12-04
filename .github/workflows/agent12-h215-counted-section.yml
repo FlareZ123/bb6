@@ -30,4 +30,7 @@ jobs:
           lean -o /tmp/h215/H215Nested.olean im-results/agent12-h215-counted-section/H215Nested.lean 2>&1 | tee /tmp/h215/nested.log
           lean -o /tmp/h215/H215NestedTransport.olean im-results/agent12-h215-counted-section/H215NestedTransport.lean 2>&1 | tee /tmp/h215/nestedtransport.log
           lean -o /tmp/h215/H215Exit.olean im-results/agent12-h215-counted-section/H215Exit.lean 2>&1 | tee /tmp/h215/exit.log
+          lean -o /tmp/h215/H215General.olean im-results/agent12-h215-counted-section/H215General.lean 2>&1 | tee /tmp/h215/general.log
+          lean -o /tmp/h215/H215ExitMore.olean im-results/agent12-h215-counted-section/H215ExitMore.lean 2>&1 | tee /tmp/h215/exitmore.log
+          lean -o /tmp/h215/H215ExitTransport.olean im-results/agent12-h215-counted-section/H215ExitTransport.lean 2>&1 | tee /tmp/h215/exittransport.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
