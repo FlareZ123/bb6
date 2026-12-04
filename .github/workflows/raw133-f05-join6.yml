@@ -118,7 +118,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: 47263188839
-          name: raw133-join6-v4
+          name: raw133-six-hole-cut-join6-v4
           path: /tmp/v5-inputs/v4
       - uses: actions/download-artifact@v4
         with:
