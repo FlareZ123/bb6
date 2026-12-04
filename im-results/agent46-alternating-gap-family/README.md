@@ -8,7 +8,7 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 - [Source-accepted canonical kernel and raw halting equivalence](GapLean.md): six standard literal variants, arbitrary finite natural gaps, exact counts, monotone span and full raw halting/nonhalting iff. [Accepted source run](https://github.com/FlareZ123/bb6/actions/runs/47276131004).
 
-- [Infinite depth-three halt-cell ancestry](DepthThreeInfiniteAncestry.md): all 107 non-singleton 0RE halting cells with bounded outer counter 0..79 excluded from every authentic even boundary by exact previous-even ancestry; all inner rays are unrestricted. Remaining outer counters and variants open.
+- [Infinite depth-three halt-cell ancestry](DepthThreeInfiniteAncestry.md): all 110 non-singleton 0RE halting cells with bounded outer counter 0..81 excluded from every authentic even boundary by exact previous-even ancestry; all inner rays are unrestricted. Remaining outer counters and variants open.
 
 - [Global monotone span and finite-target fence](SpanFence.md): arbitrary natural gap words, both return parities, all nine literal variants. A finite integer graph certificate proves nondecreasing span; exact short root prefixes then exclude all 4,780 singleton depth-three halting cells for all time. [Driver](span-fence.js), [receipt](span-fence-certificate.json).
 
