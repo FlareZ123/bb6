@@ -36,7 +36,6 @@ forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some 
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,0⟩, some ⟨false,true,3⟩, some ⟨false,true,5⟩, some ⟨true,false,4⟩, some ⟨false,true,4⟩, some ⟨false,false,0⟩, none, some ⟨true,false,0⟩, some ⟨false,false,5⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,0⟩, some ⟨false,true,3⟩, some ⟨true,true,0⟩, some ⟨true,false,4⟩, some ⟨false,true,4⟩, some ⟨false,false,0⟩, none, some ⟨true,false,0⟩, some ⟨false,false,5⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,0⟩, some ⟨false,true,3⟩, some ⟨true,true,1⟩, some ⟨true,false,4⟩, some ⟨true,false,1⟩, some ⟨false,false,0⟩, none, some ⟨true,false,3⟩, some ⟨false,false,5⟩]),
-forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, none, some ⟨false,true,3⟩, some ⟨false,true,0⟩, some ⟨true,false,4⟩, some ⟨false,false,1⟩, some ⟨false,false,0⟩, some ⟨false,true,2⟩, some ⟨true,false,4⟩, some ⟨false,false,5⟩]),
 forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, none, some ⟨false,true,3⟩, some ⟨false,true,1⟩, some ⟨true,false,4⟩, some ⟨false,true,0⟩, some ⟨false,false,0⟩, some ⟨false,true,2⟩, some ⟨true,false,4⟩, some ⟨false,false,5⟩])
 ]
 
@@ -56,7 +55,7 @@ theorem children (hs : ∀ t ∈ remainingTables, Cover (WeightedBound 1000000) 
     apply BB6.Agent10Raw133F05X12.child_cover_of_remaining _ (by decide +kernel)
     intro t ht
     apply hs
-    simp only [BB6.Agent10Raw133F05X12.remainingTables, List.mem_cons, List.mem_singleton] at ht
+    simp only [BB6.Agent10Raw133F05X12.remainingTables, List.mem_cons, List.mem_nil_iff, or_false] at ht
     rcases ht with h|h
     all_goals subst t <;> simp [remainingTables]
   · rw [show child ⟨true,true,0⟩ = BB6.Agent10Raw133F05X18.actualChild from
@@ -79,7 +78,7 @@ theorem children (hs : ∀ t ∈ remainingTables, Cover (WeightedBound 1000000) 
     apply BB6.Agent10Raw133F05X02.child_cover_of_remaining _ (by decide +kernel)
     intro t ht
     apply hs
-    simp only [BB6.Agent10Raw133F05X02.remainingTables, List.mem_cons, List.mem_singleton] at ht
+    simp only [BB6.Agent10Raw133F05X02.remainingTables, List.mem_cons, List.mem_nil_iff, or_false] at ht
     rcases ht with h|h
     all_goals subst t <;> simp [remainingTables]
   · rw [show child ⟨false,true,2⟩ = BB6.Agent10Raw133F05X08.actualChild from
@@ -102,7 +101,7 @@ theorem children (hs : ∀ t ∈ remainingTables, Cover (WeightedBound 1000000) 
     apply BB6.Agent10Raw133F05X15.child_cover_of_remaining _ (by decide +kernel)
     intro t ht
     apply hs
-    simp only [BB6.Agent10Raw133F05X15.remainingTables, List.mem_cons, List.mem_singleton] at ht
+    simp only [BB6.Agent10Raw133F05X15.remainingTables, List.mem_cons, List.mem_nil_iff, or_false] at ht
     subst t
     simp [remainingTables]
   · rw [show child ⟨true,true,3⟩ = BB6.Agent10Raw133F05X21.actualChild from
@@ -119,9 +118,9 @@ theorem children (hs : ∀ t ∈ remainingTables, Cover (WeightedBound 1000000) 
     apply BB6.Agent10Raw133F05X16.child_cover_of_remaining _ (by decide +kernel)
     intro t ht
     apply hs
-    simp only [BB6.Agent10Raw133F05X16.remainingTables, List.mem_cons, List.mem_singleton] at ht
-    rcases ht with h|h
-    all_goals subst t <;> simp [remainingTables]
+    simp only [BB6.Agent10Raw133F05X16.remainingTables, List.mem_cons, List.mem_nil_iff, or_false] at ht
+    subst t
+    simp [remainingTables]
   · rw [show child ⟨true,true,4⟩ = BB6.Agent10Raw133F05X22.actualChild from
       BB6.Agent31ThreeHole.tableOK_sound _ _ (by decide +kernel)]
     exact BB6.Agent10Raw133F05X22.child_cover _ (by decide +kernel)

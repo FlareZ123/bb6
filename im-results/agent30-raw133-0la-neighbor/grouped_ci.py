@@ -147,7 +147,7 @@ def join_parent(src,inputs,merged,out):
     prov=[x for m in IDS for x in provenance(family,m)]
     data=compile_sources([HERE/f"Agent10Raw133{tag}.lean"],out,sources,base.bundle(merged),list(dict.fromkeys(prov)),[f"BB6.Agent10Raw133{tag}.children",theorem],jobs=2)
     assert {p["branches"][m]["root"] for m in IDS}<=set(data["precompiled_core"]["reused_modules"])
-    print("CONDITIONAL FIVE-HOLE COVER",family,"7 residuals" if family=="f05" else "0 residuals")
+    print("CONDITIONAL FIVE-HOLE COVER",family,"6 residuals" if family=="f05" else "0 residuals")
 
 if __name__=="__main__":
     cmd=sys.argv[1]

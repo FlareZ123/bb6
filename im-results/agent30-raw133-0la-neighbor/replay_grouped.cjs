@@ -36,20 +36,20 @@ function generate(family,move,dest,cutBudget){
   }
   if(family==="f05" && b.residual.length){
     const roster=JSON.parse(fs.readFileSync(path.join(__dirname,"ancestor6-recipes/f05/summary.json"),"utf8")).residual;
-    const solved=new Set([2,3,4,5,6,7,8,9,10,11,12,13,16,17,19,20]);
+    const solved=new Set([2,3,4,5,6,7,8,9,10,11,12,13,16,17,19,20,21]);
     const remaining=b.residual.filter(t=>!solved.has(roster.indexOf(t)));
     if(b.residual.some(t=>!roster.includes(t)))throw Error("unexpected F05 frontier");
     const file=opts.branchPrefix+id+".lean",ns=opts.namespace+id,tail="end "+ns+"\n";
     const tb=t=>"forgetHaltRows (literal ["+d.parse(t).map(x=>x<0?"none":"some ⟨"+(x>=12)+","+(x%12>=6)+","+(x%6)+"⟩").join(", ")+"])";
     const tactics=b.residual.map(t=>{
       const i=roster.indexOf(t),p=String(i).padStart(2,"0");
-      return solved.has(i)?"exact BB6.Agent10F05"+(i<=10?"B":"TG")+".p"+p+"_cover B":"exact hs _ (by simp [remainingTables])";
+      return solved.has(i)?"exact BB6.Agent10F05"+(i<=10?"B":i===21?"Mixed":"TG")+".p"+p+"_cover B":"exact hs _ (by simp [remainingTables])";
     });
     const name=remaining.length?"child_cover_of_remaining":"child_cover";
-    out[file]="import F05BCounterProof\nimport F05TernaryGrowthProof\n"+out[file].slice(0,-tail.length)+
+    out[file]="import F05BCounterProof\nimport F05TernaryGrowthProof\nimport F05MixedCounterProof\n"+out[file].slice(0,-tail.length)+
       "def remainingTables : List PartialMachine := ["+remaining.map(tb).join(",\n")+"]\n"+
       "theorem "+name+" (B : Nat) (hb : 1000000 ≤ B) "+(remaining.length?"(hs : ∀ t ∈ remainingTables, Cover (WeightedBound B) t) ":"")+": Cover (WeightedBound B) actualChild := by\n"+
-      "  apply child_cover_of_residuals B hb\n  intro t ht\n  simp only [targetTables,List.mem_cons,List.mem_singleton] at ht\n"+
+      "  apply child_cover_of_residuals B hb\n  intro t ht\n  simp only [targetTables,List.mem_cons,List.mem_nil_iff,or_false] at ht\n"+
       (b.residual.length===1?"  subst t\n  "+tactics[0]+"\n":"  rcases ht with "+b.residual.map(()=> "h").join("|")+"\n"+tactics.map(s=>"  · subst t\n    "+s+"\n").join(""))+
       "#print axioms "+name+"\n"+tail;
   }
