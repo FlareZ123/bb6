@@ -54,6 +54,22 @@ if [[ "${TARGET:-}" == "e2cut" || "${TARGET:-}" == "e2extend" || "${TARGET:-}" =
   bash "$D/ci-e2-cut.sh" "$D"
   exit
 fi
+if [[ "${TARGET:-}" == "e2f0parent" ]]; then
+  TARGET=e2d22parent bash "$D/ci-e2-reduced.sh" "$D"
+  for dir in "$PWD"/hosted-e2/B* "$PWD"/hosted-e2-reduced/B*; do
+    export LEAN_PATH="$LEAN_PATH:$dir"
+  done
+  cp "$ROOT/im-results/agent16-raw118/BiDFA.lean" .
+  cp "$D/E2B20F0BiDFA.lean" "$D/Box11E2ReducedF0.lean" .
+  for m in BiDFA E2B20F0BiDFA Box11E2ReducedF0; do
+    lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+    if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' "$m.log"; then exit 1; fi
+    cp "$m".{lean,olean,log} /tmp/box11-e2-output/
+  done
+  grep -F "BB6.Agent48E2B20F0.never' depends on axioms: [propext, Quot.sound]" E2B20F0BiDFA.log
+  grep -F "BB6.Agent48Box11E2ReducedF0.source_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]" Box11E2ReducedF0.log
+  exit
+fi
 if [[ "${TARGET:-}" == "e2reduced" || "${TARGET:-}" == "e2parent" || "${TARGET:-}" == "e2pairparent" || "${TARGET:-}" == "e2eightparent" || "${TARGET:-}" == "e2cycleparent" || "${TARGET:-}" == "e2counterparent" || "${TARGET:-}" == "e2lateparent" || "${TARGET:-}" == "e2d22parent" ]]; then
   bash "$D/ci-e2-reduced.sh" "$D"
   exit
