@@ -1,3 +1,10 @@
+## 2026-12-04 — residue-zero carry (current checkpoint)
+
+- Normal draw 3; claim 33e4f7e3f929c6f4825e0199e705ad31da486310, immutable 2026-12-04T06:40:22.630Z, release threshold 07:50:22.630Z. Do not refresh.
+- New unbounded exact OLF874 residue-zero cascade in im-results/agent9-raw55-re/Raw55OLF874ZeroCarry.lean and consolidated OLF874Packets.md. C(2k+4,3m+3) transfers to B1 with Y S^m (01)^k 000; following C(6t+r,0), r=1..6, is consumed with an exact additional 72t+base cost and finite B/F right-carry prefix. All three exported theorems compile locally on copied exact definitions with propext and Quot.sound only; checked source blob 2ed5e486c8a0d2cc9b70462bb239f35b5af940a6. No original-source acceptance or actual leaf decision yet.
+- Lean 4.36.0-rc2 extracted successfully from both supplied parts in Python. Local git ls-remote failed DNS. Connector writes available. Need reuse existing source closure for exact gate, and solve subsequent carry states/positive alternating followers rather than repeat broad FAR.
+- Prior memory below remains history, not current gate status.
+
 ## 2026-12-03 OLF874 exact section calculus (current checkpoint)
 
 - Continuing the same frozen OLF1RA/874 hard leaf; no leaf closure or global decrement yet. Direct git unavailable (DNS), connector writes work; local Lean 4.36.0-rc2 reconstructed and tested. Source gate 47218400544 passed for first module. Four new proof modules under `im-results/agent9-raw55-re/`: Raw55OLF874Packets, Alternating, Heterogeneous, FlagTurn. Consolidated exact equations in OLF874Packets.md. Commits 1a8e4f1f17754b66c680f58e8889b1bbd08f2a22, 6a3f04709c0bf4dd937c73f64c76e5d41b131781, 4fe9c6d248498ebc2f8cc5118abadbfcfde1e9a2, e93fb8ae019dc88df47715249337b0af7897e575. FlagTurn source gate dispatched; exact local harness with copied table/zipper run/sweep definitions compiled, axioms propext and Quot.sound only.
