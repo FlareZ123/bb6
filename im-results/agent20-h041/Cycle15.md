@@ -41,6 +41,6 @@ The authenticated computational path from event 38 used exact numeric normalizat
 - event 496 -> 931: 29 cycles of r=9
 - event 1021 -> 2656: 109 cycles of r=10
 - event 2678 -> 6023: 223 cycles of r=8.
-The terminal configurations at these endpoints are recorded in frontier.json (arbitrary precision integers, parse with Python or another lossless parser). Event 6023 is still odd-3. Its clock has 217 decimal digits. The leading gap has 109 digits. No actual F0 halt has been found.
+The terminal configurations at these endpoints are recorded in frontier.json (arbitrary precision integers, parse with Python or another lossless parser). Event 6023 is still odd-3. Its clock has 238 decimal digits. The leading gap has 118 digits. No actual F0 halt has been found.
 
 A useful conjectural dimension-independent form is C_r=24535*4^{r-1}+3451156, R_r=73590*4^{r-1}+10353468, Q_{r,0}=2650284*4^{r-1}+372725380, Q_{r,i}=540*4^{r-1-i}+150 for i>0. These formulas agree with the three proved dimensions; general r is NOT proved. The remaining substantive obstruction is a global invariant covering collisions when a tail gap crosses its lower bound. The 15-cycle alone does not close an invariant because its tail gaps decrease. In particular neither this finite clock nor the exponential growth implies a weighted Cover or nonhalting.
