@@ -1190,6 +1190,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent9-raw55-re/merge_union172.sh
+      - name: Join accepted exact OLF874 entry and growth certificates
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55OLF874Never.lean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent9-raw55-re/merge_olf874.sh
       - name: Join accepted Raw55 residual and E1=1RE closures for Union173
         if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Union173.lean' }}
         env:
@@ -2660,6 +2665,11 @@ jobs:
             overrides+=(--override FastBiDFA=/tmp/raw55-union172-merged/compiled/FastBiDFA.lean)
             precompiled+=(--precompiled-manifest /tmp/raw55-union172-merged/manifest.json --precompiled-dir /tmp/raw55-union172-merged/compiled)
             provenance+=(--provenance-input /tmp/raw55-union172-merged/manifest.json --provenance-input im-results/agent9-raw55-re/merge_union172.sh)
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55OLF874Never.lean" ]]; then
+            overrides+=(--source-root /tmp/olf874-merged/compiled)
+            precompiled+=(--precompiled-manifest /tmp/olf874-merged/manifest.json --precompiled-dir /tmp/olf874-merged/compiled)
+            provenance+=(--provenance-input /tmp/olf874-merged/manifest.json --provenance-input im-results/agent9-raw55-re/merge_olf874.sh)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union173.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-union173-merged/compiled)
