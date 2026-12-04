@@ -1,10 +1,15 @@
 name: Agent12 H215 counted sections
 on:
   workflow_dispatch:
+    inputs:
+      certify282:
+        description: Kernel replay of concrete 32925-event trajectory
+        type: boolean
+        default: false
 jobs:
   source:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -38,3 +43,6 @@ jobs:
           lean -o /tmp/h215/H215Evaluator.olean im-results/agent12-h215-counted-section/H215Evaluator.lean 2>&1 | tee /tmp/h215/H215Evaluator.log
           lean -o /tmp/h215/H215EvaluatorTransport.olean im-results/agent12-h215-counted-section/H215EvaluatorTransport.lean 2>&1 | tee /tmp/h215/H215EvaluatorTransport.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
+      - name: Optional kernel replay of literal checkpoint chain
+        if: inputs.certify282
+        run: bash im-results/agent12-h215-counted-section/certify282.sh /tmp/h215
