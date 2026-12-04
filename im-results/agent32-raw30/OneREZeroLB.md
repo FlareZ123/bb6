@@ -15,3 +15,13 @@ Exact tables (A1 unassigned): `1RB---1RC1LE0RD1RE1LB0RC0LB1LF0LA0LB`, `1RB---1RC
 with cost a(0,m)=8+(2+ell)(m+1)+e and a(k+1,m)=a(k,m)+(2(b+k)+7)+a(k,m+2^k)+2. The prepare return from B(L,S(n,m)), for head(L)=0 including empty, goes to B(0 Z^n 1 tail(L),T(m)) in 2n+7 moves. For the auxiliary base, C right-sweeps P into Z, a 7-step turnaround enters F, F left-sweeps Z into P at ell moves per pair, and an e-step variant-specific bridge returns B. The inductive step first invokes a(k,m) with tail 00L, prepares the resulting S word, invokes a(k,m+2^k) with tail 10L, then consumes 10 in two moves, appending one P block at the front of S. This proves all exponents, not a sampled trace.
 
 Authentic seed times are 10,12,54, reaching B(1,S(b,s)) with s=0,0,1. From B(1,S(b+k,m)), the next exact return is B(1,S(b+k+1,m+2^(k+1))), costing 2+2(b+k+1)+7+a(k+1,m). Every return is positive and avoids A1. The source-independent local Lean kernel check of the exact zipper core passed with only propext and Quot.sound; original source wrapper acceptance pending. Five hard rows R0,R1,R3,R4,R8 remain after this candidate proof, plus the exhaustive child replay. No child Cover or global decrement claimed.
+
+## R0: exact late F0 query (local kernel; source bridge queued)
+
+Literal `1RB1LF1RC0LA0RD1RE1LB0LB0LB1LE---1LB` does **not** stay indefinitely in the partial table. For the zipper section A(a,b) = B([], 0 1^a (011)^b 00), the three-step scan transfers 1s to the left, and the E sweep returns A(a+5,b) from A(a,b+1) in 4a+10 steps. With b=0, a three-one block sweep produces 110 packets. Thus:
+- A(3n,0) -> A(3,n), cost 12n+15, n>0;
+- A(3n+1,0) -> A(4,n), cost 12n+21;
+- A(3n+2,0) -> F([], 10 (110)^(n+1) 0), cost 12n+17; F0 is undefined.
+- A(a,b) -> A(a+5b,0), cost b(4a+10)+10b(b-1), a>0.
+
+The authentic seed is A(4,0) at step 19. At zero packet count the unary sizes are 4,9,18,33,58,99,168,283,474,793,1324,2209,3684,6143. The last A(6143,0) is reached at 23,603,770. The following F0 query is at **23,628,351** live steps, with right word 10 (110)^2048 0. No direct replay of that prefix is needed. The kernel-checked local macro proof uses universal list-tail equalities and exact arithmetic, not finite regression inference. The source-connected theorem `query` is queued for verification; it yields a common live prefix and read slot for every compatible completion. Filling F0 with a halt closes the immediate halter; 24 moving completions remain to be covered. R0 must be spliced as a split, not labelled nonhalting or treated as a finished leaf. R1/R3/R4/R8 are still unresolved. 
