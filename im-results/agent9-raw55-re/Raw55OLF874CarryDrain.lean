@@ -52,8 +52,8 @@ theorem drain (k t m : Nat) (L R : List Bool) :
   have h123 := join0 h12 (by simpa only [List.append_assoc] using h3)
   have h1234 := join0 h123 (by
     simpa only [frame10,drainTail,List.cons_append,List.nil_append,List.append_assoc] using h4)
-  have h := join0 h1234 h5
-  simpa only [returnCost,restoreTail,List.cons_append,List.nil_append,List.append_assoc] using h
+  have h := join0 h1234 (by simpa only [Z3,drainTail,List.append_assoc] using h5)
+  simpa only [returnCost,restoreTail,drainTail,List.cons_append,List.nil_append,List.append_assoc] using h
 
 theorem rotateDrain (k t m : Nat) (L : List Bool) :
     four++restoreTail k t m L = cluster6 k++drainTail t m L := by
