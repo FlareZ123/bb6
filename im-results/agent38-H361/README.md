@@ -1,12 +1,10 @@
 # H361 / H009 / H241: counted ordinary sweep on alternating-run words
 
-Status: elementary symbolic proof of a new exact safe return on a restricted
-section language. **Not a decision of any of the three holdouts, not a Cover,
-and not yet kernel-checked.** The terminal-zero and irregular interior cases
-remain open. The common reduction and exact root seeds are from upstream;
-the counted run-length recurrence below is the first new contribution.
+Status: exact counted safe returns on restricted section languages, plus a **concrete prepared F1-reaching carry** refuting universal safety over the original exponent-vector language. The [terminal gateway](CarryGateway.md) is a 158-step arbitrary-tail identity; its long prepared entry is independently primitive-replayed. None of the three authentic blank roots is decided; no weighted Cover or original-source kernel acceptance is claimed. The common reduction and root seeds are from upstream.
 
 ## Follow-on results
+
+- [CarryGateway.md](CarryGateway.md): exact prepared halt after 1,431,347 defined transitions, internal double-zero defect and interior-one repair, plus the 158-step arbitrary-tail terminal gateway. This is a genuine counterexample to unrestricted carry safety, not a blank-root verdict.
 
 - [RecursiveFrontier.md](RecursiveFrontier.md): exact recursive one-cell right-exit model, ordinary/carry branches, even packet bulk laws.
 - [PacketArithmetic.md](PacketArithmetic.md): all six sufficient-capacity B/C/D parity cases.
@@ -133,6 +131,4 @@ and (1,00101). Direct exact simulation identifies the ordinary sections:
 
 All eventually meet the terminal-zero case; these safe sweeps alone
 cannot settle them. Large bursts from C0 at the left boundary are the
-remaining bottleneck. Prioritize a counted macro for that C0 branch,
-not more primitive replay of the ordinary case. Do not equate any finite
-prefix or language invariant with a complete holdout proof.
+remaining bottleneck. The recursive and packet arithmetic linked above resolves ordinary capacity, while the concrete prepared halt shows that authentic-root exclusion of the terminal gateway (or its reachability) is essential. Do not equate finite prefixes or restricted safe returns with a complete holdout proof.
