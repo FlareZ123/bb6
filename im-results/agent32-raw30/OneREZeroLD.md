@@ -1,0 +1,8 @@
+# OneRE ZeroLD discovery and two exact recurrence certificates
+
+Candidate census (untrusted finite discovery only): 566809 cut nodes; 22374 open; 20522 NGram; 1811 symmetric run/block; 41 residual. Exact 200000-step scan partitions these as 27 first-hole, 9 side-cycle, 5 still open. Two of five have source-level nonhalting proof candidates.
+
+- `1RB---1RC1RF0RD1RE1LB1LD0LD0RB1RA0LF`: B at blank left boundary, with right word in four families. Write (T=1^6 0). S(a,b)=1^(8+4a) 0^(1+b) T; U(b)=1^6 0^(4+2b) T; V(a,b)=1^6 000 1^(3+8a) 0^(1+2b) T; W(a,b)=1^6 000 1^(8+8a) 0^(1+2b) T. Entry S(1,3) at step149. Exact return rules: S(a,b+2)->S(a+1,b), cost12a+34; S(a,0)->U(1+2a), cost12a+45; S(a,1)->U(4+2a), cost12a+77; U(b)->V(0,b), cost43; V(a,b+1)->W(a,b), cost24a+59; V(a,0)->S(1,2+8a), cost24a+54; W(a,b)->V(a+1,b), cost24a+67. The seven independent-exponent symbolic traces were discovered by sample alignment but checked by exact finite computation of the AutoN action semantics and soundness theorem, not by extrapolation. Shape equality lemmas locally checked using copied original definitions; full source gate pending.
+- `1RB---1RC0LB0RD1RE1LB1RF0LD1RD0RE0RA`: B at blank left boundary with right word 0^(9+4k)(100)^(1+2k)1010, authentic seed step189; exact return to k+1 costs152k+326. Eight variable sweep transfers and 21 fixed/frame chunks. Source gate pending.
+
+Other three residual literals: `1RB1LD1RC0LD0RD1RE1LB0LA0LD1RF0RB---`, `1RB1LD1RC---0RD1RE1LB1LF0LD0RB0LA0RC`, `1RB0LB1RC---0RD1RE1LB1LF0LD1RA0RA0LF`. They appear counter-like, not yet proved. No full child cover or global decrement claimed.
