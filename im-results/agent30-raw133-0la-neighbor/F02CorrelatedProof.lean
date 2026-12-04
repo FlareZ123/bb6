@@ -133,8 +133,8 @@ theorem never_of_section (p : PartialMachine) (Inv : Z0 → Prop) (entry : Nat) 
   | some z' =>
     have H := zrun_sound p m hm t start z' h
     rw [start_embed] at H
-    rw [show t=n+(t-n) by omega,run_append] at H
-    cases he : run m n blank with
+    rw [show t=n+(t-n) by omega,BB6Coverage.run_append] at H
+    cases he : BB6Coverage.run m n blank with
     | none => simp [he] at H
     | some c => rfl
 
