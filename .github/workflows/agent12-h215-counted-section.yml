@@ -49,6 +49,8 @@ jobs:
           lean -o /tmp/h215/H215ResidualOdd.olean im-results/agent12-h215-counted-section/H215ResidualOdd.lean 2>&1 | tee /tmp/h215/residualodd.log
           lean -o /tmp/h215/H215OneBlocks.olean im-results/agent12-h215-counted-section/H215OneBlocks.lean 2>&1 | tee /tmp/h215/oneblocks.log
           lean -o /tmp/h215/H215FResidues.olean im-results/agent12-h215-counted-section/H215FResidues.lean 2>&1 | tee /tmp/h215/fresidues.log
+          lean -o /tmp/h215/H215TerminalOne.olean im-results/agent12-h215-counted-section/H215TerminalOne.lean 2>&1 | tee /tmp/h215/terminalone.log
+          lean -o /tmp/h215/H215NestedLast.olean im-results/agent12-h215-counted-section/H215NestedLast.lean 2>&1 | tee /tmp/h215/nestedlast.log
           lean -o /tmp/h215/H215HaltCheck.olean im-results/agent12-h215-counted-section/H215HaltCheck.lean 2>&1 | tee /tmp/h215/haltcheck.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
       - name: Optional kernel replay of literal checkpoint chain
