@@ -1,0 +1,274 @@
+name: Raw133 F05 targeted row-split receiver
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  row:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        row: ['00','01','02','03','04','05','06','07','08','09','10','11']
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      ROW: ${{ matrix.row }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - name: Check exact independent row
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/split_far_bank.py" /tmp/grouped-src/03/Raw133A10F05X03Far015.lean
+          PYTHONPATH="$NEIGHBOR" python - <<'PY'
+          import os,re
+          from pathlib import Path
+          import grouped_ci as g
+          src=Path("/tmp/grouped-src/03")
+          root=src/("Raw133A10F05X03Far015Row"+os.environ["ROW"]+".lean")
+          names=["BB6.Agent10Raw133F05X03."+x for x in re.findall(r"^#print axioms (row\d+_\d+)$",root.read_text(),re.M)]
+          assert names
+          g.compile_sources([root],Path("/tmp/grouped-shard"),[src],g.base.bundle(Path("/tmp/grouped-core")),g.provenance("f05","03"),names,jobs=1)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f05-bank015-row-${{ matrix.row }}
+          path: /tmp/grouped-shard
+          retention-days: 30
+
+  bank:
+    needs: row
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw133-f05-bank015-row-*
+          path: /tmp/row-inputs
+      - name: Compose twelve source-checked rows into exact original bank theorem names
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/split_far_bank.py" /tmp/grouped-src/03/Raw133A10F05X03Far015.lean
+          python tools/merge_lean_closure_manifests.py /tmp/row-inputs --expected-manifests 12 --output-dir /tmp/row-merged/compiled --manifest /tmp/row-merged/manifest.json
+          PYTHONPATH="$NEIGHBOR" python - <<'PY'
+          import re
+          from pathlib import Path
+          import grouped_ci as g
+          src=Path("/tmp/grouped-src/03")
+          root=src/"Raw133A10F05X03Far015.lean"
+          names=["BB6.Agent10Raw133F05X03."+x for x in re.findall(r"^#print axioms (sharedChecked\d+)$",root.read_text(),re.M)]
+          assert names
+          g.compile_sources([root],Path("/tmp/grouped-shard"),[src],g.base.bundle(Path("/tmp/row-merged")),g.provenance("f05","03"),names,jobs=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-grouped-f05-03-shard-04
+          path: /tmp/grouped-shard
+          retention-days: 30
+
+  child:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        move: ["02","06","07","09","12","15","16"]
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      MOVE: ${{ matrix.move }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - name: Recover original successful shards and corrected exact branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/grouped-inputs
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          move=os.environ["MOVE"]
+          p=json.loads(Path("/tmp/grouped-src/plan.json").read_text())
+          for part in p["branches"][move]["parts"]:
+              name=f"raw133-grouped-f05-{move}-shard-{part}"
+              run=os.environ["GITHUB_RUN_ID"] if (move,part)==("03","04") else "47265505354"
+              subprocess.run(["gh","run","download",run,"-n",name,"-D",f"/tmp/grouped-inputs/{name}"],check=True)
+          PY
+          python im-results/agent13-coverage/unpack.py
+          node "$NEIGHBOR/replay_grouped.cjs" f05 "$MOVE" "/tmp/repaired/$MOVE" 240
+          for f in /tmp/grouped-src/"$MOVE"/*Far*.lean; do [ ! -f "$f" ] || cmp "$f" "/tmp/repaired/$MOVE/$(basename "$f")"; done
+          rm -rf "/tmp/grouped-src/$MOVE"
+          mv "/tmp/repaired/$MOVE" "/tmp/grouped-src/$MOVE"
+          python "$NEIGHBOR/grouped_ci.py" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-grouped-f05-child-${{ matrix.move }}
+          path: /tmp/grouped-child
+          retention-days: 30
+
+  child03:
+    needs: bank
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      MOVE: '03'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - name: Recover original successful shards and corrected exact branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/grouped-inputs
+          python - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          move=os.environ["MOVE"]
+          p=json.loads(Path("/tmp/grouped-src/plan.json").read_text())
+          for part in p["branches"][move]["parts"]:
+              name=f"raw133-grouped-f05-{move}-shard-{part}"
+              run=os.environ["GITHUB_RUN_ID"] if (move,part)==("03","04") else "47265505354"
+              subprocess.run(["gh","run","download",run,"-n",name,"-D",f"/tmp/grouped-inputs/{name}"],check=True)
+          PY
+          python im-results/agent13-coverage/unpack.py
+          node "$NEIGHBOR/replay_grouped.cjs" f05 "$MOVE" "/tmp/repaired/$MOVE" 240
+          for f in /tmp/grouped-src/"$MOVE"/*Far*.lean; do [ ! -f "$f" ] || cmp "$f" "/tmp/repaired/$MOVE/$(basename "$f")"; done
+          rm -rf "/tmp/grouped-src/$MOVE"
+          mv "/tmp/repaired/$MOVE" "/tmp/grouped-src/$MOVE"
+          python "$NEIGHBOR/split_far_bank.py" /tmp/grouped-src/03/Raw133A10F05X03Far015.lean
+          python "$NEIGHBOR/grouped_ci.py" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-grouped-f05-child-03
+          path: /tmp/grouped-child
+          retention-days: 30
+
+  parent:
+    needs: [child, child03]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - name: Join corrected six-table conditional parent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/grouped-children
+          for move in $(seq -w 0 23); do
+            case "$move" in
+              02|03|06|07|09|12|15|16)
+                run="$GITHUB_RUN_ID"
+                node "$NEIGHBOR/replay_grouped.cjs" f05 "$move" "/tmp/repaired/$move" 240
+                for f in /tmp/grouped-src/"$move"/*Far*.lean; do [ ! -f "$f" ] || cmp "$f" "/tmp/repaired/$move/$(basename "$f")"; done
+                rm -rf "/tmp/grouped-src/$move"
+                mv "/tmp/repaired/$move" "/tmp/grouped-src/$move"
+                ;;
+              *) run=47265505354 ;;
+            esac
+            name="raw133-grouped-f05-child-$move"
+            gh run download "$run" -n "$name" -D "/tmp/grouped-children/$name"
+          done
+          python "$NEIGHBOR/split_far_bank.py" /tmp/grouped-src/03/Raw133A10F05X03Far015.lean
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/grouped_ci.py" parent /tmp/grouped-src /tmp/grouped-children /tmp/grouped-merged /tmp/grouped-parent
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-grouped-f05-parent
+          path: /tmp/grouped-parent
+          retention-days: 30
+
