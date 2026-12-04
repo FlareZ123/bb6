@@ -2,7 +2,7 @@
 
 ## Result and scope
 
-The complete prepared clean first-phase partition in [DepthThreeFirstPhase.md](DepthThreeFirstPhase.md) contains 26,070 bounded-outer halt cells. The 4,780 singleton cells are already excluded from authentic ancestry by [SpanFence.md](SpanFence.md). The present calculation excludes 2,900 of the remaining 21,290 nonsingleton cells, without truncating any unbounded inner counter. It extends [DepthThreeInfiniteAncestry.md](DepthThreeInfiniteAncestry.md), which used previous-even predecessor chains for 110 0RE cells at outer counter 0..81. These counts overlap; do not add them indiscriminately.
+The complete prepared clean first-phase partition in [DepthThreeFirstPhase.md](DepthThreeFirstPhase.md) contains 26,070 bounded-outer halt cells. The 4,780 singleton cells are already excluded from authentic ancestry by [SpanFence.md](SpanFence.md). The present calculation excludes 3,737 of the remaining 21,290 nonsingleton cells, without truncating any unbounded inner counter. It extends [DepthThreeInfiniteAncestry.md](DepthThreeInfiniteAncestry.md), which used previous-even predecessor chains for 110 0RE cells at outer counter 0..81. These counts overlap; do not add them indiscriminately.
 
 | F0 | Alphabet | Range depth | Final DFA states | Bounded nonsingleton cells | Excluded |
 |---|---|---:|---:|---:|---:|
@@ -12,12 +12,12 @@ The complete prepared clean first-phase partition in [DepthThreeFirstPhase.md](D
 | 1LA | exact | 130 | 19,472 | 2,485 | 332 |
 | 0RB | abstract | 100 | 8,748 | 2,472 | 233 |
 | 1LB | abstract | 100 | 10,099 | 1,070 | 102 |
-| 0LC | abstract | 100 | 8,983 | 6,033 | 765 |
-| 1LC | abstract | 100 | 8,885 | 4,575 | 683 |
+| 0LC | abstract | 140 | 21,978 | 6,033 | 1,231 |
+| 1LC | abstract | 140 | 22,447 | 4,575 | 1,054 |
 | 0LE | abstract | 100 | 8,884 | 1,468 | 247 |
-| Total | | | | 21,290 | 2,900 |
+| Total | | | | 21,290 | 3,737 |
 
-The exact intersection engine covers all unbounded outer lifted cells and the three correlated diagonal families too, but **none of these cells was excluded** at the reported depths. This is a partial all-time root-ancestry restriction, not a decision of any literal machine, and no global Cover or Canonical37 decrement follows. Together with the singleton fence, at least 7,680 bounded-outer depth-three halt cells are excluded (disjoint singleton and nonsingleton categories).
+The exact intersection engine covers all unbounded outer lifted cells and the three correlated diagonal families too, but **none of these cells was excluded** at the reported depths. This is a partial all-time root-ancestry restriction, not a decision of any literal machine, and no global Cover or Canonical37 decrement follows. Together with the singleton fence, at least 8,517 bounded-outer depth-three halt cells are excluded (disjoint singleton and nonsingleton categories).
 
 ## Mathematical argument
 
