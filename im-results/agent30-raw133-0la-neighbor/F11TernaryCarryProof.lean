@@ -1,9 +1,9 @@
-import TernaryCounterCore
+import BinaryGrowthCore
 import F02CorrelatedProof
 
 namespace BB6.Agent10F11Ternary
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent19HardRoot
-open BB6Coverage.Agent31Pump BB6.CorrelatedMacro BB6.TernaryCounter
+open BB6Coverage.Agent31Pump BB6.CorrelatedMacro BB6.TernaryCounter BB6.BinaryGrowth
 set_option maxHeartbeats 0
 
 def p0 : PartialMachine := forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, none, some ⟨false,true,3⟩, some ⟨false,true,1⟩, some ⟨true,false,4⟩, some ⟨false,false,3⟩, some ⟨false,false,0⟩, some ⟨false,false,5⟩, some ⟨false,false,0⟩, some ⟨false,true,5⟩])
