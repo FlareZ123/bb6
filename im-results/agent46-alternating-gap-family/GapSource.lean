@@ -34,6 +34,7 @@ theorem full_run (v : Variant) (n : Nat) (z : Z) :
   | zero => rfl
   | succ n ih =>
     rw [show n+1=1+n by omega,run_append]
+    rw [show 1+n=n+1 by omega]
     change (zrun (table v) (n+1) z).map embed =
       (rawStep (machine v) (embed z)).bind (run (machine v) n)
     rw [← full_step]
