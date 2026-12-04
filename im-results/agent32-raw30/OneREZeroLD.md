@@ -10,3 +10,14 @@ Other three residual literals: `1RB1LD1RC0LD0RD1RE1LB0LA0LD1RF0RB---`, `1RB1LD1R
 Source gate 47303479072 accepted R1 and R4. Third residual R3 (`1RB0LB1RC---0RD1RE1LB1LF0LD1RA0RA0LF`): correlated grammar, not independent side projections. Let A = 0* or 0^(3+5n)10 A or 0^(4+5n)1 A. Section E has current bit b and left b 1^m 0, right R. Three families: b=0,m=4+5k,R in A; b=0,m=5+5k,0R in A; b=1,m=4+5k,R in A. Authentic seed at23 is second family k=0,R=empty. Exact return rules via F left erasure (m+2 steps) and bounded scan kernels give positive closure under all grammar cases, including all-zero terminal words. In particular the 0^(3+5n)10 production retains the extra zero that is needed after a three-gap scan; independently allowing every gap in {3,4,0} mod5 is unsound. Full local kernel proof including shape closure passed; source-connected transfer gate pending. See Raw30OneREZeroLDR3.lean.
 
 R3 source-connected Lean gate [47305115838](https://github.com/FlareZ123/bb6/actions/runs/47305115838) passed at 903017dcdc2eea03ff28d1f39c44412d2a03330c. Three of the five hard leaves are now accepted. Two still open; finite leaf integration is separate.
+
+## Partial R0 carry lemma and exact finite candidates
+
+R0 remains open. Let P=1100, I=0111, B(W)=B at blank left boundary with right W. Two exact arbitrary-tail returns have been checked locally in Lean against copied original zipper primitives:
+
+- B(P^n 1101 R) -> B(P^(n+1) 10 R), cost 8n+10.
+- B(P^n 10 R) -> B(P^(n+1) R), cost 8n+6.
+
+The 4n-step forward sweep transfers P to I (zero current), the reverse sweep transfers I to P (111 at current). The finite bridge and finalization are verified reductions; source module Raw30OneREZeroLDR0Carry.lean, not yet source-connected. The hard remaining case is a right suffix beginning zero after the maximal P-prefix; this cannot be treated as arbitrary zero-containing suffix because e.g. 0011 causes F1. The observed first cycle of return tails is 110100 -> 11001000 -> 1100110000 -> 1100110101000, then the two carry rules repeat with a longer prefix. Need correlated grammar for the zero-leading bridge, not another brute force search. R2 remains separately open.
+
+OneREZeroLD-late.tsv preserves the exact 41 candidates in scan order, with type (0=unresolved at 200000,1=first hole,2=side-cycle) and time (zero for open). R1/R3/R4 type0 rows have since been proved; 27 finite hole rows and 9 side cycles require actual checked replay. Maximum observed first-hole time 138172; use bound >= 138178 (or conservative 200000) after weight/delay check. No full parent cover yet.
