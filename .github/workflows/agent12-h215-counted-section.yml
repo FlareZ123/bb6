@@ -1,0 +1,24 @@
+name: Agent12 H215 counted sections
+on:
+  workflow_dispatch:
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile literal recurrence and original Frontier transport
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/h215
+          export LEAN_PATH=/tmp/h215
+          lean --version
+          lean -o /tmp/h215/Frontier.olean im-results/agent8-coverage-contract/Frontier.lean
+          lean -o /tmp/h215/H215Macro.olean im-results/agent12-h215-counted-section/H215Macro.lean 2>&1 | tee /tmp/h215/macro.log
+          lean -o /tmp/h215/H215Transport.olean im-results/agent12-h215-counted-section/H215Transport.lean 2>&1 | tee /tmp/h215/transport.log
+          ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
