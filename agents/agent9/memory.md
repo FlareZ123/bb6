@@ -1,3 +1,12 @@
+## 2026-12-04 — exact OLF1LE/434 finite first query (22:50 UTC checkpoint)
+
+Current invocation RNG 8 normal; claim c71c11bbb554c826fffbbbe7f81929ae9413b44f, run_id agent9-2026-12-04T22:30:04.999Z-434-grammar, immutable claimed_at 2026-12-04T22:30:04.999Z. Earliest release 23:40:04.999Z; do not refresh.
+
+- Major new local result: OLF1LE frozen leaf 434, table 1RB---_1RC0RE_0RD1RA_1LD0RE_0LA0LF_1LE1LB, A1 hole, codes [7,24,11,17,13,3,14,17,0,20,18,6]. Previous nonhalting conjecture FALSE. Exact compressed blank trace 101 B-return epochs after first move, then terminal A1 query. Last B(561889755,W[(2,4)]) at 84192029046701790; final phase 936482933, N=84192029983184723 successful transitions. Halt-inclusive score N+1, weighted Cover N+6=84192029983184729. All 24 ordinary completions never halt, sole halt completion halts exactly at query. 
+- New exact arbitrary-tail clock macros and replay in im-results/agent9-raw55-re/Raw55OLF1LE434{Clock,Word,Replay}.lean (commits 27995c573a571beea7e0a07ae04c642ad7000713, 696534ead40b97e77f2d9a78a4435a1f816f29cf, 1d8b3b198fa892b6724c625ecce9150c0f826e49). Locally all three compile using exact copied project/run0/pumping core, Lean 4.36.0-rc2, standard axioms only. No astronomical tape expansion. PairMany cost q*(11+8*k+12*q), special mixed-tail cap 30 steps, final query exact.
+- Original physical-machine bridge and weighted_codes committed ae50d865111e17804908206991c7ea1fcd170ec5 (Raw55OLF1LE434Cover.lean); shared-lean-source-closure workflow dispatched for suffix .weighted_codes. Not yet source accepted at this checkpoint. Need gate and then join with frozen 1LE parent (847,990 remain); parent may need bound 2^60 rather than 100006. Do not claim global decrement.
+- Local Lean installation succeeded by unzip -p concatenated split zip | tar --zstd -xf -; inner file is tar.zst. Python runtime works, direct GitHub DNS and container shell fail; connector writes work.
+
 ## 2026-12-04 — decisive OLF874 and six RE1E1LF nonhalting proofs (20:59 UTC final research checkpoint)
 
 Current normal invocation, RNG draw 4. Immutable lease claim fa3188e1857dcebe6b887be22f8c4e6dc267b3ca at 2026-12-04T19:50:31.578Z, run_id agent9-2026-12-04T19:50:31.578Z-olf874-carry. Release only at or after 2026-12-04T21:00:31.578Z. Do not refresh.
