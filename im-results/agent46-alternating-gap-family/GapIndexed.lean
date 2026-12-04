@@ -217,3 +217,53 @@ theorem root_exclusion (v : Variant) (D : GapDFA n K)
 #print axioms indexed_reach
 #print axioms root_exclusion
 end BB6Coverage.Agent46Gap
+
+namespace BB6Coverage.Agent46Gap
+
+theorem liveReach_trans {v : Variant} {G H J : List Nat}
+    (h : LiveReach v G H) (k : LiveReach v H J) : LiveReach v G J := by
+  induction k with
+  | refl => exact h
+  | step _ hs ih => exact LiveReach.step ih hs
+
+theorem iterate_liveReach (v : Variant) (k n : Nat) (G H : List Nat)
+    (h : iterate v k G = .live n H) : LiveReach v G H := by
+  induction k generalizing n G H with
+  | zero =>
+    simp [iterate] at h
+    rcases h with ⟨_,rfl⟩
+    exact .refl _
+  | succ k ih =>
+    rw [iterate] at h
+    cases he : canonical v G with
+    | halted t => rw [he] at h; contradiction
+    | live t J =>
+      rw [he] at h
+      cases hj : iterate v k J with
+      | halted u => rw [hj] at h; contradiction
+      | live u L =>
+        rw [hj] at h
+        simp only [addReturn,ReturnResult.live.injEq] at h
+        rcases h with ⟨_,rfl⟩
+        exact liveReach_trans (LiveReach.step (LiveReach.refl G) he) (ih u J L hj)
+
+theorem indexed_root_never (v : Variant) (D : GapDFA n K)
+    (W : IndexedWitness n K m)
+    (h : indexedOK v D W (terminalOK v D) = true)
+    (hr : accepted D [2,0,2] = true) : BB6Coverage.NeverHalts (machine v) := by
+  apply (never_iff v).2
+  have H (k : Nat) (G : List Nat) (hG : accepted D G = true) :
+      ∃ t J, iterate v k G = .live t J ∧ accepted D J = true := by
+    induction k generalizing G with
+    | zero => exact ⟨0,G,rfl,hG⟩
+    | succ k ih =>
+      obtain ⟨t,J,ht,hJ⟩ := indexed_safe v D W h G hG
+      obtain ⟨u,L,hu,hL⟩ := ih J hJ
+      exact ⟨t+u,L,by simp [iterate,ht,hu,addReturn],hL⟩
+  intro k
+  obtain ⟨t,J,ht,_⟩ := H k [2,0,2] hr
+  exact ⟨t,J,ht⟩
+
+#print axioms iterate_liveReach
+#print axioms indexed_root_never
+end BB6Coverage.Agent46Gap
