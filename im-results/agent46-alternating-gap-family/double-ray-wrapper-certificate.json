@@ -1,0 +1,308 @@
+[
+  {
+    "f": "0RA",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 15,
+    "haltStates": 9,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  },
+  {
+    "f": "1RA",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 15,
+    "haltStates": 9,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  },
+  {
+    "f": "0RE",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 15,
+    "haltStates": 9,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  },
+  {
+    "f": "1LB",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 15,
+    "haltStates": 9,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  },
+  {
+    "f": "0RB",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 15,
+    "haltStates": 9,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  },
+  {
+    "f": "1LA",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 15,
+    "haltStates": 9,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  },
+  {
+    "f": "1LC",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 21,
+    "haltStates": 18,
+    "rayStates": 20,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 3,
+        "l": 1,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 7,
+        "l": 1,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 8,
+        "l": 1,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 8,
+        "l": 2,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  },
+  {
+    "f": "0LC",
+    "rounds": 35,
+    "max": 28,
+    "maxBack": 22,
+    "haltStates": 21,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 3,
+        "l": 1,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 3,
+        "l": 3,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 7,
+        "l": 1,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 7,
+        "l": 3,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 8,
+        "l": 1,
+        "star": false,
+        "kind": "halt"
+      }
+    ]
+  },
+  {
+    "f": "0LE",
+    "rounds": 35,
+    "max": 27,
+    "maxBack": 15,
+    "haltStates": 9,
+    "rayStates": 15,
+    "cells": [
+      {
+        "b": 1,
+        "l": 0,
+        "star": false,
+        "kind": "halt"
+      },
+      {
+        "b": 2,
+        "l": 0,
+        "star": true,
+        "kind": "ray"
+      },
+      {
+        "b": 5,
+        "l": 1,
+        "star": true,
+        "kind": "ray"
+      }
+    ]
+  }
+]
