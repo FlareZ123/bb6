@@ -86,6 +86,7 @@ theorem gap_X_B_barrier (v : Variant) (a : Nat) (gs : List Nat) (b : Nat) (W : L
       A (gapWord (a+5) gs b++W) := by
   have h1 := gap_B0_barrier v a gs (b+1) ([false,false]++W)
   have h2 := gap_C1_barrier v (a+3) gs b W
+  rw [List.append_assoc] at h2
   have h := Scan.cat v h1 h2
   simpa only [List.append_assoc,List.cons_append,List.nil_append] using h
 
