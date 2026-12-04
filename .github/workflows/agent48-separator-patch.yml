@@ -1,0 +1,37 @@
+name: Agent48 separator patch certificate gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the original separator semantics and certificate adapters
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/patch-check
+          cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay}.lean /tmp/patch-check/
+          cd /tmp/patch-check
+          export LEAN_PATH="$PWD"
+          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H369Separator H369Frames H369BlockCheck H369PatchReplay; do
+            lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+          done
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
+          grep -F "H013Separator.checked_blank_halt' depends on axioms:" H013PatchReplay.log
+          grep -F "H369Separator.checked_blank_halt' depends on axioms:" H369PatchReplay.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: separator-patch-adapters
+          path: /tmp/patch-check/
+          retention-days: 90

@@ -45,10 +45,10 @@ int primitive(S& s,bool h369){
   if(x=='0'){s.q=F;push(s.l,"1");return 1;}
   if(x=='1'){s.q=C;push(s.l,"4");return 2;}
   if(x=='2'){push(s.l,"1");return 3;}
-  s.q=B;push(s.u,string("21")+sym(digit(x)-3));return 7;
+  s.q=h369?D:B;push(s.u,string("21")+sym(digit(x)-3));return 7;
  }
  if(s.q==F){
-  if(x=='e'){s.q=B;s.u="2";return 5;}
+  if(x=='e'){s.q=h369?D:B;s.u="2";return 5;}
   if(x=='0'){s.q=H;return 0;}
   popU();
   if(x=='1'){s.q=C;push(s.l,"0");return 2;}
@@ -60,7 +60,7 @@ int primitive(S& s,bool h369){
    if(y=='2'){s.q=E;push(s.l,"2");return 6;}
    s.q=D;push(s.l,"2");push(s.u,string("1")+sym(digit(y)-3));return 7;
   }
-  s.q=B;push(s.u,string("2")+sym(digit(x)-3));return 5;
+  s.q=h369?D:B;push(s.u,string("2")+sym(digit(x)-3));return 5;
  }
  throw runtime_error("bad q");
 }
