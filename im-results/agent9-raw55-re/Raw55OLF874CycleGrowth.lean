@@ -83,4 +83,6 @@ theorem cycleSections (n x : Nat) (L R : List Bool) : run0 table (1768*n+66172+6
   have h := join0 h (by simpa only [List.append_assoc] using h33)
   convert h using 1 <;> try omega <;> simp only [rep, List.append_assoc, List.nil_append]
 
+#print axioms cycleSections
+
 end BB6.Agent9Raw55OLF874Cycle
