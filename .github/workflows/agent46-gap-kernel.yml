@@ -28,19 +28,21 @@ jobs:
           cp im-results/agent8-coverage-contract/{Frontier,Symmetry,RootShift}.lean /tmp/a46-gap/
           cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/a46-gap/
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/a46-gap/
-          cp im-results/agent46-alternating-gap-family/{GapKernel,GapSpan}.lean /tmp/a46-gap/
+          cp im-results/agent46-alternating-gap-family/{GapKernel,GapSpan,GapOrbit,GapSource}.lean /tmp/a46-gap/
           cd /tmp/a46-gap
           export LEAN_PATH="$PWD"
           lean --version
-          for m in Frontier Symmetry RootShift SparseZipper SweepPumping GapKernel GapSpan; do
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping GapKernel GapSpan GapOrbit GapSource; do
             lean -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
           done
-          if grep -E 'sorryAx|declaration uses .sorry.|native_decide' GapKernel.log GapSpan.log; then
+          if grep -E 'sorryAx|declaration uses .sorry.|native_decide' GapKernel.log GapSpan.log GapOrbit.log GapSource.log; then
             exit 1
           fi
           grep -F 'BB6Coverage.Agent46Gap.canonical_live' GapKernel.log
           grep -F 'BB6Coverage.Agent46Gap.canonical_halt' GapKernel.log
           grep -F 'BB6Coverage.Agent46Gap.canonical_span' GapSpan.log
+          grep -F 'BB6Coverage.Agent46Gap.never_iff' GapSource.log
+          grep -F 'BB6Coverage.Agent46Gap.halt_iff' GapSource.log
       - name: Preserve proof transcript and source closure
         uses: actions/upload-artifact@v4
         with:
