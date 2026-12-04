@@ -3,6 +3,7 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
+  OneREZeroLD) root="1RB---1RC---0RD1RE1LB---0LD---------"; nodes=566809; open=22374; ng=20522; runs=1811 ;;
   OneREZeroLE) root="1RB---1RC---0RD1RE1LB---0LE---------"; nodes=348169; open=8039; ng=7637; runs=400 ;;
   OneREOneLC) root="1RB---1RC---0RD1RE1LB---1LC---------"; nodes=435169; open=14687; ng=13853; runs=833 ;;
   OneREOneLE) root="1RB---1RC---0RD1RE1LB---1LE---------"; nodes=512065; open=9654; ng=9144; runs=503 ;;
@@ -73,6 +74,7 @@ g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
 bound=2000
+if [[ "$label" == OneREZeroLD ]]; then bound=200000; fi
 if [[ "$label" == ZeroREOneLD ]]; then bound=100000; fi
 if [[ "$label" == ZeroREOneLF ]]; then bound=400000; fi
 if [[ "$label" == ZeroREOneRD || "$label" == ZeroREOneLE || "$label" == ZeroREOneRF || "$label" == ZeroREZeroRF || "$label" == ZeroREOneLC || "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF || "$label" == ZeroREOneLA ]]; then bound=20000; fi
@@ -113,7 +115,24 @@ test "$(wc -l < "$prefix.ngram")" = "$ng"
 test "$(wc -l < "$prefix.run")" = "$runs"
 : > "$prefix-late.tsv"
 : > extra-child.manifest
-if [[ "$label" == OneREOneLE ]]; then
+if [[ "$label" == OneREZeroLD ]]; then
+  for mod in SweepPumping Agent46AutoPump Agent46AutoPumpN Raw30OneREZeroLDR1Core Raw30OneREZeroLDR0 Raw30OneREZeroLDR1 Raw30OneREZeroLDR2 Raw30OneREZeroLDR3 Raw30OneREZeroLDR4; do
+    "$LEAN" -o "$mod.olean" "$mod.lean"
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB1LD1RC0LD0RD1RE1LB0LA0LD1RF0RB--- Raw30OneREZeroLDR0 BB6.Agent32Raw30OneREZeroLDR0 never
+1RB---1RC1RF0RD1RE1LB1LD0LD0RB1RA0LF Raw30OneREZeroLDR1 BB6.Agent32Raw30OneREZeroLDR1 never
+1RB1LD1RC---0RD1RE1LB1LF0LD0RB0LA0RC Raw30OneREZeroLDR2 BB6.Agent32Raw30OneREZeroLDR2 never
+1RB0LB1RC---0RD1RE1LB1LF0LD1RA0RA0LF Raw30OneREZeroLDR3 BB6.Agent32Raw30OneREZeroLDR3 never
+1RB---1RC0LB0RD1RE1LB1RF0LD1RD0RE0RA Raw30OneREZeroLDR4 BB6.Agent32Raw30OneREZeroLDR4 never
+EOF
+  while read -r ty t table; do
+    [[ "$ty" == 0 ]] && continue
+    ./discover "$table" 200000 8 "$prefix-single"
+    test "$(wc -l < "$prefix-single.tsv")" = 1
+    cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+  done < OneREZeroLD-late.tsv
+elif [[ "$label" == OneREOneLE ]]; then
   for mod in SweepPumping Agent46AutoPump Raw30OneREOneLEPumps Raw30OneREOneLETernary Raw30OneREOneLER0Low3 Raw30OneREOneLER0Low5 Raw30OneREOneLER0 Raw30OneREOneLER2 Raw30OneREOneLEAdapters; do
     "$LEAN" -o "$mod.olean" "$mod.lean"
   done
