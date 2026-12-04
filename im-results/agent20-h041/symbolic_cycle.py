@@ -72,17 +72,24 @@ def Gd(u,n):
     return Gd_base(u,n)
 db.Fd=Fd;db.Gd=Gd
 
-LB=[10**15,10**8,10**6,10**8,100000,100000,10000,10000,50]
-DECR=[0,245760,61440,15360,3840,960,240,60,15]
-CONST=1611376916
-COEFF=[174061737604,8847510,2211990,553110,138390,34710,8790,2310,690]
-CLOCK0=51940055122403325117
-
+# (lower bounds, leading additive constant, root-return constant,
+#  primitive-clock constant, primitive-clock linear coefficients)
+FAMILIES={
+  8:([10**9,131172,32868,8292,2148,612,228,132],405432596,1216052028,3284405948572333095,[43794978436,2211990,553110,138390,34710,8790,2310,690]),
+  9:([10**15,10**8,10**6,10**8,100000,100000,10000,10000,50],1611376916,4833147708,51940055122403325117,[174061737604,8847510,2211990,553110,138390,34710,8790,2310,690]),
+  10:([10**12,2097252,524388,131172,32868,8292,2148,612,228,132],6435154196,19301530428,828613132236728104275,[695128774276,35389590,8847510,2211990,553110,138390,34710,8790,2310,690])
+}
+def dec(r):return [0]+[15*4**(r-1-i) for i in range(1,r)]
 def word(xs):
     return cat(*[q for x in xs for q in (pair(2,2),pair(0,2,x))],3)
-
-def certificate():
-    xs=[Sym.var(i,b) for i,b in enumerate(LB)]
+def gaps(w):
+    rs,t=w
+    if t!=3 or not rs or len(rs)%2:return None
+    if any(rs[i]!=(2,2,1) or rs[i+1][:2]!=(0,2) for i in range(0,len(rs),2)):return None
+    return [rs[i+1][2] for i in range(0,len(rs),2)]
+def certificate(r):
+    lb,C,R,C0,Q=FAMILIES[r];decr=dec(r)
+    xs=[Sym.var(i,b) for i,b in enumerate(lb)]
     w=word(xs);clock=returns=0
     for i in range(15):
         assert w[1]==3
@@ -90,10 +97,26 @@ def certificate():
         q,k,c=db.normalize_d(v)
         clock+=event_clock(w)+c;returns+=1+k
         w=q
-    ys=[3*xs[0]+CONST]+[x-d for x,d in zip(xs[1:],DECR[1:])]
+    ys=[3*xs[0]+C]+[x-d for x,d in zip(xs[1:],decr[1:])]
     assert w==word(ys)
-    assert returns==6*xs[0]+4833147708
-    assert clock==162*xs[0]*xs[0]+sum(a*x for a,x in zip(COEFF,xs))+CLOCK0
-    print("All symbolic branch guards and 15-event word, clock and return identities proved.")
+    assert returns==6*xs[0]+R
+    assert clock==162*xs[0]*xs[0]+sum(a*x for a,x in zip(Q,xs))+C0
+    print("All symbolic branch guards and 15-event word, clock and return identities proved for r =",r)
+def jump(i,w,clock,returns,max_cycles=None):
+    a=gaps(w)
+    if a is None or len(a) not in FAMILIES:return None
+    r=len(a);lb,C,R,C0,Q=FAMILIES[r];decr=dec(r)
+    if any(x<b for x,b in zip(a,lb)):return None
+    n=1+min((x-b)//d for x,b,d in zip(a[1:],lb[1:],decr[1:]))
+    if max_cycles is not None:n=min(n,max_cycles)
+    if not n:return None
+    h=C//2;assert C%2==0;y=a[0]+h;p=3**n
+    sx=y*(p-1)//2-n*h
+    sx2=y*y*(p*p-1)//8-y*h*(p-1)+n*h*h
+    clock+=162*sx2+Q[0]*sx+n*C0+sum(q*(n*x-d*n*(n-1)//2) for q,x,d in zip(Q[1:],a[1:],decr[1:]))
+    returns+=6*sx+n*R
+    a=[p*y-h]+[x-n*d for x,d in zip(a[1:],decr[1:])]
+    return i+15*n,word(a),clock,returns
 
-if __name__=="__main__":certificate()
+if __name__=="__main__":
+    for r in FAMILIES:certificate(r)
