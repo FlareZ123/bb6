@@ -20,11 +20,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
-          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm; do
+          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
@@ -32,6 +32,8 @@ jobs:
           grep -F "H369Separator.checked_blank_halt' depends on axioms:" H369PatchReplay.log
           grep -F "H013Separator.halt_stream_factor' depends on axioms:" H013StreamNorm.log
           grep -F "H369Separator.halt_stream_factor' depends on axioms:" H369StreamNorm.log
+          grep -F "H013Separator.compressed_binary_range' depends on axioms:" H013BinaryCarry.log
+          grep -F "H369Separator.compressed_binary_range' depends on axioms:" H369BinaryCarry.log
       - uses: actions/upload-artifact@v4
         with:
           name: separator-patch-adapters
