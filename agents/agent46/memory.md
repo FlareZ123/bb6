@@ -841,3 +841,7 @@ Extended streamed token scanner and reverse decoder (synthetic first run at doub
 
 ### Authentic-root exclusion at even boundaries
 InverseEven.md / inverse-even.js: each successful odd return adds at least one leading3 (all nine). Thus a target even word's first counter bounds prior odd-phase length. Finite abstract transducer preimage on 0..4,H>=5 yields sound previous-even operator for bounded first counter. Common prepared halt B=20 3^12 4 3^2 4 W has D0,D1,D2 first counter bounds 12,4,0 and D3 empty for all nine; authentic root 202 absent at all layers. This is all-time even-boundary exclusion of a genuine prepared halt family, not a full root verdict; deeper lifts and odd encounters open. Next use bounded-counter inverse for other rows and exploit unbounded first-counter lift.
+
+
+## 2026-12-04 18:22 UTC checkpoint (active lease)
+Copyless exact run transport proved locally in GapRunTransport.lean; new depth-four capped odd graph acyclic after absorbing ray wrappers (six variants, max 3748). See CounterTransport.md. Work in progress: source-driven graph certificate, triple-wrapper collision and authentic ancestry. No root verdict yet.
