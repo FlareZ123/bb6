@@ -1,0 +1,78 @@
+name: Raw133 F13 six-hole V6 receiver
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  v6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47265505354
+          name: raw133-grouped-source
+          path: /tmp/f05-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47189137897
+          name: raw133-grouped-source
+          path: /tmp/f06-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47190587243
+          name: raw133-grouped-source
+          path: /tmp/f1ra-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47191430577
+          name: raw133-grouped-source
+          path: /tmp/f07-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47261180749
+          name: raw133-grouped-source
+          path: /tmp/f02-src
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47274574586
+          name: raw133-join6-v5
+          path: /tmp/v6-inputs/v5
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47274646892
+          name: raw133-grouped-f13-parent
+          path: /tmp/v6-inputs/f13
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47193457055
+          name: raw133-grouped-source
+          path: /tmp/f13-src
+      - name: Consume accepted F13 Cover at six-hole cut
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/join6_f13_ci.py" /tmp/f05-src /tmp/v6-inputs /tmp/v6-merged /tmp/v6 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-join6-v6
+          path: /tmp/v6/
+          retention-days: 30
