@@ -59,7 +59,7 @@ def LeftInit.out : LeftInit → List Bool
   | .single => x
   | .double => [false,false,true]
   | .special => [false,false,true,true,false,false,false,true,true,false,false,true]
-  | .specialDouble => false :: LeftInit.out .special
+  | .specialDouble => [false,false,false,true,true,false,false,false,true,true,false,false,true]
 
 def LeftInit.state : LeftInit → Q
   | .single | .special => B
@@ -137,23 +137,23 @@ theorem reverse_path (v : Variant) (g : RightGraph v)
   induction h with
   | nil q => exact ⟨t,U,⟨0,fun _ => rfl⟩,hp⟩
   | bx h ih =>
-    obtain ⟨s,V,h1,hP⟩ := ih
+    obtain ⟨s,V,h1,hP⟩ := ih hp
     obtain ⟨s',Z,h2,hP'⟩ := g.bx s V hP
     exact ⟨s',Z,Scan.cat v h1 h2,hP'⟩
   | byEdge h ih =>
-    obtain ⟨s,V,h1,hP⟩ := ih
+    obtain ⟨s,V,h1,hP⟩ := ih hp
     obtain ⟨s',Z,h2,hP'⟩ := g.byEdge s V hP
     exact ⟨s',Z,Scan.cat v h1 h2,hP'⟩
   | dx h ih =>
-    obtain ⟨s,V,h1,hP⟩ := ih
+    obtain ⟨s,V,h1,hP⟩ := ih hp
     obtain ⟨s',Z,h2,hP'⟩ := g.dx s V hP
     exact ⟨s',Z,Scan.cat v h1 h2,hP'⟩
   | fx h ih =>
-    obtain ⟨s,V,h1,hP⟩ := ih
+    obtain ⟨s,V,h1,hP⟩ := ih hp
     obtain ⟨s',Z,h2,hP'⟩ := g.fx s V hP
     exact ⟨s',Z,Scan.cat v h1 h2,hP'⟩
   | fy h ih =>
-    obtain ⟨s,V,h1,hP⟩ := ih
+    obtain ⟨s,V,h1,hP⟩ := ih hp
     obtain ⟨s',Z,h2,hP'⟩ := g.fy s V hP
     exact ⟨s',Z,Scan.cat v h1 h2,hP'⟩
 
