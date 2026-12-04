@@ -67,7 +67,8 @@ theorem finish (v : Variant) (k : Nat) (L R : List Bool) :
     simpa only [Nat.one_mul,List.nil_append,List.singleton_append] using
       sweepL (table v) 5 [] [] [true] [false] 1 (clearOne v) (k+5) (false::false::L) (true::R)
   have hc := finishCap v L (rep [false] (k+3)++true::R)
-  exact join0 hs hc
+  have h := join0 hs hc
+  exact h
 
 theorem turnZero (v : Variant) (k : Nat) (L R : List Bool) :
     run0 (table v) 2 ⟨4,rep [true] (k+5)++false::false::L,false::R⟩ =
@@ -104,7 +105,7 @@ theorem carryAux (v : Variant) (ds : List Bool) (k : Nat) (L : List Bool) :
       have ha : rep [false] ((k+1)+3)++inc ds =
           rep [false] (k+3)++false::inc ds := by
         rw [show (k+1)+3 = (k+3)+1 by omega,rep,List.append_assoc]
-        rw [← rep_snoc [false] (k+3),List.append_assoc]
+        rw [← List.append_assoc, ← rep_snoc [false] (k+3), List.append_assoc]
         rfl
       rw [ha] at h
       rw [show 9+k+2*carries (true::ds) = 1+(9+(k+1)+2*carries ds) by simp [carries]; omega]
