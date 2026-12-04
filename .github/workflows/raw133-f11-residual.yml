@@ -1,0 +1,52 @@
+name: Raw133 F11 targeted residual discovery
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search only assigned residuals
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/f11-extra
+          for i in $(seq ${{ matrix.group }} 12 40); do
+            node im-results/agent30-raw133-0la-neighbor/ancestor6_f11_residual.cjs "$i" "/tmp/f11-extra/$i.json"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw133-f11-extra-${{ matrix.group }}
+          path: /tmp/f11-extra/
+          retention-days: 30
+  summarize:
+    if: always()
+    needs: residual
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: raw133-f11-extra-*
+          merge-multiple: true
+          path: /tmp/f11-extra
+      - name: Summarize
+        run: |
+          python - <<'PY'
+          import json,glob
+          rows=sorted([json.load(open(p)) for p in glob.glob('/tmp/f11-extra/*.json')],key=lambda r:r['i'])
+          print('F11 EXTRA SUMMARY',json.dumps(rows))
+          json.dump(rows,open('/tmp/f11-extra/summary.json','w'),indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f11-extra-roster
+          path: /tmp/f11-extra/
+          retention-days: 30
