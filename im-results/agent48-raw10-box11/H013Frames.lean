@@ -146,6 +146,54 @@ theorem A100_sweep (n : Nat) (T : List Nat) :
           (Path.cons (k := 2) rfl (Path.nil _))))
   exact path_append h (pair_scan n T [1,1,2,1])
 
+/-- Finite macro evaluator, returning the ordinary (not macro) clock. -/
+def evalMacro : Nat → State → Option (Nat × State)
+  | 0,s => some (0,s)
+  | n+1,s => do
+    let (k,t) ← next s
+    let (j,v) ← evalMacro n t
+    return (k+j,v)
+
+theorem evalMacro_sound (n : Nat) (s t : State) (k : Nat)
+    (h : evalMacro n s = some (k,t)) : Path k s t := by
+  induction n generalizing s t k with
+  | zero =>
+    simp [evalMacro] at h
+    rcases h with ⟨rfl,rfl⟩
+    exact Path.nil _
+  | succ n ih =>
+    simp only [evalMacro] at h
+    cases e : next s with
+    | none => simp [e] at h
+    | some x =>
+      obtain ⟨j,v⟩ := x
+      simp only [e,Option.bind_some] at h
+      cases e' : evalMacro n v with
+      | none => simp [e'] at h
+      | some y =>
+        obtain ⟨a,b⟩ := y
+        simp [e'] at h
+        rcases h with ⟨rfl,rfl⟩
+        exact Path.cons e (ih v b a e')
+
+theorem path_halt {s t : State} {n : Nat} (h : Path n s t) (ht : next t = none) : MacroHalt n s := by
+  induction h with
+  | nil => exact .stop ht
+  | cons h _ ih => exact .step h (ih ht)
+
+/-- Counterexample to replacing the authentic orbit by all five-symbol A words.
+    Not claimed reachable from blank. -/
+def alphabetBad : State := ⟨A,[1,5,4,0,1,4],[]⟩
+def alphabetBadEnd : State := ⟨F,[1,4,0,1,4,4,0,0],[0,1]⟩
+
+theorem alphabet_bad_inv : Inv alphabetBad := by simp [alphabetBad,Inv,allowed]
+theorem alphabet_bad_halt : RawHalt 275 (decode alphabetBad) := by
+  apply macroHalt_sound alphabet_bad_inv
+  apply path_halt (t := alphabetBadEnd)
+  · exact evalMacro_sound 90 alphabetBad alphabetBadEnd 275 (by decide +kernel)
+  · rfl
+
+#print axioms alphabet_bad_halt
 #print axioms A100_sweep
 #print axioms next_frame
 #print axioms path_sound
