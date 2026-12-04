@@ -4,11 +4,11 @@ The existing first-query scanner gives 512065 nodes: 9654 open, 102232 bounded, 
 
 | Row | Literal | Status |
 |---|---|---|
-| 0 | `1RB1LA1RC0RF0RD1RE1LB0LB1LE0LA---0RE` | open |
+| 0 | `1RB1LA1RC0RF0RD1RE1LB0LB1LE0LA---0RE` | exact two-counter invariant (source gate pending) |
 | 1 | `1RB0LA1RC1LA0RD1RE1LB1RF1LE0LB0RA---` | source-accepted opaque-tail pump |
 | 2 | `1RB---1RC0LC0RD1RE1LB0RF1LE0LF0LB0RA` | open |
-| 3 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RA1LF` | exact ternary return invariant (local core checked) |
-| 4 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RB1LF` | exact ternary return invariant (local core checked) |
+| 3 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RA1LF` | source-accepted ternary invariant |
+| 4 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RB1LF` | source-accepted ternary invariant |
 | 5 | `1RB---1RC0LB0RD1RE1LB0LD1LE0RF0RA1RD` | source-accepted opaque-tail pump |
 | 6 | `1RB0LA1RC---0RD1RE1LB1RA1LE1LF1RA0LC` | source-accepted opaque-tail pump |
 
@@ -31,3 +31,20 @@ Write G = (11|10|01)* (epsilon|1), with the word read from the current cell righ
 The inductive grammar, exact variable-prefix kernels and positive return theorem in Raw30OneREOneLETernary.lean were locally checked with the repository's copied Z0/run0 definitions on Lean 4.36.0-rc2; original-machine transfer is submitted to the source gate. This is a new exact unbounded invariant, not a bounded-time estimate or a conjecture based on sample words. The two remaining hard rows are 0 and 2, subject also to acceptance of the five candidate proofs.
 
 The first ternary gate 47298685971 checked all zipper-local lemmas but failed at the original-machine transfer because the Agent50Zipper namespace was not opened. The namespace import is corrected; rerun required.
+
+Ternary source gate [47299127507](https://github.com/FlareZ123/bb6/actions/runs/47299127507) passed at 27925ffb65f57311849c70d411dc0b6b712dfb52. Five of seven hard literals are now source-accepted.
+
+## Row 0: two-counter return closure
+
+Define S_a(n,m) as E at the right boundary, left word 0^a 1^n 0 1^m, right empty. Authentic seed S_0(7,10) at step 490. The exact return map is:
+
+| Domain | Destination | Primitive cost |
+|---|---|---:|
+| S_0(n,m), n>=6 | S_1(n-2,m+2) | 4n+3 |
+| S_1(n,m), n>=6 | S_0(n-1,m+2) | 4n+4 |
+| S_0(5,m) | S_1(3,m+1) | 12 |
+| S_1(4,m) | S_1(5,m+1) | 18 |
+| S_1(3,m), m>=8 | S_0(m-3,8) | 16m+14 |
+| S_1(5,m), m>=8 | S_0(m-3,10) | 20m+38 |
+
+The union of S_0(n>=5,m>=8) and S_1(n>=3,m>=8) is forward closed under these positive returns. The high-n rules follow from one A left transfer and one C right transfer plus a fixed bridge; they were checked with the exact copied zipper core locally. The two low-n resets are independent arbitrary-exponent symbolic certificates produced by adapting the existing LDPeriodicSweep generator to a different endpoint, checked by Agent46AutoPump's soundness theorem rather than affine interpolation. Source gate pending. This leaves row 2 as the only hard literal without a proposed unbounded proof. No global decrement claimed.
