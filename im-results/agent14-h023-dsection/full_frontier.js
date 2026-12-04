@@ -7,7 +7,7 @@ const {u,fast,parse}=require('./arithmetic_return.js');
 const {track,tryReuse}=require('./prefix_return.js');
 const {ContactIndex,jump}=require('./contact_index.js');
 const {candidates}=require('./frontier_b.js');
-const {GrammarIndex,Grammar,admissible,W}=require('./admissible_frontier.js');
+const {GrammarIndex,Grammar,admissible,W,summary}=require('./admissible_frontier.js');
 const assert=(p,m)=>{if(!p)throw Error(m)};
 const mod4=x=>(x%4n+4n)%4n;
 const odd=x=>x%2n===1n;
@@ -122,9 +122,10 @@ function seed(start=2200,max=2300){
   let sh=parse(g,r);if(!sh||String(sh)!=='0,1,5')return;
   let J=(l.n[0]-1n)/2n,c={tag:'counter',j:J,p:1n,m:5n};
   if(F.depth!==-s.d+2n*J+1n||!admissible(c,F.depth))return;
-  let G=new GrammarIndex(F);let bad=[],counts={};
+  let G=new GrammarIndex(F);let bad=[],counts={},eligibleSingle=0n;
   for(let [d,c] of F.single){
    if(mod4(d)!==3n)continue;
+   eligibleSingle++;
    let a=classify(g,c,d);if(a){G.special.set(d,a);counts[a.q]=(counts[a.q]||0)+1}
    else bad.push({d,...c});
   }
@@ -137,7 +138,7 @@ function seed(start=2200,max=2300){
   }
   let last=0n;for(let x of bad)if(x.d>last)last=x.d;for(let x of badBlocks)if(x.hi>last)last=x.hi;
   model=new Grammar(c,G,t);model.seed={i,t,F:F.depth,J,W:W(c,F.depth)};
-  model.atlas={singles:F.single.size,blocks:F.blocks.length,eligible,badCount,badBlocks:badBlocks.length,badSingles:bad.length,lastDefect:last,classes:counts};
+  model.atlas={singles:F.single.size,blocks:F.blocks.length,eligible:eligible+eligibleSingle,eligibleBlock:eligible,eligibleSingle,badCount,badBlocks:badBlocks.length,badSingles:bad.length,lastDefect:last,classes:counts};
   model.defects={bad,badBlocks};return false;
  }});
  assert(model,'no seed');
@@ -160,5 +161,6 @@ if(require.main===module){
  let mode=process.argv[2]||'seed',o=mode==='check'?primitiveCheck(require('./counter_return.js'),BigInt(process.argv[3]||2500000)):
   seed().model;
  if(mode==='seed')o={seed:o.seed,atlas:o.atlas};
+ if(mode==='run'){let m=o;m.run(Number(process.argv[3]||100000),{ms:Number(process.argv[4]||12000)});o={...summary(m),atlas:m.atlas};}
  console.log(JSON.stringify(o,(_,v)=>typeof v==='bigint'?v.toString():v,2));
 }
