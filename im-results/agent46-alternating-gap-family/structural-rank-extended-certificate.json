@@ -1,0 +1,50 @@
+{
+  "scanner_blob": "0e2c65108ed362e38bfceec0d32c7f3a654c6edb",
+  "receipts": [
+    {
+      "variant": "1LC",
+      "states": 3486,
+      "edges": 39490,
+      "minDrop": 0,
+      "envelope": {
+        "states": 252,
+        "edges": 1511,
+        "scale": 100,
+        "A": 500,
+        "B": 109,
+        "multiplier": 5,
+        "additive": 1
+      }
+    },
+    {
+      "variant": "0LC",
+      "states": 2021,
+      "edges": 26028,
+      "minDrop": 0,
+      "envelope": {
+        "states": 252,
+        "edges": 1511,
+        "scale": 160,
+        "A": 960,
+        "B": 160,
+        "multiplier": 6,
+        "additive": 1
+      }
+    },
+    {
+      "variant": "0LE",
+      "states": 2862,
+      "edges": 34651,
+      "minDrop": 0,
+      "envelope": {
+        "states": 252,
+        "edges": 1511,
+        "scale": 198,
+        "A": 990,
+        "B": 394,
+        "multiplier": 5,
+        "additive": 1
+      }
+    }
+  ]
+}

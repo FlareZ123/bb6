@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [All-nine structural odd-phase bounds](StructuralRankExtended.md): extends the six standard structural ranks to 0LC, 0LE and 1LC, with exact integer four-gram certificates. Every odd phase satisfies s(H)<=6s(G)+1 for 0LC, <=5s(G)+1 for 0LE/1LC; existing standard bounds are 3s+1 or 8s+1. This bounds counter dimension independent of run length, not authentic blank ancestry. [Verifier](structural-rank-extended.js).
+
 - [Deep finite replay](DeepReplay.md): six standard variants, 10^214–10^240 exact canonical returns, reproducible endpoint hashes and separate diagnostic tests. No all-time verdict.
 
 - [Counted double-ray clocks and nonregularity](DoubleRayWrapper.md): source-accepted arbitrary-length CreditTrace and OddTrace lifts, exact quadratic halting and first-even counts for six standard variants. The finite-DFA impossibility theorem is [source accepted](https://github.com/FlareZ123/bb6/actions/runs/47301948826). This restricts unrestricted prepared classifiers, not root-specific invariants.
