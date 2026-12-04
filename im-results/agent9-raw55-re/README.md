@@ -1,41 +1,53 @@
 # Raw55 exact local frontier
 
-**Mathematical status (3 December 2026).** Raw55 is an unresolved Canonical37 representative, parent `1RB---_1RC---_0RD---_1LD0RE_------_------`. Its checked canonical cut has 274 five-hole residuals; three sweep certificates leave 271. The largest separately accepted group is the 93-child full E1 sibling refinement (271→178, weighted bound 100006). Other accepted groups below overlap neither it nor each other, except the already removed sweep in LB1A. Their simultaneous consumption is the [accepted exact join](Raw55Union169.lean), source gate [46965674055](https://github.com/FlareZ123/bb6/actions/runs/46965674055): 271→102 at weighted bound 100006.
+**Mathematical status (4 December 2026).** Raw55 remains an unresolved Canonical37 representative, parent `1RB---_1RC---_0RD---_1LD0RE_------_------`. Its checked canonical cut has 274 five-hole residuals; three sweep certificates leave 271. The latest accepted simultaneous refinement is [Raw55Union172.lean](Raw55Union172.lean), source gate [47001332803](https://github.com/FlareZ123/bb6/actions/runs/47001332803), giving **95 residuals at weighted bound 100006**. This follows the accepted 169- and 170-child joins [46965674055](https://github.com/FlareZ123/bb6/actions/runs/46965674055) and [46970335232](https://github.com/FlareZ123/bb6/actions/runs/46970335232), and the six zero-RD children [46972174581](https://github.com/FlareZ123/bb6/actions/runs/46972174581). The 41-child LA/OLF/LF selection [46401727508](https://github.com/FlareZ123/bb6/actions/runs/46401727508) and OLF ExtraD [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548) already overlap this baseline; never add their raw counts.
 
-| Exact source group | New post-sweep rows | Source gate |
-|---|---:|---|
-| Nine whole E1 siblings | 93 | [46848739869](https://github.com/FlareZ123/bb6/actions/runs/46848739869), accepted |
-| All 1LA/1LF, plus 12 zero-LF children | 54 | [46848891232](https://github.com/FlareZ123/bb6/actions/runs/46848891232), accepted recovery |
-| 1LB Batch A | 3 | [46848439269](https://github.com/FlareZ123/bb6/actions/runs/46848439269), accepted recovery |
-| Zero-RC exact children | 11 | [46849819241](https://github.com/FlareZ123/bb6/actions/runs/46849819241), accepted |
-| 1LB Batch B | 6 | [46846442039](https://github.com/FlareZ123/bb6/actions/runs/46846442039), Lean compiled, reporting-count gate failed |
-| Zero-LF 0LB and 1LC | 2 | [46847943107](https://github.com/FlareZ123/bb6/actions/runs/46847943107), Lean compiled, reporting-count gate failed |
+## Newly resolved exact growth cylinders
 
-Both reporting-count failures printed the exact refined theorem with only propext, Classical.choice and Quot.sound. No standalone success is attributed to them. The new join reuses their exact compiled dependency closures, type-checks the combined theorem, and independently compares the selected predicate against an E1/C1/F0 roster selector. Its accepted weighted bound is 100006. The kernel checked the exact selector agreement, count of 169 removed, count of 102 surviving, and refined theorem.
+- **OLF1RA/874:** `1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`. [Full mathematical result](../../results/2026-12-04-raw55-olf874-34-phase-growth-agent9.md). Original-source [47419156357](https://github.com/FlareZ123/bb6/actions/runs/47419156357) accepted the all-completions theorem. Blank entry 751371, 34-phase return with cost 253580+36636x, growing two repeated blocks (17 copies of a ten-bit packet and five of a nine-bit packet) per epoch. Every finite completion of the missing C1 is nonhalting. The entire frozen five-hole OLF1RA partition (discovery 46846668610) is now source-accepted [47419325446](https://github.com/FlareZ123/bb6/actions/runs/47419325446).
+- **RE1E1LF/1050,1051,1052,1054,1055,1057:** [Full mathematical result](../../results/2026-12-04-raw55-re1e1lf-six-binary-counters-agent9.md). Six common arbitrary-list binary counters; authentic entries 100,104,88,90,86,94; exact increment cost 34+2*leadingOnes. The all-completions theorem for each variant passed [47420852011](https://github.com/FlareZ123/bb6/actions/runs/47420852011). These were the only unresolved leaves of frozen run [47223840423](https://github.com/FlareZ123/bb6/actions/runs/47223840423). Entire RE1BatchD source gate [47421024247](https://github.com/FlareZ123/bb6/actions/runs/47421024247) remains pending at this checkpoint.
 
-### Remaining exact local obligations after Union170 (before newer joins)
+## Exact selection and next union
 
-| E1 | Rows |
-|---|---:|
-| 0LB | 8 |
-| 0LE | 14 |
-| 0LF | 7 |
-| 0RC | 0 |
-| 0RD | 6 |
-| 1LB | 10 |
-| 1LE | 16 |
-| 1RA | 13 |
-| 1RE | 10 |
-| 1RF | 17 |
-| **Total** | **101** |
+| New source | Gate | Status at checkpoint |
+|---|---|---|
+| RE1BatchA | [47224150027](https://github.com/FlareZ123/bb6/actions/runs/47224150027) | Accepted |
+| RE1BatchB | [47224159714](https://github.com/FlareZ123/bb6/actions/runs/47224159714) | Accepted |
+| RE1BatchC | [47287161046](https://github.com/FlareZ123/bb6/actions/runs/47287161046) | Accepted |
+| OLF1RAFinal | [47419325446](https://github.com/FlareZ123/bb6/actions/runs/47419325446) | Accepted |
+| RE1BatchD | [47421024247](https://github.com/FlareZ123/bb6/actions/runs/47421024247) | Pending |
+| OLFBatchRest | [47422098712](https://github.com/FlareZ123/bb6/actions/runs/47422098712) | Pending |
 
-Z1LF/168 (`1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB`) is solved by [an unbounded binary counter theorem](Raw55Z1LF168Counter.lean), source gate [46966791731](https://github.com/FlareZ123/bb6/actions/runs/46966791731). Its complete frozen child partition from 46849265353 passed [46966804338](https://github.com/FlareZ123/bb6/actions/runs/46966804338). The [170-child composition](Raw55Union170.lean) passed [46970335232](https://github.com/FlareZ123/bb6/actions/runs/46970335232): 101 residuals, with kernel-checked exhaustion of E1=0RC.
+Union173 failed because it asserted nine A+B removals, whereas actual evaluation found eight. Correct A+B intermediate count is 87, not 86. Do not claim a new simultaneous theorem until exact predicates and kernel count checks are rerun in a joined source. A+B+C+D would exhaust all ten RE1 children. The additional four OLF children (including OLF1RA) are disjoint by literal cylinder, so the proposed combined count is 81, **not an accepted result**.
 
-Three additional source-accepted local closures are now available: [Raw55ZeroRDFull](Raw55ZeroRDFull.lean), run [46972174581](https://github.com/FlareZ123/bb6/actions/runs/46972174581), proves six E1=0RD children at weighted bound 55000; [Raw55LAOLFLFUnion](Raw55LAOLFLFUnion.lean), run [46401727508](https://github.com/FlareZ123/bb6/actions/runs/46401727508), proves 41 LA/OLF/LF children at bound 13000; and [Raw55OLFExtraD](../agent25-raw55/Raw55OLFExtraD.lean), run [46755910548](https://github.com/FlareZ123/bb6/actions/runs/46755910548), proves one additional E1=0LF/F0=1RE child at bound 7014. The six ZeroRD children intersect the 101-row Union170 remainder in exactly six entries, leaving 95 before the 41-child/ExtraD join.
+## Remaining OLF subparents: fresh exact discovery banks
 
-The new [four-source composition](Raw55Union172.lean) consumes the compiled closures from those four accepted runs (Union170, ZeroRDFull, LAOLFLFUnion, ExtraD) and computes overlaps by exact Lean list filtering; it does not add child counts as if the groups were disjoint. Source gate [47001332803](https://github.com/FlareZ123/bb6/actions/runs/47001332803) is in progress. Its `#eval` and kernel-checked partition theorem determine the final residual count. Until that gate passes, the 95-row post-ZeroRD frontier is the latest proven intermediate count. The other almost-complete child, OLF1RA/874 (`1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB`), remains open from frozen run 46846668610. Do not repeat its discovery partition.
+The six remaining E1=0LF/F0 partitions were run against the frozen roster. Discovery does not imply source acceptance. Three had no remaining hard leaves and are integrated into OLFBatchRest; three now have only seven unresolved leaves in total.
 
-The previous 46-child result, complete LF1LB affine/counter proofs, and all prior discovery witnesses remain unchanged; see the historical ledger below. The join uses a single manual shared dispatcher and six pinned artifacts via [merge_union169.sh](merge_union169.sh). No local Lean executable was available in this invocation (container and Python returned ClientError before execution), so source acceptance was performed in remote CI. No Raw55 Cover or universal BB(6) bound is claimed.
+| F0 | Frozen discovery run | Remaining hard IDs |
+|---|---|---|
+| 0LE | [47421441859](https://github.com/FlareZ123/bb6/actions/runs/47421441859) | None |
+| 1LA | [47421451350](https://github.com/FlareZ123/bb6/actions/runs/47421451350) | None |
+| 1LF | [47421476946](https://github.com/FlareZ123/bb6/actions/runs/47421476946) | None |
+| 1LB | [47421459901](https://github.com/FlareZ123/bb6/actions/runs/47421459901) | 14 |
+| 1LE | [47421468835](https://github.com/FlareZ123/bb6/actions/runs/47421468835) | 434, 847, 990 |
+| 0LA | [47421433013](https://github.com/FlareZ123/bb6/actions/runs/47421433013) | 1660, 2133, 2135 |
+
+Reuse the frozen discovery artifacts and solve these exact seven leaves rather than rerunning FAR/n-gram/BiDFA on the entire roster.
+
+```
+OLF1LB/14    1RB1RE1RC0LA0RD0RA1LD0RE0LB0LF1LB---
+OLF1LE/434   1RB---1RC0RE0RD1RA1LD0RE0LA0LF1LE1LB
+OLF1LE/847   1RB1LA1RC1RE0RD---1LD0RE0RA0LF1LE0LF
+OLF1LE/990   1RB---1RC1RB0RD1RA1LD0RE0RB0LF1LE0LF
+OLF0LA/1660  1RB1LB1RC1LD0RD1RE1LD0RE0RC0LF0LA---
+OLF0LA/2133  1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LE
+OLF0LA/2135  1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LF
+```
+
+OLF1LE/434 already has an accepted arbitrary-tail [pair elimination macro](Raw55OLF1LE434Sweeps.lean), [47423057143](https://github.com/FlareZ123/bb6/actions/runs/47423057143): in B with empty right stack, 0 1^(3k+1) (011)^2 L returns to 0 1^(3k+10) L in 23+8k steps. A second D-frame packet sweep and one-packet return are under source check [47423719563](https://github.com/FlareZ123/bb6/actions/runs/47423719563). Neither alone proves nonhalting. See agent9 memory for the remaining candidate grammar.
+
+The complete Raw55 Cover and global Canonical37 consumer are still absent. No exact BB(6) value or universal upper bound follows from these local results.
 
 ## Historical source and discovery ledger
 
