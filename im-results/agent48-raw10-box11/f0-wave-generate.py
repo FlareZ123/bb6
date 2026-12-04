@@ -47,7 +47,7 @@ assert loop[-1][2].startswith(P) and loop[-1][2].endswith("x")
 X=loop[-1][2][len(P):-1]
 assert len(X)==92 and len(S)==464
 header=["namespace BB6.Agent48F0Wave","open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent48F0BlankRight",
-        "set_option maxRecDepth 20000","set_option maxHeartbeats 0"]
+        "set_option maxRecDepth 100000","set_option maxHeartbeats 0"]
 b=["import F0BlankRight"]+header+[f"def Pfx : List Bool := {word(P)}",
      f"def Extra : List Bool := {word(X)}",f"def Tail : List Bool := {word(S)}",
      "def family (n : Nat) : Z0 := ⟨2,[],Pfx++rep Extra n++Tail⟩"]
@@ -75,6 +75,7 @@ for name,states,symbolic in [("Seed",seed,False),("Loop",loop,True)]:
         def call(n):return f"({n} T)" if symbolic else n
         first=call(f"{name}Boundary{i}")
         prev=first
+        seq=None
         for j,(a,z) in enumerate(zip(times,times[1:])):
             if z==end:
                 dest=call(f"{name}Boundary{i+1}")
@@ -84,10 +85,14 @@ for name,states,symbolic in [("Seed",seed,False),("Loop",loop,True)]:
                 dest=call(d)
             lemma=f"{name}{i:02d}Step{j}"
             lines.append(f"theorem {lemma}{arg} : run0 table {z-a} {prev} = some {dest} := by rfl")
+            if j==0:
+                seq=call(lemma)
+            else:
+                join=f"{name}{i:02d}Join{j}"
+                lines.append(f"theorem {join}{arg} : run0 table {z-start} {first} = some {dest} :=")
+                lines.append(f"  @join0 table {a-start} {z-a} {first} {prev} {dest} {seq} {call(lemma)}")
+                seq=call(join)
             prev=dest
-        seq=call(f"{name}{i:02d}Step0")
-        for j in range(1,len(times)-1):
-            seq=f"join0 ({seq}) {call(f'{name}{i:02d}Step{j}')}"
         lines.append(f"theorem {name}Part{i}{arg} : run0 table {end-start} {first} = some {prev} := {seq}")
         lines.append("end BB6.Agent48F0Wave")
         write(mod,lines)
@@ -99,8 +104,18 @@ for name,names in groups:
     symbolic=name=="Loop"
     def call(n):return f"({n} T)" if symbolic else n
     seq=call(name+"Part0")
+    total=15902 if symbolic else 108818
+    arg=" (T : List Bool)" if symbolic else ""
+    first=call(name+"Boundary0")
     for i in range(1,len(names)):
-        seq=f"join0 ({seq}) {call(name+'Part'+str(i))}"
+        start=i*8000
+        end=min(total,(i+1)*8000)
+        prev=call(name+"Boundary"+str(i))
+        dest=call(name+"Boundary"+str(i+1))
+        join=name+"Global"+str(i)
+        final.append(f"theorem {join}{arg} : run0 table {end} {first} = some {dest} :=")
+        final.append(f"  @join0 table {start} {end-start} {first} {prev} {dest} {seq} {call(name+'Part'+str(i))}")
+        seq=call(join)
     if symbolic:
         final.append("theorem loop (T : List Bool) : run0 table 15902 ⟨2,[],Pfx++T⟩ = some ⟨2,[],Pfx++Extra++T⟩ := "+seq)
     else:
