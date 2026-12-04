@@ -10,7 +10,7 @@ inductive LeftPath : Q → Q → List Bool → List Bool → Nat → Prop
   | nil (q : Q) : LeftPath q q [] [] 0
   | bx {p L R n} : LeftPath B p L R n →
       LeftPath B p (x++L) (R++x) (2+n)
-  | by {p L R n} : LeftPath D p L R n →
+  | byEdge {p L R n} : LeftPath D p L R n →
       LeftPath B p (y++L) (R++[false,false,true]) (3+n)
   | dx {p L R n} : LeftPath F p L R n →
       LeftPath D p (x++L) (R++[true,true]) (2+n)
@@ -28,7 +28,7 @@ theorem leftPath_run (v : Variant) {q p : Q} {L R : List Bool} {n : Nat}
     have h1 : run v 2 (lc B ((x++L)++W) T) =
         some (lc B (L++W) (x++T)) := by rfl
     simpa only [List.append_assoc] using chain v h1 (ih (x++T))
-  | @by p L R n h ih =>
+  | @byEdge p L R n h ih =>
     have h1 : run v 3 (lc B ((y++L)++W) T) =
         some (lc D (L++W) ([false,false,true]++T)) := by rfl
     simpa only [List.append_assoc] using chain v h1 (ih ([false,false,true]++T))
@@ -94,7 +94,7 @@ theorem path_end {q p : Q} {L R : List Bool} {n : Nat}
   induction h with
   | nil => exact hq
   | bx h ih => exact ih (Or.inl rfl)
-  | by h ih => exact ih (Or.inr (Or.inl rfl))
+  | byEdge h ih => exact ih (Or.inr (Or.inl rfl))
   | dx h ih => exact ih (Or.inr (Or.inr rfl))
   | fx h ih => exact ih (Or.inl rfl)
   | fy h ih => exact ih (Or.inr (Or.inl rfl))
@@ -140,7 +140,7 @@ theorem reverse_path (v : Variant) (g : RightGraph v)
     obtain ⟨s,V,h1,hP⟩ := ih
     obtain ⟨s',Z,h2,hP'⟩ := g.bx s V hP
     exact ⟨s',Z,Scan.cat v h1 h2,hP'⟩
-  | by h ih =>
+  | byEdge h ih =>
     obtain ⟨s,V,h1,hP⟩ := ih
     obtain ⟨s',Z,h2,hP'⟩ := g.byEdge s V hP
     exact ⟨s',Z,Scan.cat v h1 h2,hP'⟩
