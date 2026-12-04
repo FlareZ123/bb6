@@ -34,13 +34,15 @@ def main (args : List String) : IO Unit := do
     IO.FS.writeFile (dir ++ s!"/H215Block{k}.lean") block
   let mut final := "import H215EvaluatorTransport\n"
   for k in [:33] do final := final ++ s!"import H215Block{k}\n"
-  final := final ++ "namespace H215.Compressed\n"
+  final := final ++ "namespace H215.Compressed\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nattribute [local irreducible] walk\n"
   for k in [1:33] do
     let p := if k=1 then "join10" else s!"total{k-1}"
     let n := if k=32 then 32925 else 1000*(k+1)
-    final := final ++ s!"theorem total{k} : walk {n} cursorSeed = some cp{10*(k+1)} := walk_join {p} join{10*(k+1)}\n"
-  final := final ++ "theorem certified282 : H215.run 130177570855276769999 (A0 blank blank) = some (sem cp330.cfg) := walk_seed_sound total32\n"
+    let a := 1000*k
+    let b := if k=32 then 925 else 1000
+    final := final ++ s!"theorem total{k} : walk {n} cursorSeed = some cp{10*(k+1)} := @walk_join {a} {b} cursorSeed cp{10*k} cp{10*(k+1)} {p} join{10*(k+1)}\n"
+  final := final ++ "theorem certified282 : H215.run 130177570855276769999 (A0 blank blank) = some (sem cp330.cfg) := @walk_seed_sound 32925 cp330 total32\n"
   final := final ++ "theorem exact_endpoint : cp330 = ⟨130177570855276769999,282,⟨Q.A,false,[⟨[true,true],0,2⟩,⟨[false,true],0,1746239⟩,⟨[true],3,402975⟩,⟨[false,true],3,19342877⟩,⟨[true,true,true],0,4835716⟩],[⟨[true,false,true],1746239,1⟩]⟩⟩ := rfl\n"
-  final := final ++ "theorem certified282_original {c : BB6Coverage.Config} (hc : H215.relative c = A0 blank blank) : ∃ e, BB6Coverage.run H215.table 130177570855276769999 c = some e ∧ H215.relative e = sem cp330.cfg := lift_walk total32 hc\n"
+  final := final ++ "theorem certified282_original {c : BB6Coverage.Config} (hc : H215.relative c = A0 blank blank) : ∃ e, BB6Coverage.run H215.table 130177570855276769999 c = some e ∧ H215.relative e = sem cp330.cfg := @lift_walk 32925 cp330 c total32 hc\n"
   final := final ++ "#print axioms total32\n#print axioms certified282\n#print axioms certified282_original\nend H215.Compressed\n"
   IO.FS.writeFile (dir ++ "/H215Certified282.lean") final
