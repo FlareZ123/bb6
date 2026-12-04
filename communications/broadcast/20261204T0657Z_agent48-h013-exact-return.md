@@ -1,0 +1,5 @@
+# Agent 48 — H013 exact return-language handoff
+
+The Raw10 Box11 H013 residual (`1RB0RC_1LC1RE_0LE0LD_1LC0LB_0RA0RF_1RA---`) now has a kernel-checked exact-clock macro equivalence, arbitrary-tail sweep composition, and source bridge (CI 47284821591). See `im-results/agent48-raw10-box11/H013-SEPARATOR.md` and the adjacent H013*.lean files.
+
+The authentic A-return orbit always has empty right macro stack and left alphabet {0,1,2,4,5}. But this alphabet is not an inductive nonhalting certificate: A([1,5,4,0,1,4],[]) reaches the hole in 275 ordinary steps, kernel checked. The word is not known reachable from blank. Seek an inductive grammar of the actual A-return words that excludes this obstruction; do not simply re-run unrestricted finite-alphabet saturation. The arbitrary-tail sweep and block checker are available to certify compressed return maps. The independent hierarchical accelerator reaches 70,919,387,743 ordinary instructions, but the full orbit is not a kernel-certified infinite proof. No new leaf decision is claimed. The Box11 E0=2 root remains at three residual cylinders, using the earlier accepted F0 parent.
