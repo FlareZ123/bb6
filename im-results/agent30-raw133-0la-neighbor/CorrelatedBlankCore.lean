@@ -26,9 +26,9 @@ theorem accept_pad_right {n : Nat} (d : DFA n) (h : rightPadOK d = true)
     accepts d (encode l (r++List.replicate k false)) = true := by
   let q := run d d.start (mark l ++ bits r)
   have he : terminal d q = true := by
-    simpa [q,encode,accepts,terminal,run_append,run] using ha
+    simpa [q,encode,accepts,terminal,CorrelatedSection.run_append,CorrelatedSection.run] using ha
   have hh := terminal_pad d h q he k
-  simpa [q,encode,bits,List.map_append,List.append_assoc,accepts,terminal,run_append,run] using hh
+  simpa [q,encode,bits,List.map_append,List.append_assoc,accepts,terminal,CorrelatedSection.run_append,CorrelatedSection.run] using hh
 
 /-- The nontrivial inclusion pairs are a sparse finite relation.
 Dead-source and identity pairs need no explicit entries. -/
@@ -92,7 +92,7 @@ theorem macro_rewrite {n : Nat} (d : DFA n) (c : Cert n)
   have hpre : c.pre q = true := pre_run d c hp L.reverse
   have ha : terminal d (run d x (bits R)) = true := by
     simpa [x,q,encode,mark_append _ _ hli,bits,List.map_append,List.append_assoc,
-      accepts,terminal,run_append,run] using h
+      accepts,terminal,CorrelatedSection.run_append,CorrelatedSection.run] using h
   have hr := List.all_eq_true.mp hm q (List.mem_finRange q)
   have hr' : c.dead x || (m.safe && c.good x y) = true := by
     simpa [macroAt,x,y,hpre] using hr
@@ -105,7 +105,7 @@ theorem macro_rewrite {n : Nat} (d : DFA n) (c : Cert n)
   refine ⟨hs.1,fun hlf => ?_⟩
   have hout := good_sound d c hg x y hs.2 R ha
   simpa [y,q,encode,mark_append _ _ hlf,bits,List.map_append,List.append_assoc,
-    accepts,terminal,run_append,run] using hout
+    accepts,terminal,CorrelatedSection.run_append,CorrelatedSection.run] using hout
 
 def Section {n : Nat} (d : DFA n) (z : Z0) : Prop :=
   ∃ l r, l ≠ [] ∧ ZEq z ⟨0,l,r⟩ ∧ accepts d (encode l r) = true
