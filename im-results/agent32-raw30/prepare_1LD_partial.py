@@ -48,5 +48,5 @@ for row in rows:
         unresolved.append(f"{i}\t{t}\t{row['query']}")
 assert (len(extra),len(blocks),len(late),len(unresolved))==(27,140,154,0)
 for name,lines in [("extra-child.manifest",extra),("block-hard.manifest",blocks),("late-candidates.tsv",late),("open-hard.tsv",unresolved)]:
-    (out/name).write_text("\n".join(lines)+"\n")
+    (out/name).write_text("\n".join(lines)+("\n" if lines else ""))
 print("321 = 27 accepted-source inputs + 140 block candidates + 154 single-hole late candidates; no unresolved multi-hole leaf")
