@@ -1,6 +1,6 @@
 # Double-ray collision and the unbounded outer region at depth three
 
-**Exact paper-level canonical-map theorem with executable finite-language certificate.** This closes the unbounded outer-counter part of the clean depth-three first-phase classification for all nine literal alternating-gap machines. It exposes three additional correlated, unbounded halt families specific to 0RB and 1LA. The theorem concerns prepared section words, not authentic blank ancestry; no new Cover or source Lean acceptance is claimed.
+**Exact canonical-map theorem with executable finite-language certificate; the six standard variants now have source-accepted counted double-ray block and terminal-family proofs.** This closes the unbounded outer-counter part of the clean depth-three first-phase classification for all nine literal alternating-gap machines. It exposes three additional correlated, unbounded halt families specific to 0RB and 1LA. The theorem concerns prepared section words, not authentic blank ancestry; no new Cover or authentic-root decision is claimed. The full nine-variant residual partition remains paper-level.
 
 ## 1. Complete double-ray wrapper classification
 
@@ -23,6 +23,24 @@ It remains to classify the regular language b=0..8, arbitrary l, or b=9..16 and 
 | 0LC | (1,0),(3,1),(3,3),(7,1),(7,3),(8,1) | (2,any),(5,>=1) |
 
 All other residual pairs have a finite first even. The [driver](double-ray-wrapper.js) and [full certificate](double-ray-wrapper-certificate.json) reproduce this exact partition. The driver propagates the normalized odd image over the exact alphabet 0..15 and removes two disjoint known terminal languages at each layer: singleton 20 (infinite odd ray), and 20 3*20 (finite first even, since its 5-return blocks subtract 2 from the counter until one of the explicit finite residuals 2020 or 20320). Both terminal languages are justified independently of the finite computation. All nine languages exhaust in 35 rounds. Backward propagation of the exact F1 language and ray preimages then classifies the entire input language. The largest forward DFA has 28 states, largest backward DFA 22. The unary parameter walks check eventual period one; star cells are exact infinite intervals. Unspecified outcomes are finite even, not unknown, since every nonterminal word has a uniquely determined halt/even/odd event and the finite propagation exhausts. No truncation or saturation of gap symbols is used.
+
+### Exact primitive clock and a nonregularity theorem
+
+For the six standard variants, write W(B,L) as above. From 3^n W(b+9k,l+2k), exactly 25k odd returns lead to 3^(n+30k) W(b,l) with primitive cost
+
+    3985 k² + k(250 n + 50 b + 10 l + 744).
+
+For b=1,l=0 the residual five odd returns cost 303 before the leading-run surcharge; the final F1 query costs 31 before surcharge. Thus 3^n W(9k+1,2k) has 25k+5 successful odd returns then halts, at exact total primitive count
+
+    3985 k² + 2414 k + 250 n k + 54 n + 334.
+
+Conversely, 3^n W(9k+1,2k+l+2) has 25k+5 successful odd returns then its first even return, with endpoint W(n+30k+8,l) and exact total cost
+
+    3985 k² + 2614 k + 250 n k + 60 n + 10 l k + 410.
+
+These identities and the absence of earlier even outputs are proved by OddTrace and CreditTrace in [GapBorrow.lean](GapBorrow.lean), accepted [run 47300760916](https://github.com/FlareZ123/bb6/actions/runs/47300760916), and [GapObstruction.lean](GapObstruction.lean), accepted [run 47301419777](https://github.com/FlareZ123/bb6/actions/runs/47301419777). Counts include all successful primitive transitions and exclude the undefined F1 instruction.
+
+**No finite-state exact first-phase classifier exists.** For i<j, take prefixes P_i=20 3^(9i+1)20 and P_j=20 3^(9j+1)20, and append the common suffix 3^(2j)20. P_j with this suffix is a diagonal halt; P_i with it is an off-diagonal first-even (surplus 2(j-i)≥2). Thus P_i and P_j must have distinct states in every DFA accepting every prepared first-halt and rejecting every prepared first-even configuration. Infinitely many such prefixes contradict finite state cardinality, without any bound on counter sizes. The formal theorem no_first_phase_DFA in [GapDFAObstruction.lean](GapDFAObstruction.lean) is locally kernel-checked; its original-source CI is tracked in [GapLean.md](GapLean.md). This is a genuine obstruction to unrestricted regular first-phase classification, not a proof against a regular inductive invariant restricted to the authentic root. A correlation-sensitive counter relation, e.g. 2(B−1)=9L, is a natural next abstraction.
 
 ## 2. Depth-three clean words with large outer counter
 
