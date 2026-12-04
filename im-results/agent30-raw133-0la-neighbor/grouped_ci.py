@@ -46,7 +46,7 @@ def compile_sources(roots,out,source_dirs,precompiled,provenance_inputs,theorems
     return data
 
 def plan(family,src,core,inputs,github_output):
-    assert family in ("a5","a5-rest","f1ra","f06","f07","f13")
+    assert family in ("a5","a5-rest","f1ra","f06","f07","f13","f02")
     src.mkdir(parents=True,exist_ok=True)
     branches={}
     shards=[]
@@ -61,8 +61,9 @@ def plan(family,src,core,inputs,github_output):
             theorem=f"BB6.Agent30Raw133A5X{move}.child_cover"
             namespace=f"BB6.Agent30Raw133A5X{move}"
         else:
-            assert not data["residual"],data
-            tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13"}[family]
+            expected = {"10": ["1RB0LF1RC---0RD0RE1LE1RC0LA0LD1LA0LC"], "15": ["1RB0LF1RC0RB0RD1LD1LE1LA0LA---1RF0LC"]}.get(move, []) if family == "f02" else []
+            assert data["residual"] == expected, data
+            tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13","f02":"F02"}[family]
             root=f"Raw133A10{tag}Branch"+move
             namespace=f"BB6.Agent10Raw133{tag}X{move}"
             theorem=namespace+".child_cover"
@@ -131,8 +132,8 @@ def join_child(src,core,move,inputs,merged,out):
 
 def join_parent(src,inputs,merged,out):
     p=load(src);family=p["family"]
-    assert family in ("f1ra","f06","f07","f13")
-    tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13"}[family]
+    assert family in ("f1ra","f06","f07","f13","f02")
+    tag={"f1ra":"F1RA","f06":"F06","f07":"F07","f13":"F13","f02":"F02"}[family]
     for move in IDS:
         directory=inputs/f"raw133-grouped-{family}-child-{move}"
         base.assert_root(directory,p["branches"][move]["root"])
