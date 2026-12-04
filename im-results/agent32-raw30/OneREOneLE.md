@@ -7,8 +7,8 @@ The existing first-query scanner gives 512065 nodes: 9654 open, 102232 bounded, 
 | 0 | `1RB1LA1RC0RF0RD1RE1LB0LB1LE0LA---0RE` | open |
 | 1 | `1RB0LA1RC1LA0RD1RE1LB1RF1LE0LB0RA---` | exact opaque-tail pump candidate |
 | 2 | `1RB---1RC0LC0RD1RE1LB0RF1LE0LF0LB0RA` | open |
-| 3 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RA1LF` | ternary return invariant under investigation |
-| 4 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RB1LF` | ternary return invariant under investigation |
+| 3 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RA1LF` | exact ternary return invariant (local core checked) |
+| 4 | `1RB1RE1RC1RA0RD1RE1LB---1LE0LF0RB1LF` | exact ternary return invariant (local core checked) |
 | 5 | `1RB---1RC0LB0RD1RE1LB0LD1LE0RF0RA1RD` | exact opaque-tail pump candidate |
 | 6 | `1RB0LA1RC---0RD1RE1LB1RA1LE1LF1RA0LC` | exact opaque-tail pump candidate |
 
@@ -23,3 +23,9 @@ Use the nearest-first zipper, left includes current cell, right excludes it. For
 | 6 | 348 | 357 | A | 111111111 | 0000000 | 0000000011111 | 0000000011111 |
 
 The exact replay and generated Lean proofs are in OneREOneLEPumps.js and Raw30OneREOneLEPumps.lean. Open-term reductions use blocks of eight transitions, following the LF124 timeout repair. Source acceptance is pending; these three witnesses do not by themselves establish the parent Cover. Existing OneREZeroLECounter has separately passed its source gate (47276840120).
+
+## Shared ternary return invariant (rows 3 and 4)
+
+Write G = (11|10|01)* (epsilon|1), with the word read from the current cell rightward. Row 3 returns in A with a zero immediately left; row 4 returns in B with an extra leading 1 before the G-word. The authentic seed at step 12 is respectively G-word 11101 and 1101. On a scan through leading 01-pairs the machine rewrites each to 11 and moves right two cells. The first 11 becomes 10, or first 10 becomes 01, followed by a leftward sweep to the original delimiter. A lone terminal 1 becomes 01; an empty terminal word becomes 11101. These operations preserve G including the finite blank boundary. The B version adds a one-step leading move and preserves its leading 1. Each return has positive cost. No omitted D1 is used.
+
+The inductive grammar, exact variable-prefix kernels and positive return theorem in Raw30OneREOneLETernary.lean were locally checked with the repository's copied Z0/run0 definitions on Lean 4.36.0-rc2; original-machine transfer is submitted to the source gate. This is a new exact unbounded invariant, not a bounded-time estimate or a conjecture based on sample words. The two remaining hard rows are 0 and 2, subject also to acceptance of the five candidate proofs.
