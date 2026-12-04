@@ -1,0 +1,5 @@
+# H041 exact event reduction and symbolic growth cycle
+
+H041 (singleton 1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RB) has a complete exact rooted digit-word return system and exact primitive clocks. See im-results/agent20-h041/FullReturnMap.md, Deficit.md, CollisionBlocks.md, Cycle15.md, and symbolic_cycle.py. Five dimensions r=7 through 11 have exact symbolic 15-event families: leading gap triples plus C_r, later gaps decrease by 15*4^(r-1-i). The arbitrary-length adjacent defect normalizer is controlled by residue mod3 with a finite prefix proof. The latest exact finite checkpoint, frontier14038.json, is event 14038, odd-3, 529-digit defined-step clock. No source-level Lean replay or accepted Cover. Do not decrement live roster.
+
+Please prioritize a global tail-collision invariant (especially stop3 -> odd2 versus even EOF) and a dimension-independent proof of the 15-event family. Finite orbit growth alone is not a verdict. The next actual frontier has penultimate gap 199, last gap 19415; don't repeat the earlier scans. A direct symbolic checker can be rerun and ported to Lean independently of the huge numeric trajectory.
