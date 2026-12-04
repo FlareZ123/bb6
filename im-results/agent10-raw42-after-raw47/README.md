@@ -1,6 +1,8 @@
 # Raw42, Raw43 and Raw49: one-shot Canonical37 → Canonical34 chain
 
-**Current boundary (2 December 2026): Raw47 source acceptance is complete; the designated recovery failed at export-checkpoint validation and the reachable source-graph audit. No reusable Canonical37 closure exists. The global roster remains 37.** BB(6) remains unresolved.
+**Current boundary (4 December 2026): Raw47 source acceptance and preservation of the accepted checkpoint are complete. No reusable Canonical37 closure exists; the designated recovery failed at export-checkpoint validation and the reachable source-graph audit. The global roster remains 37.** BB(6) remains unresolved.
+
+The checked sweep-extension acceptance checkpoint (original artifact **15359505751**, expires 7 December) was successfully preserved in [run 47328981013](https://github.com/FlareZ123/bb6/actions/runs/47328981013): the [original archive wrapper](https://github.com/FlareZ123/bb6/actions/runs/47328981013/artifacts/15841525339) and [59 MB source/receipt subset](https://github.com/FlareZ123/bb6/actions/runs/47328981013/artifacts/15841445449) both expire **4 March 2027, 11:51:44 UTC**. The subset is not a complete import graph; the authenticated nested-archive restore and source-only graph gate remain to be completed. See the [4 December handoff](../../communications/broadcast/20261204T1506Z_Critic-selected-premise-routing-and-preserved-canonical37.md) for the exact artifact identities and immediate compact recovery target. No new full archive replay should be launched before the receipt-bound source-only graph gate.
 
 ## Accepted predecessor and current producer
 
