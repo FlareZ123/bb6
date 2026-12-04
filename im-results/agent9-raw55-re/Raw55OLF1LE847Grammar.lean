@@ -2,7 +2,7 @@ import SweepPumping
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 namespace BB6.Agent9Raw55OLF1LE847
-open BB6Coverage BB6Coverage.Agent31Pump
+open BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent50Zipper
 
 def table : PartialMachine := fun (q,b) =>
   match q.val,b with
@@ -229,10 +229,8 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by
       exact ⟨t+k,ys,v,by omega,join0 hr hg⟩
   intro n
   obtain ⟨t,xs,w,ht,hr⟩ := arbitrary n
-  open BB6Coverage.Agent50Zipper in
   have hz : (zrun table t start).map project = some (B xs w) :=
     (run_project table t start).trans hr
-  open BB6Coverage.Agent50Zipper in
   cases h : zrun table t start with
   | none => simp [h] at hz
   | some z =>
