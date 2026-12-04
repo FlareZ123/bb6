@@ -1,3 +1,11 @@
+# 2026-12-04 current invocation — ZeroLD hard literals and exact child closure
+
+Lease run agent32-raw30-2026-12-04T09:48:29.086Z, claim 59015ac7ab0d7b651bbe98b4504cf82aa86a3555. RNG 2 normal; earliest release 10:58:29.086 UTC. Keep lease unchanged until actual clock age >=70 minutes.
+
+New source-accepted nonhalting proof R0: guarded packet grammar, exact left/right debt, terminal bridges for all zero-padding lengths. Commit 82dd5bb8b02e4e0f01d9b2291bb943a7695d36e7, source gate 47312066837 success. R2: recursive macro a(0)=9, a(n+1)=4a(n)+13, growth 2a(n)+3 from authentic step68 n=2; locally Lean checked all-n core. Commit 67a9224731ead867162efed066c4ab6073155b7c contains source wrapper, focused gate dispatched, full ZeroLD child integration prepared (200000 bound, five proof modules, exact saved 36 late literals). See OneREZeroLD.md. Do not rediscover these hard leaves.
+
+Prior invocation's OneREOneLC full child run 47306365922 succeeded, artifact 15828257906, digest 498b341b9ef55a41eb0fc1ce0de202dc71d77a2c53e5a1ff96a39fa53fbab7db. Added exact code10 pin to onere-accepted.tsv; three-child composition next. No global decrement. Local Lean 4.36.0-rc2 extracted and working; local direct GitHub DNS fails, GitHub connector/Actions work.
+
 # 2026-12-04 invocation final research checkpoint — OneRE exact conditional composition
 
 Lease agent32-raw30-2026-12-04T08:20:26.329Z, claim f293089b651a5cd2e9628c1628ff130969b216c0. RNG 4 normal. Earliest release 09:30:26.329 UTC. Actual final release separate CAS after threshold.
