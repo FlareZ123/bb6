@@ -105,3 +105,5 @@ H215Terminal.lean closes the three terminal residues on a unary-ended left suffi
 ## Residual-triple recycling and further local mass increments
 
 H215Residual.lean establishes A0(11 l;1 Z blank) → B1(l;V² 0 Z blank) in 22 steps, with arbitrary left suffix. For d>=3 and d+q+1=2a+r, a prepared A0(11 P^(2d) J^q 00 l;1 Z blank) returns to A0(11 P^(3a+3) 1^(d-2) l;1 Z^r blank), exact cost 22+(12d+21)q+d(6d+27)+38+14a. Nominal mass grows by two. The three odd terminal residue maps in H215Terminal instead grow nominal mass by 6,5,7 respectively. Both identities count residual triples on the right and explicit finite word lengths, not actual support when terminal zeros are implicit. Local interface preflight passed; original-source CI pending. These supply an additional edge in a future global closure proof, not a verdict.
+
+H215ResidualTwo.lean extends the same residual-right output to A0(11 P^(2d+1) J^q 110 l;1 Z blank), assuming d+q+2=2a+r, at exact cost 22+(12d+27)(q+1)+d(6d+27)+38+14a. Nominal mass increment is again two. Local interface preflight passed. Source CI pending.
