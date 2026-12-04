@@ -1,0 +1,38 @@
+name: Agent48 H013 separator source gate
+on:
+  push:
+    paths:
+      - '.github/workflows/agent48-h013-separator.yml'
+      - 'im-results/agent48-raw10-box11/H013*.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check exact transducer and real source bridge
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/h013-check
+          cp im-results/agent8-coverage-contract/{Frontier,Symmetry,RootShift}.lean /tmp/h013-check/
+          cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/h013-check/
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/h013-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,SourceBridge}.lean /tmp/h013-check/
+          cd /tmp/h013-check
+          export LEAN_PATH="$PWD"
+          lean --version
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping H013Separator H013SourceBridge; do
+            lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+          done
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H013*.log; then exit 1; fi
+          grep -F "H013Separator.exact_clock' depends on axioms: [propext, Classical.choice, Quot.sound]" H013Separator.log
+          grep -F "BB6.Agent48H013.never' depends on axioms:" H013SourceBridge.log
