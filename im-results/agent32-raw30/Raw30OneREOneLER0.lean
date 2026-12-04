@@ -97,11 +97,23 @@ theorem highS1 (k m : Nat) :
     run0 table (4*k+28) (S true (k+6) m) = some (S false (k+5) (m+2)) := by
   exact high1 k (ones m)
 theorem low3 (m : Nat) :
-    run0 table (16*m+142) (S true 3 (m+8)) = some (S false (m+5) 8) :=
-  BB6.Agent32Raw30OneREOneLER0Low3.advance m
+    run0 table (16*m+142) (S true 3 (m+8)) = some (S false (m+5) 8) := by
+  have h := BB6.Agent32Raw30OneREOneLER0Low3.advance m
+  have hs : BB6.Agent32Raw30OneREOneLER0Low3.start.eval m = S true 3 (m+8) := by
+    simp [BB6.Agent32Raw30OneREOneLER0Low3.start,Auto.PZ.eval,Auto.Word.eval,S,ones,rep]
+  have he : BB6.Agent32Raw30OneREOneLER0Low3.finish.eval m = S false (m+5) 8 := by
+    simp [BB6.Agent32Raw30OneREOneLER0Low3.finish,Auto.PZ.eval,Auto.Word.eval,S,ones,rep]
+  rw [hs,he] at h
+  exact h
 theorem low5 (m : Nat) :
-    run0 table (20*m+198) (S true 5 (m+8)) = some (S false (m+5) 10) :=
-  BB6.Agent32Raw30OneREOneLER0Low5.advance m
+    run0 table (20*m+198) (S true 5 (m+8)) = some (S false (m+5) 10) := by
+  have h := BB6.Agent32Raw30OneREOneLER0Low5.advance m
+  have hs : BB6.Agent32Raw30OneREOneLER0Low5.start.eval m = S true 5 (m+8) := by
+    simp [BB6.Agent32Raw30OneREOneLER0Low5.start,Auto.PZ.eval,Auto.Word.eval,S,ones,rep]
+  have he : BB6.Agent32Raw30OneREOneLER0Low5.finish.eval m = S false (m+5) 10 := by
+    simp [BB6.Agent32Raw30OneREOneLER0Low5.finish,Auto.PZ.eval,Auto.Word.eval,S,ones,rep]
+  rw [hs,he] at h
+  exact h
 
 inductive Shape : Z0 → Prop
   | s0 (k m : Nat) : Shape (S false (k+5) (m+8))
