@@ -1,6 +1,6 @@
 // Counted H361 right-frontier evaluator. See RecursiveFrontier.md.
 const T=["1RB","0LE","1LC","0RA","1LD","0RC","1LE","1LF","1LA","0LC","0LA","---"];
-let stats;
+let stats=makeStats();
 function st(c){let [q,a,l,r]=c;let t=T[2*q+Number(a)];if(!t||t==="---")return null;let b=t[0],p=t.charCodeAt(2)-65;return t[1]==="R"?[p,r[0]||"0",b+l,r.slice(1),1]:[p,l[0]||"0",l.slice(1),b+r,-1]}
 
 function w(L){return "0".repeat(L.z)+L.v.map(a=>"1"+"01".repeat(a)).join("")}
@@ -32,7 +32,7 @@ if(mode==="C"&&first<2&&m===0)return raw();
 if(!mode||(mode==="C"&&first<2)||!good(v))throw Error("unhandled macro domain "+JSON.stringify({q,a,z,v:v.slice(0,10),last,m}));
 const S=sum(v);stats.maxSum=Math.max(stats.maxSum,S);
 let base=mode==="A"?9:mode==="C"?33:19;
-if(m===0||last>=1){let n=BigInt(base+4*S+18*m),u;
+if(m===0||last>=1){let n=BigInt(base)+4n*BigInt(S)+18n*BigInt(m),u;
  if(m===0)u=mode==="A"?[first+2]:mode==="C"?[4,first-2]:[first+3];
  else if(last>=2)u=mode==="A"?[first+4,...v.slice(1,-1),last-2]:mode==="C"?[4,...v.slice(0,-1),last-2]:[first+5,...v.slice(1,-1),last-2];
  else {n+=0n; // replacing terminal's usual 22 cost by terminal-one surcharge 22 leaves same formula
@@ -40,7 +40,7 @@ if(m===0||last>=1){let n=BigInt(base+4*S+18*m),u;
  return {q:mode==="A"?1:0,L:{z:mode==="A"?0:1,v:u},n}
 }
 // Exact left scan: P-mode prefix, all interior Q blocks, terminal-zero one step.
-let n=BigInt(2*S+m+(mode==="A"?3:mode==="C"?9:10));
+let n=2n*BigInt(S)+BigInt(m)+BigInt(mode==="A"?3:mode==="C"?9:10);
 let s=consume({q:2,L:{z:0,v:[]},n:0n},0,"00",depth+1);
 for(let i=v.length-2;i>=1;){let x=v[i],r=1;
  if(s.q===2&&s.L.z===3&&s.L.v.length>=2&&s.L.v[0]>=2&&good(s.L.v)&&x>=4&&x%2===0&&s.L.v.at(-1)>=2*x){
@@ -56,9 +56,43 @@ let base=4n*X*BigInt(S)+18n*X*BigInt(m)+4n*X*X+28n*X+5n;
 let n=R*base+(8n*X*X+18n*X)*R*(R-1n)/2n;stats.packetCycles+=r;
 if(v.length+r>2000000)throw Error("vector cap");return {q:2,L:{z:3,v:[...Array(r).fill(4*x),...v.slice(0,-1),t-2*x*r]},n:s.n+n}}
 
+// Exact Q packet laws with sufficient terminal capacity; see PacketArithmetic.md.
+function fullPacket(s,x){
+ const {q,L}=s,{z,v}=L,m=v.length-1,a=v[0],t=v.at(-1),U=v.slice(1,-1),X=BigInt(x),S=BigInt(sum(v)),M=BigInt(m),odd=x%2===1;
+ if(!Number.isSafeInteger(x)||x<2||!v.length||!good(v))return null;
+ const C=q===2&&z===3,B=q===1&&z===0,D=q===2&&z===4;
+ if(!C&&!B&&!D||a<(B?3:2))return null;
+ let cost,out,qq,zz;
+ if(C){
+   let d=2*x+(odd?2:0);if(t<d)return null;
+   let tail=m?[a,...U,t-d]:[t-d];
+   out=odd?[9,4*x-5,...tail]:[4*x,...tail];
+   qq=odd?1:2;zz=odd?0:3;
+   let f=X+(odd?1n:0n);
+   cost=4n*f*S+18n*f*M+4n*X*X+(odd?36n:28n)*X+(odd?57n:5n);
+ }else if(B){
+   let d=2*x-(odd?2:0);if(m&&t<d)return null;
+   let a1=a+4*x-(odd?4:9);
+   let tail=m?[a1,...U,t-d]:[a1-d];
+   if(tail[0]<0)return null;
+   out=odd?tail:[9,...tail];qq=odd?2:1;zz=odd?3:0;
+   let f=X-(odd?1n:0n);
+   cost=4n*f*S+18n*f*M+4n*X*X+(odd?2n:10n)*X+(odd?3n:29n);
+ }else{
+   let d=2*x+(odd?2:0);if(m&&t<d)return null;
+   let a1=a+4*x+(odd?-4:1);
+   let tail=m?[a1,...U,t-d]:[a1-d];
+   out=odd?[9,...tail]:tail;qq=odd?1:2;zz=odd?0:3;
+   let f=X+(odd?1n:0n);
+   cost=4n*f*S+18n*f*M+4n*X*X+(odd?22n:14n)*X+(odd?43n:5n);
+ }
+ sum(out);if(!good(out))return null;
+ return {q:qq,L:{z:zz,v:out},n:s.n+cost};
+}
+
 function packet(s,x,depth){if(s.q===0&&s.L.z===1&&s.L.v.length){let v=s.L.v;return {q:0,L:{z:1,v:[2,x-2+v[0],...v.slice(1)]},n:s.n+BigInt(2*x+17)}}
 if(s.q===2&&s.L.z===3&&s.L.v.length>=2&&s.L.v[0]>=2&&good(s.L.v)&&x>=4&&x%2===0&&s.L.v.at(-1)>=2*x)return evenPackets(s,x,1);
-return consume(s,x-2,"00110",depth)}
+return fullPacket(s,x)||consume(s,x-2,"00110",depth)}
 
 function consume(s,k,suffix,depth){let q=s.q,L=s.L,n=s.n;
 function bit(a){let x=exitR(q,a,L,depth);q=x.q;L=x.L;n+=x.n}
@@ -76,7 +110,8 @@ function eq(x,y){if(x.q!==y.q||x.n!==y.n||JSON.stringify(x.L)!==JSON.stringify(y
 for(let [q,a,z] of [[0,1,1],[2,0,3],[2,0,4],[2,0,5],[2,0,6],[1,0,0]])for(let v of [[2],[3],[5],[2,2],[5,4,0],[4,2,1],[4,4,4],[5,4,4,0],[7,4,6,12]]){let L={z,v};eq(exitR(q,a,L),rawExit(q,a,L));tested++}
 for(let x of [4,6,8,10])for(let r of [1,2,3]){let L={z:3,v:[4,5,2*x*r+4]},s={q:2,L,n:0n},y=s;for(let j=0;j<r;j++){for(let b of "01".repeat(x-2)+"00110"){let z=rawExit(y.q,+b,y.L);y={q:z.q,L:z.L,n:y.n+z.n}}}eq(evenPackets(s,x,r),y);tested++}
 for(let k of [1,2,5]){let L={z:4,v:[5,4,4*k+2]},s={q:2,L,n:0n},y=s;for(let b of "01".repeat(2*k)){let z=rawExit(y.q,+b,y.L);y={q:z.q,L:z.L,n:y.n+z.n}}eq(consume(s,2*k,"",0),y);tested++}
+for(let [q,z] of [[1,0],[2,3],[2,4]])for(let x=2;x<=14;x++)for(let v of [[40],[3,40],[5,4,40],[7,2,3,4,40],[3,2*x],[4,2*x+2]]){let s={q,L:{z,v},n:0n},got=fullPacket(s,x);if(!got)continue;let e=s;for(let b of "01".repeat(x-2)+"00110"){let t=rawExit(e.q,+b,e.L);e={q:t.q,L:t.L,n:e.n+t.n}}eq(got,e);tested++}
 return tested}
 
 if (require.main===module) { console.log('checks',check()); for(const root of [0,1,3]) console.log(JSON.stringify(runRoot(root, Number(process.argv[2]||100000),Number(process.argv[3]||500)))); }
-module.exports={exitR,packet,consume,evenPackets,runRoot,check};
+module.exports={exitR,packet,consume,evenPackets,fullPacket,runRoot,check};
