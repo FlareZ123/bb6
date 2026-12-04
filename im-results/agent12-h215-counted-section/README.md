@@ -53,13 +53,19 @@ H215Obstruction.lean proves directly by primitive reduction that A0(110111010100
 
 ## Cubic nested phase of the critical section
 
-For nearest-first words, let (I(i,r,w)) be A0 with left 11 P^(6i+9) J^i 1 followed by blanks, and right V^r w. The new module H215Nested.lean proves (pending full-source CI) the counted identities
+For nearest-first words, let (I(i,r,w)) be A0 with left 11 P^(6i+9) J^i 1 followed by blanks, and right V^r w. The new module H215Nested.lean proves (full-source CI [47386162260](https://github.com/FlareZ123/bb6/actions/runs/47386162260), success at 6f257071) the counted identities
 
 - I(i,r+2,w) → I(i+1,r,w), exactly 90i²+388i+552 primitive moves;
 - I(0,r+2t,w) → I(t,r,w), exactly 30t³+149t²+373t moves;
 - F(3m+1) → I(0,9m+1,K Z^(2m) blank), exactly 108m²+72m+294 moves.
 
-Thus choosing t=floor((9m+1)/2) collapses the expensive phase into a single polynomial-cost transition, leaving r=(9m+1) mod 2. The arbitrary suffix w is preserved. These identities are proved by composition of the existing counted shuttles, fixed primitive runs, and induction, rather than extrapolation from finite simulations. Local Lean 4.36.0-rc2 accepted the new theorem bodies against a harness with the exact imported lemma signatures; that harness axiomatized imported lemmas and is not full original-source certification. The existing manual workflow now checks the actual imports and H215NestedTransport.lean. This is a prepared-configuration theorem, not yet a blank-root verdict, and does not resolve the post-cubic exit or the other F residues.
+Thus choosing t=floor((9m+1)/2) collapses the expensive phase into a single polynomial-cost transition, leaving r=(9m+1) mod 2. The arbitrary suffix w is preserved. These identities are proved by composition of the existing counted shuttles, fixed primitive runs, and induction, rather than extrapolation from finite simulations. Local Lean 4.36.0-rc2 accepted the new theorem bodies against a harness with the exact imported lemma signatures; that harness axiomatized imported lemmas and is not full original-source certification. The existing manual workflow passed against the actual imports and H215NestedTransport.lean. This is a prepared-configuration theorem, not yet a blank-root verdict, and does not decide the other F residues.
+
+For m=4n+3, H215Exit.lean completes the zero-corridor exit with arbitrary left suffix l:
+
+A0(11 l; K Z^(2(4n+3)) blank) → A0(11 P^(9(n+1)) 1^(6n+5) l; 1 blank), cost 216n²+476n+259.
+
+The proof uses a constant eight-step seed, the existing sweep/drain lemmas, and exact parity alignment. Composing with critical_nested yields the counted return for F(12n+10), retaining two alternating/unary block pairs. This return is not a classification of the following section. Local interface check passed; full-source CI for H215Exit remains pending.
 
 ## Prioritized remaining section (experimental census)
 
