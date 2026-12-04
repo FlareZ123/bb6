@@ -6,7 +6,7 @@ on:
       target:
         description: Proof target
         type: choice
-        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed, raw46PackedShard, raw46PackedJoin, raw46PackedRoot, raw46PackedShardRecover, raw133REDiscovery, raw133OneRdSharded]
+        options: [core, cut, corridor, ingest, ingest77, d3frontier, phase, pump0RE, late0RE, zeroRE, zeroRC, zeroRD, zeroLC, zeroLB, zeroRA, oneLA, oneRA, zeroRB, oneLC, oneRE, oneRC, zeroRE5, oneLE, oneRD, pump0LE5, zeroLE5, branch540, branch484, branch1420, branchBatch, coupledEntry, coupledLive, coupledParent, coupled3, coupled4Discover, coupled5Discover, coupled5Sibling, coupled5SAT, coupled5Hard, coupled5Parent, coupled6Discover, coupled6Sibling, coupled6Late, coupled6Nested, coupled6Extended, coupled6RDSweep, coupled6RBPattern, coupled6Nested0RB, coupled6Odd0RB, coupled6MirroredCounter, coupled6PhasedCounter, coupled6GrowRadix, coupled6UnaryRecursion, coupledSource, coupled4, coupledNested, multiParentCut, multiParentMembership, multiParentHardCycleSearch, mixedCut, mixedDiscover, raw46Packed, raw46PackedShard, raw46PackedJoin, raw46PackedRoot, raw46PackedRootComplete, raw46PackedShardRecover, raw133REDiscovery, raw133OneRdSharded]
         default: core
       branches:
         description: Catalogue keys for branchBatch (max 4); oneLA selects the Raw19 0LA/1LA mixedCut
@@ -40,7 +40,7 @@ permissions:
   contents: write
 jobs:
   check:
-    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed' && inputs.target != 'raw46PackedShard' && inputs.target != 'raw46PackedJoin' && inputs.target != 'raw46PackedRoot' && inputs.target != 'raw46PackedShardRecover' && inputs.target != 'raw133REDiscovery' && inputs.target != 'raw133OneRdSharded'
+    if: inputs.target != 'coupled4Discover' && inputs.target != 'coupled5Discover' && inputs.target != 'coupled5SAT' && inputs.target != 'coupledSource' && inputs.target != 'coupled5Parent' && inputs.target != 'coupled6Discover' && inputs.target != 'mixedCut' && inputs.target != 'mixedDiscover' && inputs.target != 'raw46Packed' && inputs.target != 'raw46PackedShard' && inputs.target != 'raw46PackedJoin' && inputs.target != 'raw46PackedRoot' && inputs.target != 'raw46PackedRootComplete' && inputs.target != 'raw46PackedShardRecover' && inputs.target != 'raw133REDiscovery' && inputs.target != 'raw133OneRdSharded'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -1684,7 +1684,7 @@ jobs:
           overwrite: true
 
   raw46-packed-root:
-    if: inputs.target == 'raw46PackedRoot'
+    if: inputs.target == 'raw46PackedRoot' || inputs.target == 'raw46PackedRootComplete'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -1700,15 +1700,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_IDS: ${{ inputs.packed_run_ids }}
+          TARGET: ${{ inputs.target }}
           SOURCE_REF: ${{ inputs.source_ref }}
         run: |
           set -euo pipefail
           [[ "$SOURCE_REF" =~ ^[0-9a-f]{40}$ ]]
           test "$(git rev-parse HEAD)" = "$SOURCE_REF"
-          python im-results/agent12-raw46/assemble_packed_parent.py --work /tmp/raw46-packed-parent --run-ids "$RUN_IDS"
+          ROOT=Raw46PackedRootSix
+          if [[ "$TARGET" == raw46PackedRootComplete ]]; then ROOT=Raw46PackedRootComplete; fi
+          python im-results/agent12-raw46/assemble_packed_parent.py --work /tmp/raw46-packed-parent --run-ids "$RUN_IDS" --root "im-results/agent12-raw46/$ROOT.lean"
       - uses: actions/upload-artifact@v4
         with:
-          name: raw46-packed-six-root
+          name: ${{ inputs.target == 'raw46PackedRootComplete' && 'raw46-packed-complete-root' || 'raw46-packed-six-root' }}
           path: |
             /tmp/raw46-packed-parent/manifest.json
             /tmp/raw46-packed-parent/producer-receipts.json

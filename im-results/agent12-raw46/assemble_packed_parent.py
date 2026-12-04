@@ -37,6 +37,9 @@ BASE = (
     (15320786139, "bc46571a0b25dfdff36b05e8c26e7d9b7f8f44918dc5f1d2e3b78fdcbf659bf6", "accepted"),
 )
 OLD_ROOTS = {"Raw46Root", "Raw46OneLBData", "Raw46C1RBData", "Raw46_0Ra", "Raw46_1Rb"}
+SIX_RUN = 47333515537
+SIX = (15841751560, "85b93c13584bd978198d23b189894119c5f06564718e7e1cc6eeabe386d26875")
+SIX_ROOTS = {"Raw46PackedRootSix"}
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 def require(ok, message):
@@ -135,12 +138,12 @@ def packed_graph(root, search):
     visit(root)
     return graph
 
-def prior_graph(directory):
+def prior_graph(directory, roots, expected_theorem, bound, run_id):
     manifest = json.loads((directory / "manifest.json").read_text())
-    require(manifest["claim"]["theorem"] == "BB6.Agent12Raw46.cover_of_four",
+    require(manifest["claim"]["theorem"] == expected_theorem,
             "wrong older Raw46 root receipt")
-    require(manifest["claim"]["weighted_bound"] == 7014, "wrong older root bound")
-    require(manifest["workflow"]["run_id"] == str(OLD_RUN), "wrong older root run")
+    require(manifest["claim"]["weighted_bound"] == bound, "wrong older root bound")
+    require(manifest["workflow"]["run_id"] == str(run_id), "wrong older root run")
     require(manifest["lean_version"] == subprocess.check_output(["lean", "--version"], text=True).strip(),
             "old/active compiler version mismatch")
     prefix = subprocess.check_output(["lean", "--print-prefix"], text=True).strip()
@@ -163,7 +166,7 @@ def prior_graph(directory):
         for d in deps:
             visit(d)
         graph[module] = (src, obj, deps)
-    for m in sorted(OLD_ROOTS):
+    for m in sorted(roots):
         visit(m)
     return graph
 
@@ -197,6 +200,17 @@ def main():
     root = a.root.resolve()
     require(root.parent == HERE and root.is_file(), "root must be a tracked Raw46 proof module")
     root_imports = closure.parse_imports(root)
+    complete = root.name == "Raw46PackedRootComplete.lean"
+    require(root.name in {"Raw46PackedRootSix.lean", "Raw46PackedRootComplete.lean"},
+            "unknown tracked parent proof root")
+    if complete:
+        predecessor_run, predecessor, predecessor_roots = SIX_RUN, SIX, SIX_ROOTS
+        predecessor_theorem, predecessor_bound = "BB6.Agent12Raw46.cover_of_packed_four", 120000
+        artifact_name, name = "raw46-packed-complete-root", "BB6.Agent12Raw46.cover"
+    else:
+        predecessor_run, predecessor, predecessor_roots = OLD_RUN, OLD, OLD_ROOTS
+        predecessor_theorem, predecessor_bound = "BB6.Agent12Raw46.cover_of_four", 7014
+        artifact_name, name = "raw46-packed-six-root", "BB6.Agent12Raw46.cover_of_packed_four"
     packed = {}
     for module in root_imports:
         match = re.fullmatch(r"Raw46Packed([01][LR][A-F])Join", module)
@@ -204,7 +218,7 @@ def main():
             mv = match.group(1)
             require(mv in CYCLES, f"unknown packed child {mv}")
             packed[mv] = module
-    require(packed and set(root_imports) <= OLD_ROOTS | {"Raw46RootAt"} | set(packed.values()),
+    require(packed and set(root_imports) <= predecessor_roots | {"Raw46RootAt"} | set(packed.values()),
             "unexpected parent proof imports")
     ids = a.run_ids.replace(",", " ").split()
     require(ids and len(ids) == len(set(ids)) and all(x.isdecimal() for x in ids), "invalid producer IDs")
@@ -218,14 +232,17 @@ def main():
                    for mv in packed):
                 require(name not in catalog, f"duplicate artifact producer: {name}")
                 catalog[name] = (art, meta)
-    _, old_artifacts = list_artifacts(OLD_RUN)
-    require(any(x["id"] == OLD[0] and x.get("digest") == "sha256:"+OLD[1] for x in old_artifacts),
+    _, old_artifacts = list_artifacts(predecessor_run)
+    require(any(x["id"] == predecessor[0] and x.get("digest") == "sha256:"+predecessor[1] for x in old_artifacts),
             "older accepted compiled artifact not available with expected identity")
-    old_meta = gh(f"{API}/runs/{OLD_RUN}")
+    old_meta = gh(f"{API}/runs/{predecessor_run}")
     require(old_meta["conclusion"] == "success", "older parent producer did not succeed")
     old_dir = work/"old"
-    extract(download(work, *OLD), old_dir)
-    old = prior_graph(old_dir)
+    extract(download(work, *predecessor), old_dir)
+    old = prior_graph(old_dir, predecessor_roots, predecessor_theorem, predecessor_bound, predecessor_run)
+    if complete:
+        require(sha(old["Raw46PackedRootSix"][0]) == sha(HERE/"Raw46PackedRootSix.lean"),
+                "six-child predecessor source changed")
 
     for ident, digest, dirname in BASE:
         extract(download(work, ident, digest), work/dirname)
@@ -297,18 +314,17 @@ def main():
     if "Raw46RootAt" in root_imports and "Raw46RootAt" not in graph:
         compile_root(HERE/"Raw46RootAt.lean",compiled,graph)
     log = compile_root(root,compiled,graph)
-    name = "BB6.Agent12Raw46.cover_of_packed_four"
     exact_axioms(log.read_text(),name)
     require("sorryAx" not in log.read_text() and "Lean.ofReduceBool" not in log.read_text(),
             "root axiom report contains an unapproved trust dependency")
     receipt = work/"producer-receipts.json"
-    receipt.write_text(json.dumps({"older": {"run_id":OLD_RUN,"artifact_id":OLD[0],"digest":OLD[1]},
+    receipt.write_text(json.dumps({"older": {"run_id":predecessor_run,"artifact_id":predecessor[0],"digest":predecessor[1]},
                                   "base":BASE,"packed":producer_receipts},
                                  indent=2,sort_keys=True)+"\n")
     manifest = closure.build_manifest([root],{m:v[0] for m,v in graph.items()},
-            {m:v[2] for m,v in graph.items()},compiled,"lean","Raw46 packed six-child root",
+            {m:v[2] for m,v in graph.items()},compiled,"lean","Raw46 packed complete root" if complete else "Raw46 packed six-child root",
             [receipt,root,HERE/"Raw46RootAt.lean"],name,
-            "1RB---_1RC---_0RD---_1LD0LC_------_------",120000,"raw46-packed-six-root")
+            "1RB---_1RC---_0RD---_1LD0LC_------_------",120000,artifact_name)
     (work/"manifest.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
     print(f"PASS: {name}; {len(graph)} checked imported/source-compiled modules",flush=True)
 
