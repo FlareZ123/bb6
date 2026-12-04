@@ -1,10 +1,16 @@
-name: Agent48 H013 separator source gate
+name: Agent48 H013 and H369 separator source gate
 on:
   push:
     paths:
       - '.github/workflows/agent48-h013-separator.yml'
       - 'im-results/agent48-raw10-box11/H013*.lean'
+      - 'im-results/agent48-raw10-box11/H369*.lean'
   workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [h013, h369, both]
+        default: both
 permissions:
   contents: read
 jobs:
@@ -27,14 +33,26 @@ jobs:
           cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/h013-check/
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/h013-check/
           cp im-results/agent48-raw10-box11/H013{Separator,SourceBridge,Frames,BlockCheck}.lean /tmp/h013-check/
+          cp im-results/agent48-raw10-box11/H369{Separator,SourceBridge,Frames,BlockCheck,LowScan}.lean /tmp/h013-check/
           cd /tmp/h013-check
           export LEAN_PATH="$PWD"
           lean --version
-          for m in Frontier Symmetry RootShift SparseZipper SweepPumping H013Separator H013SourceBridge H013Frames H013BlockCheck; do
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
+          target='${{ inputs.target || 'both' }}'
+          if [ "$target" != h369 ]; then
+            for m in H013Separator H013SourceBridge H013Frames H013BlockCheck; do lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"; done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H013*.log; then exit 1; fi
           grep -F "H013Separator.exact_clock' depends on axioms: [propext, Classical.choice, Quot.sound]" H013Separator.log
           grep -F "BB6.Agent48H013.never' depends on axioms:" H013SourceBridge.log
           grep -F "H013Separator.alphabet_bad_halt' depends on axioms: [propext, Classical.choice, Quot.sound]" H013Frames.log
           grep -F "H013Separator.evalFrame_sound' depends on axioms: [propext, Classical.choice, Quot.sound]" H013BlockCheck.log
+          fi
+          if [ "$target" != h013 ]; then
+            for m in H369Separator H369SourceBridge H369Frames H369BlockCheck H369LowScan; do lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"; done
+            if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H369*.log; then exit 1; fi
+            grep -F "H369Separator.exact_clock' depends on axioms:" H369Separator.log
+            grep -F "BB6.Agent48H369.never' depends on axioms:" H369SourceBridge.log
+            grep -F "H369Separator.low_scan' depends on axioms:" H369LowScan.log
+          fi
