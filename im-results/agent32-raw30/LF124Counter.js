@@ -78,7 +78,7 @@ return {path,visits,maxb,maxa,last:st.at(-1)?.z};
 
 const SUPPORT="import Agent46AutoPump\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\nnamespace BB6.Agent32Raw30ZeroRELF124\nopen BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent31Pump.Auto BB6Coverage.Agent50Zipper\n\ndef w (s : String) : List Bool := s.toList.map (· == '1')\n\ntheorem stepBlock (p : PartialMachine) (k : Nat) (z z' : PZ)\n    (h : traceRun p (List.replicate k Action.step) z = some ⟨z',0,k⟩) (n : Nat) :\n    run0 p k (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.zero_mul,Nat.zero_add] using traceRun_sound p (List.replicate k Action.step) h n\n\ntheorem sweepBlock (p : PartialMachine) (op : Action) (k : Nat) (z z' : PZ)\n    (h : action p op z = some ⟨z',k,0⟩) (n : Nat) :\n    run0 p (k*n) (z.eval n) = some (z'.eval n) := by\n  simpa only [Nat.add_zero] using action_sound p op h n\n\ntheorem reframe (p : PartialMachine) (z z' : PZ) (h : z.norm = z'.norm) (n : Nat) :\n    run0 p 0 (z.eval n) = some (z'.eval n) := by\n  have H := congrArg (fun x : PZ => x.eval n) h\n  rw [PZ.norm_sound,PZ.norm_sound] at H\n  exact congrArg some H\n\n";
 
-function render(){
+function render(shortOpen=false){
   let lines=["def table : PartialMachine := fun s => match s.1.val,s.2 with"];
   for(let i=0;i<12;i++){let a=t[i];if(a==="---")continue;lines.push("  | "+(i>>1)+","+(i%2===1?"true":"false")+" => some (some ⟨"+(a[0]==="1"?"true":"false")+","+(a[1]==="R"?"true":"false")+","+(a.charCodeAt(2)-65)+"⟩)")}
   lines.push("  | _,_ => none");
@@ -101,7 +101,21 @@ function render(){
     if(!eq(prev,result.goal)){if(!eq(norm(prev),norm(result.goal)))throw Error("bad endpoint");chunks.push({kind:"frame",f:prev,g:result.goal})}
     let costs=[],hs=[],param=high?" (U : List Bool)":"";
     for(let i=0;i<chunks.length;i++){let x=chunks[i],f=pz(x.f),g=pz(x.g),h=name+"_"+i;hs.push("("+h+(high?" U":"")+" k)");
-      if(x.kind==="steps"){costs.push(""+x.k);lines.push("theorem "+h+param+" (k : Nat) : run0 table "+x.k+" ("+f+".eval k) = some ("+g+".eval k) :=","  stepBlock table "+x.k+f+g+(high?" rfl k":" (by decide) k"))}
+      if(x.kind==="steps"){
+        costs.push(""+x.k);
+        const statement="theorem "+h+param+" (k : Nat) : run0 table "+x.k+" ("+f+".eval k) = some ("+g+".eval k) :=";
+        if(shortOpen&&high&&x.k>8){
+          // Keep the original theorem signature; factor only the open-term
+          // conversion into bounded reductions, without using native_decide.
+          let c=x.f,parts=[];
+          for(let j=0;j<x.k;){let begin=c,n=Math.min(8,x.k-j);
+            for(let u=0;u<n;u++){c=ps(c);if(!c)throw Error("open chunk touches opaque suffix")}
+            parts.push("(stepBlock table "+n+pz(begin)+pz(c)+" rfl k)");j+=n;
+          }
+          if(!eq(c,x.g))throw Error("open chunk endpoint changed "+h);
+          lines.push(statement+" by","  exact "+join(parts));
+        }else lines.push(statement,"  stepBlock table "+x.k+f+g+(high?" rfl k":" (by decide) k"));
+      }
       else if(x.kind==="frame"){costs.push("0");lines.push("theorem "+h+param+" (k : Nat) : run0 table 0 ("+f+".eval k) = some ("+g+".eval k) :=","  reframe table"+f+g+(high?" rfl k":" (by decide) k"))}
       else{let op=x.side===1?'(.left '+w(x.p)+' '+w(x.op)+' '+w(x.I)+' '+w(x.O)+' '+word(x.tail)+' '+word(x.ot)+' '+x.k+')':'(.right '+w(x.op)+' '+w(x.p)+' '+w(x.I)+' '+w(x.O)+' '+word(x.ot)+' '+word(x.tail)+' '+x.k+')';costs.push(x.k+"*k");
         let proof=high?"(by\n    simp only [action]\n    split\n    · rfl\n    · rename_i h\n      exact False.elim (h (by repeat' first | rfl | exact True.intro | constructor)))":"(by decide)";
@@ -154,4 +168,4 @@ function render(){
   "#print axioms never","end BB6.Agent32Raw30ZeroRELF124","");
   return SUPPORT+lines.join("\n");
 }
-if(typeof require!=="undefined"&&require.main===module)require("fs").writeFileSync(process.argv[2]||"Raw30ZeroRELF124.lean",render());
+if(typeof require!=="undefined"&&require.main===module)require("fs").writeFileSync(process.argv[2]||"Raw30ZeroRELF124.lean",render(process.argv.includes("--short-open")));
