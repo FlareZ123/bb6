@@ -27,13 +27,15 @@ These identities give exact recursive evaluation, including finite truncation, r
 
 ## Validation and authentic trajectory
 
-Exhaustive comparison with literal suffix F on all binary digit words through length 8, optional terminal 1 or 3, and budgets 0,1,2,3,4,5,8,13,infinity passed (181226 F and 129175 G recursive calls in the test). Complete normalization matched direct return evaluation on all domain words through length 9. On authentic event 27->28, the accelerated normalization used 512 F and 509 G calls instead of 9598 zero-stop returns and accounted for 13708388318 defined primitive steps.
+Exhaustive comparison with literal suffix F on all binary digit words through length 8, optional terminal 1 or 3, and budgets 0,1,2,3,4,5,8,13,infinity passed (181226 F and 129175 G recursive calls in the test). Complete normalization matched direct return evaluation on all domain words through length 9. The executable includes a fresh literal-F regression test. In the retained event trace, event 27 is at 34,985,523,767 defined steps and event 28 is at 40,146,833,018 defined steps; the difference is 5,161,309,251 defined steps and 32,222 root returns (including the terminal event).
 
-Event indices count terminal-event configurations beginning with D([], [3]) at index 0. At index 38 the exact accelerated computation has not halted. It reaches an odd terminal 3, length 4,885,807, after 19,269,817,779,678 defined primitive transitions from the blank tape, and 1,814,392 root returns. Its pair-run representation (a,b,count), followed by final digit 3, is:
-    (2,2,1),(0,2,1048568),(2,2,1),(0,2,1078396),
-    (2,2,1),(0,2,58558),(2,2,1),(0,2,250517),
-    (2,2,1),(0,2,688),(2,2,1),(0,2,5154),
-    (2,2,1),(0,2,55),(2,2,1),(0,2,2),
-    (2,2,2),(0,2,955); terminal 3.
+Event indices count terminal-event configurations beginning with D([], [3]) at index 0. The retained exact trace records index 38 as an odd terminal 3, length 2,693,975, after 25,265,426,603,601 defined primitive transitions from the blank tape, and 4,040,938 root returns. Its pair-run representation (a,b,count), followed by final digit 3, is:
+    (2,2,1),(0,2,1048568),(2,2,1),(0,2,65535),
+    (2,2,1),(0,2,49422),(2,2,1),(0,2,126582),
+    (2,2,1),(0,2,7230),(2,2,1),(0,2,8745),
+    (2,2,1),(0,2,267),(2,2,1),(0,2,39466),
+    (2,2,1),(0,2,1105),(2,2,1),(0,2,57); terminal 3.
+
+Reproduce with recursive_budget.py --test and recursive_budget.py --events 39. The previous checkpoint transcription of the event-38 figures was incorrect; the retained trace above is authoritative.
 
 This is a finite computed prefix, not a machine verdict or BB(6) bound. The remaining substantive objective is an invariant for the terminal-event map, or an exact halting certificate. In particular, even EOF with all second digits 2 is not itself a halt; it produces a terminal 1, whose subsequent position matters.
