@@ -14,7 +14,10 @@ function initial(M,depth){
  return ex.minimize({tr,acc});
 }
 const ray=ex.prefix([2,0],K);ray.tr[2]=Array(K).fill(3);
-const notRay={tr:ray.tr,acc:ray.acc.map(x=>!x)};
+// Known finite first-even family: 20 3* 20 (DoubleRayWrapper.md).
+// Removing it is essential: it has unbounded odd-phase length but never halts.
+const safe=ex.prefix([2,0,2,0],K);safe.tr[2][3]=2;safe.tr[4]=Array(K).fill(5);
+const stop=ex.union(ray,safe),notRay={tr:stop.tr,acc:stop.acc.map(x=>!x)};
 function classify(f,M,depth=3,limit=5000){
  let a=initial(M,depth),A=d.machine(f),h=d.haltLanguage(f),max=0,levels=[];
  for(let i=0;i<limit&&!ex.empty(a);i++){
