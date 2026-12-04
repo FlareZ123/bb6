@@ -46,7 +46,7 @@ inductive LeftPath : Q → Q → List Bool → List Bool → Nat → Type where
   | nil (q : Q) : LeftPath q q [] [] 0
   | bx {q L R n} (p : LeftPath B q L R n) :
       LeftPath B q ([false,true] ++ L) (R ++ [false,true]) (2+n)
-  | by {q L R n} (p : LeftPath D q L R n) :
+  | bY {q L R n} (p : LeftPath D q L R n) :
       LeftPath B q (y ++ L) (R ++ [false,false,true]) (3+n)
   | dx {q L R n} (p : LeftPath F q L R n) :
       LeftPath D q ([false,true] ++ L) (R ++ [true,true]) (2+n)
@@ -64,7 +64,7 @@ theorem LeftPath.sound {p q : Q} {L R : List Bool} {n : Nat}
     simp only [List.append_assoc]
     exact chain v (by rfl : run v 2 (lc B ([false,true] ++ (_ ++ T)) U) =
       some (lc B (_ ++ T) ([false,true] ++ U))) (ih T ([false,true] ++ U))
-  | by path ih =>
+  | bY path ih =>
     simp only [List.append_assoc]
     exact chain v (by rfl : run v 3 (lc B (y ++ (_ ++ T)) U) =
       some (lc D (_ ++ T) ([false,false,true] ++ U))) (ih T ([false,false,true] ++ U))
