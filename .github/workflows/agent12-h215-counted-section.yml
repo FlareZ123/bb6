@@ -21,4 +21,6 @@ jobs:
           lean -o /tmp/h215/Frontier.olean im-results/agent8-coverage-contract/Frontier.lean
           lean -o /tmp/h215/H215Macro.olean im-results/agent12-h215-counted-section/H215Macro.lean 2>&1 | tee /tmp/h215/macro.log
           lean -o /tmp/h215/H215Transport.olean im-results/agent12-h215-counted-section/H215Transport.lean 2>&1 | tee /tmp/h215/transport.log
+          lean -o /tmp/h215/H215Section.olean im-results/agent12-h215-counted-section/H215Section.lean 2>&1 | tee /tmp/h215/section.log
+          lean -o /tmp/h215/H215SectionTransport.olean im-results/agent12-h215-counted-section/H215SectionTransport.lean 2>&1 | tee /tmp/h215/sectiontransport.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log

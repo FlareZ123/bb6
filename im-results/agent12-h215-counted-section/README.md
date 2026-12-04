@@ -21,6 +21,16 @@ A fixed-horizon local run on 2026-12-04 reached exactly 100000000000000000000 or
 
 ## Next mathematical target
 
-Close a parametric return system at A0(11 L; 1 blank). Actual first such edge occurs at time 104 in the simulator, with L=(01)^4 001. Edge samples show pure alternating, alternating plus unary, and more complex defect tails. Do not assume a broad regular edge invariant: prepared A0(1101110101001;1 blank) halts after 311 ordinary steps; A0(110101011101001;1 blank) returns after 93 steps with a triple-zero defect. Those are prepared configurations, not the blank orbit. Candidate exact residue family A0(11 P^(6n+5);1 blank) -> A0(11 P^(6n+7)001;1 blank). Sampled orbit and candidate families are not a complete closure argument.
+Close a parametric return system at A0(11 L; 1 blank). Actual first such edge occurs at time 104 in the simulator, with L=(01)^4 001. Edge samples show pure alternating, alternating plus unary, and more complex defect tails. Do not assume a broad regular edge invariant: prepared A0(1101110101001;1 blank) halts after 311 ordinary steps; A0(110101011101001;1 blank) returns after 93 steps with a triple-zero defect. Those are prepared configurations, not the blank orbit. The candidate pure residue family is now proved below. These section families do not yet constitute complete closure.
 
 Reproduce with `g++ -O3 -std=c++17 rope.cpp -o rope && ./rope macro 100000000000000000000 1000000000 120`. The reference raw mode executes individual steps. The fixed-horizon endpoint and macro counters are in horizon.txt. The hash field is not computed beyond two million support cells (nor for sig(false)); the default printed value is not a tape hash in those cases. Use only finite horizons within the 64-bit tape-length/head and 128-bit clock limits. This is a research simulator, not a certified evaluator.
+
+## Parametric section returns (local Lean accepted, source CI in progress)
+
+First source CI [47375237692](https://github.com/FlareZ123/bb6/actions/runs/47375237692) accepted the counted shuttles and generic transport against the actual tracked Frontier.lean. New H215Section.lean proves, with only propext and Quot.sound:
+- P(k)=A0(11 (01)^k;1 blank), R(k)=A0(11 (01)^k 001;1 blank). P(6n+5) -> R(6n+7), cost (3n+2)(18n+33)+37n+85.
+- R(6n+1) -> R(6n+4), cost (3n)(18n+21)+37n+73.
+- A0(11 (01)^(4n+8) 00 U;1 blank) -> A0(11 (01)^(3n+9) 1^(2n+1) U;1 blank), cost (2n+4)(12n+39)+14n+59, arbitrary untouched infinite U.
+- Blank reaches R(4) after exactly 104 ordinary steps (axiom-free relative source theorem).
+
+H215SectionTransport.lean lifts all of these to the original absolute source semantics. Local compilation succeeded using the exact copied Frontier definitions; a second source CI checks the new modules. The section rules are infinite families, not a proof of infinite iteration of the actual seed. In particular R(4) itself is outside the arbitrary-tail 4n+8 domain, and other branches are open.
