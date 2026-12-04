@@ -64,5 +64,31 @@ theorem pairReturn (k : Nat) (L : List Bool) :
   rw [show 23+8*k = 7+5*k+10+3*k+6 by omega]
   simpa only [List.append_assoc] using h
 
+
+def two : List Bool := [true,true]
+def five : List Bool := [true,true,true,true,true]
+def dframe : List Bool := [true,false]
+def rotated : List Bool := [false,false,true]
+def doutput : List Bool := [true,true,false]
+
+theorem dstep (L R : List Bool) :
+    run0 table 5 ⟨3,dframe++L,rotated++R⟩ =
+      some ⟨3,dframe++doutput++L,R⟩ := by rfl
+
+theorem dend (L : List Bool) :
+    run0 table 6 ⟨3,dframe++L,[false,true]⟩ =
+      some ⟨1,false::(four++false::L),[]⟩ := by rfl
+
+theorem dreturn (k : Nat) (L : List Bool) :
+    run0 table (5*k+6) ⟨3,dframe++L,rep rotated k++[false,true]⟩ =
+      some ⟨1,false::(four++false::(rep doutput k++L)),[]⟩ := by
+  have a : run0 table (5*k) ⟨3,dframe++L,rep rotated k++[false,true]⟩ =
+      some ⟨3,dframe++(rep doutput k++L),[false,true]⟩ := by
+    simpa only [List.nil_append,List.append_assoc] using
+      sweepR table 3 dframe [] rotated doutput 5 dstep k L [false,true]
+  exact join0 a (dend (rep doutput k++L))
+
+
 #print axioms pairReturn
+#print axioms dreturn
 end BB6.Agent9Raw55OLF1LE434
