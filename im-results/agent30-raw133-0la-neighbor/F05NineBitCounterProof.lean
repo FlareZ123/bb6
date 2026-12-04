@@ -73,13 +73,13 @@ def w2 : List Bool := [false,false,true,false,false,false,true,false,true]
 def tag : List Bool := [false,true]
 
 theorem a_b (R : List Bool) : Scan (a++R) (b++R) :=
-  (c001 ([false,false,true,false,false,false,true] ++ R) ([false,false,true,true,false,false,false,true] ++ R) s000 ([true,false,false,false,true] ++ R))
+  (c001 ([false,false,true,false,false,false,true] ++ R) ([false,false,true,true,false,false,false,true] ++ R) (s000 ([true,false,false,false,true] ++ R)))
 
 theorem b_c (R : List Bool) : Scan (b++R) (c++R) :=
-  (c0100 ([false,true,true,false,false,false,true] ++ R) ([false,true,false,false,false,false,true] ++ R) s011 ([false,false,false,true] ++ R))
+  (c0100 ([false,true,true,false,false,false,true] ++ R) ([false,true,false,false,false,false,true] ++ R) (s011 ([false,false,false,true] ++ R)))
 
 theorem c_d (R : List Bool) : Scan (c++R) (d++R) :=
-  (c001 ([false,true,false,false,false,false,true] ++ R) ([false,true,false,false,false,true,false,true] ++ R) (c001 ([false,false,false,true] ++ R) ([false,false,true,false,true] ++ R) s000 ([false,true] ++ R)))
+  (c001 ([false,true,false,false,false,false,true] ++ R) ([false,true,false,false,false,true,false,true] ++ R) (c001 ([false,false,false,true] ++ R) ([false,false,true,false,true] ++ R) (s000 ([false,true] ++ R))))
 
 theorem d_p (R S : List Bool) (h : Scan (tag++R) S) : Scan (d++R) (p++S) :=
   (c0100 ([true,false,false,false,true,false,true] ++ R) ([true,false,false,true,false] ++ S) (c10 ([false,false,true,false,true] ++ R) ([false,true,false] ++ S) (c001 ([true] ++ R) S h)))
@@ -88,7 +88,7 @@ theorem p_q (R S : List Bool) (h : Scan R S) : Scan (p++R) (q++S) :=
   (c001 ([true,false,false,true,false] ++ R) ([false,false,true,false,true,false] ++ S) (c0100 ([true,false] ++ R) ([true,false] ++ S) (c10 R S h)))
 
 theorem q_a (R : List Bool) : Scan (q++(tag++R)) (a++R) :=
-  (c0100 ([false,true,false,true,false,false,true] ++ R) ([false,false,true,false,false,false,true] ++ R) s0101 ([false,false,true] ++ R))
+  (c0100 ([false,true,false,true,false,false,true] ++ R) ([false,false,true,false,false,false,true] ++ R) (s0101 ([false,false,true] ++ R)))
 
 inductive End where
   | blank | e1 | e2 | e3
@@ -165,7 +165,7 @@ theorem twoPass (ds : List Digit) (e : End) :
     · exact base_e2
     · exact base_e3
   | cons x xs ih =>
-    cases x
+    cases x with
     | d0 =>
       exact ⟨.d1::xs,e,a++tailWord xs e,q_a (tailWord xs e),a_b (tailWord xs e)⟩
     | d1 =>
