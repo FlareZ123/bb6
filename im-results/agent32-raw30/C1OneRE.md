@@ -17,3 +17,7 @@ The reset is proved by an F1 unary left sweep and a bounded rebuild; the carry r
 Local Lean 4.36.0-rc2 checked the entire invariant through prefixes against copied original zipper definitions (no axioms or sorry in the counter core). The repository source import and original-machine compatibility theorem are separately gated by OneREZeroLECounter in the existing manual parallel workflow. The parent Cover is not claimed before the exhaustive original-source cut and finite certificates are compiled.
 
 Local discovery candidate counts for E0=0LE: 8,039 open leaves, 7,637 NGram, 400 symmetric run-block, 2 hard. For E0=1LC: 14,687 open, 13,853 NGram, 833 symmetric, one hard (`1RB0LD1RC---0RD1RE1LB1LF1LC0RE0LA0LE` queries B1 after 1,222 moves); E0=1LE: 9,654 open, 9,144 NGram, 503 symmetric, 7 hard. These counts derive from local independent discovery, not checked repository source manifests; compare to the production scanner before integration.
+
+## Accepted exact child covers, 4 December 2026
+
+The full E0=0LE child cover has passed all shards and final assembly in [47304070586](https://github.com/FlareZ123/bb6/actions/runs/47304070586), source 7262286e9f9a312f18f333ce29f0a346d32f5ef7, artifact 15826381917, bound 2000. E0=1LE passed 47301172528 and is consumed into the parent in 47305617959 (artifact 15824689777). The accepted-manifest now pins both; fresh composition required to consume the second. See OneREAdditionalCensus.md. No global decrement claimed.

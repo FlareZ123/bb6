@@ -1,6 +1,6 @@
 # Raw30 — quotient-aware exhaustive first-hole cut
 
-**Current status (2 December 2026):** Raw30 remains an unresolved representative. Its literal parent is `1RB---_1RC---_0RD---_1LB---_------_------`; the first unassigned C1 query occurs after five ordinary steps. The first-query quotient has 20 canonical ordinary choices covering 24 literal choices by fresh-state renaming. Eight close by translated side cycle. No complete Raw30 Cover or accepted global roster decrement follows from the following conditional reductions.
+**Current status (4 December 2026):** Raw30 remains an unresolved representative. Its literal parent is `1RB---_1RC---_0RD---_1LB---_------_------`; the first unassigned C1 query occurs after five ordinary steps. The first-query quotient has 20 canonical ordinary choices covering 24 literal choices by fresh-state renaming. Eight close by translated side cycle. No complete Raw30 Cover or accepted global roster decrement follows from the following conditional reductions.
 
 ## Main proof obligations
 
@@ -12,6 +12,8 @@
 
 | 1LC | Seven child Covers consumed in [46846328066](https://github.com/FlareZ123/bb6/actions/runs/46846328066); exact conditional `cover_of_remaining` | D1=0LE,1LE,1RE (codes 16,18,19), mass 6 × 25^6 = 1,464,843,750 (24%). All three candidate-complete; build continuation pending. See [C1OneLC.md](C1OneLC.md). |
 | 0LA | Two child Covers kernel accepted ([0LD](https://github.com/FlareZ123/bb6/actions/runs/46846336173), [1LC](https://github.com/FlareZ123/bb6/actions/runs/46846344268)); parent integration pending | All eleven retained canonical subbranches candidate-complete; two new exact nonhalting growth theorems accepted. See [C1ZeroLA.md](C1ZeroLA.md). |
+
+| 1RE | E0=1LE source-accepted [47301172528](https://github.com/FlareZ123/bb6/actions/runs/47301172528), consumed in [47305617959](https://github.com/FlareZ123/bb6/actions/runs/47305617959); E0=0LE also source-accepted [47304070586](https://github.com/FlareZ123/bb6/actions/runs/47304070586) | First E0 query step 6; ten immediate cycles and fourteen nontrivial exact children. Second child composition pending; eleven additional branches scanned. See [OneREAdditionalCensus.md](OneREAdditionalCensus.md), [OneREOneLE.md](OneREOneLE.md), [OneREZeroLD.md](OneREZeroLD.md), and [onere-accepted.tsv](onere-accepted.tsv). |
 
 These are separate branches; a child Cover or isolated nonhalting theorem does not dispose of a top-level representative. The priority is finishing the final 0LD child, the two remaining 1LB children and the three remaining 1LC children, then composing at the exact parent boundary. Do not equate leaf or child proof acceptance with a top-level decision.
 
