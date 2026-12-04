@@ -135,7 +135,10 @@ theorem never_of_section (p : PartialMachine) (Inv : Z0 → Prop) (entry : Nat) 
     rw [start_embed] at H
     rw [show t=n+(t-n) by omega,BB6Coverage.run_append] at H
     cases he : BB6Coverage.run m n blank with
-    | none => simp [he] at H
+    | none =>
+      change (BB6Coverage.run m n blank).bind (BB6Coverage.run m (t-n)) = some (embed z') at H
+      rw [he] at H
+      contradiction
     | some c => rfl
 
 theorem never (m : Machine) (hm : compatible parent m) : NeverHalts m :=
