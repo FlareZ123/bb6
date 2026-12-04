@@ -9,6 +9,25 @@ def signedA(w,n):
     if n>=0:return A(w,n)
     assert pa(w)>=-n
     return drop(w,-2*n)
+def prefix_profile(w):
+    # Counts of A=02 and C=00 in the maximal zero-first pair prefix.
+    a=b=0
+    for d,e,n in w[0]:
+        if (d,e)==(0,2):a+=n
+        elif (d,e)==(0,0):b+=n
+        else:break
+    return a,b,pa(w)
+
+def profile_deficit(w,k):
+    a,b,p0=prefix_profile(w)
+    return -p0 if k<=b else max(-p0,(k-b+1)//2-a)
+
+def first_crossing(w,a):
+    # First positive deficit crossing if that many F calls exist.
+    assert a>0
+    A,C,_=prefix_profile(w)
+    return C+2*(a+A)-1
+
 @lru_cache(maxsize=200000)
 def Fd(w,n):
     if n==0:return w,0,0,0,-pa(w)
@@ -59,18 +78,10 @@ def Gd(u,n):
             want=None if n is None else n//4
             v,k,L,S,D=Fd(T,want)
         if D>=a:
-            lo=0;hi=k
-            # Find a constant crossing bracket without dividing an affine hi.
-            if not isinstance(hi,int):
-                hi=1
-                while Fd(T,hi)[4]<a:
-                    lo=hi;hi*=2
-                    if hi>k:hi=k;break
-            while hi-lo>1:
-                mid=(hi+lo)//2;z=Fd(T,mid)
-                if z[4]>=a:hi=mid
-                else:lo=mid
+            hi=first_crossing(T,a)
+            assert hi<=k
             v,k,L,S,D=Fd(T,hi)
+            assert k==hi and D>=a
         count=4*k;pref=2*k
         L+=7*k*(k-1)//2+(a+5)*k;S+=4*k
         uu=signedA(v,a-k)
