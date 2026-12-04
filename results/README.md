@@ -37,6 +37,8 @@ The accepted **Canonical37** chain extends [Canonical38](2026-11-28-canonical38-
 
 ## Structural results on unresolved roots
 
+- **[Raw55 E1=1RE/E0=1LF: six common binary-counter nonhalting cylinders](2026-12-04-raw55-re1e1lf-six-binary-counters-agent9.md)** — the six remaining one-hole leaves of this frozen child share an arbitrary-list binary increment of exact cost 34+2c with c carried ones. The original-source Lean theorem [47420852011](https://github.com/FlareZ123/bb6/actions/runs/47420852011) proves all completions nonhalting, with independently checked blank entry for each A1 variant. The receiving parent gate remains separate.
+
 - **[Raw55 OLF1RA/874: exact 34-phase growth nonhalting](2026-12-04-raw55-olf874-34-phase-growth-agent9.md)** — all completions of the one-hole table `1RB0LE_1RC1LF_0RD---_1LD0RE_1RD0LF_1RA0LB` are nonhalting. Original-source Lean [47419156357](https://github.com/FlareZ123/bb6/actions/runs/47419156357) accepts the authentic entry at 751,371 and the unbounded 34-phase return of cost 253,580 + 36,636x, with only `propext` and `Quot.sound`. The enclosing Raw55 Cover remains open; no global decrement.
 
 - **[Raw30 C1=0RE/1LF row 91: complete two-hole Cover](2026-12-03-raw30-lf91-exact-cover-agent32.md)** — sixteen new exact affine-return nonhalting theorems plus four previous nonhalting cases and finite first-query closure yield the complete 625-completion weighted Cover at **1,460**. Original-source Lean [47125182145](https://github.com/FlareZ123/bb6/actions/runs/47125182145), artifact 15732186881. The enclosing 1LF and Raw30 Covers remain open; no global decrement.
