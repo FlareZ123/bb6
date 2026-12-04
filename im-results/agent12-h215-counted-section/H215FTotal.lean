@@ -89,7 +89,9 @@ theorem lift_f_total_return {c : BB6Coverage.Config} (x : Nat)
   obtain ⟨t,d,ht,hr,hd⟩ := f_total_return x hx
   have h : run t (relative c) = some d := by rw [hc]; exact hr
   obtain ⟨e,he,her⟩ := lift_run h
-  exact ⟨t,e,ht,he,her ▸ hd⟩
+  refine ⟨t,e,ht,he,?_⟩
+  rw [her]
+  exact hd
 
 #print axioms f_total_return
 #print axioms lift_f_total_return

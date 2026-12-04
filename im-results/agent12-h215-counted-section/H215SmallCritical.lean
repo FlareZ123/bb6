@@ -61,21 +61,31 @@ theorem smallOneCheck : reachTarget smallOneTarget 2000 (criticalC 1) = some 100
 end H215.Compressed
 namespace H215
 
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+theorem smallZeroSem : Compressed.sem Compressed.smallZeroTarget = markedEdge 25 := by
+  simp only [Compressed.smallZeroTarget,Compressed.sem,Compressed.read_c11,
+    Compressed.read_cp,Compressed.read_czz,Compressed.read_co_one,Compressed.read_nil,
+    markedEdge,A0] <;> rfl
+
+theorem smallOneSem : Compressed.sem Compressed.smallOneTarget =
+    A0 (pre [true,true] (P 44 (Ones 16 blank))) (cons true (Z 1 blank)) := by
+  simp only [Compressed.smallOneTarget,Compressed.sem,Compressed.read_c11,
+    Compressed.read_cp,Compressed.read_co_one,Compressed.read_co,Compressed.read_cz,
+    Compressed.read_nil,A0] <;> rfl
+
 attribute [local irreducible] run
 theorem critical_small_zero : run 2027 (critical 0) = some (markedEdge 25) := by
   have h := Compressed.reachTarget_sound Compressed.smallZeroCheck
-  rw [Compressed.criticalC_sem] at h
-  simpa only [Compressed.smallZeroTarget,Compressed.sem,Compressed.read_c11,
-    Compressed.read_cp,Compressed.read_czz,Compressed.read_co_one,Compressed.read_nil,
-    markedEdge,A0,ZZ,pre] using h
+  rw [Compressed.criticalC_sem,smallZeroSem] at h
+  exact h
 
 theorem critical_small_one : run 10028 (critical 1) =
     some (A0 (pre [true,true] (P 44 (Ones 16 blank))) (cons true (Z 1 blank))) := by
   have h := Compressed.reachTarget_sound Compressed.smallOneCheck
-  rw [Compressed.criticalC_sem] at h
-  simpa only [Compressed.smallOneTarget,Compressed.sem,Compressed.read_c11,
-    Compressed.read_cp,Compressed.read_co_one,Compressed.read_co,Compressed.read_cz,
-    Compressed.read_nil,A0,Ones,rep,pre] using h
+  rw [Compressed.criticalC_sem,smallOneSem] at h
+  exact h
 
 #print axioms critical_small_zero
 #print axioms critical_small_one
