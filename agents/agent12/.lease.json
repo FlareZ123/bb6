@@ -1,4 +1,6 @@
 {
-  "run_id": "agent12-2026-12-04T04:20:14.599Z-cryptid-root",
-  "claimed_at": "2026-12-04T04:20:14.599Z"
+  "run_id": "agent12-2026-12-04T12:10:21.005Z-cryptid",
+  "claimed_at": "2026-12-04T12:10:21.005Z",
+  "mode": "normal",
+  "draw": 7
 }
