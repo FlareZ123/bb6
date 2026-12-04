@@ -8,7 +8,7 @@ batch=Path(sys.argv[1]).stem
 # The six later discovery runs are already finished. Recover the exact tags
 # from their frozen artifact filenames rather than rerunning candidate search.
 def auto_batch(ids):
-    is_olf=batch=="Raw55OLFBatchNew"
+    is_olf=batch in ("Raw55OLFBatchNew","Raw55OLF1RAFinal")
     is_rd=batch=="Raw55ZeroRDFull"
     is_re=batch.startswith("Raw55RE1Batch")
     is_z=batch in ("Raw55ZeroRCFull","Raw55Z1LFFinal")
@@ -66,6 +66,12 @@ def auto_batch(ids):
                 literal="1RB---1RC1LF0RD1LF1LD0RE0LF0RC1LA0LB"
                 assert missing==[[168,literal]] and "168" not in spec["counters"]
                 spec["counters"]["168"]=[literal,"Counter168"]
+                missing=[]
+            if batch=="Raw55OLF1RAFinal":
+                assert tag=="OLF1RA" and rid==46846668610
+                literal="1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB"
+                assert missing==[[874,literal]] and "874" not in spec["counters"]
+                spec["counters"]["874"]=[literal,"Growth874"]
                 missing=[]
             if batch=="Raw55RE1BatchC":
                 assert tag=="RE1E1LB" and rid==47223825104
@@ -139,7 +145,7 @@ def auto_batch(ids):
     (root/(batch+"Generated.lean")).write_text("\n".join(lines)+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
-if batch.startswith("Raw55RE1Batch") or batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
+if batch.startswith("Raw55RE1Batch") or batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55OLF1RAFinal","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
     auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
     sys.exit(0)
 
