@@ -1,8 +1,8 @@
 # Raw132 exact sibling coverage
 
-**Current status (2026-12-01): E0=1LD is completely source-accepted.** The ten E1 obligations and parent split were composed by [run 46599183207](https://github.com/FlareZ123/bb6/actions/runs/46599183207) into `BB6.Agent2Raw132LDComplete.cover : Cover (WeightedBound 100000) BB6.Agent2Raw132LDParent.p`. See [the final result](../../results/2026-12-01-raw132-ld-complete-agent2.md) and [assembly notes](LD-run-stack-and-sibling-joins.md). This closes one seven-hole branch (25^7 literal completions), not the full Raw132 parent. Do not rediscover any LD child.
+**Current status (2026-12-04): E0=1LC and E0=1LD are completely source-accepted.** The ten E1 obligations and parent split were composed by [run 46599183207](https://github.com/FlareZ123/bb6/actions/runs/46599183207) into `BB6.Agent2Raw132LDComplete.cover : Cover (WeightedBound 100000) BB6.Agent2Raw132LDParent.p`. See [the final result](../../results/2026-12-01-raw132-ld-complete-agent2.md) and [assembly notes](LD-run-stack-and-sibling-joins.md). This closes one seven-hole branch (25^7 literal completions), not the full Raw132 parent. Do not rediscover any LD child.
 
-The next independent branch under investigation is E0=1LC, whose first hole is D1. The pilot D1=0RF uses the existing packed proof gate, with an exact literal wrapper in [Raw132E01LCD10RF.lean](Raw132E01LCD10RF.lean). No new pilot acceptance is claimed here.
+The LC D1 split and all ten exact child Covers were assembled unconditionally by [run 47388825403](https://github.com/FlareZ123/bb6/actions/runs/47388825403) at 17:40:51Z on 2026-12-04, giving `BB6.Agent46Raw132LCComplete.cover : Cover (WeightedBound 100000) BB6.Agent2Raw132E0LCParent.p`. See [the final LC result](../../results/2026-12-04-raw132-lc-complete-agent2.md) and [assembly notes](LC-source-assembly-2026-12-03.md). Both LC and LD may now be consumed as unconditional first-cut child proofs; do not rediscover either. Other Raw132 E0 branches still need their own proofs.
 
 ## Historical 1LC child evidence (E0=1LD)
 
