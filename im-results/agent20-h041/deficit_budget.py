@@ -30,6 +30,12 @@ def Gd(u,n):
     h=head(u)
     if h is None or h not in (0,2):return cat(2,u),0,0,0,0
     rs,t=u
+    # Six-call collision block: 2 B A^a T -> A^3 2 B A^(a-1) T.
+    if len(rs)>=2 and rs[0]==(2,2,1) and rs[1][:2]==(0,2) and (n is None or n>=6):
+        a=rs[1][2];k=a if n is None else min(a,n//6)
+        v=cat(pair(2,2),A((rs[2:],t),a-k))
+        q,h,L,S,D=Gd(v,rem(n,6*k))
+        return A(q,3*k),6*k+h,13*k+9*k*(k-1)+L+3*k*h,8*k+S,3*k+D
     if rs and rs[0][:2]==(0,2) and (n is None or n>=4):
         a=rs[0][2];T=(rs[1:],t)
         want=None if n is None else n//4
