@@ -33,4 +33,8 @@ jobs:
           lean -o /tmp/h215/H215General.olean im-results/agent12-h215-counted-section/H215General.lean 2>&1 | tee /tmp/h215/general.log
           lean -o /tmp/h215/H215ExitMore.olean im-results/agent12-h215-counted-section/H215ExitMore.lean 2>&1 | tee /tmp/h215/exitmore.log
           lean -o /tmp/h215/H215ExitTransport.olean im-results/agent12-h215-counted-section/H215ExitTransport.lean 2>&1 | tee /tmp/h215/exittransport.log
+          lean -o /tmp/h215/H215Compressed.olean im-results/agent12-h215-counted-section/H215Compressed.lean 2>&1 | tee /tmp/h215/H215Compressed.log
+          lean -o /tmp/h215/H215Cert.olean im-results/agent12-h215-counted-section/H215Cert.lean 2>&1 | tee /tmp/h215/H215Cert.log
+          lean -o /tmp/h215/H215Evaluator.olean im-results/agent12-h215-counted-section/H215Evaluator.lean 2>&1 | tee /tmp/h215/H215Evaluator.log
+          lean -o /tmp/h215/H215EvaluatorTransport.olean im-results/agent12-h215-counted-section/H215EvaluatorTransport.lean 2>&1 | tee /tmp/h215/H215EvaluatorTransport.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
