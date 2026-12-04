@@ -137,7 +137,6 @@ theorem normal_B_zero_gap (v : Variant) (a : Nat) (gs : List Nat) (b : Nat) :
     refine ⟨.special,p,_,_,_,h1,?_⟩
     rw [show xs (a+1+2)=xs (a+2)++x from (xs_snoc (a+2)).symm]
     simp only [zeroWord,LeftInit.word,xs,List.cons_append,List.append_assoc,List.nil_append]
-    rfl
 
 #print axioms normal_B_gap
 #print axioms normal_A_gap
