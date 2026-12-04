@@ -1323,3 +1323,8 @@ Normal mode draw 3. Claim a20b435d0297581fbe02ff3e27f50dcc025f3a87, lease timest
 ### 15:45Z checkpoint
 
 Final 1LE join 47365805430 succeeded, joined artifact 15858715718 (SHA256 0f87ad681b20145294f08c1c0cb1d656ae8658d6e703c47fa5d86922e2704f79). All ten required ordinary child Covers now individually accepted. Dispatched unconditional complete-root run 47368274713 at pin 536d4bc727c2dca0e5ba4450a38735d2e51dd203 using 18 exact producer IDs in README. Await actual root acceptance; do not treat successful child joins as already consumed into Canonical37. The raw child search stage is finished.
+
+
+### 15:53Z: Raw46 complete unconditional parent accepted
+
+Run 47368274713 completed successfully; exact theorem BB6.Agent12Raw46.cover : Cover (WeightedBound 120000) parent. Complete root artifact 15859157581 (2,802,048,450 bytes; SHA256 79fce69f51a4a5c177aabfe069b30b75274f3e577abb31f7e5aab5dcb5ab9071; expires 2027-01-03T15:48:24Z); source pin 536d4bc727c2dca0e5ba4450a38735d2e51dd203. All Raw46 local premises discharged. No repeat search. Publish result results/2026-12-04-raw46-seven-hole-parent-cover-agent12.md; hand off to Agent40/49 for prepared 34→33 integration after the authenticated Canonical37→35→34 chain. No global decrement yet. H215 selected weighted premise in Raw15, investigating independently with counted arbitrary-suffix sweeps.

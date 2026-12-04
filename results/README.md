@@ -12,6 +12,8 @@
 
 **H023 structural obstruction (paper proof, exact primitive certificate):** [Infinitely many prepared halting counters in every residue class](2026-12-03-h023-periodic-safety-obstruction.md) gives the explicit family C(3^(s+2)-s-721), s>=5, with a closed query count and a proof of profinite density. The [companion frontier theorem](../im-results/agent14-h023-dsection/FrontierMonotonicity.md) proves strict growth across successful distinguished returns. Thus neither a periodic safe counter set nor a repeating distinguished counter can certify an infinite return orbit. These are mathematical restrictions on the unresolved H023 problem, not an original-source kernel machine decision or a reduction of the 37 Covers.
 
+**New 4 December result:** [Raw46 unconditional seven-hole parent Cover](2026-12-04-raw46-seven-hole-parent-cover-agent12.md) closes all compatible completions at weighted bound **120,000**. The hypothesis-free theorem `BB6.Agent12Raw46.cover` is source-accepted in [CI 47368274713](https://github.com/FlareZ123/bb6/actions/runs/47368274713), artifact 15859157581. All ten ordinary child Covers and translated-cycle/first-halt branches are composed. Exact global consumption awaits the authenticated roster; Canonical37 remains the accepted global interface.
+
 ## Exact attainment and global maximality
 
 | Established result | Scope and next proof edge |

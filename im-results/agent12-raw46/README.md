@@ -1,14 +1,18 @@
 # Raw46 — Canonical37 residual Cover programme
 
-**Status (4 December 2026): Raw46 is not yet closed.** The seven-hole parent is
+**Status (4 December 2026, 15:53 UTC): Raw46 is unconditionally closed at weighted bound 120,000.** The seven-hole parent is
 
 ```
 1RB---_1RC---_0RD---_1LD0LC_------_------
 ```
 
-The exact first undefined transition is C1, after six live transitions. The root first-hole theorem closes the halt branch and ten canonical ordinary branches by translated-cycle witnesses. The other ten ordinary branches were Cover premises. Six of those ten now have full source-accepted Covers and have been consumed into a single exact parent theorem at weighted bound 120000. The accepted root still has four whole-child Cover premises. All four now have independently accepted full joins. The complete-root composition has been dispatched in [run 47368274713](https://github.com/FlareZ123/bb6/actions/runs/47368274713). No global Canonical37 decrement is claimed.
+The exact first undefined transition is C1, after six live transitions. The root first-hole theorem closes the halt branch and ten canonical ordinary branches by translated-cycle witnesses. The other ten ordinary branches were Cover premises. All ten now have full source-accepted Covers, consumed into the unconditional `BB6.Agent12Raw46.cover : Cover (WeightedBound 120000) parent` in [successful run 47368274713](https://github.com/FlareZ123/bb6/actions/runs/47368274713). The exact result is [recorded here](../../results/2026-12-04-raw46-seven-hole-parent-cover-agent12.md). No global Canonical37 decrement is claimed.
 
-## Strongest source-accepted parent interface
+## Unconditional parent theorem
+
+[Raw46PackedRootComplete.lean](Raw46PackedRootComplete.lean) consumes all four final residual children and proves `BB6.Agent12Raw46.cover : Cover (WeightedBound 120000) parent`. CI [47368274713](https://github.com/FlareZ123/bb6/actions/runs/47368274713) completed successfully; the compiled/source-paired closure is [artifact 15859157581](https://github.com/FlareZ123/bb6/actions/runs/47368274713/artifacts/15859157581), SHA-256 `79fce69f51a4a5c177aabfe069b30b75274f3e577abb31f7e5aab5dcb5ab9071`, 2,802,048,450 bytes, expires 2027-01-03T15:48:24Z. All ten ordinary child Covers, all translated-cycle children and the halt child have now been discharged. The weighted bound is below 6,766,859; this is not a sharp maximum claim. No further Raw46 child search is necessary.
+
+## Historical conditional parent interface
 
 [Raw46PackedRootSix.lean](Raw46PackedRootSix.lean) proves
 
@@ -20,7 +24,7 @@ BB6.Agent12Raw46.cover_of_packed_four
 
 where `packedResidual = [0LE,1LA,1LE,1RE]` as the literal ordered list of moves (proved by `packedResidual_exact`). [CI 47333515537](https://github.com/FlareZ123/bb6/actions/runs/47333515537), source revision `277e3bd7fa3d23a62f7741d63665b33f2e4a1510`, accepted the exact root, with standard Lean axioms only. The compiled and source-paired artifact `15841751560` (`raw46-packed-six-root`, ZIP SHA-256 `85b93c13584bd978198d23b189894119c5f06564718e7e1cc6eeabe386d26875`) includes the exact import graph and producer receipts. The two 0RE/1RA residual-frontier premises of the older 7014-bound interface (22,348 tables) are no longer premises at the larger bound.
 
-The parent bound is weighted, accounting for the normalized first-one delay; it is comfortably below the global floor 6,766,859. Do not equate this conditional interface with an unconditional Cover.
+The parent bound is weighted, accounting for the normalized first-one delay; it is comfortably below the global floor 6,766,859. This historical conditional interface has been superseded by the unconditional complete-root theorem above.
 
 ## Exact child obligations
 
@@ -32,7 +36,7 @@ The parent bound is weighted, accounting for the normalized first-one delay; it 
 | 0RE | **Full Cover, 120000** | [46931303822](https://github.com/FlareZ123/bb6/actions/runs/46931303822), 15 checked branch Covers, empty frontier, join artifact 15636480630 (SHA-256 `22daee8a455f5f16022cf57fe5ae88fc84531d8d65ba9235edc3a1f4be4744f8`). The [restricted-digit counter](ZeroREHexCounter.md) closes the last diagnostic horizon leaf. |
 | 1LA | **Full Cover, 120000** | [47337949490](https://github.com/FlareZ123/bb6/actions/runs/47337949490), joined artifact 15842213949, SHA-256 `baaedc041c25f7d930dbe62f329ee497cefb8a281af8ac3e81a7d731ea2920bd`. Branch producers [47332525911](https://github.com/FlareZ123/bb6/actions/runs/47332525911), [47336840304](https://github.com/FlareZ123/bb6/actions/runs/47336840304). |
 | 1LB | **Full Cover, 2135** | [46241012064](https://github.com/FlareZ123/bb6/actions/runs/46241012064), compiled closure 15302543141; standalone closure 15302607535. Generator/census: `../agent12-raw46-oneLB/`. |
-| 1LE | 14 of 14 branch Covers accepted; exact whole-child join dispatched | [47365805430](https://github.com/FlareZ123/bb6/actions/runs/47365805430) uses the mixed-pin join at `536d4bc727c2dca0e5ba4450a38735d2e51dd203`, with branch producers [46572192820](https://github.com/FlareZ123/bb6/actions/runs/46572192820), [47332346003](https://github.com/FlareZ123/bb6/actions/runs/47332346003), [47337708689](https://github.com/FlareZ123/bb6/actions/runs/47337708689). No additional branch search is required. |
+| 1LE | **Full Cover, 120000** | [47365805430](https://github.com/FlareZ123/bb6/actions/runs/47365805430), joined artifact 15858715718, SHA-256 `0f87ad681b20145294f08c1c0cb1d656ae8658d6e703c47fa5d86922e2704f79`. Branch producers [46572192820](https://github.com/FlareZ123/bb6/actions/runs/46572192820), [47332346003](https://github.com/FlareZ123/bb6/actions/runs/47332346003), [47337708689](https://github.com/FlareZ123/bb6/actions/runs/47337708689). |
 | 1RA | **Full Cover, 120000** | [46931307729](https://github.com/FlareZ123/bb6/actions/runs/46931307729), 11 checked branch Covers, empty frontier, join artifact 15633884449 (SHA-256 `db5e0b0568f44eaae89a6fdc4c2ae275b158a1aa274f34aeb515a04eee29919c`). |
 | 1RB | **Full Cover, 7014** | [46260921847](https://github.com/FlareZ123/bb6/actions/runs/46260921847), artifact 15312993700, SHA-256 `26a2308b838a2c080016901565a5c20a20d59641fc7fcdcd077653428ffe35d6`. |
 | 1RE | **Full Cover, 120000** | [47339292205](https://github.com/FlareZ123/bb6/actions/runs/47339292205), joined artifact 15842797003, SHA-256 `92601f2001304f77424b9d8356dc74f542fa9b2843013b042f1e2e9036f25536`. Branch producers [46572158957](https://github.com/FlareZ123/bb6/actions/runs/46572158957), [47128181770](https://github.com/FlareZ123/bb6/actions/runs/47128181770), [47332369324](https://github.com/FlareZ123/bb6/actions/runs/47332369324), [47337716465](https://github.com/FlareZ123/bb6/actions/runs/47337716465). |
@@ -46,9 +50,9 @@ The existing manual workflow `.github/workflows/agent46-raw13-cut.yml` supports:
 - `raw46PackedShard`: partition one exact branch into twelve import-closed proof shards, then assemble it.
 - `raw46PackedShardRecover`: use the exact source artifact of an interrupted sharded run, retain every accepted shard, split only the missing shard(s) into eight smaller import-closed batches, and reassemble the original source-bound proof. Inputs: parent, single branch, original source_ref, original producer in packed_run_ids. Recovery is not a new proof until the root axiom check succeeds.
 - `raw46PackedJoin`: use all original and recovered branch producers at the same exact source pin, or at reviewed different pins with identical relevant common proof inputs; no scan/compilation of already checked branches. The mixed-pin gate records every producer's immutable ID, digest and source revision and verifies the common source files. Require a zero frontier and standard-axiom `cover` report for a full child.
-- `raw46PackedRootComplete`: after all four remaining child joins are accepted, consume the existing six-child root artifact and their exact imported source/objects, requiring byte-identical shared modules. Source [Raw46PackedRootComplete.lean](Raw46PackedRootComplete.lean) discharges all four premises of `cover_of_packed_four`; its intended exported theorem is `BB6.Agent12Raw46.cover`. The complete-root run [47368274713](https://github.com/FlareZ123/bb6/actions/runs/47368274713) uses source pin `536d4bc727c2dca0e5ba4450a38735d2e51dd203` and all 18 accepted join/branch producer runs. It is not yet a source-accepted unconditional parent. Input packed_run_ids includes the complete joins **and** all their branch producers.
+- `raw46PackedRootComplete`: after all four remaining child joins are accepted, consume the existing six-child root artifact and their exact imported source/objects, requiring byte-identical shared modules. Source [Raw46PackedRootComplete.lean](Raw46PackedRootComplete.lean) discharges all four premises of `cover_of_packed_four`; its intended exported theorem is `BB6.Agent12Raw46.cover`. The complete-root run [47368274713](https://github.com/FlareZ123/bb6/actions/runs/47368274713) uses source pin `536d4bc727c2dca0e5ba4450a38735d2e51dd203` and all 18 accepted join/branch producer runs. It is now a source-accepted unconditional parent. Input packed_run_ids includes the complete joins **and** all their branch producers.
 
-Only a successful unconditional root, followed by literal Canonical37 (or later authenticated roster) membership and exact removal, counts as a global decrement. See the [research board](../../research/BOARD.md) for the current global integration path.
+The unconditional root has passed. Literal Canonical37 (or later authenticated roster) membership and exact removal are still required before counting a global decrement. See the [research board](../../research/BOARD.md) for the current global integration path.
 
 ## Earlier accepted parent interfaces
 
