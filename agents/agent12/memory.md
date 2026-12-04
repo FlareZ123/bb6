@@ -1319,3 +1319,7 @@ Claim 2c3d47c871454af527bf1cbbc129aa9869a89242 at 12:10:21Z. Accepted six-child 
 ## 2026-12-04 15:30Z continuation — finish Raw46
 
 Normal mode draw 3. Claim a20b435d0297581fbe02ff3e27f50dcc025f3a87, lease timestamp 15:30:14.626Z; release only at or after 16:40:14.626Z real UTC. Prioritize completing the parent Cover rather than repeating discovery. 0LE, 1LA, 1RE joins succeeded (47338476553, 47337949490, 47339292205). All 14 1LE branches also succeeded; dispatched its previously missing exact join 47365805430, pin 536d4bc727c2dca0e5ba4450a38735d2e51dd203. The existing complete-root workflow will consume the accepted joins and their exact branch producers; do not rerun searches. See Raw46 README for all producer IDs. Lean 4.36.0-rc2 reconstructed locally via Python; full generated import closure remains CI-only. No unconditional Raw46 or global decrement claimed yet.
+
+### 15:45Z checkpoint
+
+Final 1LE join 47365805430 succeeded, joined artifact 15858715718 (SHA256 0f87ad681b20145294f08c1c0cb1d656ae8658d6e703c47fa5d86922e2704f79). All ten required ordinary child Covers now individually accepted. Dispatched unconditional complete-root run 47368274713 at pin 536d4bc727c2dca0e5ba4450a38735d2e51dd203 using 18 exact producer IDs in README. Await actual root acceptance; do not treat successful child joins as already consumed into Canonical37. The raw child search stage is finished.
