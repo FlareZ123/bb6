@@ -31,3 +31,7 @@ New candidate enumeration: 576961 nodes (150186 bounded first-hole leaves, 36920
 ## Remaining eight branches
 
 Compiled frontier discovery, [run 46865799811](https://github.com/FlareZ123/bb6/actions/runs/46865799811), for E0=1LC,1LD,1RD,0LE,1LE,0RF,1LF,1RF. Source commit 3ed63415ce9fa9d70a6c590b7760bb946319f0c6. No classification claimed until outputs are retrieved; aligned-block search is candidate-only.
+
+## 1LF: final hard nonhalting proof accepted (2026-12-04)
+
+LF124's exact nine counter rules, arbitrary-duration invariant, and blank-seed proof now pass the original-source kernel gate, with no sorry or native_decide, in [47274565158](https://github.com/FlareZ123/bb6/actions/runs/47274565158). The two formerly timing-out groups were closed by factoring long open-term reductions into 8-step blocks; all six accepted groups were consumed by a join-only run. Artifact 15813345142 (SHA-256 `7008e0f618c6516436811d483db5f38fb35bde5339cd448d529cd695fca2b22f`), theorem `BB6.Agent32Raw30ZeroRELF124.never`. Both LF34 and LF124 are now pinned in `lf-growth-accepted.tsv`. The entire 167-hard-row frontier has proof inputs or bounded late-query candidates, and the full 1LF parent may be built. No full 1LF or 0RE Cover is asserted yet.
