@@ -57,7 +57,7 @@ theorem pairReturn (k : Nat) (L : List Bool) :
   have c := pairCap L (rep packet k++endPacket)
   have d : run0 table (3*k) ⟨1,false::(six++L),rep packet k++endPacket⟩ =
       some ⟨1,false::(rep tri k++six++L),endPacket⟩ := by
-    simpa only [List.nil_append,List.singleton_append,List.append_assoc] using
+    simpa only [List.nil_append,List.singleton_append,List.cons_append,List.append_assoc] using
       sweepR table 1 [false] [] packet tri 3 (returnPacket) k (six++L) endPacket
   have e := endCap (rep tri k++six++L)
   have h := join0 (join0 (join0 (join0 a b) c) d) e
