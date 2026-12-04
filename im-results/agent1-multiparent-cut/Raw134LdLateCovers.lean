@@ -9,13 +9,19 @@ def padded : Z := ⟨0,0,bits 321 0,bits 64 0⟩
 theorem bits_zero_getD (n i : Nat) : (bits n 0).getD i false = false := by
   induction n generalizing i with
   | zero => rfl
-  | succ n ih => cases i <;> simp [bits,ih]
+  | succ n ih =>
+    cases i with
+    | zero => rfl
+    | succ i =>
+      change (bits n 0).getD i false = false
+      exact ih i
 
 theorem padded_embed : embed padded = blank := by
   unfold embed padded blank
   congr 1
   funext x
-  simp [atCell,bits_zero_getD]
+  unfold atCell
+  split <;> exact bits_zero_getD _ _
 
 def finalL : List Bool := bits 340 7323384123157405996782931564009892964352129790937095211246999798247627819551317595402575977832175
 def finalR : List Bool := bits 38 445
