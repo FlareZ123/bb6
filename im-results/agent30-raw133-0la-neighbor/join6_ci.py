@@ -7,8 +7,12 @@ import grouped_ci as grouped
 
 HERE=Path(__file__).resolve().parent
 
-def main(src,inputs,merged,out,extra=None,f07=None):
-    if f07 is not None:
+def main(src,inputs,merged,out,extra=None,f07=None,f02=None):
+    if f02 is not None:
+        assert extra is not None and f07 is not None
+        base.fetch_pin("join6v3",inputs/"join6v3")
+        base.fetch_pin("f02",inputs/"f02")
+    elif f07 is not None:
         assert extra is not None
         base.fetch_pin("join6v2",inputs/"join6v2")
         base.fetch_pin("f07",inputs/"f07")
@@ -23,6 +27,8 @@ def main(src,inputs,merged,out,extra=None,f07=None):
         sources.extend(extra/m for m in base.IDS)
     if f07 is not None:
         sources.extend(f07/m for m in base.IDS)
+    if f02 is not None:
+        sources.extend(f02/m for m in base.IDS)
     prov=[base.PINS_FILE,HERE/"join6_ci.py"]
     for move in base.IDS:
         if move!="18":
@@ -36,6 +42,8 @@ def main(src,inputs,merged,out,extra=None,f07=None):
     tag="Agent10Raw133Join6" if extra is None else "Agent10Raw133Join6V2"
     if f07 is not None:
         tag="Agent10Raw133Join6V3"
+    if f02 is not None:
+        tag="Agent10Raw133Join6V4"
     ns="BB6."+tag
     names=[ns+"."+x for x in ("checked","frontier_count","frontier_mass","frontier_exact","six_hole_cover_of_remaining")]
     data=grouped.compile_sources([HERE/(tag+".lean")],out,sources,base.bundle(merged),prov,names,jobs=2)
@@ -48,7 +56,11 @@ def main(src,inputs,merged,out,extra=None,f07=None):
             print("SIX-HOLE CUT V2: 19 residual children; mass 185546875")
         else:
             assert "Agent10Raw133F07" in data["precompiled_core"]["reused_modules"]
-            print("SIX-HOLE CUT V3: 18 residual children; mass 175781250")
+            if f02 is None:
+                print("SIX-HOLE CUT V3: 18 residual children; mass 175781250")
+            else:
+                assert "Agent10Raw133F02" in data["precompiled_core"]["reused_modules"]
+                print("SIX-HOLE CUT V4: 17 residual children; mass 166015625")
 
 if __name__=="__main__":
     main(*(Path(x) for x in sys.argv[1:]))
