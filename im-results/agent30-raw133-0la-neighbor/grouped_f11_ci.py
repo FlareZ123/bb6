@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """F11-specific adapter around the unchanged exact grouped checker."""
-import sys,json
+import sys,json,re,hashlib
 from pathlib import Path
 import grouped_ci as g
 import join5_ci as base
@@ -37,6 +37,37 @@ def plan(src,core,inputs,github_output,discovery):
     with github_output.open("a") as out:
         out.write("shards="+json.dumps({"include":shards},separators=(",",":"))+"\n")
         out.write("branches="+json.dumps({"include":[{"move":m,"hasfar":bool(branches[m]["parts"])} for m in branches]},separators=(",",":"))+"\n")
+def repair_plan(src,github_output):
+    """Repair only the unused malformed sentinel in the frozen source archive.
+    Do not regenerate discovery or modify any of the accepted FAR bank sources.
+    """
+    plan=g.load(src)
+    assert plan["family"]=="f11" and set(plan["branches"])==set(g.IDS)
+    branches=plan["branches"]
+    repaired={}
+    for move in g.IDS:
+        path=src/move/("Raw133A10F11X"+move+"Base.lean")
+        original=path.read_text()
+        parent=re.findall(r"^def parent : PartialMachine := (.*)$",original,re.M)
+        target=re.findall(r"^def targetTable : PartialMachine := (.*)$",original,re.M)
+        assert len(parent)==len(target)==1 and "NaN" in target[0] and "NaN" not in parent[0],path
+        before=hashlib.sha256(path.read_bytes()).hexdigest()
+        fixed=original.replace("def targetTable : PartialMachine := "+target[0],
+                               "def targetTable : PartialMachine := "+parent[0],1)
+        assert "NaN" not in fixed,path
+        path.write_text(fixed)
+        repaired[str(path.relative_to(src))]={"original_sha256":before,
+            "repaired_sha256":hashlib.sha256(path.read_bytes()).hexdigest()}
+    # A stray malformed value outside the exact repaired declaration is fatal.
+    for path in src.rglob("*.lean"):
+        assert not re.search(r"\bNaN\b",path.read_text()),path
+    (src/"sentinel-repair.json").write_text(json.dumps({
+        "producer_run":47276463215,"repaired":repaired},indent=2)+"\n")
+    with github_output.open("a") as out:
+        out.write('shards={"include":[]}\n')
+        out.write("branches="+json.dumps({"include":[{"move":m,"hasfar":bool(branches[m]["parts"])} for m in g.IDS]},separators=(",",":"))+"\n")
+    print("Repaired 24 unused sentinel declarations; retained all FAR sources.",flush=True)
+
 def parent(src,inputs,merged,out):
     p=g.load(src)
     for move in g.IDS:base.assert_root(inputs/f"raw133-grouped-f11-child-{move}",p["branches"][move]["root"])
@@ -47,6 +78,7 @@ def parent(src,inputs,merged,out):
 if __name__=="__main__":
     cmd=sys.argv[1]
     if cmd=="plan":plan(*(Path(x) for x in sys.argv[2:]))
+    elif cmd=="repair-plan":repair_plan(*(Path(x) for x in sys.argv[2:]))
     elif cmd=="shard":g.shard(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4],sys.argv[5],Path(sys.argv[6]))
     elif cmd=="child":g.join_child(Path(sys.argv[2]),Path(sys.argv[3]),sys.argv[4],*(Path(x) for x in sys.argv[5:]))
     elif cmd=="parent":parent(*(Path(x) for x in sys.argv[2:]))

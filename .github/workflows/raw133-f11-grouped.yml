@@ -1,6 +1,11 @@
 name: Raw133 F11 exact grouped receiving cut
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [repair, full]
+        default: repair
 permissions:
   contents: read
   actions: read
@@ -9,8 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      shards: ${{ steps.plan.outputs.shards }}
-      branches: ${{ steps.plan.outputs.branches }}
+      shards: ${{ steps.plan_full.outputs.shards || steps.plan_repair.outputs.shards }}
+      branches: ${{ steps.plan_full.outputs.branches || steps.plan_repair.outputs.branches }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
       FAMILY: f11
@@ -23,19 +28,41 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - uses: actions/download-artifact@v4
+        if: inputs.mode == 'full'
         with:
           github-token: ${{ github.token }}
           run-id: 47274842379
           name: raw133-f11-discovery-roster
           path: /tmp/f11-discovery
       - name: Generate exact compressed source and reusable core
-        id: plan
+        id: plan_full
+        if: inputs.mode == 'full'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
           python "$NEIGHBOR/grouped_f11_ci.py" plan /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT" /tmp/f11-discovery
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'repair'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47276463215
+          name: raw133-grouped-source
+          path: /tmp/grouped-src
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'repair'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47276463215
+          name: raw133-grouped-core
+          path: /tmp/grouped-core
+      - name: Repair unused sentinel in exact frozen source archive
+        id: plan_repair
+        if: inputs.mode == 'repair'
+        run: |
+          set -euo pipefail
+          python "$NEIGHBOR/grouped_f11_ci.py" repair-plan /tmp/grouped-src "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: raw133-grouped-source
@@ -48,6 +75,7 @@ jobs:
           retention-days: 14
 
   grouped_shard:
+    if: inputs.mode == 'full'
     needs: grouped_plan
     name: Shared FAR bank ${{ matrix.move }} part ${{ matrix.part }}
     runs-on: ubuntu-latest
@@ -120,8 +148,15 @@ jobs:
           name: raw133-grouped-core
           path: /tmp/grouped-core
       - uses: actions/download-artifact@v4
-        if: matrix.hasfar
+        if: matrix.hasfar && inputs.mode == 'full'
         with:
+          pattern: raw133-grouped-${{ env.FAMILY }}-${{ env.MOVE }}-shard-*
+          path: /tmp/grouped-inputs
+      - uses: actions/download-artifact@v4
+        if: matrix.hasfar && inputs.mode == 'repair'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47276463215
           pattern: raw133-grouped-${{ env.FAMILY }}-${{ env.MOVE }}-shard-*
           path: /tmp/grouped-inputs
       - name: Consume every checked FAR bank in exact child cut
@@ -139,6 +174,7 @@ jobs:
           retention-days: 30
 
   grouped_parent:
+    if: always() && needs.grouped_plan.result == 'success' && needs.grouped_child.result == 'success'
     needs: [grouped_plan, grouped_child]
     runs-on: ubuntu-latest
     timeout-minutes: 25
