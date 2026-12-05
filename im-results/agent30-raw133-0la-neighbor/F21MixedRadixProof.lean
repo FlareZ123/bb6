@@ -165,7 +165,8 @@ theorem sweep_carry (p : PartialMachine) (t : Nat) (h : Laws p t)
         have hnext : run0 p 5 (carryCfg n L ((.d2,true)::ds)) =
             some (carryCfg (n+5) L ds) := hh
         have hr := live_prefix p hnext (ih (n+5))
-        simpa [enc,inc6,zeros_add,List.append_assoc,zeros,rep] using hr
+        rw [zeros_add n 5] at hr
+        simpa only [enc, inc6, List.append_assoc] using hr
 
 theorem advance (p : PartialMachine) (t : Nat) (h : Laws p t)
     (i j : Nat) (s : Low) (ds : List (Digit × Bool)) :
