@@ -101,26 +101,28 @@ function verdict(f,m,V){
  if(f==="1LC")return row==="b5"&&s===0n&&(h.r===0n||(h.u.depth>=2&&h.p.slack===0n))?"halt":"even";
  return "even";
 }
-function firstEvent(f,m,V,step,record=false){
+function firstEvent(f,m,V,step,record=false,{opaque=false}={}){
  const T=record?require("./credit-trace.js"):null,pieces=[];
- const info=collisionInfo(m,V),pred=verdict(f,m,V);
+ const info=collisionInfo(m,V),pred=opaque?null:verdict(f,m,V);
  if(info.kind==="full"){
   const u=make("20",m,V);return {kind:"even",G:join(lit("20"),u.Q),n:u.r+1n,cost:u.C+u.e,gates:{},direct:0,peak:u.D,lastLeading:u.ell,terminalCost:u.e,...(record?{trace:T.funded(u)}:{})};
  }
  const {j,L,p,h:initial}=info,n0=6n*j,X=p.x;
  let h=initial,G=join([[3,n0]],lit("20"),[[3,L]],shiftLead(p.G,-p.ell));
- let n=5n*j,cost=p.cost+j*(10n*m+254n)+135n*j*(j-1n),gates={},direct=0,kind=null,peak=9n*j+1n,lastLeading=n0,terminalCost=null;
+ let n=5n*j,cost=p.cost+j*(10n*m+254n)+135n*j*(j-1n),gates={},direct=0,kind=null,peak=9n*j+1n,lastLeading=n0,terminalCost=null,exposure=null;
  // n counts only odd returns until the terminal event. Skipped segments
  // have monotone deficit, except their initial lead jump (whose entry is retained).
  if(record)pieces.push(T.wrap(T.funded(V),m,0n,5n*j));
  function oddEnd(lead){lastLeading=lead;const d=3n*n+1n-lead;if(d>peak)peak=d}
  const result=()=>{
-  if(kind!==pred)throw Error("verdict discrepancy "+ser({f,m,row:info.row,s:info.s,r:initial.r,kind,pred,G}));
-  if(terminalCost===null)throw Error("missing terminal cost");
-  return {kind,G,n,cost,gates,direct,row:info.row,peak,lastLeading,terminalCost,...(record?{trace:T.concat(pieces)}:{})};
+  if(pred!==null&&kind!==pred)throw Error("verdict discrepancy "+ser({f,m,row:info.row,s:info.s,r:initial.r,kind,pred,G}));
+  if(kind!=="expose"&&terminalCost===null)throw Error("missing terminal cost");
+  return {kind,G,n,cost,gates,direct,row:info.row,peak,lastLeading,terminalCost,...(exposure?{exposure}:{}),...(record?{trace:T.concat(pieces)}:{})};
  };
  function one(){
-  const old=G,q=step(f,G);direct++;cost+=BigInt(q.cost);
+  const old=G,q=step(f,G);direct++;
+  if(q.kind==="expose"){if(!opaque)throw Error("unexpected opaque exposure");kind="expose";exposure=q;return false}
+  cost+=BigInt(q.cost);
   if(q.gates)for(const [k,v] of Object.entries(q.gates))gates[k]=(gates[k]??0n)+BigInt(v);
   else if(q.gate!==null&&q.gate!==undefined)gates[q.gate]=(gates[q.gate]??0n)+1n;
   G=q.G;if(!G){kind="halt";terminalCost=BigInt(q.cost);return false}n++;
