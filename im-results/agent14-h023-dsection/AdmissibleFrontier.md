@@ -48,7 +48,7 @@ nonhalting contact types or the B halting type in section 3. Every admissible
 grammar step takes positive finite time and has the stated exact frontier
 update. The only possible exits are:
 
-* a gate E(2,k), a successful local return which can exit this parity grammar (section 5);
+* a gate E(2,k), a successful local return which can exit this parity grammar (section 5); an even-level direct exit with large W has a further conditional [three-counter continuation](SmallGatePhase.md), but not a full new grammar;
 * a gate whose first-contact depth is in the legacy prefix and whose
   admissible type or B status has not been established;
 * a B contact, giving an exact halt query;

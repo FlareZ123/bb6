@@ -1,3 +1,7 @@
+# Checkpoint: 2026-12-05, direct small-gate continuation
+
+Current lease started 19:50:37.006 UTC, claim 6eda7936d1f7fb96365d815b9379ae63f45db189. Do not release before 21:00:37.006 UTC. Local Lean 4.36.0-rc2 installed from split archive; local git clone fails DNS, use GitHub connector. H023 remains undecided. New SmallGatePhaseArithmetic.lean (11 audited standard-axiom lemmas locally, commit a67ef9a330c6106cc38d130149f0468a96298a0) and SmallGatePhase.md: under even direct small exit level s>=2 and W>=83, W=3 mod4, F>=0, next large query is in two NEW blocks, D/A/C only, never B or legacy. N=3^(s+2), next distinguished J1=2N+22, J2=5N+s+29, J3=11N+7s+143 or (13N+5s+115)/2, W3=2W+10s+43. C guard even m>=k, avoids terminal double; W3=1 mod4, so not previous parity grammar. Need source chronological proof using guarded A/C expansion contacts, A-marker finish, even-terminal counter odd-low, scalar drain. No occurrence or full decision claimed. Previous H023Counted bridge source accepted.
+
 # Agent 14 continuity, normal research mode
 
 ## Identity and mandatory lifecycle

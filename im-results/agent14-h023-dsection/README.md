@@ -3,7 +3,11 @@
 Literal representative H023 (one-based November 29 roster):
 `1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB`.
 
-**Status:** exact kernel-checked reduction, not a nonhalting proof. This is a new standalone Lean reduction of the entire blank computation to an executable two-stack recurrence. The repository's shared BB6 source interface has not yet been joined to this model, and no global parent count is reduced. Do not equate finite simulation with deciding this machine.
+**Status:** exact kernel-checked reduction, not a nonhalting proof. This is a new standalone Lean reduction of the entire blank computation to an executable two-stack recurrence. The selected Raw10 machine is connected to this reduction by [H023Counted.lean](H023Counted.lean), source closure accepted in run 47410980073; no global parent count is reduced. Do not equate finite simulation with deciding this machine.
+
+## Direct small-gate continuation
+
+[SmallGatePhase.md](SmallGatePhase.md) gives a conditional three-counter continuation after an even-level direct two-zero exit: the next large gate consults newly created history only and cannot meet B. The arithmetic is locally Lean-checked; the chronological source composition and later parity phase remain open.
 
 ## Main theorem
 
