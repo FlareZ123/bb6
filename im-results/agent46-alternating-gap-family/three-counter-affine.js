@@ -106,7 +106,7 @@ function classifyThree(){
  if(leaves.length!==1820+splits)throw Error("partition size");
  return {counts,max,splits,gates,halts,leaves};
 }
-module.exports={classifyThree,expectedHalt};
+module.exports={classifyThree,expectedHalt,step,trace,A,join,word};
 if(typeof require!=="undefined"&&require.main===module){
  const q=classifyThree();
  if(!process.argv.includes("--all"))delete q.leaves;
