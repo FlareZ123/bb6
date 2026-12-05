@@ -1,5 +1,4 @@
-import H013RecoveryBudget
-import H013Transient
+import H013RecoveryMixed
 
 namespace H013Separator
 open Mode
@@ -53,7 +52,7 @@ theorem reserveCapacity_mono (fs : List FrameKind) {s t : Nat} (h : s≤t) :
 theorem reserveCapacity_le_nominal (fs : List FrameKind) (s : Nat) :
     reserveCapacity fs s≤nominalCapacity fs s := by
   induction fs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons f fs ih =>
     exact Nat.le_trans (f.reserve_le_nominal _) (f.nominal_mono ih)
 
@@ -64,9 +63,10 @@ theorem reserveCapacity_zero (fs : List FrameKind) : reserveCapacity fs 0=0 := b
 
 theorem reserve_tail_pos {f fs s} (h : 0<reserveCapacity (f::fs) s) :
     0<reserveCapacity fs s := by
-  by_contra hn
-  have hz : reserveCapacity fs s=0 := by omega
-  cases f <;> simp [reserveCapacity,FrameKind.reserve,hz] at h
+  by_cases hp : 0<reserveCapacity fs s
+  · exact hp
+  · have hz : reserveCapacity fs s=0 := by omega
+    cases f <;> simp [reserveCapacity,FrameKind.reserve,hz] at h
 
 theorem reserveCapacity_append (fs gs : List FrameKind) (s : Nat) :
     reserveCapacity (fs++gs) s=reserveCapacity fs (reserveCapacity gs s) := by
@@ -132,7 +132,8 @@ theorem reserveCapacity_double (fs : List FrameKind) (w : Nat)
       cases n with
       | zero => simp at hn; omega
       | succ n =>
-        simp only [reserveCapacity,nominalCapacity,FrameKind.reserve,FrameKind.nominal,he,hn,Nat.pow_succ]
+        simp only [reserveCapacity,nominalCapacity,FrameKind.reserve,FrameKind.nominal,he,hn]
+        simp only [Nat.pow_succ]
         omega
 
 theorem extendedSize_nominal (fs : List ExtendedFrame) (bs : List Bool)
@@ -143,7 +144,7 @@ theorem extendedSize_nominal (fs : List ExtendedFrame) (bs : List Bool)
     have hf := (extendedSafeLimit_iff [] bs (extendedSafeLimit [] bs)).2 (Nat.le_refl _)
     change bval bs+2*extendedSafeLimit [] bs<2^bs.length at hf
     have he : 2^bs.length=2^(bs.length-1)*2 := by
-      conv_lhs => rw [show bs.length=bs.length-1+1 by omega,Nat.pow_succ]
+      exact (congrArg (fun x : Nat => 2^x) (show bs.length=bs.length-1+1 by omega)).trans (Nat.pow_succ 2 (bs.length-1))
     rw [he] at hf
     simp only [nominalCapacity,List.map_nil,extendedSize]
     omega
@@ -222,7 +223,7 @@ theorem tokenReserve_cons (t : ExtendedToken) (ts : List ExtendedToken) (s : Nat
 theorem fRecoverySize_ge_reserve (ts : List ExtendedToken) (s : Nat) :
     tokenReserve ts s≤fRecoverySize ts s := by
   induction ts generalizing s with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons t ts ih =>
     rw [tokenReserve_cons]
     cases t with
