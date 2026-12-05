@@ -4,7 +4,7 @@ open BB6Coverage BB6Coverage.Agent31Pump BB6Coverage.Agent50Zipper
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
-def table (v : Bool) (f : Move) : PartialMachine := fun (q,b) =>
+def machine (v : Bool) (f : Option (Option Move)) : PartialMachine := fun (q,b) =>
   match q.val,b with
   | 0,false => some (some ⟨true,true,1⟩)
   | 0,true => none
@@ -16,9 +16,11 @@ def table (v : Bool) (f : Move) : PartialMachine := fun (q,b) =>
   | 3,true => some (some ⟨true,false,3⟩)
   | 4,false => some (some ⟨true,false,3⟩)
   | 4,true => some (some ⟨v,true,5⟩)
-  | 5,false => some (some f)
+  | 5,false => f
   | 5,true => some (some ⟨!v,true,2⟩)
   | _,_ => none
+
+def table (v : Bool) (f : Move) : PartialMachine := machine v (some (some f))
 
 def o (n : Nat) : List Bool := rep [true] n
 def Q : List Bool := [false,true,true]
@@ -46,25 +48,25 @@ theorem triple_rep (n : Nat) : rep triple n = o (3*n) := by
     rw [rep,ih,show 3*(n+1)=3+3*n by omega,o_add]
     rfl
 
-theorem Dscan (v : Bool) (f : Move) (n : Nat) (L R : List Bool) :
-    run0 (table v f) n ⟨3,o n++L,R⟩ =
+theorem Dscan (v : Bool) (f : Option (Option Move)) (n : Nat) (L R : List Bool) :
+    run0 (machine v f) n ⟨3,o n++L,R⟩ =
       some ⟨3,L,o n++R⟩ := by
-  have h := sweepL (table v f) 3 [] [] [true] [true] 1 (by intro L R; rfl) n L R
+  have h := sweepL (machine v f) 3 [] [] [true] [true] 1 (by intro L R; rfl) n L R
   simpa [o] using h
 
-theorem Bscan (v : Bool) (f : Move) (n : Nat) (L R : List Bool) :
-    run0 (table v f) n ⟨1,true::L,o n++R⟩ =
+theorem Bscan (v : Bool) (f : Option (Option Move)) (n : Nat) (L R : List Bool) :
+    run0 (machine v f) n ⟨1,true::L,o n++R⟩ =
       some ⟨1,true::(o n++L),R⟩ := by
-  have h := sweepR (table v f) 1 [true] [] [true] [true] 1 (by intro L R; rfl) n L R
+  have h := sweepR (machine v f) 1 [true] [] [true] [true] 1 (by intro L R; rfl) n L R
   simpa [o,List.append_assoc] using h
 
-theorem packetStep (v : Bool) (f : Move) (a : Nat) (X : List Bool) :
-    run0 (table v f) (2*a+10) (E a (Q++X)) = some (E (a+7) X) := by
-  have h1 : run0 (table v f) 1 (E a (Q++X)) =
+theorem packetStep (v : Bool) (f : Option (Option Move)) (a : Nat) (X : List Bool) :
+    run0 (machine v f) (2*a+10) (E a (Q++X)) = some (E (a+7) X) := by
+  have h1 : run0 (machine v f) 1 (E a (Q++X)) =
       some ⟨3,o a++(Q++X),[true]⟩ := by rfl
   have h2 := Dscan v f a (Q++X) [true]
   rw [o_snoc] at h2
-  have h3 : run0 (table v f) 1 ⟨3,Q++X,o (a+1)⟩ =
+  have h3 : run0 (machine v f) 1 ⟨3,Q++X,o (a+1)⟩ =
       some ⟨1,true::true::X,o (a+2)⟩ := by rfl
   have h4 := Bscan v f (a+2) (true::X) []
   simp only [List.append_nil] at h4
@@ -72,7 +74,7 @@ theorem packetStep (v : Bool) (f : Move) (a : Nat) (X : List Bool) :
     change o (a+2) ++ ([true]++X) = _
     rw [← List.append_assoc,o_snoc]
   rw [hh] at h4
-  have h5 : run0 (table v f) 6 ⟨1,true::(o (a+3)++X),[]⟩ =
+  have h5 : run0 (machine v f) 6 ⟨1,true::(o (a+3)++X),[]⟩ =
       some (E (a+7) X) := by
     rw [show a+7=(a+3)+4 by omega]
     rfl
@@ -80,18 +82,18 @@ theorem packetStep (v : Bool) (f : Move) (a : Nat) (X : List Bool) :
   rw [show 2*a+10=1+a+1+(a+2)+6 by omega]
   exact h
 
-theorem finish (v : Bool) (f : Move) (a : Nat) :
-    run0 (table v f) (a+2) (E a []) = some (B (a+2)) := by
-  have h1 : run0 (table v f) 1 (E a []) = some ⟨3,o a++[],[true]⟩ := by rfl
+theorem finish (v : Bool) (f : Option (Option Move)) (a : Nat) :
+    run0 (machine v f) (a+2) (E a []) = some (B (a+2)) := by
+  have h1 : run0 (machine v f) 1 (E a []) = some ⟨3,o a++[],[true]⟩ := by rfl
   have h2 := Dscan v f a [] [true]
   rw [o_snoc] at h2
-  have h3 : run0 (table v f) 1 ⟨3,[],o (a+1)⟩ = some (B (a+2)) := by rfl
+  have h3 : run0 (machine v f) 1 ⟨3,[],o (a+1)⟩ = some (B (a+2)) := by rfl
   have h := join0 (join0 h1 h2) h3
   rw [show 1+a+1=a+2 by omega] at h
   exact h
 
-theorem packetReturn (v : Bool) (f : Move) (k a z : Nat) :
-    ∃ t, 0<t ∧ run0 (table v f) t (E a (rep Q k++o z)) =
+theorem packetReturn (v : Bool) (f : Option (Option Move)) (k a z : Nat) :
+    ∃ t, 0<t ∧ run0 (machine v f) t (E a (rep Q k++o z)) =
       some (B (a+7*k+z+2)) := by
   induction k generalizing a with
   | zero =>
@@ -112,28 +114,28 @@ theorem packetReturn (v : Bool) (f : Move) (k a z : Nat) :
 def frame (v : Bool) : List Bool := if v then [true] else [true,true]
 def zcount (v : Bool) : Nat := if v then 1 else 0
 
-theorem forwardOne (v : Bool) (f : Move) (L R : List Bool) :
-    run0 (table v f) 3 ⟨2,frame v++L,triple++R⟩ =
+theorem forwardOne (v : Bool) (f : Option (Option Move)) (L R : List Bool) :
+    run0 (machine v f) 3 ⟨2,frame v++L,triple++R⟩ =
       some ⟨2,frame v++Q++L,R⟩ := by cases v <;> rfl
 
-theorem enter (v : Bool) (f : Move) (n r : Nat) :
-    run0 (table v f) (1+3*(n+2)) (B (3*(n+2)+r+1)) =
+theorem enter (v : Bool) (f : Option (Option Move)) (n r : Nat) :
+    run0 (machine v f) (1+3*(n+2)) (B (3*(n+2)+r+1)) =
       some ⟨2,frame v++Q++Q++(rep Q n++o (zcount v)),o r⟩ := by
-  have h1 : run0 (table v f) 1 (B (3*(n+2)+r+1)) =
+  have h1 : run0 (machine v f) 1 (B (3*(n+2)+r+1)) =
       some ⟨2,frame v++o (zcount v),rep triple (n+2)++o r⟩ := by
     rw [triple_rep,← o_add]
     cases v <;> rfl
-  have h2 := sweepR (table v f) 2 (frame v) [] triple Q 3 (forwardOne v f) (n+2) (o (zcount v)) (o r)
+  have h2 := sweepR (machine v f) 2 (frame v) [] triple Q 3 (forwardOne v f) (n+2) (o (zcount v)) (o r)
   have h := join0 h1 (by simpa only [List.nil_append] using h2)
   simpa only [rep,List.append_assoc] using h
 
-def Setup (v : Bool) (f : Move) (r m a c : Nat) : Prop :=
-  ∀ X : List Bool, run0 (table v f) m ⟨2,frame v++Q++Q++X,o r⟩ =
+def Setup (v : Bool) (f : Option (Option Move)) (r m a c : Nat) : Prop :=
+  ∀ X : List Bool, run0 (machine v f) m ⟨2,frame v++Q++Q++X,o r⟩ =
     some (E a (rep Q c++X))
 
-theorem section_return (v : Bool) (f : Move) (r m a c n : Nat)
+theorem section_return (v : Bool) (f : Option (Option Move)) (r m a c n : Nat)
     (h : Setup v f r m a c) :
-    ∃ t, 0<t ∧ run0 (table v f) t (B (3*(n+2)+r+1)) =
+    ∃ t, 0<t ∧ run0 (machine v f) t (B (3*(n+2)+r+1)) =
       some (B (a+7*(c+n)+zcount v+2)) := by
   have h1 := enter v f n r
   have h2 := h (rep Q n++o (zcount v))
@@ -147,16 +149,16 @@ theorem section_return (v : Bool) (f : Move) (r m a c n : Nat)
 def a0 (v : Bool) : Nat := if v then 1 else 2
 def a2 (v : Bool) : Nat := if v then 2 else 3
 
-theorem setup0 (v : Bool) (f : Move) : Setup v f 0 1 (a0 v) 2 := by
+theorem setup0 (v : Bool) (f : Option (Option Move)) : Setup v f 0 1 (a0 v) 2 := by
   intro X
   cases v <;> rfl
 
-theorem setup2 (v : Bool) (f : Move) : Setup v f 2 7 (a2 v) 3 := by
+theorem setup2 (v : Bool) (f : Option (Option Move)) : Setup v f 2 7 (a2 v) 3 := by
   intro X
   cases v <;> rfl
 
-theorem return0 (v : Bool) (f : Move) (n : Nat) :
-    ∃ t, 0<t ∧ run0 (table v f) t (B (3*(n+2)+1)) =
+theorem return0 (v : Bool) (f : Option (Option Move)) (n : Nat) :
+    ∃ t, 0<t ∧ run0 (machine v f) t (B (3*(n+2)+1)) =
       some (B (7*(n+2)+4)) := by
   obtain ⟨t,ht,h⟩ := section_return v f 0 1 (a0 v) 2 n (setup0 v f)
   refine ⟨t,ht,?_⟩
@@ -164,8 +166,8 @@ theorem return0 (v : Bool) (f : Move) (n : Nat) :
   rw [he] at h
   simpa only [Nat.add_zero] using h
 
-theorem return2 (v : Bool) (f : Move) (n : Nat) :
-    ∃ t, 0<t ∧ run0 (table v f) t (B (3*(n+2)+3)) =
+theorem return2 (v : Bool) (f : Option (Option Move)) (n : Nat) :
+    ∃ t, 0<t ∧ run0 (machine v f) t (B (3*(n+2)+3)) =
       some (B (7*(n+2)+12)) := by
   obtain ⟨t,ht,h⟩ := section_return v f 2 7 (a2 v) 3 n (setup2 v f)
   refine ⟨t,ht,?_⟩
@@ -174,13 +176,13 @@ theorem return2 (v : Bool) (f : Move) (n : Nat) :
   rw [show 3*(n+2)+2+1=3*(n+2)+3 by omega] at h
   exact h
 
-theorem seed (v : Bool) (f : Move) :
-    run0 (table v f) (if v then 84 else 88) ⟨0,[],[]⟩ = some (B 19) := by
+theorem seed (v : Bool) (f : Option (Option Move)) :
+    run0 (machine v f) (if v then 84 else 88) ⟨0,[],[]⟩ = some (B 19) := by
   cases v <;> rfl
 
-theorem all_return (v : Bool) (f : Move) (m a c : Nat)
+theorem all_return (v : Bool) (f : Option (Option Move)) (m a c : Nat)
     (h : Setup v f 1 m a c) (hc : 1≤c) (N : Nat) (hN : 7≤N) :
-    ∃ t N', 0<t ∧ 7≤N' ∧ run0 (table v f) t (B N) = some (B N') := by
+    ∃ t N', 0<t ∧ 7≤N' ∧ run0 (machine v f) t (B N) = some (B N') := by
   let k := (N-1)/3-2
   let r := (N-1)%3
   have hr : r<3 := Nat.mod_lt _ (by decide)
@@ -201,9 +203,9 @@ theorem all_return (v : Bool) (f : Move) (m a c : Nat)
     rw [he,show 3*(k+2)+2+1=3*(k+2)+3 by omega]
     exact hs
 
-theorem prefixes (v : Bool) (f : Move) (m a c : Nat)
+theorem prefixes (v : Bool) (f : Option (Option Move)) (m a c : Nat)
     (h : Setup v f 1 m a c) (hc : 1≤c) (n : Nat) :
-    ∃ t N, n≤t ∧ 7≤N ∧ run0 (table v f) t ⟨0,[],[]⟩ = some (B N) := by
+    ∃ t N, n≤t ∧ 7≤N ∧ run0 (machine v f) t ⟨0,[],[]⟩ = some (B N) := by
   induction n with
   | zero => exact ⟨_,19,Nat.zero_le _,by decide,seed v f⟩
   | succ n ih =>
@@ -211,8 +213,8 @@ theorem prefixes (v : Bool) (f : Move) (m a c : Nat)
     obtain ⟨s,N',hs,hN',hr'⟩ := all_return v f m a c h hc N hN
     exact ⟨t+s,N',by omega,hN',join0 hr hr'⟩
 
-theorem seed599 (v : Bool) (f : Move) :
-    ∃ t, run0 (table v f) t ⟨0,[],[]⟩ = some (B 599) := by
+theorem seed599 (v : Bool) (f : Option (Option Move)) :
+    ∃ t, run0 (machine v f) t ⟨0,[],[]⟩ = some (B 599) := by
   obtain ⟨t1,_,h1⟩ := return0 v f 4
   obtain ⟨t2,_,h2⟩ := return0 v f 13
   obtain ⟨t3,_,h3⟩ := return0 v f 34
@@ -223,23 +225,23 @@ def Fbase (v : Bool) : List Bool :=
   if v then [false,true,true,false,true,true,false,true,true]
   else [false,false,true,true,false,true,true,false,true,true]
 
-theorem fentry (v : Bool) (f : Move) (X : List Bool) :
-    run0 (table v f) 2 ⟨2,frame v++Q++Q++X,[true]⟩ =
+theorem fentry (v : Bool) (f : Option (Option Move)) (X : List Bool) :
+    run0 (machine v f) 2 ⟨2,frame v++Q++Q++X,[true]⟩ =
       some ⟨5,Fbase v++X,[]⟩ := by cases v <;> rfl
 
-theorem fseed (v : Bool) (f : Move) :
-    ∃ t, run0 (table v f) t ⟨0,[],[]⟩ =
+theorem fseed (v : Bool) (f : Option (Option Move)) :
+    ∃ t, run0 (machine v f) t ⟨0,[],[]⟩ =
       some ⟨5,Fbase v++(rep Q 197++o (zcount v)),[]⟩ := by
   obtain ⟨t,h⟩ := seed599 v f
   have h1 := enter v f 197 1
   have h2 := fentry v f (rep Q 197++o (zcount v))
   exact ⟨_,join0 (join0 h h1) h2⟩
 
-theorem cycle_prefixes (v : Bool) (f : Move) (a b rest : List Bool) (p : Nat)
+theorem cycle_prefixes (v : Bool) (f : Option (Option Move)) (a b rest : List Bool) (p : Nat)
     (hp : 0<p) (hb : Fbase v=a++rest)
-    (h : ∀ X, run0 (table v f) p ⟨5,a++X,[]⟩ = some ⟨5,a++b++X,[]⟩)
+    (h : ∀ X, run0 (machine v f) p ⟨5,a++X,[]⟩ = some ⟨5,a++b++X,[]⟩)
     (n : Nat) :
-    ∃ t, n≤t ∧ run0 (table v f) t ⟨0,[],[]⟩ =
+    ∃ t, n≤t ∧ run0 (machine v f) t ⟨0,[],[]⟩ =
       some ⟨5,a++rep b n++(rest++rep Q 197++o (zcount v)),[]⟩ := by
   induction n with
   | zero =>
@@ -270,213 +272,213 @@ theorem never_from_prefixes (p : PartialMachine)
     | none => simp [he] at H
     | some c => rfl
 
-theorem never_setup (v : Bool) (f : Move) (m a c : Nat)
+theorem never_setup (v : Bool) (f : Option (Option Move)) (m a c : Nat)
     (hs : Setup v f 1 m a c) (hc : 1≤c)
-    (M : Machine) (hm : compatible (table v f) M) : NeverHalts M := by
-  apply never_from_prefixes (table v f) _ M hm
+    (M : Machine) (hm : compatible (machine v f) M) : NeverHalts M := by
+  apply never_from_prefixes (machine v f) _ M hm
   intro n
   obtain ⟨t,N,ht,_,hr⟩ := prefixes v f m a c hs hc n
   exact ⟨t,B N,ht,hr⟩
 
-theorem never_cycle (v : Bool) (f : Move) (a b rest : List Bool) (p : Nat)
+theorem never_cycle (v : Bool) (f : Option (Option Move)) (a b rest : List Bool) (p : Nat)
     (hp : 0<p) (hb : Fbase v=a++rest)
-    (h : ∀ X, run0 (table v f) p ⟨5,a++X,[]⟩ = some ⟨5,a++b++X,[]⟩)
-    (M : Machine) (hm : compatible (table v f) M) : NeverHalts M := by
-  apply never_from_prefixes (table v f) _ M hm
+    (h : ∀ X, run0 (machine v f) p ⟨5,a++X,[]⟩ = some ⟨5,a++b++X,[]⟩)
+    (M : Machine) (hm : compatible (machine v f) M) : NeverHalts M := by
+  apply never_from_prefixes (machine v f) _ M hm
   intro n
   obtain ⟨t,ht,hr⟩ := cycle_prefixes v f a b rest p hp hb h n
   exact ⟨t,_,ht,hr⟩
 
 theorem never36_0LA (M : Machine) (hm : compatible (table false ⟨false,false,0⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,false,0⟩ 9 6 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,false,0⟩)) 9 6 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0LA
 
 theorem never36_0LB (M : Machine) (hm : compatible (table false ⟨false,false,1⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,false,1⟩ 8 5 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,false,1⟩)) 8 5 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0LB
 
 theorem never36_0LC (M : Machine) (hm : compatible (table false ⟨false,false,2⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,false,2⟩ 7 4 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,false,2⟩)) 7 4 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0LC
 
 theorem never36_0LD (M : Machine) (hm : compatible (table false ⟨false,false,3⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,false,3⟩ 11 6 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,false,3⟩)) 11 6 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0LD
 
 theorem never36_0LE (M : Machine) (hm : compatible (table false ⟨false,false,4⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,false,4⟩ 17 9 1 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,false,4⟩)) 17 9 1 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0LE
 
 theorem never36_0LF (M : Machine) (hm : compatible (table false ⟨false,false,5⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,false,5⟩ 9 4 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,false,5⟩)) 9 4 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0LF
 
 theorem never36_0RA (M : Machine) (hm : compatible (table false ⟨false,true,0⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,true,0⟩ 72 19 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,true,0⟩)) 72 19 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0RA
 
 theorem never36_0RC (M : Machine) (hm : compatible (table false ⟨false,true,2⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,true,2⟩ 30 11 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,true,2⟩)) 30 11 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0RC
 
 theorem never36_0RD (M : Machine) (hm : compatible (table false ⟨false,true,3⟩) M) : NeverHalts M :=
-  never_setup false ⟨false,true,3⟩ 6 2 3 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨false,true,3⟩)) 6 2 3 (by intro X; rfl) (by decide) M hm
 #print axioms never36_0RD
 
 theorem never36_1LA (M : Machine) (hm : compatible (table false ⟨true,false,0⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,false,0⟩ 10 7 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,false,0⟩)) 10 7 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1LA
 
 theorem never36_1LB (M : Machine) (hm : compatible (table false ⟨true,false,1⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,false,1⟩ 5 4 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,false,1⟩)) 5 4 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1LB
 
 theorem never36_1LC (M : Machine) (hm : compatible (table false ⟨true,false,2⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,false,2⟩ 14 7 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,false,2⟩)) 14 7 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1LC
 
 theorem never36_1LD (M : Machine) (hm : compatible (table false ⟨true,false,3⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,false,3⟩ 12 7 2 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,false,3⟩)) 12 7 2 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1LD
 
 theorem never36_1LE (M : Machine) (hm : compatible (table false ⟨true,false,4⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,false,4⟩ 18 10 1 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,false,4⟩)) 18 10 1 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1LE
 
 theorem never36_1RA (M : Machine) (hm : compatible (table false ⟨true,true,0⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,true,0⟩ 9 5 3 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,true,0⟩)) 9 5 3 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1RA
 
 theorem never36_1RB (M : Machine) (hm : compatible (table false ⟨true,true,1⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,true,1⟩ 8 4 3 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,true,1⟩)) 8 4 3 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1RB
 
 theorem never36_1RC (M : Machine) (hm : compatible (table false ⟨true,true,2⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,true,2⟩ 7 3 3 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,true,2⟩)) 7 3 3 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1RC
 
 theorem never36_1RD (M : Machine) (hm : compatible (table false ⟨true,true,3⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,true,3⟩ 11 5 3 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,true,3⟩)) 11 5 3 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1RD
 
 theorem never36_1RE (M : Machine) (hm : compatible (table false ⟨true,true,4⟩) M) : NeverHalts M :=
-  never_setup false ⟨true,true,4⟩ 3 1 3 (by intro X; rfl) (by decide) M hm
+  never_setup false (some (some ⟨true,true,4⟩)) 3 1 3 (by intro X; rfl) (by decide) M hm
 #print axioms never36_1RE
 
 theorem never48_0LB (M : Machine) (hm : compatible (table true ⟨false,false,1⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,false,1⟩ 9 5 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,false,1⟩)) 9 5 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0LB
 
 theorem never48_0LC (M : Machine) (hm : compatible (table true ⟨false,false,2⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,false,2⟩ 4 2 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,false,2⟩)) 4 2 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0LC
 
 theorem never48_0LD (M : Machine) (hm : compatible (table true ⟨false,false,3⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,false,3⟩ 15 8 1 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,false,3⟩)) 15 8 1 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0LD
 
 theorem never48_0LF (M : Machine) (hm : compatible (table true ⟨false,false,5⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,false,5⟩ 22 8 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,false,5⟩)) 22 8 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0LF
 
 theorem never48_0RA (M : Machine) (hm : compatible (table true ⟨false,true,0⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,true,0⟩ 9 4 3 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,true,0⟩)) 9 4 3 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0RA
 
 theorem never48_0RB (M : Machine) (hm : compatible (table true ⟨false,true,1⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,true,1⟩ 8 3 3 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,true,1⟩)) 8 3 3 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0RB
 
 theorem never48_0RC (M : Machine) (hm : compatible (table true ⟨false,true,2⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,true,2⟩ 7 2 3 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,true,2⟩)) 7 2 3 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0RC
 
 theorem never48_0RD (M : Machine) (hm : compatible (table true ⟨false,true,3⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,true,3⟩ 6 4 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,true,3⟩)) 6 4 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0RD
 
 theorem never48_0RE (M : Machine) (hm : compatible (table true ⟨false,true,4⟩) M) : NeverHalts M :=
-  never_setup true ⟨false,true,4⟩ 3 0 3 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨false,true,4⟩)) 3 0 3 (by intro X; rfl) (by decide) M hm
 #print axioms never48_0RE
 
 theorem never48_1LB (M : Machine) (hm : compatible (table true ⟨true,false,1⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,false,1⟩ 10 6 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,false,1⟩)) 10 6 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1LB
 
 theorem never48_1LD (M : Machine) (hm : compatible (table true ⟨true,false,3⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,false,3⟩ 16 9 1 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,false,3⟩)) 16 9 1 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1LD
 
 theorem never48_1LE (M : Machine) (hm : compatible (table true ⟨true,false,4⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,false,4⟩ 9 2 3 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,false,4⟩)) 9 2 3 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1LE
 
 theorem never48_1LF (M : Machine) (hm : compatible (table true ⟨true,false,5⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,false,5⟩ 17 7 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,false,5⟩)) 17 7 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1LF
 
 theorem never48_1RA (M : Machine) (hm : compatible (table true ⟨true,true,0⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,true,0⟩ 9 7 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,true,0⟩)) 9 7 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1RA
 
 theorem never48_1RB (M : Machine) (hm : compatible (table true ⟨true,true,1⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,true,1⟩ 8 6 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,true,1⟩)) 8 6 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1RB
 
 theorem never48_1RC (M : Machine) (hm : compatible (table true ⟨true,true,2⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,true,2⟩ 7 5 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,true,2⟩)) 7 5 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1RC
 
 theorem never48_1RD (M : Machine) (hm : compatible (table true ⟨true,true,3⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,true,3⟩ 11 7 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,true,3⟩)) 11 7 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1RD
 
 theorem never48_1RE (M : Machine) (hm : compatible (table true ⟨true,true,4⟩) M) : NeverHalts M :=
-  never_setup true ⟨true,true,4⟩ 3 3 2 (by intro X; rfl) (by decide) M hm
+  never_setup true (some (some ⟨true,true,4⟩)) 3 3 2 (by intro X; rfl) (by decide) M hm
 #print axioms never48_1RE
 
 theorem never36_0RB (M : Machine) (hm : compatible (table false ⟨false,true,1⟩) M) : NeverHalts M :=
-  never_cycle false ⟨false,true,1⟩ [false,false] [true,true,false,true,true] [true,true,false,true,true,false,true,true] 17
+  never_cycle false (some (some ⟨false,true,1⟩)) [false,false] [true,true,false,true,true] [true,true,false,true,true,false,true,true] 17
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never36_0RB
 
 theorem never36_0RE (M : Machine) (hm : compatible (table false ⟨false,true,4⟩) M) : NeverHalts M :=
-  never_cycle false ⟨false,true,4⟩ [false,false] [true,true] [true,true,false,true,true,false,true,true] 6
+  never_cycle false (some (some ⟨false,true,4⟩)) [false,false] [true,true] [true,true,false,true,true,false,true,true] 6
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never36_0RE
 
 theorem never36_0RF (M : Machine) (hm : compatible (table false ⟨false,true,5⟩) M) : NeverHalts M :=
-  never_cycle false ⟨false,true,5⟩ [false] [false] [false,true,true,false,true,true,false,true,true] 1
+  never_cycle false (some (some ⟨false,true,5⟩)) [false] [false] [false,true,true,false,true,true,false,true,true] 1
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never36_0RF
 
 theorem never36_1LF (M : Machine) (hm : compatible (table false ⟨true,false,5⟩) M) : NeverHalts M :=
-  never_cycle false ⟨true,false,5⟩ [false,false,true] [true] [true,false,true,true,false,true,true] 5
+  never_cycle false (some (some ⟨true,false,5⟩)) [false,false,true] [true] [true,false,true,true,false,true,true] 5
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never36_1LF
 
 theorem never36_1RF (M : Machine) (hm : compatible (table false ⟨true,true,5⟩) M) : NeverHalts M :=
-  never_cycle false ⟨true,true,5⟩ [false] [true] [false,true,true,false,true,true,false,true,true] 1
+  never_cycle false (some (some ⟨true,true,5⟩)) [false] [true] [false,true,true,false,true,true,false,true,true] 1
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never36_1RF
 
 theorem never48_0LE (M : Machine) (hm : compatible (table true ⟨false,false,4⟩) M) : NeverHalts M :=
-  never_cycle true ⟨false,false,4⟩ [false,true] [] [true,false,true,true,false,true,true] 2
+  never_cycle true (some (some ⟨false,false,4⟩)) [false,true] [] [true,false,true,true,false,true,true] 2
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never48_0LE
 
 theorem never48_0RF (M : Machine) (hm : compatible (table true ⟨false,true,5⟩) M) : NeverHalts M :=
-  never_cycle true ⟨false,true,5⟩ [false] [false] [true,true,false,true,true,false,true,true] 1
+  never_cycle true (some (some ⟨false,true,5⟩)) [false] [false] [true,true,false,true,true,false,true,true] 1
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never48_0RF
 
 theorem never48_1LC (M : Machine) (hm : compatible (table true ⟨true,false,2⟩) M) : NeverHalts M :=
-  never_cycle true ⟨true,false,2⟩ [false,true] [true] [true,false,true,true,false,true,true] 3
+  never_cycle true (some (some ⟨true,false,2⟩)) [false,true] [true] [true,false,true,true,false,true,true] 3
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never48_1LC
 
 theorem never48_1RF (M : Machine) (hm : compatible (table true ⟨true,true,5⟩) M) : NeverHalts M :=
-  never_cycle true ⟨true,true,5⟩ [false,true] [true] [true,false,true,true,false,true,true] 1
+  never_cycle true (some (some ⟨true,true,5⟩)) [false,true] [true] [true,false,true,true,false,true,true] 1
     (by decide) (by rfl) (by intro X; rfl) M hm
 #print axioms never48_1RF
 
