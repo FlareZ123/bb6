@@ -30,8 +30,11 @@ theorem A_alt_sweep (a : Nat) (L : List Nat) :
 
 theorem A_zero_alt_sweep (a : Nat) (L : List Nat) :
     Path (5+5*a) ⟨A,0::(pairs 1 0 a++L),[]⟩ ⟨D,L,pairs 1 2 a++[1,1]⟩ := by
-  exact .cons (k := 3) (t := ⟨D,0::(pairs 1 0 a++L),[1]⟩) rfl
-    (.cons (k := 2) (t := ⟨D,pairs 1 0 a++L,[1,1]⟩) rfl (pair_scan a L [1,1]))
+  have hp : Path (3+(2+5*a)) ⟨A,0::(pairs 1 0 a++L),[]⟩ ⟨D,L,pairs 1 2 a++[1,1]⟩ :=
+    .cons (s := ⟨A,0::(pairs 1 0 a++L),[]⟩) (k := 3) (t := ⟨D,0::(pairs 1 0 a++L),[1]⟩) rfl
+      (.cons (k := 2) (t := ⟨D,pairs 1 0 a++L,[1,1]⟩) rfl (pair_scan a L [1,1]))
+  rw [← Nat.add_assoc] at hp
+  exact hp
 
 /-- The first alternating return: prepend zero, preserving the prefix length. -/
 theorem A_alt_first (a k : Nat) {L M : List Nat}
