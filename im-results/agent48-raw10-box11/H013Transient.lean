@@ -55,6 +55,7 @@ theorem E_recover_sealed (n : Nat) (L : List Nat) (hi : GoodWord L) :
   have h : Feed 3 ⟨E,L,[]⟩ [2] ⟨E,1::L,[]⟩ :=
     .cons he (.nil _)
   have h' := E_recover_ones n (1::L) (good_append (L := [1]) (by simp [GoodWord,allowed]) hi)
+  rw [show 10+6*n=3+(7+6*n) by omega]
   simpa [ExtendedToken.word,pairs_ones_count',Nat.mul_add] using h.append h'
 
 /-- The scan of a 2 delimiter is E with a new zero separator. -/
@@ -84,6 +85,7 @@ theorem D_zero_power_F (n : Nat) {k L M} (h : OpenRun k ⟨D,L,[]⟩ ⟨F,M,[]�
   have H := D_zero_power_E n (10+k) (D00_lift_F h hi)
     (good_append (L := [0,0]) (by simp [GoodWord,allowed]) hi)
   have he : pairs 0 0 n++0::0::L=pairs 0 0 (n+1)++L := by
+    clear H
     induction n with
     | zero => rfl
     | succ n ih => simp only [pairs,List.cons_append]; rw [ih]
@@ -97,7 +99,8 @@ theorem even_wrap_two (n : Nat) (L : List Nat) (hi : GoodWord L) :
       ⟨C,List.replicate (n+2) 4++0::L,[0]⟩ := by
   have H := even_carry_across_E n 7 (D_two_E L)
     (good_append (L := [2]) (by simp [GoodWord,allowed]) hi)
-  simpa [Nat.add_comm,Nat.add_left_comm,Nat.add_assoc] using H
+  rw [show 32+10*n=25+10*n+7 by omega]
+  exact H
 
 theorem odd_wrap_two (n : Nat) (L : List Nat) (hi : GoodWord L) :
     OpenRun (13+10*n) ⟨D,1::(pairs 0 0 n++2::L),[]⟩
