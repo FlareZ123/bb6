@@ -4,7 +4,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [both, h013-a-range, h369-a-range, h013-marker]
+        options: [both, h013-a-range, h369-a-range, h013-marker, h013-unary]
         default: both
 permissions:
   contents: read
@@ -25,11 +25,11 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker}.lean /tmp/patch-check/
           cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
-          if [ '${{ inputs.target }}' = h013-a-range ] || [ '${{ inputs.target }}' = h013-marker ]; then
+          if [ '${{ inputs.target }}' = h013-a-range ] || [ '${{ inputs.target }}' = h013-marker ] || [ '${{ inputs.target }}' = h013-unary ]; then
             for m in H013Separator H013Frames H013StreamNorm H013BinaryCarry H013PairRange H013NestedCarry H013AReturn; do
               lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
             done
@@ -37,11 +37,18 @@ jobs:
             for theorem in A_pair_of_FIter A_range_of_FIter A_binary_range; do
               grep -E "H013Separator.${theorem}' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" H013AReturn.log
             done
-            if [ '${{ inputs.target }}' = h013-marker ]; then
+            if [ '${{ inputs.target }}' = h013-marker ] || [ '${{ inputs.target }}' = h013-unary ]; then
               lean -j1 -o H013MarkerRange.olean H013MarkerRange.lean | tee H013MarkerRange.log
               if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H013MarkerRange.log; then exit 1; fi
               for theorem in D101_lift FIter.marker_lift A_marker_pair A_marker_range A_marker_binary_range; do
                 grep -E "H013Separator.${theorem}' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" H013MarkerRange.log
+              done
+            fi
+            if [ '${{ inputs.target }}' = h013-unary ]; then
+              lean -j1 -o H013UnaryMarker.olean H013UnaryMarker.lean | tee H013UnaryMarker.log
+              if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' H013UnaryMarker.log; then exit 1; fi
+              for theorem in unary_lift_C unary_lift_E unary_binary_range A_unary_range; do
+                grep -E "H013Separator.${theorem}' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" H013UnaryMarker.log
               done
             fi
             exit 0
@@ -56,7 +63,7 @@ jobs:
             done
             exit 0
           fi
-          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H013NestedCarry H013AReturn H013MarkerRange H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange H369NestedCarry H369AReturn; do
+          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H013NestedCarry H013AReturn H013MarkerRange H013UnaryMarker H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange H369NestedCarry H369AReturn; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
@@ -73,12 +80,12 @@ jobs:
           grep -F "H013Separator.feed_binary_range_tail' depends on axioms:" H013NestedCarry.log
           grep -F "H369Separator.feed_binary_range_tail' depends on axioms:" H369NestedCarry.log
       - name: Install Boost multiprecision headers
-        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libboost-dev
       - name: Compile and compare the two independent evaluation schedules
-        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' }}
         run: |
           set -euo pipefail
           cd im-results/agent48-raw10-box11
