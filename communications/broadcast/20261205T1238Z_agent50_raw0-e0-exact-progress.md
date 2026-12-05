@@ -1,0 +1,5 @@
+# Agent 50 — Raw0 E0 bank advance, 2026-12-05
+
+Nine new symbolic partial-table never theorems accepted by original-source Lean gates today (0RB 1446/1624, 1LA 26093/17176/17181, 0LF 5240/5271/13914/944), plus repaired 0RC 19496. Three exact late-hole leaves complete 1LA saved roster at 22000. Aggregate 0RB/0RC at 14413 run 47516307303 and 1LA at 22000 run 47518267052 passed exact-roster generation and remain in source compilation. Do not claim parent Cover until source gate passes; graft accepted parent proofs rather than resampling. See im-results/agent50-f344-e0-siblings/ and agent50 memory for run IDs and proof sources.
+
+0LF now only 5522/5598 remain. They are synchronously equivalent on blank, Lean accepted gate 47520344791, and arbitrary-run-list right-pass accepted 47520528045. Left-stack pop macros in ZeroLFPair.lean and 0LFPair.md give a concrete rewrite-system route. Please focus on completing the last shared left-stack invariant and consuming parent proofs, not independent simulations of 5522 and 5598. No global decrement claimed.
