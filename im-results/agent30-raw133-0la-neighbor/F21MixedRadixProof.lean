@@ -135,8 +135,8 @@ theorem sweep_carry (p : PartialMachine) (t : Nat) (h : Laws p t)
         (sweepBit p 4 h.erase (n+1) L (true::false::true::b::enc ds))
       have he : zeros (n+1)++true::false::true::b::enc ds =
           zeros n++enc (inc6 ((.d0,b)::ds)) := by
-        rw [zeros_snoc]
-        rfl
+        rw [zeros_add n 1]
+        simp [zeros,rep,enc,inc6,List.append_assoc]
       rw [he] at hh
       exact live_exact p (by omega) hh
     | d1 =>
@@ -144,8 +144,8 @@ theorem sweep_carry (p : PartialMachine) (t : Nat) (h : Laws p t)
         (sweepBit p 4 h.erase (n+2) L (true::true::b::enc ds))
       have he : zeros (n+2)++true::true::b::enc ds =
           zeros n++enc (inc6 ((.d1,b)::ds)) := by
-        rw [zeros_add]
-        rfl
+        rw [zeros_add n 2]
+        simp [zeros,rep,enc,inc6,List.append_assoc]
       rw [he] at hh
       exact live_exact p (by omega) hh
     | d2 =>
@@ -155,8 +155,8 @@ theorem sweep_carry (p : PartialMachine) (t : Nat) (h : Laws p t)
           (sweepBit p 4 h.erase (n+4) L (true::enc ds))
         have he : zeros (n+4)++true::enc ds =
             zeros n++enc (inc6 ((.d2,false)::ds)) := by
-          rw [zeros_add]
-          rfl
+          rw [zeros_add n 4]
+          simp [zeros,rep,enc,inc6,List.append_assoc]
         rw [he] at hh
         exact live_exact p (by omega) hh
       | true =>
@@ -165,7 +165,7 @@ theorem sweep_carry (p : PartialMachine) (t : Nat) (h : Laws p t)
         have hnext : run0 p 5 (carryCfg n L ((.d2,true)::ds)) =
             some (carryCfg (n+5) L ds) := hh
         have hr := live_prefix p hnext (ih (n+5))
-        simpa only [enc,inc6,zeros_add,List.append_assoc] using hr
+        simpa [enc,inc6,zeros_add,List.append_assoc,zeros,rep] using hr
 
 theorem advance (p : PartialMachine) (t : Nat) (h : Laws p t)
     (i j : Nat) (s : Low) (ds : List (Digit × Bool)) :
@@ -178,22 +178,31 @@ theorem advance (p : PartialMachine) (t : Nat) (h : Laws p t)
   | zero =>
     cases s with
     | d0 =>
-      exact ⟨0,i+1,.d1,ds,live_prefix p (h.lowZero (rep W i) (enc ds) false)
-        (pop_return p t h i (low .d1++enc ds))⟩
+      refine ⟨0,i+1,.d1,ds,?_⟩
+      have hp := pop_return p t h i (true::false::enc ds)
+      have hr := live_prefix p (h.lowZero (rep W i) (enc ds) false) hp
+      simpa [cfg,rep,low,List.append_assoc] using hr
     | d2 =>
-      exact ⟨0,i+1,.d3,ds,live_prefix p (h.lowZero (rep W i) (enc ds) true)
-        (pop_return p t h i (low .d3++enc ds))⟩
+      refine ⟨0,i+1,.d3,ds,?_⟩
+      have hp := pop_return p t h i (true::true::enc ds)
+      have hr := live_prefix p (h.lowZero (rep W i) (enc ds) true) hp
+      simpa [cfg,rep,low,List.append_assoc] using hr
     | d1 =>
       have hh := join0 (h.lowOne (rep W i) (enc ds))
         (sweepBit p 4 h.erase 2 (rep W i) (true::enc ds))
-      exact ⟨0,i,.d2,ds,live_prefix p hh (e_return p t h i (false::false::true::enc ds))⟩
+      refine ⟨0,i,.d2,ds,?_⟩
+      have he := e_return p t h i (zeros 2++true::enc ds)
+      have hr := live_prefix p hh he
+      simpa [cfg,rep,low,zeros,List.append_assoc] using hr
     | d3 =>
       have hh := h.lowThree (rep W i) (enc ds)
       rw [enc_head] at hh
       have h1 : run0 p t (cfg i 0 .d3 ds) = some (carryCfg 3 (rep W i) ds) := hh
       have h2 := sweep_carry p t h 3 (rep W i) ds
-      exact ⟨0,i,.d0,inc6 ds,live_prefix p h1
-        (live_trans p h2 (e_return p t h i (zeros 3++enc (inc6 ds))))⟩
+      refine ⟨0,i,.d0,inc6 ds,?_⟩
+      have he := e_return p t h i (zeros 3++enc (inc6 ds))
+      have hr := live_prefix p h1 (live_trans p h2 he)
+      simpa [cfg,rep,low,zeros,List.append_assoc] using hr
 
 def Inv (z : Z0) : Prop := ∃ i j s ds, ZEq z (cfg i j s ds)
 
