@@ -228,7 +228,7 @@ theorem advance (k : Nat) (z : List Bool) (hz : accepts 0 z = true) :
       simp only [List.append_assoc]
       rfl
     rw [H] at h2
-    exact h2
+    simpa only [home,List.append_assoc] using h2
   exact ⟨n+m,v,by omega,join0 h1' h2',hv'⟩
 
 theorem first : run0 table 16 ⟨0,[],[]⟩ = some (home 1 [true]) := by decide
