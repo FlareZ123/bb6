@@ -35,7 +35,7 @@ on:
         type: boolean
         default: false
       source_run_id:
-        description: Existing discovery or learned residual artifact run
+        description: Existing discovery or learned residual artifact run; new for first enumeration
         type: string
         default: '47021959305'
       learn_upstream:
@@ -277,9 +277,22 @@ jobs:
             node "$d/check_home_map.js"
             python "$d/home_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE" "$root/prior/compiled"
           elif [[ "$FRESH" == true ]]; then
-            GH_TOKEN=${{ github.token }} gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
-            cp -a "$root/prior/data" "$root/data"
-            python "$d/fresh_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
+            if [[ "$SOURCE_RUN" == new ]]; then
+              # First enumeration only; do not repeat already available banks.
+              if python "$d/build.py" "$root/generated" "$root/data" "$root/tools" "$MOVE"; then
+                printf 'Raw0E0%s\n' "$NAME" > "$root/generated/root.txt"
+                printf '{}\n' > "$root/data/remaining_fresh.json"
+              else
+                # Continue only when discovery emitted an exact nonempty residual roster.
+                test -s "$root/data/$MOVE.json"
+                jq -e 'length > 0' "$root/data/unresolved.json"
+                python "$d/fresh_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
+              fi
+            else
+              GH_TOKEN=${{ github.token }} gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
+              cp -a "$root/prior/data" "$root/data"
+              python "$d/fresh_resume.py" "$root/data" "$root/generated" "$root/tools" "$MOVE"
+            fi
           elif [[ "$LEARN" == true ]]; then
             GH_TOKEN=${{ github.token }} gh run download 46929328582 --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$MOVE" --dir "$root/prior"
             cp -a "$root/prior/data" "$root/data"
