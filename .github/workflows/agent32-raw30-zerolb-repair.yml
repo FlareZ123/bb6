@@ -1,0 +1,54 @@
+name: Raw30 1RE 0LB exact repair
+run-name: Raw30 1RE 0LB repair source=${{ inputs.source_ref }}
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Recover immutable accepted objects, repair missing modules, prove child
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          python3 im-results/agent32-raw30/recover_onere_zerolb.py 2>&1 | tee /tmp/raw30-repair.log
+          cd /tmp/raw30
+          cp /tmp/raw30-repair.log check.log
+          # Resource-only option: no new axioms or changed statement.
+          printf '#!/bin/sh\nexec lean -s 524288 "$@"\n' > /tmp/lean-deep
+          chmod +x /tmp/lean-deep
+          export LEAN=/tmp/lean-deep
+          ulimit -s unlimited
+          python3 build_dag.py proof 2 2>&1 | tee -a check.log
+          (cd proof; export LEAN_PATH=.:..:../deps; /tmp/lean-deep -o Raw30OneREZeroLBRoot.olean Raw30OneREZeroLBRoot.lean) 2>&1 | tee -a check.log
+          if grep -Eq 'sorryAx|native_decide|error:' check.log; then exit 1; fi
+          grep -F "BB6.Agent32Raw30OneREZeroLB.cover' depends on axioms: [propext, Classical.choice, Quot.sound]" check.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-packed-OneREZeroLB
+          path: |
+            /tmp/raw30/proof/
+            /tmp/raw30/*.lean
+            /tmp/raw30/*.olean
+            /tmp/raw30/*.tsv
+            /tmp/raw30/*.ngram
+            /tmp/raw30/*.run
+            /tmp/raw30/check.log
+          retention-days: 30

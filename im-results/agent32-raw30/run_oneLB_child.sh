@@ -353,5 +353,6 @@ fi
 awk '{print $2}' "$prefix.final" | sort > actual-final
 diff -u expected-final actual-final
 python3 extend_packed.py proof 600 "$root" "$label" "$prefix" "$bound" extra-child.manifest
+if [[ "$label" == OneREZeroLB ]]; then python3 fix_onere_zerolb_bounds.py proof; fi
 python3 build_dag.py proof "${JOBS:-2}"
 (cd proof; export LEAN_PATH=.:..:../deps; "$LEAN" -o "Raw30${label}Root.olean" "Raw30${label}Root.lean")

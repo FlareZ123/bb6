@@ -103,7 +103,7 @@ jobs:
           fi
           if [[ "$CHILD" == OneREZeroLB ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
-            cp "$d/"Raw30OneREZeroLBR{0,1,2,3,4,567,8}.lean "$d/Raw30OneREZeroLBDouble.lean" "$d/OneREZeroLB-late.tsv" "$w/"
+            cp "$d/"Raw30OneREZeroLBR{0,1,2,3,4,567,8}.lean "${d}/Raw30OneREZeroLBDouble.lean" "$d/OneREZeroLB-late.tsv" "$d/fix_onere_zerolb_bounds.py" "$w/"
           fi
           if [[ "$CHILD" == OneREZeroLD ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
