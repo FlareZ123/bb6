@@ -117,7 +117,15 @@
       12000
     ],
     "1RB0LF1RC---0RD1LF1LE0RE0LA0RA0LC1RD": [
-      "unknown"
+      "far",
+      [
+        "blockRle",
+        6,
+        3,
+        1,
+        2
+      ],
+      50000
     ],
     "1RB0LF1RC---0RD1RA1LE0RB0LA0RA0LC1RD": [
       "far",
@@ -913,7 +921,5 @@
     "1RB0LF1RC---0RD0LE1LE0RD0LA0RA1LE1RD",
     "1RB0LF1RC---0RD0LE1LE0RF0LA0RA1LE1RD"
   ],
-  "residual": [
-    "1RB0LF1RC---0RD1LF1LE0RE0LA0RA0LC1RD"
-  ]
+  "residual": []
 }
