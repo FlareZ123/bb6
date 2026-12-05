@@ -24,6 +24,10 @@ on:
       budget_seconds:
         type: number
         default: 240
+      block_run_id:
+        type: string
+        description: Optional successful exact-source OneRE block-leaf run ID
+        default: ''
       resume_run_ids:
         type: string
         description: Semicolon-separated previous completed runs of the identical source, child, count and target
@@ -60,6 +64,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CHILD: ${{ inputs.branch }}
+          ONERE_BLOCK_RUN: ${{ inputs.block_run_id }}
+          SOURCE_REF: ${{ inputs.source_ref }}
           LEAN_NUM_THREADS: 1
         run: |
           set -euo pipefail
@@ -160,7 +166,13 @@ jobs:
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
           fi
           cp "$d/run_oneLB_child.sh" "$w/run_extended.sh"
+          if [[ -n "$ONERE_BLOCK_RUN" ]]; then
+            cp "$d/fetch_onere_blocks.py" "$w/"
+          fi
           cd "$w"
+          if [[ -n "$ONERE_BLOCK_RUN" ]]; then
+            python3 fetch_onere_blocks.py "$CHILD" "$SOURCE_REF" "$ONERE_BLOCK_RUN"
+          fi
           python3 compact_packed.py
           python3 - <<'PY'
           from pathlib import Path

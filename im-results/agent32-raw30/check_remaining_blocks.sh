@@ -629,6 +629,11 @@ while read -r table w l r; do
     grep -Fxq "$receipt" "$input/block-accepted.manifest"
     test -s "Raw30$name.olean"
     test -s "Raw30$name.lean"
+  elif [[ -n "${ONERE_BLOCK_RUN:-}" && ( "$label" == OneREZeroRF || "$label" == OneREOneLB ) ]]; then
+    grep -Fxq "$receipt" onere-block-inputs/block-accepted.manifest
+    python3 block_pair_cert.py "$table" "$w" "$l" "$r" "$name"
+    cmp "Raw30$name.lean" "onere-block-inputs/Raw30$name.lean"
+    cp "onere-block-inputs/Raw30$name.olean" .
   else
     python3 block_pair_cert.py "$table" "$w" "$l" "$r" "$name"
     "$LEAN" -o "Raw30$name.olean" "Raw30$name.lean"

@@ -1,0 +1,87 @@
+name: Raw30 exact OneRE block leaves
+run-name: "Raw30 block leaves ${{ inputs.branch }} source=${{ inputs.source_ref }}"
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        type: choice
+        options: [OneREZeroRF, OneREOneLB]
+        required: true
+      source_ref:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  block:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        group: ${{ fromJSON(inputs.branch == 'OneREZeroRF' && '[0,1,2,3,4]' || '[0,1,2,3,4,5,6,7]') }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile independent original-table nonhalting certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_NUM_THREADS: 1
+          GROUP: ${{ matrix.group }}
+          LABEL: ${{ inputs.branch }}
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30
+          d=im-results/agent32-raw30
+          mkdir -p "$w/deps" "$w/accepted"
+          gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > "$w/deps.zip"
+          echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  /tmp/raw30/deps.zip' | sha256sum -c -
+          unzip -q "$w/deps.zip" -d "$w/deps"
+          cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
+          cp "$d/"{BlockPair.template.lean,block_pair_cert.py} "$d/$LABEL-blocks.tsv" "$w/"
+          cd "$w"
+          export LEAN_PATH=.:deps
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          label=os.environ['LABEL']
+          rows=Path(label+'-blocks.tsv').read_text().splitlines()
+          if label=='OneREZeroRF':
+              groups=[range(0,5),range(5,10),range(10,14),[14],range(15,18)]
+          else:
+              groups=[range(0,4),[4],[5],[6],[7],range(8,12),range(12,16),range(16,21)]
+          assert sorted(j for g in groups for j in g)==list(range(len(rows)))
+          Path('group.tsv').write_text(''.join(f'{j} {rows[j]}\n' for j in groups[int(os.environ['GROUP'])]))
+          PY
+          for width in $(cut -d' ' -f3 group.tsv | sort -un); do
+            python3 specialize.py "$width"
+            sed "s/WIDTH/$width/g" BlockPair.template.lean > "BlockPair$width.lean"
+            for mod in "BlockMacro$width" "BlockFAR$width" "BlockFARBridge$width" "BlockPair$width"; do
+              lean -o "$mod.olean" "$mod.lean"
+            done
+          done
+          : > accepted/manifest.tsv
+          while read -r j table width left right; do
+            name="${LABEL}Block$j"
+            python3 block_pair_cert.py "$table" "$width" "$left" "$right" "$name"
+            lean -s 262144 -o "Raw30$name.olean" "Raw30$name.lean" 2>&1 | tee "accepted/$name.log"
+            grep -E "'BB6[.]Agent32Raw30$name[.]never' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" "accepted/$name.log"
+            if grep -Eq 'sorryAx|native_decide|error:' "accepted/$name.log"; then exit 1; fi
+            cp "Raw30$name.lean" "Raw30$name.olean" accepted/
+            echo "$table Raw30$name BB6.Agent32Raw30$name never" >> accepted/manifest.tsv
+          done < group.tsv
+          test "$(wc -l < accepted/manifest.tsv)" = "$(wc -l < group.tsv)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-${{ inputs.branch }}-block-group-${{ matrix.group }}
+          path: /tmp/raw30/accepted/
+          if-no-files-found: error
+          retention-days: 30
