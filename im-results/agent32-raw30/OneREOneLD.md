@@ -6,3 +6,19 @@ The saved 1LD discovery census (47467721478) had four unclassified rows (45,46,5
 * Row 60 `1RB0LD1RC---0RD1RE1LB1LF1LD1RE0RF1RA` has B1 missing. For q=C or E, S(q,k,R) has nearest-first left tape 1^(k+5)01110 and right R. Exact reset S(q,k,0R) -> S(C,0,0^k1R) takes 22+3k steps: 2-step entry to D, a sweep of k+4 three-step loops moving ones to right zeros, then an eight-step rebuild. A right one is consumed in one step, increasing k by one. Strong induction applies each smaller return once in ascending order to the k zeros, then consumes the one. The exact return S(q,k,0R) -> S(E,k+1,R) has cost c(k)=23+3k+sum_(j<k)c(j)=26*2^k-3. Authentic seed at step 53 is S(E,1,empty); using zero-padding equivalence gives arbitrary positive returns, hence no B1 query. The full model core in [Raw30OneREOneLDR60.lean](Raw30OneREOneLDR60.lean) compiled with Lean 4.36.0-rc2 against the copied exact run0 definitions (advance and prefixes: only propext, Quot.sound). Original-source bridge gate pending.
 * Row58 remains unclassified: `1RB0RC1RC0LB0RD1RE1LB0RF1LD1RA---1LE`. No claim of full child closure.
 
+
+## Row60 acceptance and remaining row58 exact conjecture (10:37 UTC)
+
+Row60 original-source proof gate [47510169710](https://github.com/FlareZ123/bb6/actions/runs/47510169710) SUCCESS, pinned source d9de11ef6dc5bbee089d2c2f14227740a9468513. The `never` theorem is kernel accepted with standard axioms only.
+
+Row58: table `1RB0RC1RC0LB0RD1RE1LB0RF1LD1RA---1LE` (F0 missing). No query observed through 20,000,000 moves, but the useful new finding is a specific two-family growing recurrence. Put P=0001111111; B(R) means B at blank left boundary, right nearest-first R. For arbitrary suffix Y and k>=1 define
+
+- A(k,Y)=B(P^k 0^11 1^7 00 111 000 111 Y)
+- H(k,Y)=B(P^k 0^11 1^7 0^6 111 0 111 Y).
+
+Proposed exact identities:
+
+- A(k,Y) -> H(k+1,Y) in 232k+526 steps.
+- H(k,Y) -> A(k+1,0111Y) in 232k+504 steps.
+
+Authentic seed step6739 is A(5,Y0) with Y0=011111110111111111110011111110001111111000111. Two-return cost 464k+1262. The two identities passed all 280 independent primitive tests (k=1..20, seven deliberately varied suffixes), but these tests are **not** a proof for arbitrary k. [OneREOneLDR58.py](OneREOneLDR58.py) reproduces the tests and authentic seed. For formal pumping: transition-slot trace comparison k=1 vs k=2 adds a 30-slot segment, three repeated pairs of 3- and 55-slot segments, and one 28-slot final segment (232 total). The repeated middle 55-slot insertion is HLIHLIGDDDCEGCFIHLIHLIHLIGCFJBFJBFJBFJBEGCFIHLIHLIGDDCE, slot letters A-L denoting A0,A1,B0,...,F1. This is a trace-alignment hint only; derive exact arbitrary-tail sweep kernels and compose them. The 1LD child has one remaining unbounded conjecture, not a fully classified child. Do not waste further scans rediscovering these returns.
