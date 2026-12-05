@@ -42,7 +42,7 @@ theorem carry (k : Nat) (L R : List Bool) :
   have one (A C : List Bool) :
       run0 table 3 ⟨1,[true]++[true]++A,C⟩ =
         some ⟨1,[true]++A,[false]++C⟩ := by rfl
-  simpa only [List.singleton_append,List.nil_append] using
+  simpa only [List.singleton_append,List.nil_append,List.cons_append] using
     sweepL table 1 [true] [] [true] [false] 3 one k L R
 
 #print axioms ret0
