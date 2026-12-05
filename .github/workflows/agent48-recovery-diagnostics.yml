@@ -1,0 +1,15 @@
+name: Agent48 exceptional grammar diagnostics
+on:
+  workflow_dispatch:
+    inputs:
+      epochs:
+        description: Number of exploratory epochs
+        required: true
+        default: "250"
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 im-results/agent48-raw10-box11/h013_recovery_diagnostics.py "${{ inputs.epochs }}"
