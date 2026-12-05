@@ -1,0 +1,56 @@
+{
+  "templates": 135,
+  "cells": 989,
+  "by": {
+    "1LA:d2": {
+      "templates": 30,
+      "cells": 228,
+      "splits": 8,
+      "even": 216,
+      "halt": 0,
+      "expose": 12
+    },
+    "0LE:d2": {
+      "templates": 30,
+      "cells": 228,
+      "splits": 8,
+      "even": 216,
+      "halt": 0,
+      "expose": 12
+    },
+    "0LC:d2": {
+      "templates": 32,
+      "cells": 178,
+      "splits": 2,
+      "even": 154,
+      "halt": 22,
+      "expose": 2
+    },
+    "1LC:d2": {
+      "templates": 40,
+      "cells": 235,
+      "splits": 19,
+      "even": 198,
+      "halt": 6,
+      "expose": 31
+    },
+    "1LC:d3": {
+      "templates": 3,
+      "cells": 120,
+      "splits": 48,
+      "even": 108,
+      "halt": 0,
+      "expose": 12
+    }
+  },
+  "diagnostic": {
+    "total": 16001,
+    "byTag": {
+      "123": 2001,
+      "132": 500,
+      "200": 4500,
+      "212": 4500,
+      "2112": 4500
+    }
+  }
+}
