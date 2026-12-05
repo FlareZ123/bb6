@@ -49,7 +49,7 @@ theorem scan (w : ScanWord) (L R : List Bool) :
       some (B (rep [true] (1+w.cells)++L) R)
     rw [Nat.add_comm 1 w.cells,rep_add]
     rw [Nat.add_comm w.cells 1]
-    simpa only [rep,List.append_assoc,List.singleton_append,List.nil_append] using h
+    simpa only [rep,List.append_assoc,List.singleton_append,List.nil_append,List.cons_append] using h
   | packet w ih =>
     have h1 : run0 table 3 (B L (false::true::false::(w.bits++R))) =
         some (B (true::true::true::L) (w.bits++R)) := by rfl
@@ -58,7 +58,7 @@ theorem scan (w : ScanWord) (L R : List Bool) :
       some (B (rep [true] (3+w.cells)++L) R)
     rw [Nat.add_comm 3 w.cells,rep_add]
     rw [Nat.add_comm w.cells 3]
-    simpa only [rep,List.append_assoc,List.singleton_append,List.nil_append] using h
+    simpa only [rep,List.append_assoc,List.singleton_append,List.nil_append,List.cons_append] using h
 
 /-- E1 erases an arbitrary run of ones; no finite return-length cap. -/
 theorem erase (k : Nat) (v : Bool) (L R : List Bool) :
@@ -75,7 +75,7 @@ theorem erase (k : Nat) (v : Bool) (L R : List Bool) :
       some ⟨4,v::L,true::(rep [false] k++false::R)⟩ := by rfl
   have h := join0 (join0 h0 h1) h2
   rw [show k+2=1+k+1 by omega,rep_add]
-  simpa only [rep,List.append_assoc,List.singleton_append,List.nil_append] using h
+  simpa only [rep,List.append_assoc,List.singleton_append,List.nil_append,List.cons_append] using h
 
 /-- E0 scan terminating in 000. D makes two left moves and returns to E. -/
 theorem scan_zero (w : ScanWord) (L R : List Bool) :
