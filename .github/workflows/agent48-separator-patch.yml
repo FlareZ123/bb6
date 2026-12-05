@@ -4,7 +4,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [both, h013-a-range, h369-a-range, h013-marker, h013-unary, h013-overflow-a, h013-context, h013-second-overflow, h013-typed]
+        options: [both, h013-a-range, h369-a-range, h013-marker, h013-unary, h013-overflow-a, h013-context, h013-second-overflow, h013-typed, h013-batch]
         default: both
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context,SecondOverflow,TypedMarker}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context,SecondOverflow,TypedMarker,BatchMarker}.lean /tmp/patch-check/
           cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
@@ -58,6 +58,16 @@ jobs:
                 grep -E "H013Separator.${theorem}' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" H013AOverflow.log
               done
             fi
+            exit 0
+          fi
+          if [ '${{ inputs.target }}' = h013-batch ]; then
+            for m in H013Separator H013Frames H013StreamNorm H013BinaryCarry H013PairRange H013NestedCarry H013AReturn H013MarkerRange H013UnaryMarker H013AOverflow H013Context H013SecondOverflow H013TypedMarker H013BatchMarker; do
+              lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+            done
+            if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
+            for theorem in BatchMarker.seq BatchMarker.repeat A_batch_binary_range binary_wrap sixth_cycle fifth_pair_overflow A_fifth_overflow; do
+              grep -E "H013Separator.${theorem}' depends on axioms: \[propext(, (Classical.choice, )?Quot.sound)?\]" H013BatchMarker.log
+            done
             exit 0
           fi
           if [ '${{ inputs.target }}' = h013-typed ]; then
@@ -117,12 +127,12 @@ jobs:
           grep -F "H013Separator.feed_binary_range_tail' depends on axioms:" H013NestedCarry.log
           grep -F "H369Separator.feed_binary_range_tail' depends on axioms:" H369NestedCarry.log
       - name: Install Boost multiprecision headers
-        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' && inputs.target != 'h013-second-overflow' && inputs.target != 'h013-typed' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' && inputs.target != 'h013-second-overflow' && inputs.target != 'h013-typed' && inputs.target != 'h013-batch' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libboost-dev
       - name: Compile and compare the two independent evaluation schedules
-        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' && inputs.target != 'h013-second-overflow' && inputs.target != 'h013-typed' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' && inputs.target != 'h013-second-overflow' && inputs.target != 'h013-typed' && inputs.target != 'h013-batch' }}
         run: |
           set -euo pipefail
           cd im-results/agent48-raw10-box11

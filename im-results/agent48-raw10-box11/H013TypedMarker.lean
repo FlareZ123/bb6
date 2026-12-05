@@ -190,7 +190,7 @@ theorem FIter.append {n m k c L M N}
     rw [Nat.succ_add,Nat.add_assoc]
     exact .cons hx (ih g)
 
-private theorem bval_injective_length {bs cs : List Bool}
+theorem bval_injective_length {bs cs : List Bool}
     (hl : bs.length=cs.length) (hv : bval bs=bval cs) : bs=cs := by
   induction bs generalizing cs with
   | nil => cases cs <;> simp_all
@@ -202,34 +202,34 @@ private theorem bval_injective_length {bs cs : List Bool}
       cases b <;> cases c <;> simp [bval] at hv ⊢
       all_goals first | omega | exact ih hl (by omega)
 
-private theorem bval_ones (n : Nat) : bval (List.replicate n true)+1=2^n := by
+theorem bval_ones (n : Nat) : bval (List.replicate n true)+1=2^n := by
   induction n with
   | zero => rfl
   | succ n ih =>
     simp [List.replicate_succ,bval,Nat.pow_succ]
     omega
 
-private theorem bval_zeros (n : Nat) : bval (List.replicate n false)=0 := by
+theorem bval_zeros (n : Nat) : bval (List.replicate n false)=0 := by
   induction n with
   | zero => rfl
   | succ n ih => simp [List.replicate_succ,bval,ih]
 
-private theorem pop_ones (n : Nat) : pop (List.replicate n true)=n := by
+theorem pop_ones (n : Nat) : pop (List.replicate n true)=n := by
   induction n with
   | zero => rfl
   | succ n ih => simp [List.replicate_succ,pop,ih,Nat.add_comm]
 
-private theorem pop_zeros (n : Nat) : pop (List.replicate n false)=0 := by
+theorem pop_zeros (n : Nat) : pop (List.replicate n false)=0 := by
   induction n with
   | zero => rfl
   | succ n ih => simp [List.replicate_succ,pop,ih]
 
-private theorem bits_ones (n : Nat) : bitsL (List.replicate n true)=pairs 0 0 n := by
+theorem bits_ones (n : Nat) : bitsL (List.replicate n true)=pairs 0 0 n := by
   induction n with
   | zero => rfl
   | succ n ih => simp [List.replicate_succ,bitsL,pairs,ih]
 
-private theorem bits_zeros (n : Nat) : bitsL (List.replicate n false)=List.replicate n 4 := by
+theorem bits_zeros (n : Nat) : bitsL (List.replicate n false)=List.replicate n 4 := by
   induction n with
   | zero => rfl
   | succ n ih => simp [List.replicate_succ,bitsL,ih]
