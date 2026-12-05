@@ -134,5 +134,13 @@
       "D116SixCounter",
       "BB6.Agent29D116SixCounter"
     ]
+  ],
+  [
+    "1RB---_1RC1RF_0RD1RA_0LD1LE_1LB0LE_1LE0RB",
+    [
+      "h",
+      "D116TernaryFrame",
+      "BB6.Agent29D116TernaryFrame"
+    ]
   ]
 ]
