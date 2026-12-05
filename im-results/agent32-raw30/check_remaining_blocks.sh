@@ -5,6 +5,20 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  OneREOneLD)
+    for mod in SweepPumping Raw30OneREZeroLECounter Raw30OneREOneLDR58 Raw30OneREOneLDR60 Raw30OneREOneLDSplit Raw30OneREOneLDSplitCover Raw30OneREOneLDLate; do
+      "$LEAN" -o "$mod.olean" "$mod.lean"
+    done
+    cat >> extra-child.manifest <<'EOF'
+1RB---1RC1RB0RD1RE1LB1LD1LD0RF---1RC Raw30OneREOneLDSplitCover BB6.Agent32Raw30OneREOneLDSplit.R36 safe
+1RB---1RC1RB0RD1RE1LB1LD1LD1RF---0RC Raw30OneREOneLDSplitCover BB6.Agent32Raw30OneREOneLDSplit.R48 safe
+1RB0LB1RC1RA0RD1RE1LB1LD1LD1RF---0RC Raw30OneREOneLDLate BB6.Agent32Raw30OneREOneLDLate.R45 safe
+1RB1RB1RC1RA0RD1RE1LB1LD1LD1RF---0RC Raw30OneREOneLDLate BB6.Agent32Raw30OneREOneLDLate.R46 safe
+1RB0RC1RC0LB0RD1RE1LB0RF1LD1RA---1LE Raw30OneREOneLDR58 BB6.Agent32Raw30OneREOneLDR58 never
+1RB0LD1RC---0RD1RE1LB1LF1LD1RE0RF1RA Raw30OneREOneLDR60 BB6.Agent32Raw30OneREOneLDR60 never
+EOF
+    cp OneREOneLD-blocks.tsv block-hard.manifest
+    late_count=40 ;;
   OneREZeroLA)
     for mod in SweepPumping Raw30OneREZeroLECounter Raw30OneREZeroLAR8 Raw30OneREZeroLAR8Returns Raw30OneREZeroLAR17 Raw30OneREZeroLAR39 Raw30OneREZeroLAR44; do
       "$LEAN" -o "$mod.olean" "$mod.lean"
@@ -656,6 +670,7 @@ done < block-hard.manifest
 while read -r id table; do
   if ! grep -q "^$table " extra-child.manifest; then
     limit=20000
+    if [[ "$label" == OneREOneLD ]]; then limit=200000; fi
     if [[ "$label" == OneREZeroLF || "$label" == OneREZeroRF || "$label" == OneREOneLB ]]; then limit=30000; fi
     if [[ "$label" == ZeroREOneLD || "$label" == ZeroREOneLF ]]; then
       input=1LF-partial
