@@ -3,6 +3,7 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
+  OneREZeroLB) root="1RB---1RC---0RD1RE1LB---0LB---------"; nodes=495073; open=24821; ng=23641; runs=1157 ;;
   OneREZeroLD) root="1RB---1RC---0RD1RE1LB---0LD---------"; nodes=566953; open=22468; ng=20622; runs=1811 ;;
   OneREZeroLE) root="1RB---1RC---0RD1RE1LB---0LE---------"; nodes=348169; open=8039; ng=7637; runs=400 ;;
   OneREOneLC) root="1RB---1RC---0RD1RE1LB---1LC---------"; nodes=435169; open=14687; ng=13853; runs=833 ;;
@@ -74,6 +75,7 @@ g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
 bound=2000
+if [[ "$label" == OneREZeroLB ]]; then bound=24000000; fi
 if [[ "$label" == OneREZeroLD ]]; then bound=200000; fi
 if [[ "$label" == ZeroREOneLD ]]; then bound=100000; fi
 if [[ "$label" == ZeroREOneLF ]]; then bound=400000; fi
@@ -123,7 +125,30 @@ test "$(wc -l < "$prefix.ngram")" = "$ng"
 test "$(wc -l < "$prefix.run")" = "$runs"
 : > "$prefix-late.tsv"
 : > extra-child.manifest
-if [[ "$label" == OneREZeroLD ]]; then
+if [[ "$label" == OneREZeroLB ]]; then
+  for mod in SweepPumping Raw30OneREZeroLBR0 Raw30OneREZeroLBR1 Raw30OneREZeroLBR2 Raw30OneREZeroLBR3 Raw30OneREZeroLBR4 Raw30OneREZeroLBR567 Raw30OneREZeroLBR8 Raw30OneREZeroLBDouble; do
+    "$LEAN" -o "$mod.olean" "$mod.lean"
+  done
+  cat > extra-child.manifest <<'EOF'
+1RB1LF1RC0LA0RD1RE1LB0LB0LB1LE---1LB Raw30OneREZeroLBR0 BB6.Agent32Raw30OneREZeroLBR0 safe
+1RB0LE1RC1LA0RD1RE1LB---0LB1RF1LB0RC Raw30OneREZeroLBR1 BB6.Agent32Raw30OneREZeroLBR1 never
+1RB1LD1RC0LD0RD1RE1LB0LA0LB0RF0RE--- Raw30OneREZeroLBR2 BB6.Agent32Raw30OneREZeroLBR2 never
+1RB---1RC0LE0RD1RE1LB0RF0LB1RD0RA0LB Raw30OneREZeroLBR3 BB6.Agent32Raw30OneREZeroLBR3 never
+1RB0RF1RC0LE0RD1RE1LB---0LB1RF1LB1RA Raw30OneREZeroLBR4 BB6.Agent32Raw30OneREZeroLBR4 never
+1RB---1RC1LE0RD1RE1LB0LB0LB0RF---1RD Raw30OneREZeroLBDouble BB6.Agent32Raw30OneREZeroLBDouble safe
+1RB---1RC1LE0RD1RE1LB0RC0LB1LF0LA0LB Raw30OneREZeroLBR567 BB6.Agent32Raw30OneREZeroLBR567.R5 never
+1RB---1RC1LE0RD1RE1LB0RC0LB1LF0LA0RB Raw30OneREZeroLBR567 BB6.Agent32Raw30OneREZeroLBR567.R6 never
+1RB---1RC1LE0RD1RE1LB0RC0LB1LF0LA0LC Raw30OneREZeroLBR567 BB6.Agent32Raw30OneREZeroLBR567.R7 never
+1RB0LA1RC1LF0RD1RE1LB1RA0LB0RB---1LD Raw30OneREZeroLBR8 BB6.Agent32Raw30OneREZeroLBR8 never
+EOF
+  while read -r ty t table extra; do
+    [[ "$ty" == 0 || "$table" == *---*---* ]] && continue
+    ./discover "$table" 2000 8 "$prefix-single"
+    test "$(wc -l < "$prefix-single.tsv")" = 1
+    cat "$prefix-single.tsv" >> "$prefix-late.tsv"
+  done < OneREZeroLB-late.tsv
+  test "$(wc -l < "$prefix-late.tsv")" = 13
+elif [[ "$label" == OneREZeroLD ]]; then
   for mod in SweepPumping Agent46AutoPump Agent46AutoPumpN Raw30OneREZeroLDR1Core Raw30OneREZeroLDR0 Raw30OneREZeroLDR1 Raw30OneREZeroLDR2 Raw30OneREZeroLDR3 Raw30OneREZeroLDR4; do
     "$LEAN" -o "$mod.olean" "$mod.lean"
   done

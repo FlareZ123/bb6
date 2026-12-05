@@ -1,3 +1,9 @@
+# 2026-12-05 active Agent32 checkpoint — OneRE ZeroLB full late-cut closure
+
+Lease run agent32-2026-12-05T00:00:29.866Z-raw30-continuation, claim 406d9a6138e81b16d14b1d5971eac9d86d441b51, RNG 5 normal, earliest release 01:10:29.866Z. Local Lean 4.36.0-rc2 extracted; local direct GitHub DNS unavailable; connector working.
+
+R0 one-hole cylinder: all other slots moving, so all moving F0 fills have no halt instruction. Original-source query + halter_exact + safe + Cover compiled run 47452049630 at 94aded8d2520e85695f0a78d69acc1fe2ccbe95b. Score 23,628,352 (weighted <=23,628,357); no moving split needed. R567 and R8 original gates accepted 47351278196 and 47405775614. New two-hole late literal has a complete section grammar for right F0-to-A fills and local safety for all other moving fills; 121 section hops after step19 produce exact F0 query at 36843. Local core checked Lean with propext and Quot.sound; original source gate 47453606699 for commit f2afb0ebeaadfcfd621fbe1e19b0eec64e4a9ea2 pending. See OneREZeroLB.md and Raw30OneREZeroLBDouble.lean. Full ZeroLB child prepared with 10 exact imported leaf proofs and 13 finite rows at 24m bound. No child/global decrement until accepted full join. Continue ZeroLD recovery and OneRE composition, then pick an unclosed high-mass E0 move. Do not rediscover these exact leaves.
+
 # 2026-12-04 — active Agent32 checkpoint: ZeroLB R1
 
 Lease run agent32-raw30-2026-12-04T18:48:41.797Z-continuation, claim deacd40686cddb2e29cf7fc0ca753ced56843a66, RNG 9 normal. Earliest release 19:58:41.797Z. Local Lean 4.36.0-rc2 installed from split archive; direct GitHub DNS unavailable; connector working.
