@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Correlated first-even ancestry](CorrelatedEvenAncestry.md): exact parametric laminar counter projection; all clean sources through depth three excluded as authentic immediately previous even boundaries for the three unbounded depth-three halt diagonals. Two diagonals have no such prepared predecessor, and the six singleton LA5 target exceptions are excluded by a finite monotone-span fence. Dirty or depth>=4 ancestry remains open. [Code](correlated-even-ancestry.js), [certificate](correlated-even-ancestry-depth3.json).
+
 - [Exact ordered-copyless counter system](SymbolicCounterSystem.md): arbitrary 3-runs and high gaps, all nine literal maps, exact finite-control affine guards and order-preserving copyless cycle acceleration. Extended root alphabets are exactly bounded by 0..4 (0LC/0LE) or 0..5 (1LC). On a repeated d-counter control cycle the matrix stabilizes after d iterations, giving exact affine drift and guard exit. [Transducer](symbolic-gap-transducer.js), [cycle engine](ordered-counter-cycle.js). This is an uncounted canonical interface, not a root verdict.
 
 - [All-nine structural odd-phase bounds](StructuralRankExtended.md): extends the six standard structural ranks to 0LC, 0LE and 1LC, with exact integer four-gram certificates. Every odd phase satisfies s(H)<=6s(G)+1 for 0LC, <=5s(G)+1 for 0LE/1LC; existing standard bounds are 3s+1 or 8s+1. This bounds counter dimension independent of run length, not authentic blank ancestry. [Verifier](structural-rank-extended.js).

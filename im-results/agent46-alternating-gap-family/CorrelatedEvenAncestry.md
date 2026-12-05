@@ -23,52 +23,103 @@ projection is exactly an integer interval, with no numerical cutoff on k
 or on x_i. This is a paper-level argument plus an exact-integer executable
 certificate, not a Lean theorem.
 
-The only recurrent normalized shape encountered in the shallow clean
-partitions is 21 3^(2+x) 20. For x>=2 the exact five-step normalized cycle
-decrements x by two and emits six leading 3s. The residual x=0,1 has its
-first even word 20 3^11 2 or 20 3^14 2 respectively, neither containing a
-4. Restoring any stripped leading 3s cannot introduce a 4. The code checks
-the five symbolic branches and both finite residues. Therefore these
-cycles have empty intersection with all three target diagonals.
+## Exhaustive clean-source sweep through depth three
 
-The initial source domain is all clean E(m,...) words with at most two
-4 delimiters, with each counter partitioned as 0,1,2+x. No claim is made
-about arbitrary dirty sources or longer sources, or the blank orbit.
-Reproduce with node correlated-even-ancestry.js 2.
+The target diagonals are RB (m,x,y,z)=(228+9k,45+2k,8,0), k>=28;
+LA5=(156+9k,30+2k,5,1), k>=36; and
+LA7=(192+9k,37+2k,7,0), k>=32. These thresholds exactly implement
+the original m>471, x>=88 guards.
 
-## Exact shallow sweep
+Partition each source counter into 0,1,2+x. There are 120 clean source
+shapes through depth three (3+9+27+81). The finite symbolic path
+enumeration retains exact linear guards, and reports any unexplored cap
+or recurrent shape explicitly.
+
+Every recurrent shape is one of 21 3^(2+x) 20, 20 3^(2+x) 20, or
+21 3^(2+x) 21 3^(2+y) 20. The first two admit a common five-return
+decrement x -> x-2 on x>=2, with six additional leading 3s.
+Their two finite residues reach a first even output containing no 4.
+The third admits the exact 25-return decrement (x,y)->(x-9,y-2)
+on x>=9,y>=2, with 30 leading 3s. Iterate until x<=8 or y<=1.
+The residual rectangles x<=8,y>=0 and x>=9,y<=1 have an exhaustive
+finite symbolic partition; the only cycles are the two just closed,
+and none of their finite terminal outputs has the three-4 target
+skeleton. Thus no one of the three recurrent shapes can have a first
+even output in any target diagonal. This argument needs no bound on
+the number of cycle iterations.
+
+The code checks the full rectangular cycle guards, affine maps and
+lead counts. All finite partitions exhaust with no caps. Its exact
+parametric projections give no predecessor through depth three for RB
+or LA7. LA5 has exactly six projected singleton k values:
+37,42,45,50,53,58. These are genuine prepared predecessors, not
+authentic-root configurations. The complete finite-cell certificate
+includes the source counter guards and affine output expressions.
+
+By the global nondecreasing-span theorem (SpanFence.md), it suffices to
+check the authentic canonical orbit up to span exceeding the largest
+of these six target spans. The exact prefix avoids all six, hence none
+can occur at any authentic canonical boundary, at any time.
+
+**Corollary:** If an authentic orbit reaches one of the three unbounded
+diagonal families, its immediately previous even boundary must be dirty
+or clean of depth at least four. The initial even boundary 202 is not
+a target. This statement does not exclude other possible preceding
+boundaries, so neither literal is decided.
+
+Reproduce with node correlated-even-ancestry.js 3 1200000.
+The code uses integer arithmetic for the projection and verifies 1,350
+bounded diagnostic comparisons as a separate sanity check; those
+diagnostics are not the unbounded proof. All results remain paper-level.
+
+## Certificate summary
 
 ```json
-[
-  {
-    "f": "0RB",
-    "depth": 2,
-    "shapes": 39,
-    "nodes": 13576,
-    "even": 1404,
-    "matching": 27,
-    "halt": 22,
-    "ray": 28,
-    "cycle": 1,
-    "closedCycle": 1,
-    "cap": 0,
-    "hits": 0,
-    "unknown": 0
-  },
-  {
-    "f": "1LA",
-    "depth": 2,
-    "shapes": 39,
-    "nodes": 13742,
-    "even": 1468,
-    "matching": 27,
-    "halt": 22,
-    "ray": 54,
-    "cycle": 2,
-    "closedCycle": 2,
-    "cap": 0,
-    "hits": 0,
-    "unknown": 0
-  }
-]
+{
+  "report": [
+    {
+      "f": "0RB",
+      "depth": 3,
+      "shapes": 120,
+      "nodes": 1037135,
+      "even": 103158,
+      "matching": 3321,
+      "halt": 2558,
+      "ray": 2137,
+      "cycle": 134,
+      "closedCycle": 134,
+      "cap": 0,
+      "hits": 0,
+      "unknown": 0
+    },
+    {
+      "f": "1LA",
+      "depth": 3,
+      "shapes": 120,
+      "nodes": 1069553,
+      "even": 110778,
+      "matching": 3321,
+      "halt": 2605,
+      "ray": 4030,
+      "cycle": 218,
+      "closedCycle": 218,
+      "cap": 0,
+      "hits": 6,
+      "unknown": 0
+    }
+  ],
+  "fence": [
+    {
+      "f": "0RB",
+      "targets": 0
+    },
+    {
+      "f": "1LA",
+      "targets": 6,
+      "maxSpan": 3342,
+      "returns": 1098,
+      "endpointSpan": 3345
+    }
+  ]
+}
 ```

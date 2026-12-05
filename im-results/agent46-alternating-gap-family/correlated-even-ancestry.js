@@ -58,25 +58,38 @@ function project(C,R,target,kmin=0,kmax=null){
  }
  return [L.toString(),H===null?null:H.toString()];
 }
-function verifyCycle(f,cell){
- if(cell.S.join(",")!=="2,1,-1,2,0")return false;
- // For x>=2 in this long run, the selected five normalized branches
- // require exactly x>=2 (or weaker), decrement x twice and emit 6.
- let S=cell.S,M=[{c:0,mask:1}],C=new Map([[1,[2,Infinity]]]),lead={c:0,mask:0};
- for(let j=0;j<5;j++){
+// Check a repeated shape on an entire rectangular domain, not samples.
+function drift(f,S0,minimum,delta,count,expectedLead){
+ let S=S0,M=minimum.map((_,i)=>({c:0,mask:1<<i})),C=new Map(M.map((e,i)=>[e.mask,[minimum[i],Infinity]])),lead={c:0,mask:0};
+ for(let j=0;j<count;j++){
   const B=l.branches(f,S),valid=[];
+  if(B.kind!=="odd")return false;
   for(const e of B.edges){const D=new Map(C);let ok=true;for(const g of e.guards)if(!l.constrain(D,l.pull(g.e,M),g.lo,g.hi)){ok=false;break;}if(ok&&l.feasible(D))valid.push([e,D]);}
   if(valid.length!==1)return false;
   const [e,D]=valid[0];lead=plus(lead,l.pull(e.lead,M));M=e.map.map(q=>l.pull(q,M));S=e.S;C=D;
  }
- if(S.join(",")!==cell.S.join(",")||M.length!==1||M[0].c!==-2||M[0].mask!==1||lead.c!==6||lead.mask||C.size!==1||C.get(1)[0]!==2||C.get(1)[1]!==Infinity)return false;
- // Small terminal residues x=0,1. No 4 anywhere in the even result.
- for(const x of [0,1]){
-  let G=[2,1,...Array(x+2).fill(3),2,0],done=false;
-  for(let j=0;j<20;j++){const p=sym.direct(f,G)[0];if(!p)return false;G=p.G;if(!p.odd){done=true;if(G.includes(4))return false;break;}}
-  if(!done)return false;
+ return S.join(",")===S0.join(",")&&M.length===delta.length&&M.every((e,i)=>e.c===delta[i]&&e.mask===(1<<i))&&lead.c===expectedLead&&!lead.mask&&C.size===minimum.length&&minimum.every((n,i)=>C.get(1<<i)[0]===n&&C.get(1<<i)[1]===Infinity);
+}
+const cycleCache=new Map();
+function verifyCycle(f,cell){
+ const key=cell.S.join(","),id=f+":"+key;
+ if(cycleCache.has(id))return cycleCache.get(id);
+ let ok=false;
+ if(key==="2,1,-1,2,0"||key==="2,0,-1,2,0"){
+  ok=drift(f,cell.S,[2],[-2],5,6);
+  for(const x of [0,1]){
+   let G=[2,cell.S[1],...Array(x+2).fill(3),2,0],done=false;
+   for(let j=0;j<20;j++){const p=sym.direct(f,G)[0];if(!p)break;G=p.G;if(!p.odd){done=!G.includes(4);break;}}
+   ok=ok&&done;
+  }
+ }else if(key==="2,1,-1,2,1,-1,2,0"){
+  ok=drift(f,cell.S,[9,2],[-9,-2],25,30);
+  for(const bounds of [[[0,8],[0,null]],[[9,null],[0,1]]]){
+   const r=l.solve(f,cell.S,{bounds,cap:100000});
+   ok=ok&&!r.cap.length&&!r.even.some(c=>runs(f,c,[2,0,4,4,4,2]))&&r.cycle.every(c=>c.S.join(",")!==key&&verifyCycle(f,c));
+  }
  }
- return true;
+ cycleCache.set(id,ok);return ok;
 }
 const targets=[
  {f:"0RB",id:"RB",kmin:28,R:[[228,9],[45,2],[8,0],[0,0]]},
@@ -127,5 +140,32 @@ function selftest(){
  }
  return checks;
 }
-module.exports={runs,project,verifyCycle,targets,cleanShapes,sweep,selftest};
-if(require.main===module)console.log(JSON.stringify({checks:selftest(),report:sweep(Number(process.argv[2]||2))},null,2));
+function finiteFence(report){
+ const out=[];
+ for(const a of report){
+  if(a.unknown.length)throw Error("incomplete report");
+  const words=new Set();
+  for(const h of a.hits){
+   if(h.interval[1]===null||h.interval[0]!==h.interval[1])throw Error("not a singleton projection");
+   const t=targets.find(t=>t.id===h.id),k=Number(h.interval[0]),xs=t.R.map(([b,s])=>b+s*k);
+   let G=[2,0];for(let i=0;i<xs.length;i++)G=G.concat(Array(xs[i]).fill(3),i===xs.length-1?2:4);
+   words.add(G.join(","));
+  }
+  if(!words.size){out.push({f:a.f,targets:0});continue;}
+  const span=G=>G.reduce((s,g)=>s+g+1,0),max=Math.max(...[...words].map(w=>span(w.split(",").map(Number))));
+  let G=[2,0,2],returns=0;
+  while(span(G)<=max){
+   if(words.has(G.join(",")))throw Error("authentic target "+a.f);
+   const p=sym.direct(a.f,G);if(p.length!==1)throw Error("authentic halt or nondeterminism");
+   if(span(p[0].G)<=span(G))throw Error("unexpected span");
+   G=p[0].G;returns++;
+  }
+  out.push({f:a.f,targets:words.size,maxSpan:max,returns,endpointSpan:span(G)});
+ }
+ return out;
+}
+module.exports={runs,project,verifyCycle,drift,targets,cleanShapes,sweep,selftest,finiteFence};
+if(require.main===module){
+ const depth=Number(process.argv[2]||3),cap=Number(process.argv[3]||1200000),report=sweep(depth,cap);
+ console.log(JSON.stringify({checks:selftest(),report,fence:finiteFence(report)},null,2));
+}
