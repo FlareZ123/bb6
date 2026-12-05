@@ -1,6 +1,6 @@
 # Raw30 / C1=1RE / E0=0LA / row 17: mirrored binary counter
 
-**New all-time paper proof, not yet Lean source-accepted.** The exact discovery row is `1RB1LA1RC0RF0RD1RE1LB1RC0LA---0RF0LE` (E1 absent), from [0LA.json](discovery-onere-47467721478/0LA.json), row 17. Every completion is nonhalting. In particular this closes the mathematical obligation for this one-hole cylinder (25 completions under the current raw enumeration); no parent Cover or global representative decrement is claimed until the original-source proof is accepted and consumed.
+**Original-source Lean accepted:** [run 47496032104](https://github.com/FlareZ123/bb6/actions/runs/47496032104), source 0b906bcb730cd63cd463fe43f94763cdb0d7226f, artifact 15922278938 SHA256 1d24b5cf15c8ac1904f48b28a258508eb4b48df7f2cb83efced6ed966ef86df4. The exact discovery row is `1RB1LA1RC0RF0RD1RE1LB1RC0LA---0RF0LE` (E1 absent), from [0LA.json](discovery-onere-47467721478/0LA.json), row 17. Every completion is nonhalting. In particular this closes the mathematical obligation for this one-hole cylinder (25 completions under the current raw enumeration); no parent Cover or global representative decrement is claimed until the original-source proof is consumed.
 
 ## Exact return, with independent arbitrary tails
 
@@ -48,4 +48,4 @@ Inductively there are arbitrarily many successful primitive transitions from the
 
 The accompanying checker verifies each finite opaque-tail kernel, the seed, and independent-tail return instances. The all-k argument is the induction above; the checker is not a replacement for that argument or for a kernel-accepted source bridge.
 
-Lean implementation: `Raw30OneREZeroLAR17.lean` uses the existing zipper and zero-padding bridge, with a focused `OneREZeroLAR17` branch in the existing manual dispatcher. Local compilation is blocked by the truncated uploaded archive; the CI gate is not yet accepted.
+Lean implementation: `Raw30OneREZeroLAR17.lean` uses the existing zipper and zero-padding bridge, with a focused `OneREZeroLAR17` branch in the existing manual dispatcher. Local compilation is blocked by the truncated uploaded archive; the CI gate succeeded with ordinary axioms.
