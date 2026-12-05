@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Raw period-three checksum](Checksum.md): an exact F4 conservation law for 1RA and 1LC, uniqueness within affine exponential state potentials, and infinite residue-class exclusions for arbitrarily deep halt towers. The other seven have explicit F0 defects. [Executable finite algebra](checksum.js). Not a complete separator.
+
 - [Total recursive phase evaluation](RecursivePhase.md): arbitrary finite natural gap words, any number of simultaneous underfundings, exact first event or explicit ray, signed credit/cap and random-access clock. Strict rank descent on recursive suffixes, and a closed-form ray-wrapper law. [Solver](recursive-phase.js), [test](test-recursive-phase.js).
 
 - [Double underfunding and authentic exclusion](DoubleCollision.md): common dirty halt cylinder, exact 55 odd returns and 21,088 successful primitive transitions; symbolic classification of an infinite two-parameter double-collision family, and all-nine all-time root exclusion of the base cylinder. Lifted towers remain open. [Code](double-collision.js).
