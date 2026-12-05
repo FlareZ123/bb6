@@ -1,13 +1,18 @@
-name: Raw133 F13 six-hole V6 receiver
+name: Raw133 six-hole receiving cut
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [v6, v7]
+        default: v7
 permissions:
   contents: read
   actions: read
 jobs:
-  v6:
+  receiving:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
     steps:
@@ -49,12 +54,14 @@ jobs:
           name: raw133-grouped-source
           path: /tmp/f02-src
       - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v6'
         with:
           github-token: ${{ github.token }}
           run-id: 47274574586
           name: raw133-join6-v5
           path: /tmp/v6-inputs/v5
       - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v6'
         with:
           github-token: ${{ github.token }}
           run-id: 47274646892
@@ -66,13 +73,26 @@ jobs:
           run-id: 47193457055
           name: raw133-grouped-source
           path: /tmp/f13-src
-      - name: Consume accepted F13 Cover at six-hole cut
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v7'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47278451804
+          name: raw133-grouped-source
+          path: /tmp/f11-src
+      - name: Consume accepted Covers at six-hole cut
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          python "$NEIGHBOR/join6_f13_ci.py" /tmp/f05-src /tmp/v6-inputs /tmp/v6-merged /tmp/v6 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src
+          if [ "${{ inputs.mode }}" = v7 ]; then
+            python "$NEIGHBOR/join6_f13_ci.py" v7 /tmp/f05-src /tmp/v7-inputs /tmp/v7-merged /tmp/v7 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src /tmp/f11-src
+          else
+            python "$NEIGHBOR/join6_f13_ci.py" /tmp/f05-src /tmp/v6-inputs /tmp/v6-merged /tmp/v6 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src
+          fi
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-join6-v6
-          path: /tmp/v6/
+          name: raw133-join6-${{ inputs.mode }}
+          path: /tmp/${{ inputs.mode }}/
           retention-days: 30
