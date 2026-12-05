@@ -254,6 +254,7 @@ jobs:
           chmod +x "$root/tools/discover" "$root/tools/ngram"
           if [[ "$SYMBOLIC" == true ]]; then
             case "$MOVE:$BOUND" in
+              0RA:14413) test "$RESUME_SYMBOLIC" = true; run=47018960411; id=15682230484; sha=4487b7e80020e341b536a0582afc7119830ae5ab2ba9da0ca6c64f12912e29ee ;;
               0LF:14413) run=47022660642; id=15680392840; sha=5ccb933813726efde9c21ee2d1a7dd379b3b59c36d11def968e8cbd9bb1b4fbe ;;
               0RB:14413) run=47021860880; id=15679498422; sha=5a1a5ff4f1832d4b8e00975fea838e210c956a59853fe165a2f561ff45da57d5 ;;
               0RC:14413) run=47021860880; id=15680470132; sha=4976ca8239da2c4950f920b0e4f582363a87c4e3eb983aa098894173b0d6ad60 ;;
@@ -324,6 +325,10 @@ jobs:
             precompiled=()
             while IFS= read -r -d '' f; do
               module="$(basename "$f" .lean)"
+              if [[ "$MOVE" == 0RA && -f "$root/generated/$module.lean" ]]; then
+                cmp "$f" "$root/generated/$module.lean"
+                continue
+              fi
               precompiled+=(--override "$module=$f")
             done < <(find "$root/prior/compiled" -maxdepth 1 -name '*.lean' -print0)
             bank="$(cat "$root/generated/root.txt")"
@@ -345,6 +350,9 @@ jobs:
             if [[ "$RESUME_SYMBOLIC" == true ]]; then
               test "$SYMBOLIC" = true
               case "$MOVE:$BOUND" in
+                0RA:14413) recovery_run=47018960411; recovery_id=15682230484; recovery_sha=4487b7e80020e341b536a0582afc7119830ae5ab2ba9da0ca6c64f12912e29ee; recovery_ref=6a696c2ef750ab4a13ff9bc19a46e259381e9eaf ;;
+                0RD:14413) recovery_run=47199308988; recovery_id=15776127821; recovery_sha=b8536077301b1b9e87db5cd561dbf38f1bf73ad043d235e7df3aa6b5eb2f60f4; recovery_ref=4cb735d364e5224820bf31b596f1b9cddf569165 ;;
+                0RF:22000) recovery_run=47199308988; recovery_id=15776034994; recovery_sha=6f495282e4e67b975402ad63f3aba585b7afe2a36ca8c85d68dd52829cc1f1b4; recovery_ref=4cb735d364e5224820bf31b596f1b9cddf569165 ;;
                 0RB:14413) recovery_run=47516307303; recovery_id=15933306417; recovery_sha=72dc56518edb903d52691b79c56a04ae3fea6ddbc5e44ac2f9bd1727f72a1f82; recovery_ref=f72ec016b037ff8c6437d8dc5b2531749651cac1 ;;
                 0RC:14413) recovery_run=47516307303; recovery_id=15933735583; recovery_sha=165a0872cc03f2cf5bf9cfe5c706e22a426f275f7a449e1084983968545f02eb; recovery_ref=f72ec016b037ff8c6437d8dc5b2531749651cac1 ;;
                 1LA:22000) recovery_run=47518267052; recovery_id=15933379552; recovery_sha=2dff8593e502398f9130b89fdf28a87bd2735d0b7997753bd01c960718a5582b; recovery_ref=39af453194b986e80bb6ebc1ab4b23e8d1ff0196 ;;
@@ -353,10 +361,15 @@ jobs:
               export GH_TOKEN=${{ github.token }}
               test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$recovery_id" --jq .workflow_run.id)" = "$recovery_run"
               test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$recovery_run" --jq .head_sha)" = "$recovery_ref"
-              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$recovery_id/zip" > "$root/recovery.zip"
-              echo "$recovery_sha  $root/recovery.zip" | sha256sum -c
-              mkdir -p "$root/recovery"
-              unzip -q "$root/recovery.zip" -d "$root/recovery"
+              if [[ "$MOVE" == 0RA ]]; then
+                # The exact prior bank is already the hash-checked cancelled archive.
+                ln -s "$root/prior" "$root/recovery"
+              else
+                gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$recovery_id/zip" > "$root/recovery.zip"
+                echo "$recovery_sha  $root/recovery.zip" | sha256sum -c
+                mkdir -p "$root/recovery"
+                unzip -q "$root/recovery.zip" -d "$root/recovery"
+              fi
               cmp "$root/data/$MOVE.json" "$root/recovery/data/$MOVE.json"
               printf '%s\n' "$recovery_run $recovery_id $recovery_sha $recovery_ref" > "$root/recovery-receipt.txt"
               python "$d/recover_symbolic.py" "$root/generated" "$root/recovery/compiled" "$root/recovery/audit.log" "$NAME"

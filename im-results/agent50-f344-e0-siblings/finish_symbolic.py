@@ -14,6 +14,7 @@ for f,h in c["sha256"].items(): assert sha(data/f) == h, f
 for f,h in c["tool_sha256"].items(): assert sha(tools/f) == h, f
 for module,_,_ in c["direct"].values(): assert (prior/(module+".lean")).is_file(), module
 spec = {
+    "0RA": ("unresolved.json", 14413, {}),
     "0LF": ("remaining_fresh.json", 14413, {
         "944": ("ZeroLF944", "1RB0RC0LA0RB1LD---1LE1LB0LF1LA0RA0LD"),
         "5240": ("ZeroLF5240", "1RB0RC0LA0RA1LD0RB1LE---0LF1LB1LA0LD"),
