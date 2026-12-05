@@ -1,0 +1,12 @@
+{
+  "configurations": 7423,
+  "leftStates": 198,
+  "rightStates": 2691,
+  "iterations": 37297,
+  "rawDFA": 463,
+  "dfa": 361,
+  "prefix": 97,
+  "accept": 27,
+  "dead": 97,
+  "inclusionPairs": 109
+}
