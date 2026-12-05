@@ -663,5 +663,37 @@
   "residual": [
     "1RB0LF1RC---0RD1LE1LE0RD0LA0RA1RA0LD",
     "1RB0LF1RC---0RD1LE1LE0RB0LA1RF1LF0LD"
+  ],
+  "extra": [
+    {
+      "t": "1RB0LF1RC---0RD1LE1LE0RD0LA0RA1RA0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          3,
+          2,
+          1,
+          2
+        ],
+        12000
+      ],
+      "states": 224
+    },
+    {
+      "t": "1RB0LF1RC---0RD1LE1LE0RB0LA1RF1LF0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          6,
+          1,
+          1,
+          1
+        ],
+        12000
+      ],
+      "states": 3962
+    }
   ]
 }

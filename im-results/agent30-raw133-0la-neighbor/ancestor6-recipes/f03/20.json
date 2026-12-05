@@ -1158,5 +1158,22 @@
   },
   "residual": [
     "1RB0LF1RC1RB0RD1RC1LE1RD0LA0RB---0LD"
+  ],
+  "extra": [
+    {
+      "t": "1RB0LF1RC1RB0RD1RC1LE1RD0LA0RB---0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          6,
+          2,
+          1,
+          1
+        ],
+        12000
+      ],
+      "states": 2178
+    }
   ]
 }

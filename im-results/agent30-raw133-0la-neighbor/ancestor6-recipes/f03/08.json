@@ -1686,5 +1686,97 @@
     "1RB0LF1RC1LF0RD0RC1LE0RF0LA---1LA0LD",
     "1RB0LF1RC1RE0RD0RC1LE1RB0LA1LC---0LD",
     "1RB0LF1RC---0RD0RC1LE1RE0LA---0RA0LD"
+  ],
+  "extra": [
+    {
+      "t": "1RB0LF1RC0LE0RD0RC1LE0LA0LA1LB---0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          4,
+          1,
+          1,
+          1
+        ],
+        12000
+      ],
+      "states": 93
+    },
+    {
+      "t": "1RB0LF1RC---0RD0RC1LE0LF0LA---0RA0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          6,
+          2,
+          1,
+          1
+        ],
+        12000
+      ],
+      "states": 813
+    },
+    {
+      "t": "1RB0LF1RC0LD0RD0RC1LE0RE0LA0LB---0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          6,
+          2,
+          1,
+          1
+        ],
+        12000
+      ],
+      "states": 670
+    },
+    {
+      "t": "1RB0LF1RC1LF0RD0RC1LE0RF0LA---1LA0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          2,
+          3,
+          2,
+          1
+        ],
+        12000
+      ],
+      "states": 904
+    },
+    {
+      "t": "1RB0LF1RC1RE0RD0RC1LE1RB0LA1LC---0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          2,
+          4,
+          1,
+          2
+        ],
+        12000
+      ],
+      "states": 593
+    },
+    {
+      "t": "1RB0LF1RC---0RD0RC1LE1RE0LA---0RA0LD",
+      "result": [
+        "far",
+        [
+          "blockRle",
+          6,
+          2,
+          1,
+          1
+        ],
+        12000
+      ],
+      "states": 990
+    }
   ]
 }
