@@ -1,6 +1,11 @@
-name: Raw133 F11 new sibling fast discovery
+name: Raw133 F11/F23 sibling fast discovery
 on:
   workflow_dispatch:
+    inputs:
+      family:
+        type: choice
+        options: [f11, f23]
+        default: f11
 permissions:
   contents: read
 jobs:
@@ -17,11 +22,11 @@ jobs:
       - name: Discover exact first-hole cut, fast certificate descriptors
         run: |
           set -euo pipefail
-          node im-results/agent30-raw133-0la-neighbor/ancestor6_f11_discover.cjs ${{ matrix.move }} /tmp/f11
+          node im-results/agent30-raw133-0la-neighbor/ancestor6_f11_discover.cjs ${{ matrix.move }} /tmp/roster '${{ inputs.family }}'
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-f11-discovery-${{ matrix.move }}
-          path: /tmp/f11/
+          name: raw133-${{ inputs.family }}-discovery-${{ matrix.move }}
+          path: /tmp/roster/
           retention-days: 30
   summarize:
     needs: discover
@@ -30,24 +35,25 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: raw133-f11-discovery-*
-          path: /tmp/f11
+          pattern: raw133-${{ inputs.family }}-discovery-*
+          path: /tmp/roster
           merge-multiple: true
       - name: Combine exact residual roster
         run: |
           python - <<'PY'
           import json,glob
           from collections import Counter
-          rows=[json.load(open(f)) for f in sorted(glob.glob('/tmp/f11/[0-9][0-9].json'))]
+          rows=[json.load(open(f)) for f in sorted(glob.glob('/tmp/roster/[0-9][0-9].json'))]
           c=Counter()
           for row in rows:c.update(row['stats'])
           residual=[x for row in rows for x in row['residual']]
-          result=dict(branches=len(rows),stats=dict(c),residual=residual,maxQuery=max((r['maxQuery'] for r in rows),default=0))
-          print('F11 SUMMARY',json.dumps(result))
-          json.dump(result,open('/tmp/f11/summary.json','w'),indent=2)
+          assert len(rows)==24 and [r['x'] for r in rows]==list(range(24)), 'incomplete exact sibling partition'
+          result=dict(branches=len(rows),stats=dict(c),residual=residual,maxQuery=max(r['maxQuery'] for r in rows))
+          print('EXACT SIBLING SUMMARY',json.dumps(result))
+          json.dump(result,open('/tmp/roster/summary.json','w'),indent=2)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-f11-discovery-roster
-          path: /tmp/f11/
+          name: raw133-${{ inputs.family }}-discovery-roster
+          path: /tmp/roster/
           retention-days: 30
