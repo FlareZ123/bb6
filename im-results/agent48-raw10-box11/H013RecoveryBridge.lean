@@ -68,4 +68,15 @@ theorem C0_recover_to_F (pre : List CPrefixToken) (bridge : F2Bridge)
 #print axioms F2_recover_bridge
 #print axioms C0_recover_to_F
 
+/-- The four-frame grammar alone does not imply nonhalting. This
+concrete D configuration has a short exact halting execution. It is
+not asserted to be reachable from the blank root. -/
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem extended_grammar_unsafe :
+    RawHalt 514 (decode ⟨D,[1,0,1,4,0,1,4,4,0,1,4],[]⟩) := by
+  constructor <;> decide +kernel
+
+#print axioms extended_grammar_unsafe
+
 end H013Separator
