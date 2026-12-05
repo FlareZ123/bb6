@@ -305,7 +305,7 @@ theorem copyGap_correct (v : Variant) (a g : Nat) (ha : 2≤a) :
   change run v (2*g+15) (rc B (mark++sepWord a gs b) (revCode g++R)) =
     some (rc B (mark++sepWord (g+2) ((a-2)::gs) b) R)
   rw [gap_eq] at h
-  simp only [sepWord,List.cons_append,List.append_assoc] at h ⊢
+  simp only [sepWord,sepBody,List.cons_append,List.append_assoc,List.nil_append] at h ⊢
   rw [show a-2+2=a by omega]
   exact h
 
