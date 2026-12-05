@@ -83,6 +83,7 @@ jobs:
           lean -o /tmp/h215/H215CorridorBoundary.olean im-results/agent12-h215-counted-section/H215CorridorBoundary.lean 2>&1 | tee /tmp/h215/corridor-boundary.log
           lean -o /tmp/h215/H215ShortFrame.olean im-results/agent12-h215-counted-section/H215ShortFrame.lean 2>&1 | tee /tmp/h215/short-frame.log
           lean -o /tmp/h215/H215RootExact.olean im-results/agent12-h215-counted-section/H215RootExact.lean 2>&1 | tee /tmp/h215/root-exact.log
+          lean -o /tmp/h215/H215Balanced.olean im-results/agent12-h215-counted-section/H215Balanced.lean 2>&1 | tee /tmp/h215/balanced.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
       - name: Optional kernel replay of literal checkpoint chain
         if: inputs.certify282
