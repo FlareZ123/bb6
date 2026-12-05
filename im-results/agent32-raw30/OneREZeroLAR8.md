@@ -56,3 +56,6 @@ For I the tail is 0 111Y, so identity 5 gives J and total 42p^2+150p+135. For J 
 [OneREZeroLAR8Returns.py](OneREZeroLAR8Returns.py) independently replays the literal machine for the exact seed and 150 return instances (p=1..15, five suffixes, two directions), matching both configuration and cost. The unbounded quantifier is proved by the scan/reset induction above, not the tests. Next: formalize the compositional run calculus against the already accepted source module, export the literal nonhalting cylinder Cover, then use the exact receiving 0LA cut. Row44 remains the other known hard 0LA row.
 
 The original partial sweep discussion is retained in [OneREZeroLAR8SweepHistory.md](OneREZeroLAR8SweepHistory.md) for the kernel receipt and previous unsuccessful weaker invariant.
+
+
+**Source acceptance (2026-12-05):** [CI 47506638655](https://github.com/FlareZ123/bb6/actions/runs/47506638655) succeeded on 28ea745b5152f68c4b1778956551bd76efdf0b8d. `Raw30OneREZeroLAR8Returns.lean` proves `BB6.Agent32Raw30OneREZeroLAR8Returns.never` for all compatible completions against original `SweepPumping`, with standard axioms only. Both arbitrary-suffix returns hold for all natural p, including p=0; the authentic recurrence starts p=1. This is a leaf proof, not a joined parent Cover.
