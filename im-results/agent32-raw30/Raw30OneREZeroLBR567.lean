@@ -238,4 +238,26 @@ theorem never (v : Variant) (m : Machine) (hm : compatible (table v) m) : NeverH
 #print axioms aux
 #print axioms growth
 #print axioms seed
+
+namespace R5
+def table : PartialMachine := BB6.Agent32Raw30OneREZeroLBR567.table .left
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30OneREZeroLBR567.never .left m hm
+#print axioms never
+end R5
+
+namespace R6
+def table : PartialMachine := BB6.Agent32Raw30OneREZeroLBR567.table .right
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30OneREZeroLBR567.never .right m hm
+#print axioms never
+end R6
+
+namespace R7
+def table : PartialMachine := BB6.Agent32Raw30OneREZeroLBR567.table .cycle
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30OneREZeroLBR567.never .cycle m hm
+#print axioms never
+end R7
+
 end BB6.Agent32Raw30OneREZeroLBR567
