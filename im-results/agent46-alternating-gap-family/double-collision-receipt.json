@@ -1,0 +1,142 @@
+{
+  "halt": {
+    "r": 55,
+    "cost": 21088,
+    "peak": 99,
+    "lastLeading": 67,
+    "terminalCost": 271
+  },
+  "partition": [
+    {
+      "f": "0RA",
+      "nodes": 2262,
+      "even": 83,
+      "halt": 2,
+      "maxDepth": 80
+    },
+    {
+      "f": "1RA",
+      "nodes": 2262,
+      "even": 83,
+      "halt": 2,
+      "maxDepth": 80
+    },
+    {
+      "f": "0RE",
+      "nodes": 2262,
+      "even": 83,
+      "halt": 2,
+      "maxDepth": 80
+    },
+    {
+      "f": "1LB",
+      "nodes": 2262,
+      "even": 83,
+      "halt": 2,
+      "maxDepth": 80
+    },
+    {
+      "f": "0RB",
+      "nodes": 2705,
+      "even": 116,
+      "halt": 2,
+      "maxDepth": 92
+    },
+    {
+      "f": "1LA",
+      "nodes": 2567,
+      "even": 106,
+      "halt": 2,
+      "maxDepth": 88
+    },
+    {
+      "f": "0LC",
+      "nodes": 3654,
+      "even": 142,
+      "halt": 3,
+      "maxDepth": 80
+    },
+    {
+      "f": "1LC",
+      "nodes": 4277,
+      "even": 198,
+      "halt": 3,
+      "maxDepth": 80
+    },
+    {
+      "f": "0LE",
+      "nodes": 3885,
+      "even": 162,
+      "halt": 3,
+      "maxDepth": 80
+    }
+  ],
+  "exclusion": [
+    {
+      "f": "0RA",
+      "exact": true,
+      "depth": 22,
+      "states": 402,
+      "excluded": true
+    },
+    {
+      "f": "1RA",
+      "exact": true,
+      "depth": 22,
+      "states": 372,
+      "excluded": true
+    },
+    {
+      "f": "0RE",
+      "exact": true,
+      "depth": 21,
+      "states": 365,
+      "excluded": true
+    },
+    {
+      "f": "1LB",
+      "exact": false,
+      "depth": 21,
+      "states": 354,
+      "excluded": true
+    },
+    {
+      "f": "0RB",
+      "exact": false,
+      "depth": 21,
+      "states": 320,
+      "excluded": true
+    },
+    {
+      "f": "1LA",
+      "exact": true,
+      "depth": 21,
+      "states": 360,
+      "excluded": true
+    },
+    {
+      "f": "0LC",
+      "exact": false,
+      "depth": 21,
+      "states": 320,
+      "excluded": true
+    },
+    {
+      "f": "1LC",
+      "exact": false,
+      "depth": 21,
+      "states": 323,
+      "excluded": true
+    },
+    {
+      "f": "0LE",
+      "exact": false,
+      "depth": 21,
+      "states": 324,
+      "excluded": true
+    }
+  ],
+  "funded": 81,
+  "liftChecks": 72,
+  "arbitrarySuffix": 36
+}
