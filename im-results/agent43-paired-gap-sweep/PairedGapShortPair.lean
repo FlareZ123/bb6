@@ -119,8 +119,10 @@ theorem carry_A_succ_ge_four (v : Variant) (b : Nat)
     rw [carry,hc] at h ⊢
     cases s with
     | true => simp [Carry.next] at h
-    | false => simp only [Carry.next,Bool.false_eq_true,ite_false] at h ⊢
-                omega
+    | false =>
+      simp only [Carry.next,Bool.false_eq_true,ite_false] at h ⊢
+      change 0 < m at hm
+      omega
 
 def shortPairCost (v : Variant) (b : Nat) : Nat :=
   let c := carry v b
