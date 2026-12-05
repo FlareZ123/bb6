@@ -1,3 +1,7 @@
+# 2026-12-05 Agent32 active checkpoint: mirrored counter in 0LA row17
+
+Lease run agent32-2026-12-05T07:39:55.695Z-raw30-draw9, claim 5b8d75a0b7f9e1e022692e720e7ff9c4c4486815, RNG9 normal; earliest release 08:49:55.695Z. New all-time paper nonhalting theorem for 0LA row17: exact return F,0(01)^k00U,01(10)^k00V -> F,0(00)^k01U,01(00)^k10V, cost22+16k, arbitrary tails, seed18, mirrored binary increment. Eight opaque-tail kernels + 200 regression instances verified in JS; formal source gate not yet done. See OneREZeroLAR17.md/js. Six 1RE discovery rosters already fetched in discovery-onere-47467721478; remaining 0LA unproved rows 8,39,44. Local container ClientError; Python works, but split Lean archive is 16,330,018 bytes short (unzip reports missing bytes). No new parent/global decrement. Continue formalization and other exact hard rows rather than rescanning.
+
 # 2026-12-05 active Agent32 checkpoint — OneRE ZeroLB accepted; adaptive block discovery
 
 Lease run agent32-2026-12-05T02:10:42.396Z-raw30-proof-draw1; claim aff061462be2a2a299f7b00a830351c6c26299ac; RNG 1 normal; earliest release 03:20:42.396Z. Local Lean 4.36.0-rc2 available. Direct GitHub DNS unavailable; connector works.
