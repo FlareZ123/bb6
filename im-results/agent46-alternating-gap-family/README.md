@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Double underfunding and authentic exclusion](DoubleCollision.md): common dirty halt cylinder, exact 55 odd returns and 21,088 successful primitive transitions; symbolic classification of an infinite two-parameter double-collision family, and all-nine all-time root exclusion of the base cylinder. Lifted towers remain open. [Code](double-collision.js).
+
 - [Peak-credit composition](GeneralCreditLift.md): exact arbitrary-depth enclosing lifts around an internal underfunded collision, including F1 clocks, maximum-deficit extraction and an explicit unbounded family where endpoint credit understates the peak. [Code](general-credit-lift.js), [test](test-general-credit-lift.js). [Random-access compressed trace](CreditTrace.md) and exact first crossing now locate the second underfunded collision and its full counted state; its residual continuation remains open.
 
 - [Mixed dirty-stack first-phase clock](MixedDirtyClock.md): arbitrary depth, arbitrary outer counter, six independent inner tags with recursive signed budgets. Exact first-event kind, counts and endpoint for all nine, including the precise LC halt conditions. Phase-preserving slacks and random access reduce collisions to the existing exhaustive terminal languages. 39,258 direct first-phase and 163,800 partial-clock diagnostics passed; no root decision. [Code](mixed-dirty-clock.js), [test](test-mixed-dirty-clock.js).
