@@ -33,5 +33,5 @@ for d,entry,c1,c0 in [("1LA",85,3,11),("1LE",89,7,15),("1RA",87,5,13)]:
     for r,l,o,k in [("0011","1","001",11),("00101","110","00",9),("001000","111010","",6)]:
         assert run(t,k,2,"0U",r+"V")== (2,"0"+l+"U",o+"V")
     assert run(t,1,1,"1U","V")== (1,"U","0V")
-    assert run(t,1,1,"00U","0V")== (2,"01U","V")
+    assert run(t,1,1,"0U","0V")== (2,"01U","V")
     print(d,"blank marker and all fixed kernels PASS")

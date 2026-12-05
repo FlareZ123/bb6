@@ -1,6 +1,6 @@
 # Raw134 LD: a four-phase affine-clock nonhalting recurrence for D1=0RD
 
-**Mathematical result (5 December):** the exact one-hole literals in roster rows 4, 13, 24, 32 of [raw134_ld_frontier.tsv](raw134_ld_frontier.tsv) are nonhalting for every completion of C1. This is a finite-witness paper proof checked by an exact standard-library Python algebra verifier. It is not yet a Lean/original-source accepted Cover; the receiving six-hole cut and global Canonical37 roster are unchanged.
+**Mathematical result (5 December):** the exact one-hole literals in roster rows 4, 13, 24, 32 of [raw134_ld_frontier.tsv](raw134_ld_frontier.tsv) are nonhalting for every completion of C1. This is a finite-witness paper proof checked by an exact standard-library Python algebra verifier. The generated Lean recurrence and all four Covers passed [original-source closure 47499980614](https://github.com/FlareZ123/bb6/actions/runs/47499980614) at 099e06c6f9c4a5d88125961188322bfc32fabfd5; the receiving six-hole cut and global Canonical37 roster are unchanged.
 
 ## Statement
 
@@ -45,6 +45,6 @@ For a fixed local rewrite pU -> p'U, verify the prefix p of the input A and the 
 
 ## Integration and remaining obligations
 
-The four D1=0RD rows are mathematically closed by this certificate, but they must remain residuals in the source-accepted roster until the finite prefix rewrites and universal word identities are transported to the original Lean machine semantics. The 32 late-query rows are already accepted at weighted 210002. The four E1=1RF rows 37–40 remain open; their observed longer-word growth is not a decision. Also retain the distinct three block-FAR discovery obligations and the complete receiving cut; do not infer a full Raw134 child Cover from this local result.
+The four D1=0RD rows are mathematically closed by this certificate, and source-accepted at weighted bound 210002; their receiving cut integration remains outstanding. The 32 late-query rows are already accepted at weighted 210002. Rows 37, 38, 40 have a separate mathematical packet-language proof, with Lean acceptance pending; row 39 remains open. Also retain the distinct three block-FAR discovery obligations and the complete receiving cut; do not infer a full Raw134 child Cover from this local result.
 
-The new verifier separates discovery from validation and can be adapted to other fixed-block growth cycles. Its sufficient symbolic polynomial equality test is intentionally not claimed complete for arbitrary word recurrences. The Python certificate is independently checkable, not an accepted Lean proof or a novel global BB(6) value.
+The new verifier separates discovery from validation and can be adapted to other fixed-block growth cycles. Its sufficient symbolic polynomial equality test is intentionally not claimed complete for arbitrary word recurrences. The Python certificate is independently checkable; the generated Lean source proof has separately passed original-source acceptance. Neither is a novel global BB(6) value.
