@@ -1,10 +1,10 @@
-name: Raw133 F11/F23 sibling fast discovery
+name: Raw133 remaining sibling fast discovery
 on:
   workflow_dispatch:
     inputs:
       family:
         type: choice
-        options: [f11, f23]
+        options: [f11, f23, f08, f09, f10, f14, f15, f16, f17, f19, f20, f22]
         default: f11
 permissions:
   contents: read
@@ -33,6 +33,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           pattern: raw133-${{ inputs.family }}-discovery-*
@@ -52,6 +53,10 @@ jobs:
           print('EXACT SIBLING SUMMARY',json.dumps(result))
           json.dump(result,open('/tmp/roster/summary.json','w'),indent=2)
           PY
+      - name: Save exact replay tools for local continuation
+        run: |
+          mkdir -p /tmp/roster/replay-tools
+          cp im-results/agent30-raw133-0la-neighbor/{discover,ancestor5,emit_ancestor,grouped_far,ancestor6_f11_discover,ancestor6_f11_residual}.cjs /tmp/roster/replay-tools/
       - uses: actions/upload-artifact@v4
         with:
           name: raw133-${{ inputs.family }}-discovery-roster
