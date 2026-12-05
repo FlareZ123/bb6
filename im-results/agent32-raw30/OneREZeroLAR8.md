@@ -32,3 +32,6 @@ In sampled S words, internal zero gaps have length 1 mod 4; initial zero gaps le
 
 For reference S words at steps 20,59,85,131,195,298,324,370,432,524,625 are respectively:
 1; 0^4 1^4; 1^5 0 1^4; 1^4 0 1^3 0 1^3; 1^4 0 1^12; 0^4 1^3 0^5 1^3 0 1^3 0 1^4; 1^5 0 1^3 0^5 1^3 0 1^3 0 1^4; 1^4 0 1^3 0 1^2 0^5 1^3 0 1^3 0 1^4; 1^4 0 1^12 0 1^3 0 1^3 0 1^4; 1^4 0 1^7 0 1^3 0 1^3 0 1^2 0 1^3 0 1^4; 0^4 1^3 0^5 1^3 0^13 1^2 0 1^4.
+
+
+**Source gate accepted:** [47500770460](https://github.com/FlareZ123/bb6/actions/runs/47500770460), source `a957a1f3539696e7847551553e321bfd3fc1f8f5`, artifact `15924736630`, SHA256 `2f2050879dddb7fa40a01100d8b6c87d5445204759e8d727c0dee9bd108af90a`. The sweep lemmas are accepted; no all-time `never` theorem is asserted.
