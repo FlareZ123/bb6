@@ -1,0 +1,1 @@
+{"profiles":2400,"rephases":684,"lifts":1368,"halts":4,"nonmonotone":373,"rows":{"b6":271,"b0":201,"b8":281,"b3":223,"b1":214,"full":194,"b2":240,"b4":254,"b5":256,"4/1":10,"b7":245,"4/0":11},"largestGap":"7","witness":{"f":"0LE","m":"3","ts":["21","20"],"ss":["5","3"],"peak":"25","endpoint":"18"},"stackChecks":684,"haltLifts":144,"unboundedPeakTests":36}

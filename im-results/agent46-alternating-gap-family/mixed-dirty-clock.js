@@ -104,21 +104,25 @@ function verdict(f,m,V){
 function firstEvent(f,m,V,step){
  const info=collisionInfo(m,V),pred=verdict(f,m,V);
  if(info.kind==="full"){
-  const u=make("20",m,V);return {kind:"even",G:join(lit("20"),u.Q),n:u.r+1n,cost:u.C+u.e,gates:{},direct:0};
+  const u=make("20",m,V);return {kind:"even",G:join(lit("20"),u.Q),n:u.r+1n,cost:u.C+u.e,gates:{},direct:0,peak:u.D,lastLeading:u.ell,terminalCost:u.e};
  }
  const {j,L,p,h:initial}=info,n0=6n*j,X=p.x;
  let h=initial,G=join([[3,n0]],lit("20"),[[3,L]],shiftLead(p.G,-p.ell));
- let n=5n*j,cost=p.cost+j*(10n*m+254n)+135n*j*(j-1n),gates={},direct=0,kind=null;
+ let n=5n*j,cost=p.cost+j*(10n*m+254n)+135n*j*(j-1n),gates={},direct=0,kind=null,peak=9n*j+1n,lastLeading=n0,terminalCost=null;
+ // n counts only odd returns until the terminal event. Skipped segments
+ // have monotone deficit, except their initial lead jump (whose entry is retained).
+ function oddEnd(lead){lastLeading=lead;const d=3n*n+1n-lead;if(d>peak)peak=d}
  const result=()=>{
   if(kind!==pred)throw Error("verdict discrepancy "+ser({f,m,row:info.row,s:info.s,r:initial.r,kind,pred,G}));
-  return {kind,G,n,cost,gates,direct,row:info.row};
+  if(terminalCost===null)throw Error("missing terminal cost");
+  return {kind,G,n,cost,gates,direct,row:info.row,peak,lastLeading,terminalCost};
  };
  function one(){
   const q=step(f,G);direct++;cost+=BigInt(q.cost);
   if(q.gates)for(const [k,v] of Object.entries(q.gates))gates[k]=(gates[k]??0n)+BigInt(v);
   else if(q.gate!==null&&q.gate!==undefined)gates[q.gate]=(gates[q.gate]??0n)+1n;
-  G=q.G;if(!G){kind="halt";return false}n++;
-  if(classify(G)==="even"){kind="even";return false}return true;
+  G=q.G;if(!G){kind="halt";terminalCost=BigInt(q.cost);return false}n++;
+  if(classify(G)==="even"){kind="even";terminalCost=BigInt(q.cost);return false}oddEnd(leading3(G));return true;
  }
  function moves(k){for(let i=0;i<k;i++)if(!one())return false;return true}
  function terminal(){
@@ -127,21 +131,25 @@ function firstEvent(f,m,V,step){
  }
  function finishLead(H,extra=0n,expected=null){
   if(!eq(G,expected??join([[3,H]],h.W)))throw Error("lead seam "+ser({f,G,H,W:h.W}));
-  n+=h.r+1n;cost+=h.cost+10n*H*(h.r+1n)+extra;
+  n+=h.r;if(h.r>0n)oddEnd(H+h.u.ell-h.ell0);n++;
+  terminalCost=h.u.e-10n*h.ell0+10n*H+(h.r===0n?extra:0n);
+  cost+=h.cost+10n*H*(h.r+1n)+extra;
   G=join(lit("20"),[[3,H]],h.Q);kind="even";return result();
  }
  function finish200(N,Z){
   if(N<3n||Z<0n||!eq(G,join([[3,N]],word("200",Z,h.W))))throw Error("200 seam "+ser({f,N,Z,G,W:h.W}));
   const M=Z+1n,r=h.r;
   if(M>=h.D){
-   n+=5n*r+1n;cost+=h.cost+r*(50n*N+10n*Z+324n)+135n*r*(r-1n)+10n*N+10n*Z+16n;
+   n+=5n*r;if(r>0n)oddEnd(N+6n*r);n++;
+   terminalCost=h.u.e-10n*h.ell0+30n*r+10n*N+10n*Z+16n;
+   cost+=h.cost+r*(50n*N+10n*Z+324n)+135n*r*(r-1n)+10n*N+10n*Z+16n;
    G=join(lit("20"),[[3,N+6n*r],[4,1n]],shiftLead(h.Q,Z-3n*r));kind="even";return result();
   }
   const k=maxCredit(h,M),H=N-3n;
   if(k>0n){
    const z=remain(h.u,h.t+k),ell=z.ell0-h.ell0;
    const cp=z.p.cost-h.p.cost-10n*h.ell0*k;
-   n+=5n*k-3n;cost+=cp+k*(50n*H+10n*M+254n)+135n*k*(k-1n)-(30n*H+135n);
+   n+=5n*k-3n;oddEnd(H+6n*k);cost+=cp+k*(50n*H+10n*M+254n)+135n*k*(k-1n)-(30n*H+135n);
    G=join([[3,H+6n*k]],lit("20"),[[3,M-3n*k+ell]],z.W);h=z;
   }
   return terminal();

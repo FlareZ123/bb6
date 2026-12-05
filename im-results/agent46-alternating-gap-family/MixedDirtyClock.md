@@ -4,7 +4,7 @@
 
     20 3^m T1 3^x1 T2 3^x2 ... Tk 3^xk 2,    k>=2,
 
-where each Ti independently belongs to {4,20,202,201,200,21}. The outer counter m is arbitrary, and the inner counters need only meet the recursive signed budgets below. Thus an unbounded mixture of dirty phases is allowed, not merely a clean stack or the two particular dirty types in [PostClean.md](PostClean.md). Every first phase is finite. Seven non-LC variants always reach even, and the two LC variants have the exact exceptional conditions in section 4. The algorithm gives the endpoint or F1 query, number of successful canonical returns, primitive cost and gate counts. No authentic-root decision or new source-Lean acceptance is claimed.
+where each Ti independently belongs to {4,20,202,201,200,21}. The outer counter m is arbitrary, and the inner counters need only meet the recursive signed budgets below. Thus an unbounded mixture of dirty phases is allowed, not merely a clean stack or the two particular dirty types in [PostClean.md](PostClean.md). Every first phase is finite. Seven non-LC variants always reach even, and the two LC variants have the exact exceptional conditions in section 4. The algorithm gives the endpoint or F1 query, number of successful canonical returns, primitive cost and gate counts. The [peak-credit extension](GeneralCreditLift.md) composes this collision through arbitrary enclosing wrappers funded against its actual maximum deficit, including exact halt transport. No authentic-root decision or new source-Lean acceptance is claimed.
 
 ## 1. Six phases of a common funded wrapper
 

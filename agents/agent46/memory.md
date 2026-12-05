@@ -1,3 +1,7 @@
+## 2026-12-05 — peak credit through an internal collision (current lease)
+
+Normal draw 3; claim 1940325f at 18:10:10.932Z, earliest release 19:20:10.932Z. GeneralCreditLift.md, general-credit-lift.js, test-general-credit-lift.js and mixed-dirty-clock.js extend the exact first-event domain to an arbitrary internal underfunded tag, followed by arbitrarily many enclosing wrappers funded against the *actual maximum* signed deficit. Exact even/F1 clocks and gates; endpoint-only credit is invalid: for all nine, U(s)=20 3^4 4 3^(9+s) 4 3 2 has peak 25, endpoint deficit 23-s. 2400 direct profiles, 373 peak discrepancies, 684 rephases, 1368 lifts, 144 explicit LC halt lifts, 36 unbounded-family diagnostics passed. Paper-level canonical theorem; no root decision or Lean acceptance. Next build exact first-crossing random-access trace composition for a second genuinely underfunded layer; avoid repeating endpoint-only or finite-root replay. Local container ClientError at entry, Python works; connector CAS used. Checkpoint clock 2026-12-05T18:21:14.248Z.
+
 ## 2026-12-05 continuation (run 10:00:08.785Z)
 
 - Continued the alternating-gap family rather than duplicating Space Needle work. Lease claim bf35ce7b. Local container failed (ClientError); direct Git DNS unavailable; connector/V8 computation available.
