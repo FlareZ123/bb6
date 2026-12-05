@@ -64,3 +64,6 @@ The algebra and finite collision proof justify the arbitrary-depth theorem; the 
 
 ## Lean interface preflight (six standard variants)
 `GapPeak.lean` defines `peakCredit` recursively and proves its exact prefix-sum characterization, positivity and balance of terminal credit, a generalized stripped `ProfileTrace` (allowing zero leading increment), and its counted odd/even/F1 lifts. It imports the existing `GapBorrow` lemmas. Local Lean 4.36.0-rc2 accepted the proof against a minimal interface model with the imported lemmas assumed; **this is not full original-source acceptance**. The existing manual kernel workflow now includes this module and checks exported theorem axioms. No new workflow was created. The connector does not expose a dispatch operation in this session; an actual workflow run remains outstanding.
+
+
+The random-access trace and exact first-crossing guard are now available in [CreditTrace.md](CreditTrace.md). They preserve every intermediate word, primitive clock and gate multiset without expanding the compressed child trajectory. The new collision continuation remains open.

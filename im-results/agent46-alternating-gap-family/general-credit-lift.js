@@ -2,6 +2,7 @@
 // Exact first-event composition using maximum (not endpoint) signed credit.
 // See GeneralCreditLift.md. No extrapolation or numeric bounds on counters.
 const D=require("./mixed-dirty-clock.js"),N=require("./nested-odd.js"),B=require("./borrowed-counters.js");
+const T=require("./credit-trace.js");
 const countdown=["20","202","201","200"];
 const oddCount=z=>z.n-BigInt(z.kind==="even");
 const factor=z=>z.kind==="even"?10n:4n;
@@ -18,13 +19,13 @@ function rephase(tag,x,z){
   const H=tag==="4"?1n:2n,c=tag==="4"?21n:35n;
   return {...z,n:z.n+1n,cost:z.cost+c+H*(10n*r+k),
    G:z.kind==="even"?shiftEven(z.G,H):null,
-   peak:z.peak+3n-H,lastLeading:z.lastLeading+H,terminalCost:z.terminalCost+k*H};
+   peak:z.peak+3n-H,lastLeading:z.lastLeading+H,terminalCost:z.terminalCost+k*H,...(z.trace?{trace:T.rephase(z.trace,tag,x,m)}:{})};
  }
  if(m<1n||r<d)throw Error("missing countdown prefix");
  const cost0=35n*d+5n*d*(d-1n);
  return {...z,n:z.n-d,cost:z.cost-cost0-d*(10n*(r-d)+k),
   G:z.kind==="even"?shiftEven(z.G,-d):null,
-  peak:z.peak-2n*d,lastLeading:z.lastLeading-d,terminalCost:z.terminalCost-k*d};
+  peak:z.peak-2n*d,lastLeading:z.lastLeading-d,terminalCost:z.terminalCost-k*d,...(z.trace?{trace:T.rephase(z.trace,tag,x,m)}:{})};
 }
 // Child must be normalized (no initial 3s), and z must summarize its
 // exact first finite event. Peak is max(3j+1-ell_j), including j=0,r.
@@ -36,21 +37,21 @@ function liftFinite(tag,x,z){
  const E0=z.kind==="even"?e+30n*r+10n*M+36n:e+12n*r+4n*M+17n;
  const G=z.kind==="even"?evenPrefix(N.join([[3,ell0],[4,1n]],B.shiftLead(z.G.slice(2),M-3n*r-1n))):null;
  const v={kind:z.kind,G,n:r0+BigInt(z.kind==="even"),cost:C0+E0,gates:z.gates,
-  peak:9n*r+7n,lastLeading:ell0,terminalCost:E0};
+  peak:9n*r+7n,lastLeading:ell0,terminalCost:E0,...(z.trace?{trace:T.wrap(z.trace,M,0n,r0)}:{})};
  return rephase(tag,x,v);
 }
-function fundedSummary(u){return {kind:"even",G:evenPrefix(u.Q),n:u.r+1n,cost:u.C+u.e,gates:{},peak:u.D,lastLeading:u.ell,terminalCost:u.e}}
+function fundedSummary(u,record=false){return {kind:"even",G:evenPrefix(u.Q),n:u.r+1n,cost:u.C+u.e,gates:{},peak:u.D,lastLeading:u.ell,terminalCost:u.e,...(record?{trace:T.funded(u)}:{})}}
 // Exact domain: any funded mixed suffix (depth>=2 for a collision),
 // one arbitrary underfunded wrapper, and arbitrary further wrappers
 // satisfying the actual peak-credit condition. Return null if outside.
-function solveStack(f,types,counts,step){
+function solveStack(f,types,counts,step,record=false){
  if(types.length!==counts.length)throw Error("shape");
- let u=D.base,z=fundedSummary(u),collision=null;
+ let u=D.base,z=fundedSummary(u,record),collision=null;
  for(let i=types.length-1;i>=0;i--){
   const tag=types[i],x=counts[i],M=virtualCount(tag,x);
-  if(u!==null&&M>=u.D){u=D.make(tag,x,u);z=fundedSummary(u);continue}
+  if(u!==null&&M>=u.D){u=D.make(tag,x,u);z=fundedSummary(u,record);continue}
   if(u!==null&&u.depth>=2&&M>=0n){
-   z=rephase(tag,x,D.firstEvent(f,M,u,step));collision=i;u=null;continue;
+   z=rephase(tag,x,D.firstEvent(f,M,u,step,record));collision=i;u=null;continue;
   }
   if(u===null){z=liftFinite(tag,x,z);if(z!==null)continue}
   return null;
