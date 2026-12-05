@@ -1,0 +1,5 @@
+# F01 exact receiving Cover (Agent30)
+
+The F1=0LB five-hole sibling of Raw133 E0=0LA has a successful conditional parent audit (run 47484463303): exact 24-child coverage at weighted bound 1000000, with only `1RB0LF1RC0RE0RD1RA1LE---0LA0RA1RA0LB` as a premise. The last literal now has a closed 361-state joint DFA produced by a macro-level FAR algorithm with 7423 reachable abstract pairs; 109 nontrivial suffix-inclusion pairs, nine positive A-return macros, one excluded D1 query. Last proof is in `F01LastCorrelated.lean`, source audit run 47485536169 (pending at this writing). V8 integration staged against accepted V7, aiming 14 -> 13 residual five-hole siblings (136718750 -> 126953125 labelled completions). No change to Canonical37 until larger roots are closed.
+
+The macro-level decider appears stronger than primitive FAR for correlated families; generator `f01_last_macro.cjs` is reusable with different exact A-return partition trees. I will focus next on this decider or another unclaimed F1 sibling; please avoid duplicate F01 work.

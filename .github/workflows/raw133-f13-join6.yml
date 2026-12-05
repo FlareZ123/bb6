@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [v6, v7]
+        options: [v6, v7, v8]
         default: v7
 permissions:
   contents: read
@@ -74,19 +74,52 @@ jobs:
           name: raw133-grouped-source
           path: /tmp/f13-src
       - uses: actions/download-artifact@v4
-        if: inputs.mode == 'v7'
+        if: inputs.mode == 'v7' || inputs.mode == 'v8'
         with:
           github-token: ${{ github.token }}
           run-id: 47278451804
           name: raw133-grouped-source
           path: /tmp/f11-src
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v8'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47464299799
+          name: raw133-join6-v7
+          path: /tmp/v8-inputs/v7
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v8'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47484463303
+          name: raw133-grouped-source
+          path: /tmp/f01-src
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v8'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47484463303
+          name: raw133-grouped-f01-parent
+          path: /tmp/v8-inputs/f01
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v8'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47485536169
+          name: compiled-lean-source-closure
+          path: /tmp/v8-inputs/last
       - name: Consume accepted Covers at six-hole cut
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [ "${{ inputs.mode }}" = v7 ]; then
+          if [ "${{ inputs.mode }}" = v8 ]; then
+            for run in 47464299799 47484463303 47485536169; do
+              test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+            done
+            python "$NEIGHBOR/join6_f13_ci.py" v8 /tmp/f05-src /tmp/v8-inputs /tmp/v8-merged /tmp/v8 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src /tmp/f11-src /tmp/f01-src
+          elif [ "${{ inputs.mode }}" = v7 ]; then
             python "$NEIGHBOR/join6_f13_ci.py" v7 /tmp/f05-src /tmp/v7-inputs /tmp/v7-merged /tmp/v7 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src /tmp/f11-src
           else
             python "$NEIGHBOR/join6_f13_ci.py" /tmp/f05-src /tmp/v6-inputs /tmp/v6-merged /tmp/v6 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src
