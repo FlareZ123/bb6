@@ -61,7 +61,11 @@ if [[ "$stage" == shard ]]; then
     a="${RESCUE_HEAVY_A:-131}"
     b2="${RESCUE_HEAVY_B:-138}"
     echo "Rescue group=$i range=[$start,$end) heavy=$a,$b2"
-    if [[ "$b" == 22 ]]; then
+    if [[ "$b" == 22 && "$i" == 5 ]]; then
+      [[ "$RESCUE_PART" =~ ^chunk[0-7]$ ]]
+      k="${RESCUE_PART#chunk}"; lo="$start"; len=$((end-lo))
+      start=$((lo+len*k/8)); end=$((lo+len*(k+1)/8))
+    elif [[ "$b" == 22 ]]; then
       [[ "$i" == 2 && "$start" -lt 377 && "$end" -gt 377 ]]
       case "$RESCUE_PART" in
         low0|low1|low2|low3)
