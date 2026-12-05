@@ -30,7 +30,7 @@ theorem left_prepend {m : Nat} {l : Tape} (a : Nat) (hl : LeftPayload m l) :
     exact .pair (a+k) j tag (by omega) ht (by omega)
   | extended k hk hm =>
     rw [Padd]
-    exact .extended (a+k) (by omega)
+    exact .extended (a+k) (by omega) (by omega)
 
 theorem suffix_extract {w : Tape} {mass : Nat} {c : Config}
     (h : SuffixOutcome w mass c) :
