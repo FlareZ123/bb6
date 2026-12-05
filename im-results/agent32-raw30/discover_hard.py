@@ -7,6 +7,8 @@ from pathlib import Path
 from block_pair_cert import discover
 
 prefix=sys.argv[1]
+# Longer late first-query test only for the new exact 1RE roster.
+query_limit=int(sys.argv[2]) if len(sys.argv)>2 else 20000
 def first_query(table, limit=20000):
     a=[table[i:i+3] for i in range(0,36,3)]
     tape=bytearray(2*limit+3)
@@ -23,7 +25,7 @@ counts={'nodes':sum(1 for _ in open(prefix+'.tsv')),'open':sum(1 for _ in open(p
 print(json.dumps(counts),flush=True)
 rows=[]
 for i,t in enumerate(hard):
-    n=first_query(t)
+    n=first_query(t,query_limit)
     row={'i':i,'table':t,'query':n,'holes':t.count('---')}
     rows.append(row)
     print(i,t,'-' if n is None else n,flush=True)

@@ -1,15 +1,19 @@
-name: Raw30 0RE residual discovery
-run-name: "Raw30 0RE frontier discovery source=${{ inputs.source_ref }}"
+name: Raw30 exact residual discovery
+run-name: "Raw30 ${{ inputs.parent }} frontier discovery ${{ inputs.branch }} source=${{ inputs.source_ref }}"
 on:
   workflow_dispatch:
     inputs:
       source_ref:
         type: string
         required: true
+      parent:
+        type: choice
+        options: [0RE, 1RE]
+        default: 0RE
       branch:
         description: "Exact E0 move, or all remaining eight"
         type: choice
-        options: [all, 1LC, 1LD, 1RD, 0LE, 1LE, 0RF, 1LF, 1RF]
+        options: [all, 1LC, 1LD, 1RD, 0LE, 1LE, 0RF, 1LF, 1RF, 0LA, 1LA]
         default: all
 permissions:
   contents: read
@@ -20,7 +24,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        move: [1LC, 1LD, 1RD, 0LE, 1LE, 0RF, 1LF, 1RF]
+        move: ${{ fromJSON(inputs.parent == '1RE' && '["0LA","1LA","1LD","1RD","1LF","1RF"]' || '["1LC","1LD","1RD","0LE","1LE","0RF","1LF","1RF"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -32,6 +36,7 @@ jobs:
         if: inputs.branch == 'all' || inputs.branch == matrix.move
         env:
           MOVE: ${{ matrix.move }}
+          PARENT: ${{ inputs.parent }}
         run: |
           set -euo pipefail
           w=/tmp/raw30-discover
@@ -43,16 +48,16 @@ jobs:
           g++ -std=c++17 -O3 discover.cpp -o discover
           g++ -std=c++17 -O3 ngram.cpp -o ngram
           g++ -std=c++17 -O3 run_fast.cpp -o run_fast
-          root="1RB---1RC---0RD0RE1LB---${MOVE}---------"
+          root="1RB---1RC---0RD${PARENT}1LB---${MOVE}---------"
           ./discover "$root" 500 8 child
           ./ngram 8 10000 < child.open > child.ngram 2> child.remaining
           ./run_fast < child.remaining > child.params 2> child.final
           python3 replay_run.py child.remaining child.params > child.run
-          python3 discover_hard.py child
+          if [[ "$PARENT" == 1RE ]]; then python3 discover_hard.py child 200000; else python3 discover_hard.py child; fi
       - uses: actions/upload-artifact@v4
         if: always() && (inputs.branch == 'all' || inputs.branch == matrix.move)
         with:
-          name: raw30-zeroRE-${{ matrix.move }}-discovery
+          name: raw30-${{ inputs.parent }}-${{ matrix.move }}-discovery
           path: |
             /tmp/raw30-discover/child-hard.json
             /tmp/raw30-discover/child.final
