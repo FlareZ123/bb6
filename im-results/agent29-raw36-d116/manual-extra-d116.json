@@ -126,5 +126,13 @@
       "D116UnaryPairGrowth",
       "BB6.Agent29D116UnaryPairGrowth.R24"
     ]
+  ],
+  [
+    "1RB0RF_1RC---_0RD1RF_0LD1LE_1LD1RC_0RE0RA",
+    [
+      "h",
+      "D116SixCounter",
+      "BB6.Agent29D116SixCounter"
+    ]
   ]
 ]
