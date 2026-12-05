@@ -33,9 +33,14 @@ def firstSeed (n : Nat) := 1::4::0::0::List.replicate n 4
 
 theorem firstSeed_good (n : Nat) : GoodWord (firstSeed n) := by
   intro d hd
-  simp [firstSeed] at hd
-  rcases hd with hd|hd|hd|hd
-  all_goals subst d <;> simp [allowed]
+  simp only [firstSeed,List.mem_cons] at hd
+  rcases hd with hd|hd|hd|hd|hd
+  · subst d; simp [allowed]
+  · subst d; simp [allowed]
+  · subst d; simp [allowed]
+  · subst d; simp [allowed]
+  · have he := List.eq_of_mem_replicate hd
+    subst d; simp [allowed]
 
 /-- The actual closed A-return pair crosses the maximal even counter.
 It inserts the extra 1 of the marked regime, provided the remaining
