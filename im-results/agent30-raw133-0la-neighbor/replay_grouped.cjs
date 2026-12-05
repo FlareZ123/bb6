@@ -4,8 +4,8 @@ const fs=require("node:fs"),path=require("node:path"),d=require("./discover.cjs"
       grouped=require("./grouped_far.cjs");
 function generate(family,move,dest,cutBudget){
   const id=String(move).padStart(2,"0");
-  if(!/^(a5|f1ra|f06|f07|f13|f02|f05)$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
-  const opts=family==="a5"?{}:family==="f1ra"?{...require("./ancestor6_1ra.cjs").opts}:family==="f05"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LF",slot:10,query:7,prefix:"Raw133A10F05X",namespace:"BB6.Agent10Raw133F05X",branchPrefix:"Raw133A10F05Branch"}:family==="f02"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LC",query:12,prefix:"Raw133A10F02X",namespace:"BB6.Agent10Raw133F02X",branchPrefix:"Raw133A10F02Branch"}:family==="f13"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------1LB",query:8,prefix:"Raw133A10F13X",namespace:"BB6.Agent10Raw133F13X",branchPrefix:"Raw133A10F13Branch"}:family==="f06"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RA",prefix:"Raw133A10F06X",namespace:"BB6.Agent10Raw133F06X",branchPrefix:"Raw133A10F06Branch"}:{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RB",slot:7,prefix:"Raw133A10F07X",namespace:"BB6.Agent10Raw133F07X",branchPrefix:"Raw133A10F07Branch"};
+  if(!/^(a5|f1ra|f06|f07|f13|f02|f05|f01)$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
+  const opts=family==="a5"?{}:family==="f1ra"?{...require("./ancestor6_1ra.cjs").opts}:family==="f01"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LB",target:"1RB0LF1RC---0RD---1LE---0LA------0LB",slot:10,query:12,prefix:"Raw133A30F01X",namespace:"BB6.Agent30Raw133F01X",branchPrefix:"Raw133A30F01Branch"}:family==="f05"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LF",slot:10,query:7,prefix:"Raw133A10F05X",namespace:"BB6.Agent10Raw133F05X",branchPrefix:"Raw133A10F05Branch"}:family==="f02"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0LC",query:12,prefix:"Raw133A10F02X",namespace:"BB6.Agent10Raw133F02X",branchPrefix:"Raw133A10F02Branch"}:family==="f13"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------1LB",query:8,prefix:"Raw133A10F13X",namespace:"BB6.Agent10Raw133F13X",branchPrefix:"Raw133A10F13Branch"}:family==="f06"?{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RA",prefix:"Raw133A10F06X",namespace:"BB6.Agent10Raw133F06X",branchPrefix:"Raw133A10F06Branch"}:{...require("./ancestor6_1ra.cjs").opts,root:"1RB0LF1RC---0RD---1LE---0LA------0RB",slot:7,prefix:"Raw133A10F07X",namespace:"BB6.Agent10Raw133F07X",branchPrefix:"Raw133A10F07Branch"};
   if(cutBudget)opts.cutBudget=cutBudget;
   let summary=null;
   opts.emitBank=(batch,prefix,namespace,d)=>{
@@ -14,8 +14,11 @@ function generate(family,move,dest,cutBudget){
   };
   const recipe=path.join(__dirname,family==="a5"?"ancestor5-recipes":family==="f1ra"?"ancestor6-1ra-recipes":"ancestor6-recipes/"+family,id+".json");
   const prior=JSON.parse(fs.readFileSync(recipe,"utf8"));
-  const b=e.buildBranch(d,move,opts,prior.recipe);
-  if(JSON.stringify(b.residual)!==JSON.stringify(prior.residual))throw Error("residual roster changed "+id);
+  const recipeMap={...prior.recipe};
+  if(family==="f01") for(const q of prior.extra){if(!prior.residual.includes(q.t)||recipeMap[q.t]?.[0]!=="unknown")throw Error("bad refinement "+q.t);recipeMap[q.t]=q.result;}
+  const b=e.buildBranch(d,move,opts,recipeMap);
+  const expected=family==="f01"?prior.extra.filter(q=>q.result[0]==="unknown").map(q=>q.t):prior.residual;
+  if(JSON.stringify(b.residual)!==JSON.stringify(expected))throw Error("residual roster changed "+id);
   if(b.child!==prior.child)throw Error("child table changed "+id);
   const out=e.emitBranch(d,emitter,b,opts);
   if(family==="f02" && b.residual.length){

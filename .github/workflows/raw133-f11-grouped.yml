@@ -1,10 +1,10 @@
-name: Raw133 F11 exact grouped receiving cut
+name: Raw133 exact grouped receiving cut (F11 / F01)
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [repair, full]
+        options: [repair, full, f01]
         default: repair
 permissions:
   contents: read
@@ -14,11 +14,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     outputs:
-      shards: ${{ steps.plan_full.outputs.shards || steps.plan_repair.outputs.shards }}
-      branches: ${{ steps.plan_full.outputs.branches || steps.plan_repair.outputs.branches }}
+      shards: ${{ steps.plan_full.outputs.shards || steps.plan_repair.outputs.shards || steps.plan_f01.outputs.shards }}
+      branches: ${{ steps.plan_full.outputs.branches || steps.plan_repair.outputs.branches || steps.plan_f01.outputs.branches }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: f11
+      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -57,6 +57,15 @@ jobs:
           run-id: 47276463215
           name: raw133-grouped-core
           path: /tmp/grouped-core
+      - name: Replay F01 frozen exact recipes
+        id: plan_f01
+        if: inputs.mode == 'f01'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/grouped_ci.py" plan f01 /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
       - name: Repair unused sentinel in exact frozen source archive
         id: plan_repair
         if: inputs.mode == 'repair'
@@ -75,7 +84,7 @@ jobs:
           retention-days: 14
 
   grouped_shard:
-    if: inputs.mode == 'full'
+    if: inputs.mode == 'full' || inputs.mode == 'f01'
     needs: grouped_plan
     name: Shared FAR bank ${{ matrix.move }} part ${{ matrix.part }}
     runs-on: ubuntu-latest
@@ -86,7 +95,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.shards) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: f11
+      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
       MOVE: ${{ matrix.move }}
       PART: ${{ matrix.part }}
     steps:
@@ -109,7 +118,8 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          python "$NEIGHBOR/grouped_f11_ci.py" shard /tmp/grouped-src /tmp/grouped-core "$MOVE" "$PART" /tmp/grouped-shard
+          if [[ "$FAMILY" == f01 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
+          python "$NEIGHBOR/$script" shard /tmp/grouped-src /tmp/grouped-core "$MOVE" "$PART" /tmp/grouped-shard
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -129,7 +139,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.branches) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: f11
+      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
       MOVE: ${{ matrix.move }}
     steps:
       - uses: actions/checkout@v4
@@ -148,7 +158,7 @@ jobs:
           name: raw133-grouped-core
           path: /tmp/grouped-core
       - uses: actions/download-artifact@v4
-        if: matrix.hasfar && inputs.mode == 'full'
+        if: matrix.hasfar && inputs.mode != 'repair'
         with:
           pattern: raw133-grouped-${{ env.FAMILY }}-${{ env.MOVE }}-shard-*
           path: /tmp/grouped-inputs
@@ -165,7 +175,8 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          python "$NEIGHBOR/grouped_f11_ci.py" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
+          if [[ "$FAMILY" == f01 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
+          python "$NEIGHBOR/$script" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
       - uses: actions/upload-artifact@v4
         if: success()
         with:
@@ -180,6 +191,7 @@ jobs:
     timeout-minutes: 25
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -194,15 +206,16 @@ jobs:
           path: /tmp/grouped-src
       - uses: actions/download-artifact@v4
         with:
-          pattern: raw133-grouped-f11-child-*
+          pattern: raw133-grouped-${{ env.FAMILY }}-child-*
           path: /tmp/grouped-children
       - name: Join every exact child
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          python "$NEIGHBOR/grouped_f11_ci.py" parent /tmp/grouped-src /tmp/grouped-children /tmp/grouped-merged /tmp/grouped-parent
+          if [[ "$FAMILY" == f01 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
+          python "$NEIGHBOR/$script" parent /tmp/grouped-src /tmp/grouped-children /tmp/grouped-merged /tmp/grouped-parent
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-grouped-f11-parent
+          name: raw133-grouped-${{ env.FAMILY }}-parent
           path: /tmp/grouped-parent
           retention-days: 30
