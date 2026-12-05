@@ -80,6 +80,7 @@ jobs:
           lean -o /tmp/h215/H215CriticalPost.olean im-results/agent12-h215-counted-section/H215CriticalPost.lean 2>&1 | tee /tmp/h215/critical-post.log
           lean -o /tmp/h215/H215Root282Post.olean im-results/agent12-h215-counted-section/H215Root282Post.lean 2>&1 | tee /tmp/h215/root282-post.log
           lean -o /tmp/h215/H215PairSuffixPost.olean im-results/agent12-h215-counted-section/H215PairSuffixPost.lean 2>&1 | tee /tmp/h215/pair-suffix-post.log
+          lean -o /tmp/h215/H215CorridorBoundary.olean im-results/agent12-h215-counted-section/H215CorridorBoundary.lean 2>&1 | tee /tmp/h215/corridor-boundary.log
           ! grep -E 'sorryAx|declaration uses .sorry.' /tmp/h215/*.log
       - name: Optional kernel replay of literal checkpoint chain
         if: inputs.certify282
