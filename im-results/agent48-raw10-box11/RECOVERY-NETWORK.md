@@ -1,5 +1,12 @@
 # H013 arbitrary recovery-chain theorem (2026-12-05)
 
+## Structural reserve (current verified progress)
+
+The preceding exact-source CI run [47548740656](https://github.com/FlareZ123/bb6/actions/runs/47548740656), at `c62cb3e69d905f8a909a3aae2ccb2defba49c44c`, accepted H013Reserve, H013RecoveryBudget and H013Transient. Its artifact 15944243968 (SHA-256 `3c07b83911cc86b653b1169a2ff83c63e71c7a567ef4710ecd7e8d35207f0984`) contains exact original imports. The structural reserve is obtained by processing the frame kinds from the bottom out, applying counter/sealed n: 2^n(s−1), double: floor(s/2), pass: s−1. For a positive reserve at a power-of-two bottom, doubling the bottom size adds exactly the zero-phase nominal capacity. The existing ReserveInvariant is preserved by every ordinary A pair. This alone is not a blank-orbit invariant through exceptional carries.
+
+New `H013ReserveBridge.lean`: writing H(S)=ceil(S/2), each C0-staying recovery token t satisfies reserve(kind(t),H(S)) ≤ H(size(t,S)). Thus the whole mixed C0 prefix, first-child bridge through F2, and arbitrary F suffix admit a single sufficient reserve bound. `C0_mixed_recover_of_reserve` proves a source-faithful Feed path to an ordinary F network with even bottom and final size at least that positive reserve. The theorem covers arbitrary counter widths, arbitrary prefix/suffix lengths, both sealed and ordinary counters, and C0-staying second-child tokens. It does not cover C0 pass or F2 sealed/pass transients or prove exceptional preservation of ReserveInvariant. Lean 4.36.0-rc2 accepted this module locally against the recovered exact imports, with only standard axioms (propext, Quot.sound, and Classical.choice where applicable). New CI module included in the existing manual h013-exception target; not yet a new CI-accepted result. Next: compose with exact exceptional descent and extend to transient states, not enumerate more finite prefixes.
+
+
 Status: recovery chain and four-frame network accepted by exact-import CI; no Cover discharge.
 The local Lean 4.36.0-rc2 proof-body preflight used explicit signature-only
 stubs for the already accepted imported definitions/lemmas. The committed
