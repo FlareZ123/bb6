@@ -1,6 +1,6 @@
 # H013 stable typed markers and fourth overflow
 
-Status: theorem source prepared; focused exact-import CI pending. No new unconditional Cover row decision.
+Status: source accepted in Lean 4.36.0-rc2 at 8126c6d7de416876f873358da6bf7a9197007cf8, CI 47497651481; all printed theorem axioms matched the standard axiom gate. No new unconditional Cover row decision.
 
 ## Compositional normalization algebra
 
@@ -22,4 +22,4 @@ This composes j ordinary fourth-marker normalizations, the exceptional normaliza
 
 Example from the finite orbit: A34 has a=3, width 8, value 158. Here n=5,j=6,t=1, so the theorem predicts A36 with a=4,width 9,value 12. This is a parametric local path, not yet an authenticated blank-root proof of A34. The next fifth-marker overflow has a different pending C0 recovery and still needs analysis. Earlier source-accepted section and oracle machinery remain in STREAM-COUNTERS.md.
 
-Preflight: local Lean 4.36.0-rc2 typechecked the complete proof bodies against exact-signature dependency stubs, with three temporary placeholder proofs for ctxEval reductions; those placeholders are **not** in the committed source. The actual CI target checks the full imports and uses kernel decision reduction for those three finite contexts. A successful preflight is not a full proof until the source gate is green.
+Preflight: local Lean 4.36.0-rc2 typechecked the complete proof bodies against exact-signature dependency stubs, with three temporary placeholder proofs for ctxEval reductions; those placeholders are **not** in the committed source. The actual CI target checks the full imports and uses kernel decision reduction for those three finite contexts. The actual exact-import source gate is now green.

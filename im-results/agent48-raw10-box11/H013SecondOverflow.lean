@@ -87,8 +87,9 @@ theorem A_from_norm_feed {a k c : Nat} {L M : List Nat} {b : State}
   have htail := ho.then_offer (offer_inv b _ hb hq) [1,1,2,1] (F_close_A M)
   have hall : OpenRun (k+(c+11)) ⟨D,L,pairs 1 2 a++[1,1,2,1]⟩
       ⟨C,4::1::0::M,[]⟩ := by
-    apply hd.then_offer (inv_D _ hi) (pairs 1 2 a++[1,1,2,1])
-    simpa [offer_append] using htail
+    have hs : OpenRun (c+11) (offer b (pairs 1 2 a++[1,1,2,1]))
+        ⟨C,4::1::0::M,[]⟩ := by simpa only [offer_append] using htail
+    simpa [offer] using hd.then_offer (inv_D _ hi) (pairs 1 2 a++[1,1,2,1]) hs
   have hp : Path (k+(c+11)) ⟨D,L,pairs 1 2 a++[1,1,2,1]⟩
       ⟨C,4::1::0::M,[]⟩ := by
     simpa using (hall.sound
