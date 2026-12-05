@@ -103,20 +103,20 @@ private theorem zero_move (n : Nat) (R : List Bool) :
 /-- Reset all n low digits to zero and change the next digit 0→1. -/
 theorem init0 (v : V) (n : Nat) (L R : List Bool) :
     run0 (table v) (i0Cost n) (A (P n L) (d0++R)) =
-      some (A (P 0 L) (Z n++d1++R)) := by
+      some (A (P 0 L) (Z n++(d1++R))) := by
   have h1 := enter0 v (U n++false::L) R
   have h2 := sweepTwo v n (false::L) (d1++R)
-  have h3 := exit0 v L (Z n++d1++R)
+  have h3 := exit0 v L (Z n++(d1++R))
   exact join0 (join0 h1 h2) h3
 
 /-- Reset all n low digits to zero and change the next digit 1→2. -/
 theorem init1 (v : V) (n : Nat) (L R : List Bool) :
     run0 (table v) (i1Cost v n) (A (P n L) (d1++R)) =
-      some (A (P 0 L) (Z n++d2++R)) := by
+      some (A (P 0 L) (Z n++(d2++R))) := by
   have h1 := enter1 v (U n++false::L) R
   have h2 := sweepThree v n (false::L) (w "100"++R)
-  have h3 := exit1 v L (Z n++w "100"++R)
-  rw [zero_move] at h3
+  have h3 := exit1 v L (Z n++(w "100"++R))
+  rw [zero_move n (w "100"++R)] at h3
   exact join0 (join0 h1 h2) h3
 
 /-- Exhausted digit 2 is moved to the unary left stack in four steps. -/
@@ -161,7 +161,7 @@ private theorem init1Root (v : V) (n : Nat) (L : List Bool) :
   have h1 := enter1Root v (U n++false::L)
   have h2 := sweepThree v n (false::L) (w "100")
   have h3 := exit1 v L (Z n++w "100")
-  rw [zero_move] at h3
+  rw [zero_move n (w "100")] at h3
   exact join0 (join0 h1 h2) h3
 
 def rootCost (v : V) (n : Nat) : Nat :=
