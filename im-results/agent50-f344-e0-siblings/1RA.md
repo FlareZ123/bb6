@@ -5,10 +5,10 @@ First discovery run 47528591609; successful 1RA leaf-bank artifact 15935903818, 
 | id | table | status |
 |---|---|---|
 |3450|1RB0RC0LA1LB1LD1RA1LE1LA1RA0LF1LD---|open|
-|10718|1RB0RC0LA0LF1LD0RD1LE1RC1RA1LB0LA---|pair proof, source gate pending|
+|10718|1RB0RC0LA0LF1LD0RD1LE1RC1RA1LB0LA---|original-source Lean accepted 47529876291|
 |11784|1RB0RC0LA---1LD0RD1LE1RF1RA0LF0RB0LE|open|
 |11879|1RB0RC0LA---1LD0RD1LE1RF1RA0LF1RB0LE|open|
-|12307|1RB0RC0LA---1LD0RD1LE1RC1RA1LF0LA0LB|pair proof, source gate pending|
+|12307|1RB0RC0LA---1LD0RD1LE1RC1RA1LF0LA0LB|original-source Lean accepted 47529876291|
 |23425|1RB0RC0LA1LB1LD0LF1LE1LA1RA0LC0RE---|open|
 |23450|1RB0RC0LA1LB1LD0LF1LE0LE1RA0LC0RE---|open|
 |25711|1RB0RC0LA---1LD0RF1LE0LA1RA1LF1RC0LB|open|
@@ -17,6 +17,6 @@ First discovery run 47528591609; successful 1RA leaf-bank artifact 15935903818, 
 |26415|1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD0LF|open|
 |34324|1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA|open|
 
-10718 (false) and 12307 (true): same right-frontier family after 1053 steps in D. Left zipper P++T, right empty; for every arbitrary suffix L the exact 427-step macro returns P++B++L, with P=001001100110101010010 and B=11010101010101001. Induction gives unbounded executions for both tables. Copied-interface local Lean check passed. Original-source gate pending at commit.
+10718 (false) and 12307 (true): same right-frontier family after 1053 steps in D. Left zipper P++T, right empty; for every arbitrary suffix L the exact 427-step macro returns P++B++L, with P=001001100110101010010 and B=11010101010101001. Induction gives unbounded executions for both tables. Copied-interface local Lean check passed. Original-source Lean gate 47529876291 passed.
 
 Simulation leads, not proofs: 11784/11879 grow left with short periodic active frontier, 3450/23425/23450/25711/25991 sweep growing intervals, 26414/26415 share the expanding 110 prefix, 34324 has 100 and 110 blocks.

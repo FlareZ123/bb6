@@ -1248,3 +1248,5 @@ Recovery expanded to 0RA (no unresolved leaves in exact previous full bank), 0RD
 - 1LF 27883 explicit arbitrary-left-suffix 283-step / 9-cell pump, entry 1768, source commit 9f645dda, original source gate 47529623168 SUCCESS. Thus 7 of the 8 1LF hard rows still open. 
 - 1RA 10718/12307 shared arbitrary-left-suffix 427-step / 17-cell pump, entry 1053, commit 0dd477d5. Local copied-interface Lean test passed; actual source gate 47529876291 dispatched, pending at checkpoint. Both proofs are in im-results/agent50-f344-e0-siblings (OneLF27883.lean, OneRAPair.lean). If accepted, add separate wrappers for variant false/true before exact parent closure. 10 more 1RA leaves remain. Prioritize 11784/11879 left-frontier translation, then 10427/11529 and other sweeping families; simulation hints in reports, no claims without proof.
 - Final status: exact BB(6) remains unresolved; no whole Raw0 parent or Canonical37 decrement asserted. Useful commits all pushed. 
+
+- Final 1RA source gate 47529876291 SUCCESS, both 10718/12307 accepted for every compatible completion. 10 exact 1RA hard leaves still open.
