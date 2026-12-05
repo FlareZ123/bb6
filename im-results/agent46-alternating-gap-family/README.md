@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Separated dirty factor ancestry](SeparatedFactorAncestry.md): seven variants, arbitrary deficit, every newly generated noninitial separated double tag with >=2 intervening threes inherits its second low tag literally from the untouched input suffix.
+
 - [Complete B0 and unbounded one-run transport](TokenHandoff.md): all 1LC suffix cuts and all-nine unbounded common seams, exact token-decoder parity and primitive costs; [implementation](token-handoff.js), [17,200 diagnostics](test-token-handoff.js).
 
 - [Lifted dirty halt ancestry](LiftedHaltAncestry.md): all nine, arbitrary-depth ordinary-funded and one-collision/actual-peak-funded source stacks cannot first-even into **any** positively lifted dirty B halt tower; more generally no internal factor `20 3^a 20 3^b 4` with `b<=8`. Exact/sound terminal image closure, no root-domain invariant or literal decision. [Checker](lifted-halt-ancestry.js), [receipt](lifted-halt-ancestry-certificate.json).
