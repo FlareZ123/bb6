@@ -1,0 +1,42 @@
+name: Agent 46 extended exact counted source closure
+on:
+  push:
+    paths:
+      - 'im-results/agent46-alternating-gap-family/GapExtended*.lean'
+      - '.github/workflows/agent46-gap-extended.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile exact original source closure
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/a46-ext
+          cp im-results/agent8-coverage-contract/{Frontier,Symmetry,RootShift}.lean /tmp/a46-ext/
+          cp im-results/agent50-weighted-tnf-pilot/SparseZipper.lean /tmp/a46-ext/
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean /tmp/a46-ext/
+          cp im-results/agent46-alternating-gap-family/{GapKernel,GapExtendedKernel,GapExtendedDecoder,GapExtendedSpan,GapExtendedClock,GapExtendedOrbit,GapExtendedSource}.lean /tmp/a46-ext/
+          cd /tmp/a46-ext
+          export LEAN_PATH="$PWD"
+          for m in Frontier Symmetry RootShift SparseZipper SweepPumping GapKernel GapExtendedKernel GapExtendedDecoder GapExtendedSpan GapExtendedClock GapExtendedOrbit GapExtendedSource; do
+            lean -o "$m.olean" "$m.lean" 2>&1 | tee "$m.log"
+          done
+          if grep -E 'sorryAx|declaration uses .sorry.|native_decide' GapExtended*.log; then exit 1; fi
+          grep -F 'BB6Coverage.Agent46GapExt.never_iff' GapExtendedSource.log
+          grep -F 'BB6Coverage.Agent46GapExt.halt_iff' GapExtendedSource.log
+          grep -F 'BB6Coverage.Agent46GapExt.bounded_halt_span_score' GapExtendedSource.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent46-gap-extended
+          path: /tmp/a46-ext/
+          retention-days: 30
