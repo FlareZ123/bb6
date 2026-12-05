@@ -28,3 +28,7 @@ Next: F2/ordinary-F continuation and its interaction with the actual
 pending-token grammar; prove enough capacity at authentic exceptional
 entries. The full pending stack may contain several 12 tokens, and the
 arithmetic capacity hypotheses above are not yet a global orbit invariant.
+
+## Sealed F counters (candidate)
+
+The `H013Seal.lean` extension is needed for post-overflow words: the highest bit is encoded as `5` (zero) or `01` (one); the other high bits retain the ordinary encoding, with fixed low zero and initial `1`. Width zero is `15`. Each of r F calls advances phase by one and wraps q times, requesting exactly q F calls from the suffix. Exact clock potential: K+10 pop(out)+15 q = 43 r+10 pop(in)+tail clock. Ordinary counter wrap correction was 11; sealed correction is 15. `101` is a unit-demand F->F pass of cost 28 per request. Local signature-stub preflight succeeded, four elementary context proofs still require exact-import gate. No global closure claimed.
