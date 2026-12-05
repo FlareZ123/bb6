@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context,SecondOverflow,TypedMarker,BatchMarker,Ripple,Demand,Exception}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context,SecondOverflow,TypedMarker,BatchMarker,Ripple,Demand,Exception,Descent}.lean /tmp/patch-check/
           cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
@@ -61,12 +61,14 @@ jobs:
             exit 0
           fi
           if [ '${{ inputs.target }}' = h013-exception ]; then
-            for m in H013Separator H013Frames H013StreamNorm H013BinaryCarry H013PairRange H013NestedCarry H013AReturn H013MarkerRange H013UnaryMarker H013AOverflow H013Context H013SecondOverflow H013TypedMarker H013BatchMarker H013Ripple H013Demand H013Exception; do
+            for m in H013Separator H013Frames H013StreamNorm H013BinaryCarry H013PairRange H013NestedCarry H013AReturn H013MarkerRange H013UnaryMarker H013AOverflow H013Context H013SecondOverflow H013TypedMarker H013BatchMarker H013Ripple H013Demand H013Exception H013Descent; do
               lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
             done
             if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
             grep -F "H013Separator.A_radix_to_exception' depends on axioms:" H013Demand.log
             grep -F "H013Separator.TriCarry.sound' depends on axioms:" H013Exception.log
+            grep -F "H013Separator.radix_locate_exception' depends on axioms:" H013Descent.log
+            grep -F "H013Separator.radix_even_exception' depends on axioms:" H013Descent.log
             exit 0
           fi
           if [ '${{ inputs.target }}' = h013-ripple ]; then
