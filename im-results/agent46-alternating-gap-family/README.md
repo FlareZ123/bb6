@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Extended quadratic primitive clock](GapClockExtended.md): counted streaming graph proofs for 1LC/0LC/0LE, exact all-word return/halt clock bounds and weighted final-span reductions. All nine covered at paper level; no new source acceptance or literal verdict. [Checker](clock-extended.js), [receipt](clock-extended-certificate.json).
+
 - [Separated dirty factor ancestry](SeparatedFactorAncestry.md): seven variants, arbitrary deficit, every newly generated noninitial separated double tag with >=2 intervening threes inherits its second low tag literally from the untouched input suffix.
 
 - [Complete B0 and unbounded one-run transport](TokenHandoff.md): all 1LC suffix cuts and all-nine unbounded common seams, exact token-decoder parity and primitive costs; [implementation](token-handoff.js), [17,200 diagnostics](test-token-handoff.js).
