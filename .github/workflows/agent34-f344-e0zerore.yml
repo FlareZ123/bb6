@@ -18,6 +18,10 @@ on:
         description: Finish exact saved E0 residual banks with proved symbolic leaves
         type: boolean
         default: false
+      resume_symbolic:
+        description: Reuse the hash-pinned completed objects from earlier timed-out symbolic parent builds
+        type: boolean
+        default: false
       home_upstream:
         description: Check exact home-language FAR witnesses for the remaining 0RD leaves
         type: boolean
@@ -207,6 +211,7 @@ jobs:
       NAME: ${{ matrix.name }}
       BOUND: ${{ matrix.bound || 14413 }}
       SYMBOLIC: ${{ inputs.symbolic_upstream }}
+      RESUME_SYMBOLIC: ${{ inputs.resume_symbolic }}
       RESUME: ${{ inputs.resume_upstream }}
       FAR: ${{ inputs.far_upstream }}
       DEEP: ${{ inputs.deep_upstream }}
@@ -335,7 +340,32 @@ jobs:
             if [[ "$SYMBOLIC" == true ]]; then generator=("$d/finish_symbolic.py" "$d/ZeroRB1446.lean" "$d/ZeroRB1624.lean" "$d/ZeroRC19496.lean" "$d/ZeroRD2273.lean" "$d/ZeroRF33200.lean" "$d/OneLAPair.lean" "$d/OneLA17176.lean" "$d/OneLA17181.lean" "$d/OneLA26093.lean" "$d/ZeroLF944.lean" "$d/ZeroLF5240.lean" "$d/ZeroLF5271.lean" "$d/ZeroLF13914.lean" "$d/ZeroLFPair.lean" "$d/ZeroLFRecursion.lean" "$d/ZeroLF5522.lean" "$d/ZeroLF5598.lean" im-results/agent34-f344-f1rd/emit_late.py); fi
             provenance=()
             for f in "${generator[@]}"; do provenance+=(--provenance-input "$f"); done
-            python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" "${provenance[@]}" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
+            reuse_manifest="$root/prior/manifest.json"
+            reuse_dir="$root/prior/compiled"
+            if [[ "$RESUME_SYMBOLIC" == true ]]; then
+              test "$SYMBOLIC" = true
+              case "$MOVE:$BOUND" in
+                0RB:14413) recovery_run=47516307303; recovery_id=15933306417; recovery_sha=72dc56518edb903d52691b79c56a04ae3fea6ddbc5e44ac2f9bd1727f72a1f82; recovery_ref=f72ec016b037ff8c6437d8dc5b2531749651cac1 ;;
+                0RC:14413) recovery_run=47516307303; recovery_id=15933735583; recovery_sha=165a0872cc03f2cf5bf9cfe5c706e22a426f275f7a449e1084983968545f02eb; recovery_ref=f72ec016b037ff8c6437d8dc5b2531749651cac1 ;;
+                1LA:22000) recovery_run=47518267052; recovery_id=15933379552; recovery_sha=2dff8593e502398f9130b89fdf28a87bd2735d0b7997753bd01c960718a5582b; recovery_ref=39af453194b986e80bb6ebc1ab4b23e8d1ff0196 ;;
+                *) exit 2 ;;
+              esac
+              export GH_TOKEN=${{ github.token }}
+              test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$recovery_id" --jq .workflow_run.id)" = "$recovery_run"
+              test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$recovery_run" --jq .head_sha)" = "$recovery_ref"
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$recovery_id/zip" > "$root/recovery.zip"
+              echo "$recovery_sha  $root/recovery.zip" | sha256sum -c
+              mkdir -p "$root/recovery"
+              unzip -q "$root/recovery.zip" -d "$root/recovery"
+              cmp "$root/data/$MOVE.json" "$root/recovery/data/$MOVE.json"
+              printf '%s\n' "$recovery_run $recovery_id $recovery_sha $recovery_ref" > "$root/recovery-receipt.txt"
+              python "$d/recover_symbolic.py" "$root/generated" "$root/recovery/compiled" "$root/recovery/audit.log" "$NAME"
+              reuse_manifest="$root/recovery/partial-manifest.json"
+              reuse_dir="$root/recovery/compiled"
+              python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --manifest-only --allow-missing-objects --require-source-copy --artifact-dir "$reuse_dir" --manifest "$reuse_manifest" --label "raw0-e0-$MOVE-recovered-partial" --provenance-input "$root/recovery-receipt.txt" "$root/generated/$bank.lean"
+              provenance+=(--provenance-input "$root/recovery-receipt.txt" --provenance-input "$reuse_manifest" --provenance-input "$d/recover_symbolic.py")
+            fi
+            python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$reuse_manifest" --precompiled-dir "$reuse_dir" --manifest "$root/manifest.json" "${theorem_args[@]}" "${provenance[@]}" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
             if [[ "$bank" != *LeafBank ]]; then
               python im-results/agent4-raw109/audit_axioms.py "$root/audit.log" "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed"
             else
