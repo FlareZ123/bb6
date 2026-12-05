@@ -12,7 +12,7 @@ macro_rules
     `([$xs.toArray,*])
 
 inductive V where
-  | lc_la | lc_rb | le_rb | la_rb | ra_rb | lb_rb
+  | lc_la | lc_rb | le_rb | la_rb | ra_rb | lb_rb | ra_la | rb_rb
   deriving DecidableEq, Repr
 
 def table (v : V) : PartialMachine := fun s => match s.1.val, s.2 with
@@ -21,11 +21,12 @@ def table (v : V) : PartialMachine := fun s => match s.1.val, s.2 with
       | .lc_la | .lc_rb => ⟨false,false,2⟩
       | .le_rb => ⟨false,false,4⟩
       | .la_rb => ⟨true,false,0⟩
-      | .ra_rb => ⟨true,true,0⟩
+      | .ra_rb | .ra_la => ⟨true,true,0⟩
+      | .rb_rb => ⟨true,true,1⟩
       | .lb_rb => ⟨true,false,1⟩))
   | 1, false => some (some ⟨true,true,2⟩)
   | 1, true => some (some (match v with
-      | .lc_la => ⟨false,false,0⟩
+      | .lc_la | .ra_la => ⟨false,false,0⟩
       | _ => ⟨true,true,1⟩))
   | 2, false => some (some ⟨false,true,3⟩)
   | 2, true => some (some ⟨true,true,5⟩)
@@ -49,7 +50,7 @@ abbrev Z (n : Nat) : List Bool := rep d0 n
 def P (n : Nat) (L : List Bool) : List Bool :=
   w "01" ++ U n ++ false::L
 
-def pre1 (v : V) : Nat := match v with | .lc_la => 11 | _ => 7
+def pre1 (v : V) : Nat := match v with | .lc_la => 11 | .ra_la => 9 | _ => 7
 def i0Cost (n : Nat) : Nat := 6+4*n+4
 def i1Cost (v : V) (n : Nat) : Nat := pre1 v+4*n+5
 
@@ -186,6 +187,7 @@ theorem rootCost_recurrence (v : V) (n : Nat) :
 def entry (v : V) : Nat := match v with
   | .lc_la => 27 | .lc_rb => 27 | .le_rb => 39
   | .la_rb => 28 | .ra_rb => 25 | .lb_rb => 37
+  | .ra_la => 25 | .rb_rb => 35
 
 private theorem entry_ok (v : V) :
     run0 (table v) (entry v) ⟨0,[],[]⟩ = some (A (P 1 []) []) := by
@@ -238,4 +240,16 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
   BB6.Agent29D116TernaryCounter.never .lb_rb m hm
 #print axioms never
 end LB_RB
+namespace RA_LA
+def table := BB6.Agent29D116TernaryCounter.table .ra_la
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent29D116TernaryCounter.never .ra_la m hm
+#print axioms never
+end RA_LA
+namespace RB_RB
+def table := BB6.Agent29D116TernaryCounter.table .rb_rb
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent29D116TernaryCounter.never .rb_rb m hm
+#print axioms never
+end RB_RB
 end BB6.Agent29D116TernaryCounter
