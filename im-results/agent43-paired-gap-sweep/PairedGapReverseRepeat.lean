@@ -16,10 +16,10 @@ theorem reversePlan_phase (p : PosPhase) (a g : Nat) :
   cases g with
   | zero => cases p <;> rfl
   | succ h =>
-    have he : (h+1)%2=0 ↔ ¬ h%2=0 := by omega
-    cases p <;> simp only [reversePlan,reversePhase,he,PosPhase.noConfusion,
-      before001,altRun,altEven,altOne,after0011,ReversePlan.comp,copyGap]
-    all_goals split <;> simp_all [altEven,altOne,after0011,ReversePlan.comp,copyGap]
+    cases p <;> by_cases he : h%2=0 <;>
+      have hn : (h+1)%2=0 ↔ ¬ h%2=0 := by omega
+    all_goals simp [reversePlan,reversePhase,hn,before001,altRun,altEven,altOne,
+      after0011,ReversePlan.comp,copyGap,he]
 
 theorem reversePlan_head_A (a b g : Nat) :
     (reversePlan .a a g).first=(reversePlan .a b g).first := by
