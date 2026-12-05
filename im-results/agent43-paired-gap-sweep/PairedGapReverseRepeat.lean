@@ -96,19 +96,20 @@ theorem compiledPhase_ac (p : PosPhase) (gs : List Nat) (hp : p=.a ∨ p=.c) :
   induction gs with
   | nil => exact hp
   | cons g gs ih =>
-    rcases ih with h|h <;> rw [compiledPhase,h] <;> simp [reversePhase] <;> split <;> simp
+    rcases ih with h|h <;> rw [compiledPhase,h] <;> simp [reversePhase] <;> omega
 
-theorem reversePhase_swap (p : PosPhase) (g : Nat) :
+theorem reversePhase_swap (p : PosPhase) (g : Nat) (hp : p=.a ∨ p=.c) :
     reversePhase (if p=.a then .c else .a) g =
       (if reversePhase p g=.a then .c else .a) := by
-  cases p <;> simp [reversePhase] <;> split <;> simp
+  rcases hp with rfl|rfl <;> by_cases he : g%2=0 <;> simp [reversePhase,he]
 
-theorem compiledPhase_swap (p : PosPhase) (gs : List Nat) :
+theorem compiledPhase_swap (p : PosPhase) (gs : List Nat) (hp : p=.a ∨ p=.c) :
     compiledPhase (if p=.a then .c else .a) gs =
       (if compiledPhase p gs=.a then .c else .a) := by
   induction gs with
   | nil => rfl
-  | cons g gs ih => rw [compiledPhase,compiledPhase,ih,reversePhase_swap]
+  | cons g gs ih =>
+    rw [compiledPhase,compiledPhase,ih,reversePhase_swap _ _ (compiledPhase_ac p gs hp)]
 
 theorem compiledPhase_doubled (p : PosPhase) (gs : List Nat)
     (hp : p=.a ∨ p=.c) : compiledPhase p (gs++gs)=p := by
@@ -116,10 +117,10 @@ theorem compiledPhase_doubled (p : PosPhase) (gs : List Nat)
   rcases compiledPhase_ac p gs hp with h|h
   · rcases hp with rfl|rfl
     · rw [h]; exact h
-    · have h' := compiledPhase_swap .c gs
+    · have h' := compiledPhase_swap .c gs (Or.inr rfl)
       simpa [h] using h'
   · rcases hp with rfl|rfl
-    · have h' := compiledPhase_swap .a gs
+    · have h' := compiledPhase_swap .a gs (Or.inl rfl)
       simpa [h] using h'
     · rw [h]; exact h
 
@@ -193,7 +194,7 @@ theorem reverse_doubled_stable_audit (p : PosPhase) (a : Nat) (pre : List Nat)
     (compileReverse p a w).phase=p ∧
     (compileReverse p f w).phase=p ∧ (compileReverse p f w).first=f := by
   dsimp only
-  have hlen : 2≤(pre++pre).length := by cases pre <;> simp_all
+  have hlen : 2≤(pre++pre).length := by cases pre <;> simp_all <;> omega
   exact ⟨by rw [compileReverse_phase]; exact compiledPhase_doubled p pre hp,
     by rw [compileReverse_phase]; exact compiledPhase_doubled p pre hp,
     compileReverse_head_two p _ _ _ hlen⟩
