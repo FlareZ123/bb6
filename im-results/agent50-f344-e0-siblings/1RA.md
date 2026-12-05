@@ -1,0 +1,22 @@
+# E0=1RA: exact new hard-leaf bank
+First discovery run 47528591609; successful 1RA leaf-bank artifact 15935903818, SHA256 95f1e0cf732d56a8b8a3ef1f823d477b1d48f1c2ab3ea2ee2210de6e7d6d17ce.
+36088 initial open rows; 2 late holes; 20 hard residuals; 8 direct certificates accepted; 12 exact rows remain in remaining_fresh.json.
+
+| id | table | status |
+|---|---|---|
+|3450|1RB0RC0LA1LB1LD1RA1LE1LA1RA0LF1LD---|open|
+|10718|1RB0RC0LA0LF1LD0RD1LE1RC1RA1LB0LA---|pair proof, source gate pending|
+|11784|1RB0RC0LA---1LD0RD1LE1RF1RA0LF0RB0LE|open|
+|11879|1RB0RC0LA---1LD0RD1LE1RF1RA0LF1RB0LE|open|
+|12307|1RB0RC0LA---1LD0RD1LE1RC1RA1LF0LA0LB|pair proof, source gate pending|
+|23425|1RB0RC0LA1LB1LD0LF1LE1LA1RA0LC0RE---|open|
+|23450|1RB0RC0LA1LB1LD0LF1LE0LE1RA0LC0RE---|open|
+|25711|1RB0RC0LA---1LD0RF1LE0LA1RA1LF1RC0LB|open|
+|25991|1RB0RC0LA---1LD0RF1LE1LD1RA1LF1RC0LB|open|
+|26414|1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD1LE|open|
+|26415|1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD0LF|open|
+|34324|1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA|open|
+
+10718 (false) and 12307 (true): same right-frontier family after 1053 steps in D. Left zipper P++T, right empty; for every arbitrary suffix L the exact 427-step macro returns P++B++L, with P=001001100110101010010 and B=11010101010101001. Induction gives unbounded executions for both tables. Copied-interface local Lean check passed. Original-source gate pending at commit.
+
+Simulation leads, not proofs: 11784/11879 grow left with short periodic active frontier, 3450/23425/23450/25711/25991 sweep growing intervals, 26414/26415 share the expanding 110 prefix, 34324 has 100 and 110 blocks.
