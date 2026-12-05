@@ -127,7 +127,7 @@ theorem terminal (j : Nat) :
     calc
       _ = rep [true] 2 ++ (rep [true] (2*(3*j+1)) ++ O) := rfl
       _ = rep [true] (2+2*(3*j+1)) ++ O := by rw [reps_add,List.append_assoc]
-      _ = _ := by rw [show 2+2*(3*j+1)=3*(2*j+1)+1 by omega,reps_add,List.append_assoc]
+      _ = _ := by rw [show 2+2*(3*j+1)=3*(2*j+1)+1 by omega,reps_add,List.append_assoc]; rfl
   rw [e] at H1
   have H2 := sweep (2*j+1) [true,true,true] (true::O)
   have H3 := finish0 (rep Q (2*j+1) ++ [true,true,true]) []
@@ -137,8 +137,7 @@ theorem terminal (j : Nat) :
 def phase (n : Nat) : Fin 3 := ⟨n%3,by omega⟩
 theorem phaseSucc (n : Nat) : phase (n+1) = phase n + 1 := by
   apply Fin.ext
-  simp [phase,Fin.val_add]
-  omega
+  simp [phase,Fin.val_add] <;> omega
 theorem add12 (r : Fin 3) : (r+1)+2=r := by
   apply Fin.ext
   simp [Fin.val_add] <;> omega
