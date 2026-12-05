@@ -158,3 +158,7 @@ H215Frame passed original-source CI 47521402617. H215TerminalScan proves termina
 ### Double separator residue two
 
 The first source run 47522372152 detected the `pushCorridor` unfolding mismatch in TerminalScan; fixed at 1821adb, source run 47522586938 succeeded including Payload. H215DoubleTwo now proves that for k≥7,b≥8, both left parities and residual flags, a double section with separator 3q+2 reduces to PayloadCut of strictly increased nominal mass, with a decrease of the inner alternating length by at most three. It uses no bounded simulation. Local interface preflight passed; original-source CI pending. Remaining: double residue 1, small leading/inner blocks, general payload frames, extended tails and a root-linked invariant. No machine verdict or global frontier decrement.
+
+### All double separator residues
+
+H215DoubleTotal supplies exact residue-one corridor transport and combines residues 0,1,2 into double_all_reduce for k≥7,b≥8 and mass≥32. Every return has strictly increased nominal mass, with a precise output in MarkedOutcome, PayloadCut or a new corridorPayload (right V^v followed by triple suffix). The last two classes still require closure. Local interface preflight passed; original-source CI pending. No new machine verdict. 
