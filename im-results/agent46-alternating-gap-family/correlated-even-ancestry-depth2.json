@@ -1,0 +1,35 @@
+{
+  "checks": 1350,
+  "report": [
+    {
+      "f": "0RB",
+      "depth": 2,
+      "shapes": 39,
+      "nodes": 13576,
+      "even": 1404,
+      "matching": 27,
+      "halt": 22,
+      "ray": 28,
+      "cycle": 1,
+      "closedCycle": 1,
+      "cap": 0,
+      "unknown": [],
+      "hits": []
+    },
+    {
+      "f": "1LA",
+      "depth": 2,
+      "shapes": 39,
+      "nodes": 13742,
+      "even": 1468,
+      "matching": 27,
+      "halt": 22,
+      "ray": 54,
+      "cycle": 2,
+      "closedCycle": 2,
+      "cap": 0,
+      "unknown": [],
+      "hits": []
+    }
+  ]
+}
