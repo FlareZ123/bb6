@@ -63,6 +63,42 @@ def token_name(t,w,tok):
     if t=="D":return "first" if tok==(1,2) else "second"
     return {"O":"counter","S":"sealed","T":"pass"}[t]
 
+# Capture the finite control contexts actually needed outside the
+# extended radix grammar. No assertion that this set is closed.
+ctx_counts=collections.Counter()
+ctx_examples={}
+orig_norm=h.normalize
+@lru_cache(maxsize=100000)
+def norm_instrument(L):
+    if not L:return 5,"E",(),()
+    net=h.parsenet(L)
+    if net is not None:
+        if h.netsafe(net,1):
+            k,nt=h.netadvance(net,1)
+            return k,"F",h.netenc(nt),()
+        return h.normnet_exc(net)
+    j=1
+    for jj in range(1,len(L)):
+        if L[jj]==1 and h.parsenet(L[jj:]) is not None:
+            j=jj;break
+    P,T=L[:j],L[j:];P0=P;q="D";U=();k=0;rs=[];tc=0
+    for _ in range(100000):
+        if h.front(q,P,U):
+            key=(P0,tuple(rs),q,P,U,k-tc)
+            ctx_counts[key]+=1
+            if len(P0)<=12 and len(rs)<=12:
+                ctx_examples[key]=ctx_examples.get(key,0)+1
+            return k,q,P+T,U
+        if q in "BD" and not P:
+            kk,q,T,UU=norm_instrument(T);tc+=kk;k+=kk;rs.append(q+''.join(map(str,UU)));U=UU+U
+            if q=="HALT":return k,q,T,U
+            continue
+        z=h.nextstep(q,P,U)
+        if z is None:return k,"HALT",P+T,U
+        kk,q,P,U=z;k+=kk
+    raise RuntimeError("context cap",q)
+h.normalize=norm_instrument
+
 orig=h.normnet_exc
 def instrument(net):
     global depth,max_depth
@@ -117,4 +153,8 @@ for e in range(int(sys.argv[1]) if len(sys.argv)>1 else 250):
     if e%50==0:print("epoch",e,"A",i,"events",len(h.events),"max nested exception depth",max_depth,flush=True)
 print("TRANSITIONS")
 for key,n in sorted(counts.items()):print(key,n)
-print("unparsed examples",bad)
+print("unparsed examples",bad[:3])
+print("CONTEXTS",len(ctx_counts),"max prefix",max(map(lambda k:len(k[0]),ctx_counts),default=0))
+for key,n in ctx_examples.items():
+    if n>=2 or len(key[0])<=6:print("CTX",key,n)
+
