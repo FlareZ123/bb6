@@ -35,7 +35,7 @@ theorem c0_suffix_outcome (s a r mass : Nat) (w : Tape) (hr : r≤1)
   by_cases hs : s=2
   · subst s
     exact .terminal _ 0 r 2 hk hr (by omega) (by omega) (by simp [terminalSize,c0Size] at hm ⊢; omega)
-  · have ht : c0Tail s=markTail := by simp [c0Tail,hs,markTail]
+  · have ht : c0Tail s=markTail := by simp [c0Tail,hs,markTail] <;> rfl
     rw [ht]
     exact .terminal _ 0 r 1 hk hr (by omega) (by omega) (by simp [terminalSize,c0Size,hs] at hm ⊢; omega)
 
