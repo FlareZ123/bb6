@@ -90,8 +90,9 @@ theorem Cert.closed (C : Cert) (M : Table)
     (match (C.atRow l).lookup (keyCode k) with
       | none => false
       | some row => decide (row.key = k))) = true at hhas
-  have hi : l < C.rows.size := of_decide_eq_true (Bool.and_eq_true.mp hhas).1
-  have hh := (Bool.and_eq_true.mp hhas).2
+  simp only [Bool.and_eq_true] at hhas
+  have hi : l < C.rows.size := of_decide_eq_true hhas.1
+  have hh := hhas.2
   cases hrow : (C.atRow l).lookup (keyCode k) with
   | none => simp [hrow] at hh
   | some row =>
