@@ -1,0 +1,9 @@
+# F03 paired affine-growth proof certificates (not yet Lean-accepted)
+
+Two B1-hole tables share the exact blank-accessible section
+`A0 ; L=[] ; R=0 1^(6k+7) 000 1^(6k+9) 0001`.
+The left stack includes the scanned symbol, and both stacks are near-to-far with infinite trailing zeros omitted. For the first table entry is at step 256, for the second 232. Their exact return maps replace k by k+1, in 288k+512 and 240k+440 primitive steps, respectively.
+
+The included `f03_affine_pair.cjs` independently checks a 12-pump symbolic trace for each table. Every run length is an integer affine form a*k+c*j+b. Ordinary steps universally quantify k>=0; inside a pump with m*k repetitions the domain is k>=1, 0<=j<m*k. The minimum over j is at either endpoint, so positivity is established by checking the nonnegative slopes and the values at k=1. A primitive pop is accepted only when the length is identically one or its predecessor is universally positive. A pump validates a fixed positive primitive sequence from S(k,j) to S(k,j+1); induction on j gives S(k,m*k), and the k=0 case is the identity. Substitution gives the next ordinary affine state. Blank entry and the final exact section equality are independently checked. Thus the schedules are exact arithmetic induction certificates, not extrapolated costs from sample points. No undefined B1 instruction occurs. For each k the run has positive length, and the invariant gives an infinite sequence of defined steps for every completion of either partial table.
+
+Reproduce with `node f03_affine_pair.cjs`. Formal port to Lean remains necessary; do not claim these two Covers have been kernel-accepted. The other three late-query F03 residuals have separate accepted source proofs (CI 47487711510). F03 grouped conditional receiving audit 47487573652 is queued. Of 12 F03 exact literal obligations, 3 are Lean-accepted, 2 have these standalone induction certificates, 7 remain unresolved.
