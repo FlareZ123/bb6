@@ -66,3 +66,7 @@ All states in the two zero classes are impossible independently of their actual 
 The exact regular filter has only 12 states (current relative coordinate mod3 and accumulated F4 hash) and can be conjoined with exact range or inverse languages. Do not silently use it on an alphabet that clamps gaps >=5 to 5: such a clamping loses their residues. For 1RA, conjoining it with the descending exact range up to depth120 still leaves nonempty intersections with the arbitrary-m>=99 lifted B cylinder and with 3* B Sigma*. This is a genuine remaining obstruction, not evidence that either is reachable.
 
 Reproduce with node checksum.js: all common/F0 equalities, finite affine permutations, and 55,987 exact DFA checks passed. The two checksum conservation claims are the local equations plus induction, not the sample tests. The seven nonconserved variants each have a checksum-zero even boundary in the first 100 actual phases, so do not generalize the nonzero invariant to them. No complete literal or Cover decision follows.
+
+## Kernel-checked standalone proof
+
+[ChecksumCore.lean](ChecksumCore.lean) checks the finite-field transfer identities by kernel `decide`, and proves `blankNonzero` and `blankCanonicalNonzero` by induction for both copied literal zipper tables. Locally accepted by Lean 4.36.0-rc2; `#print axioms` reports only `[propext]` for both. The zipper model is standalone: an import-level equivalence theorem to the repository's original semantics remains to be supplied. This is not a literal decision or Cover.
