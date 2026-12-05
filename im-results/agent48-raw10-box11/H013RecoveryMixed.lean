@@ -207,15 +207,37 @@ theorem cMixSize_zero (ts : List CMixToken) : cMixSize ts 0=0 := by
   | nil => rfl
   | cons t ts ih => simp [cMixSize,CMixToken.size,ih]
 
+theorem cPad_even (n : Nat) (blocks : List (List Bool)) (he : EvenBlocks blocks) :
+    EvenBlocks (cPadBlocks n blocks) := by
+  cases blocks with
+  | nil => trivial
+  | cons xs rest =>
+    obtain ⟨hx,hr⟩ := he
+    cases n with
+    | zero => exact ⟨hx,hr⟩
+    | succ n => exact ⟨by simp [List.replicate_succ,bval],hr⟩
+
+theorem cPad_bottom_even (n : Nat) (blocks : List (List Bool)) (bs : List Bool)
+    (he : bval bs%2=0) :
+    bval (cPadBottom n blocks bs)%2=0 := by
+  cases blocks with
+  | nil =>
+    cases n with
+    | zero => exact he
+    | succ n => simp [cPadBottom,List.replicate_succ,bval]
+  | cons xs rest => exact he
+
 theorem C0_recover_mixed (ts : List CMixToken) (blocks : List (List Bool))
     (bs : List Bool) (T : List Nat) (hT : GoodWord T)
     (hfit : 0<cMixSize ts (cSize blocks bs)) :
     ∃ blocks' cs K, cSize blocks' cs=cMixSize ts (cSize blocks bs) ∧
+      (EvenBlocks blocks → EvenBlocks blocks') ∧
+      (bval bs%2=0 → bval cs%2=0) ∧
       Feed K ⟨C,cChainWord blocks (bitsL bs++T),[0]⟩
         (ts.map CMixToken.word).flatten
         ⟨C,cChainWord blocks' (bitsL cs++T),[0]⟩ := by
   induction ts generalizing blocks bs with
-  | nil => exact ⟨blocks,bs,0,rfl,.nil _⟩
+  | nil => exact ⟨blocks,bs,0,rfl,id,id,.nil _⟩
   | cons tok rest ih =>
     have hs : 2<cSize blocks bs := by
       by_cases h : cSize blocks bs≤2
@@ -225,33 +247,52 @@ theorem C0_recover_mixed (ts : List CMixToken) (blocks : List (List Bool))
       cChain_binary_range blocks 2 bs T hT ((cSize_iff blocks bs 2).1 hs)
     have hsub := hu.size_sub hl hv
     have hg := cChain_good blocks (good_append (bits_good bs) hT)
+    have he (h : EvenBlocks blocks) : EvenBlocks us :=
+      (hu.lift_even (r := 1) h).1
+    have hep (h : bval bs%2=0) : bval ds%2=0 := by
+      rw [hv]
+      cases blocks with
+      | nil => simp [cDemand,h]
+      | cons xs rest =>
+        have hd : ∀ blocks r, cDemand blocks (2*r)%2=0 := by
+          intro blocks
+          induction blocks with
+          | nil => intro r; simp [cDemand]
+          | cons xs rest ih => intro r; exact ih _
+        have hh := hd (xs::rest) 1
+        omega
     have hstep : ∃ vs es j, cSize vs es=tok.size (cSize blocks bs) ∧
+        (EvenBlocks blocks → EvenBlocks vs) ∧
+        (bval bs%2=0 → bval es%2=0) ∧
         Feed j ⟨C,cChainWord blocks (bitsL bs++T),[0]⟩ tok.word
           ⟨C,cChainWord vs (bitsL es++T),[0]⟩ := by
       cases tok with
       | counter n =>
         let vs := List.replicate (n+1) false::us
-        refine ⟨vs,ds,13+6*(n+1)+k,?_,?_⟩
+        refine ⟨vs,ds,13+6*(n+1)+k,?_,?_,hep,?_⟩
         · simp only [vs,cSize,List.length_replicate,bval_zeros,Nat.sub_zero,
             CMixToken.size,if_neg (by omega : ¬ cSize blocks bs≤2)]
           rw [show (cSize us ds+1)/2=(cSize blocks bs-1)/2 by omega]
+        · intro h; exact ⟨by simp [bval_zeros],he h⟩
         · simpa only [vs,CMixToken.word,cChainWord,cLayer,bits_zeros] using
             C0_recover_ones (n+1) ht.tail hg
       | second =>
-        refine ⟨[]::us,ds,13+k,?_,?_⟩
+        refine ⟨[]::us,ds,13+k,?_,fun h => ⟨rfl,he h⟩,hep,?_⟩
         · simp only [cSize,List.length_nil,Nat.pow_zero,Nat.one_mul,bval,Nat.sub_zero,
             CMixToken.size,if_neg (by omega : ¬ cSize blocks bs≤2)]
           omega
         · simpa [CMixToken.word,cChainWord,cLayer,bitsL,pairs] using C0_recover_ones 0 ht.tail hg
       | sealed n =>
-        refine ⟨cPadBlocks (n+2) us,cPadBottom (n+2) us ds,18+6*n+k,?_,?_⟩
+        refine ⟨cPadBlocks (n+2) us,cPadBottom (n+2) us ds,18+6*n+k,?_,
+          fun h => cPad_even _ _ (he h),fun h => cPad_bottom_even _ _ _ (hep h),?_⟩
         · rw [cPad_size,CMixToken.size,if_neg (by omega : ¬ cSize blocks bs≤2)]
           rw [show cSize us ds=cSize blocks bs-2 by omega]
         · rw [cPad_word]
           exact C0_recover_sealed n ht.tail hg
-    obtain ⟨vs,es,j,hcap,h1⟩ := hstep
-    obtain ⟨ws,fs,m,hcap',h2⟩ := ih vs es (by simpa [hcap,cMixSize] using hfit)
-    exact ⟨ws,fs,j+m,by simpa [hcap,cMixSize] using hcap',by simpa using h1.append h2⟩
+    obtain ⟨vs,es,j,hcap,hv',hp',h1⟩ := hstep
+    obtain ⟨ws,fs,m,hcap',hw',hf',h2⟩ := ih vs es (by simpa [hcap,cMixSize] using hfit)
+    exact ⟨ws,fs,j+m,by simpa [hcap,cMixSize] using hcap',
+      fun h => hw' (hv' h),fun h => hf' (hp' h),by simpa using h1.append h2⟩
 
 #print axioms C0_recover_sealed
 #print axioms C0_recover_pass
