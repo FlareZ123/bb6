@@ -4,7 +4,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [both, h013-a-range]
+        options: [both, h013-a-range, h369-a-range]
         default: both
 permissions:
   contents: read
@@ -26,7 +26,7 @@ jobs:
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
           cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
           if [ '${{ inputs.target }}' = h013-a-range ]; then
@@ -39,7 +39,17 @@ jobs:
             done
             exit 0
           fi
-          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H013NestedCarry H013AReturn H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange H369NestedCarry; do
+          if [ '${{ inputs.target }}' = h369-a-range ]; then
+            for m in H369Separator H369Frames H369StreamNorm H369BinaryCarry H369PairRange H369NestedCarry H369AReturn; do
+              lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+            done
+            if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
+            for theorem in A_alt_first A_alt_second A_alt_pair A_alt_range A_alt_binary_range; do
+              grep -E "H369Separator.${theorem}' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" H369AReturn.log
+            done
+            exit 0
+          fi
+          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H013NestedCarry H013AReturn H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange H369NestedCarry H369AReturn; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
@@ -56,12 +66,12 @@ jobs:
           grep -F "H013Separator.feed_binary_range_tail' depends on axioms:" H013NestedCarry.log
           grep -F "H369Separator.feed_binary_range_tail' depends on axioms:" H369NestedCarry.log
       - name: Install Boost multiprecision headers
-        if: ${{ inputs.target != 'h013-a-range' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libboost-dev
       - name: Compile and compare the two independent evaluation schedules
-        if: ${{ inputs.target != 'h013-a-range' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' }}
         run: |
           set -euo pipefail
           cd im-results/agent48-raw10-box11
