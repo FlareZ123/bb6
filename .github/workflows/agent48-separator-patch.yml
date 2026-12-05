@@ -4,7 +4,7 @@ on:
     inputs:
       target:
         type: choice
-        options: [both, h013-a-range, h369-a-range, h013-marker, h013-unary, h013-overflow-a, h013-context]
+        options: [both, h013-a-range, h369-a-range, h013-marker, h013-unary, h013-overflow-a, h013-context, h013-second-overflow]
         default: both
 permissions:
   contents: read
@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context,SecondOverflow}.lean /tmp/patch-check/
           cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
@@ -60,13 +60,23 @@ jobs:
             fi
             exit 0
           fi
+          if [ '${{ inputs.target }}' = h013-second-overflow ]; then
+            for m in H013Separator H013Frames H013StreamNorm H013BinaryCarry H013PairRange H013NestedCarry H013AReturn H013MarkerRange H013UnaryMarker H013AOverflow H013Context H013SecondOverflow; do
+              lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
+            done
+            if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
+            for theorem in D101_even_overflow second_pair_recover second_pair_escape A_from_norm_feed A_second_overflow; do
+              grep -E "H013Separator.${theorem}' depends on axioms: \[propext(, (Classical.choice, )?Quot.sound)?\]" H013SecondOverflow.log
+            done
+            exit 0
+          fi
           if [ '${{ inputs.target }}' = h013-context ]; then
             for m in H013Separator H013Frames H013StreamNorm H013BinaryCarry H013Context; do
               lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
             done
             if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
             for theorem in CtxRun.sound ctxEval_sound ctx_unary_C; do
-              grep -E "H013Separator.${theorem}' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" H013Context.log
+              grep -E "H013Separator.${theorem}' depends on axioms: \[propext(, (Classical.choice, )?Quot.sound)?\]" H013Context.log
             done
             exit 0
           fi
@@ -80,7 +90,7 @@ jobs:
             done
             exit 0
           fi
-          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H013NestedCarry H013AReturn H013MarkerRange H013UnaryMarker H013AOverflow H013Context H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange H369NestedCarry H369AReturn; do
+          for m in PrefixPatch PrefixPatchDag PrefixPatchReplay H013Separator H013Frames H013BlockCheck H013PatchReplay H013StreamNorm H013BinaryCarry H013Overflow H013PairRange H013NestedCarry H013AReturn H013MarkerRange H013UnaryMarker H013AOverflow H013Context H013SecondOverflow H369Separator H369Frames H369BlockCheck H369PatchReplay H369StreamNorm H369BinaryCarry H369Overflow H369PairRange H369NestedCarry H369AReturn; do
             lean -j1 -o "$m.olean" "$m.lean" | tee "$m.log"
           done
           if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' *.log; then exit 1; fi
@@ -97,12 +107,12 @@ jobs:
           grep -F "H013Separator.feed_binary_range_tail' depends on axioms:" H013NestedCarry.log
           grep -F "H369Separator.feed_binary_range_tail' depends on axioms:" H369NestedCarry.log
       - name: Install Boost multiprecision headers
-        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' && inputs.target != 'h013-second-overflow' }}
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends libboost-dev
       - name: Compile and compare the two independent evaluation schedules
-        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' }}
+        if: ${{ inputs.target != 'h013-a-range' && inputs.target != 'h369-a-range' && inputs.target != 'h013-marker' && inputs.target != 'h013-unary' && inputs.target != 'h013-overflow-a' && inputs.target != 'h013-context' && inputs.target != 'h013-second-overflow' }}
         run: |
           set -euo pipefail
           cd im-results/agent48-raw10-box11
