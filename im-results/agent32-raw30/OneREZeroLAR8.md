@@ -35,3 +35,12 @@ For reference S words at steps 20,59,85,131,195,298,324,370,432,524,625 are resp
 
 
 **Source gate accepted:** [47500770460](https://github.com/FlareZ123/bb6/actions/runs/47500770460), source `a957a1f3539696e7847551553e321bfd3fc1f8f5`, artifact `15924736630`, SHA256 `2f2050879dddb7fa40a01100d8b6c87d5445204759e8d727c0dee9bd108af90a`. The sweep lemmas are accepted; no all-time `never` theorem is asserted.
+
+## Complete prefix partition for F1 (supplement)
+The following three additional symbolic kernels were replayed with opaque tails, completing the F1 right-prefix partition together with 1b, 011b, and 0000 above:
+
+- Z(F,1X,010Y) -> Z(A,111X,0Y) in 6 steps (uses one fewer extra one than the 0000 entry; no hole).
+- Z(F,1X,0001bY) -> Z(F,b11111X,Y) in 9 steps. This adds five ones, not four; the simpler scan-stack grammar must exclude this guard or be enlarged.
+- Z(F,1X,001Y) -> Z(D,1011X,Y) in 5 steps (next scanned slot D1, genuinely undefined).
+
+Hence for F1 the only immediate unsafe prefix class is 001, and other exits have exact symbolic semantics. The three supplemental kernels are direct transition identities, not part of the CI-accepted sweep source above. In particular proving only that right gaps are 1 mod4 is insufficient unless the phase/preceding-run conditions also prevent 001 and preserve the scan stack. The 010 branch can be incorporated by using the ordinary A sweep starting with three extra ones rather than four.
