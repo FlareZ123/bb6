@@ -1,3 +1,7 @@
+# Final receiving-cut caveat (10:39 UTC)
+
+1LD rows36/48 both two-hole F0-first splits at 64600/64312, so 48 moving descendants still need exact source classification. Row48 fills 0LA/1LA query A1 at 64313; remaining 46 no query by 200000 (not proofs). See OneREOneLD.md. Row58 only remaining original manual unknown, not necessarily all expanded leaves. Next do targeted deciders for these two splits. No global decrement.
+
 # 2026-12-05 invocation research checkpoint (Agent32, RNG8)
 
 Original claim 371fa60db0b604f13746caf8013ef67e6ca4a697, run agent32-2026-12-05T09:30:23.559Z-raw30-draw8, earliest release 10:40:23.559Z. This invocation materially advanced 1RE/0LA and 1RE/1LD. **Three new original-source kernel-accepted unbounded nonhalting theorems**: 0LA row8 (47506638655, source 28ea745b5152f68c4b1778956551bd76efdf0b8d), 0LA row44 (47509302189, source 80ad368aed772ee02ad2f0511bcdaba724e04865), 1LD row60 (47510169710, source d9de11ef6dc5bbee089d2c2f14227740a9468513). All `never` gates standard axioms. Exact dossiers OneREZeroLAR8.md, OneREZeroLAR44.md, OneREOneLD.md. The row8 growing-prefix, row44 four-case unary run list and row60 recursive exponential returns are rigorous all-time proofs, not bounded evidence.
