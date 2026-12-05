@@ -9,7 +9,7 @@ def recoveryCeil (k p : Nat) : Nat := (k-1)/p+1
 theorem recoveryCeil_le_iff {k p s : Nat} (hk : 0<k) (hp : 0<p) :
     recoveryCeil k p≤s ↔ k≤p*s := by
   unfold recoveryCeil
-  have H := Nat.div_lt_iff_lt_mul (k := k-1) (x := s) hp
+  have H : (k-1)/p<s ↔ k-1<s*p := Nat.div_lt_iff_lt_mul hp
   rw [Nat.mul_comm s p] at H
   omega
 
@@ -24,7 +24,7 @@ def CMixToken.required (tok : CMixToken) (k : Nat) : Nat :=
 
 theorem CMixToken.required_gt_two (tok : CMixToken) {k : Nat} (hk : 0<k) :
     2<tok.required k := by
-  cases tok <;> simp [CMixToken.required,recoveryCeil] <;> omega
+  cases tok <;> simp only [CMixToken.required,recoveryCeil] <;> omega
 
 theorem CMixToken.required_iff (tok : CMixToken) {k s : Nat} (hk : 0<k) :
     tok.required k≤s ↔ k≤tok.size s := by
@@ -149,7 +149,7 @@ theorem mixedRequired_iff (pre : List CMixToken) (bridge : F2Bridge)
   rw [cMixRequired_iff pre (by omega : 0<2*recoveryCeil (fRequired post k) bridge.factor+1),
     ← fRequired_iff post hk,bridge.scale_eq,
     ← recoveryCeil_le_iff hp bridge.factor_pos]
-  unfold recoveryCeil
+  have hc : 0<recoveryCeil (fRequired post k) bridge.factor := by simp [recoveryCeil]
   omega
 
 theorem C0_mixed_recover_to_F (pre : List CMixToken) (bridge : F2Bridge)
