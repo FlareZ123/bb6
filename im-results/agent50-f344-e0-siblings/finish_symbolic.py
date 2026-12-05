@@ -14,6 +14,13 @@ for f,h in c["sha256"].items(): assert sha(data/f) == h, f
 for f,h in c["tool_sha256"].items(): assert sha(tools/f) == h, f
 for module,_,_ in c["direct"].values(): assert (prior/(module+".lean")).is_file(), module
 spec = {
+    "0LF": ("remaining_fresh.json", 14413, {
+        "944": ("ZeroLF944", "1RB0RC0LA0RB1LD---1LE1LB0LF1LA0RA0LD"),
+        "5240": ("ZeroLF5240", "1RB0RC0LA0RA1LD0RB1LE---0LF1LB1LA0LD"),
+        "5271": ("ZeroLF5271", "1RB0RC0LA0RA1LD0RB1LE---0LF1LB1LA1LD"),
+        "5522": ("ZeroLF5522", "1RB0RC0LA1RA1LD0RC1LE---0LF1RA1LA0LC"),
+        "5598": ("ZeroLF5598", "1RB0RC0LA1RA1LD0RC1LE---0LF1RC1LA0LC"),
+        "13914": ("ZeroLF13914", "1RB0RC0LA---1LD1RD1LE1RA0LF0LF1RC0LF")}),
     "1LA": ("remaining_fresh.json", 22000, {
         "17176": ("OneLA17176", "1RB0RC0LA1RD1LD0LE1LE0RD1LA1LF---0LA"),
         "17181": ("OneLA17181", "1RB0RC0LA1RD1LD0LE1LE0RD1LA1LF---1LD"),

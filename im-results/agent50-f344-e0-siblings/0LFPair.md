@@ -6,7 +6,7 @@ The one-hole leaves 5522 and 5598 differ only in E1:
 - 5522: `1RB0RC_0LA1RA_1LD0RC_1LE---_0LF1RA_1LA0LC`
 - 5598: `1RB0RC_0LA1RA_1LD0RC_1LE---_0LF1RC_1LA0LC`
 
-Their common missing D1 instruction is never queried. The new `ZeroLFRecursion.lean` proves this for all finite times, not just a finite simulation horizon. `never` quantifies over both variants and every compatible completion; `cover` exports the corresponding DecidedBelow certificate for arbitrary bounds. This source has passed local Lean 4.36.0-rc2 proof-body checking using the literal model and imported theorem signatures as axioms. The independent exact transitive source-closure gate is pending; do not mark either leaf or the parent source-accepted yet.
+Their common missing D1 instruction is never queried. The new `ZeroLFRecursion.lean` proves this for all finite times, not just a finite simulation horizon. `never` quantifies over both variants and every compatible completion; `cover` exports the corresponding DecidedBelow certificate for arbitrary bounds. Exact original-source Lean 4.36.0-rc2 closure and axiom gate **passed** in [47527273487](https://github.com/FlareZ123/bb6/actions/runs/47527273487), pinned to 1c833c19c630fbb60815db7017cb1b9c8608c43b. Both leaves are source-accepted. This is not yet a parent certificate.
 
 ## Recursive stack certificate
 
@@ -34,4 +34,4 @@ The proof is for the E1=1RA variant. The already source-accepted ZeroLFPair.blan
 
 ## Integration
 
-This supplies the last two symbolic leaf candidates for the exact six-leaf 0LF residual roster. The other four accepted certificates are ZeroLF5240, ZeroLF5271, ZeroLF13914, ZeroLF944. A separate exact receiving-graft gate must check the literal roster and consume all six Covers before the 0LF parent is discharged. Nothing here changes the accepted global Canonical37 frontier or establishes BB(6).
+This supplies the last two source-accepted symbolic leaves for the exact six-leaf 0LF residual roster. The other four accepted certificates are ZeroLF5240, ZeroLF5271, ZeroLF13914, ZeroLF944. The exact receiving-graft generator now binds all six saved residual literals from artifact 15680392840 (run 47022660642); ZeroLF5522 and ZeroLF5598 expose individual never theorems to the existing cut emitter. A separate complete parent source gate at weighted bound 14413 is required before the 0LF parent is discharged. Nothing here changes the accepted global Canonical37 frontier or establishes BB(6).

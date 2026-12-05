@@ -15,7 +15,7 @@ on:
         type: boolean
         default: false
       symbolic_upstream:
-        description: Finish exact 0RD and 0RF residual banks with proved symbolic leaves
+        description: Finish exact saved E0 residual banks with proved symbolic leaves
         type: boolean
         default: false
       home_upstream:
@@ -196,7 +196,7 @@ jobs:
   e0_siblings:
     if: inputs.recover_parent != true && inputs.upstream == true && inputs.report_upstream != true
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: ${{ inputs.symbolic_upstream && 150 || 55 }}
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -249,6 +249,7 @@ jobs:
           chmod +x "$root/tools/discover" "$root/tools/ngram"
           if [[ "$SYMBOLIC" == true ]]; then
             case "$MOVE:$BOUND" in
+              0LF:14413) run=47022660642; id=15680392840; sha=5ccb933813726efde9c21ee2d1a7dd379b3b59c36d11def968e8cbd9bb1b4fbe ;;
               0RB:14413) run=47021860880; id=15679498422; sha=5a1a5ff4f1832d4b8e00975fea838e210c956a59853fe165a2f561ff45da57d5 ;;
               0RC:14413) run=47021860880; id=15680470132; sha=4976ca8239da2c4950f920b0e4f582363a87c4e3eb983aa098894173b0d6ad60 ;;
               0RD:14413) run=47023897479; id=15679479260; sha=97cd44f6ac4c2cb32ed3d1ddf91f88fc6df1b7f8f4b5c5784d1fcfaa7ab285fd ;;
@@ -331,7 +332,7 @@ jobs:
             if [[ "$MODULAR" == true ]]; then generator=("$d/modular_resume.py" "$d/modular_search.js"); fi
             if [[ "$LEARN" == true ]]; then generator=("$d/learn_resume.py" "$d/learn_far.js"); fi
             if [[ "$HOME_MAP" == true ]]; then generator=("$d/home_resume.py" "$d/home_map_hits.json" "$d/check_home_map.js"); fi
-            if [[ "$SYMBOLIC" == true ]]; then generator=("$d/finish_symbolic.py" "$d/ZeroRB1446.lean" "$d/ZeroRB1624.lean" "$d/ZeroRC19496.lean" "$d/ZeroRD2273.lean" "$d/ZeroRF33200.lean" "$d/OneLAPair.lean" "$d/OneLA17176.lean" "$d/OneLA17181.lean" "$d/OneLA26093.lean" im-results/agent34-f344-f1rd/emit_late.py); fi
+            if [[ "$SYMBOLIC" == true ]]; then generator=("$d/finish_symbolic.py" "$d/ZeroRB1446.lean" "$d/ZeroRB1624.lean" "$d/ZeroRC19496.lean" "$d/ZeroRD2273.lean" "$d/ZeroRF33200.lean" "$d/OneLAPair.lean" "$d/OneLA17176.lean" "$d/OneLA17181.lean" "$d/OneLA26093.lean" "$d/ZeroLF944.lean" "$d/ZeroLF5240.lean" "$d/ZeroLF5271.lean" "$d/ZeroLF13914.lean" "$d/ZeroLFPair.lean" "$d/ZeroLFRecursion.lean" "$d/ZeroLF5522.lean" "$d/ZeroLF5598.lean" im-results/agent34-f344-f1rd/emit_late.py); fi
             provenance=()
             for f in "${generator[@]}"; do provenance+=(--provenance-input "$f"); done
             python tools/lean_compile_closure.py "${overrides[@]}" "${precompiled[@]}" --workdir "$root/compiled" --jobs 2 --source-root "$root/generated" --source-root "$root/prior/compiled" --source-root "$root/inputs/raw133" --precompiled-manifest "$root/prior/manifest.json" --precompiled-dir "$root/prior/compiled" --manifest "$root/manifest.json" "${theorem_args[@]}" "${provenance[@]}" --provenance-input "$root/data/$MOVE.json" "$root/generated/$bank.lean" 2>&1 | tee "$root/audit.log"
