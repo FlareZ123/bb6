@@ -214,4 +214,17 @@ theorem pop3 (v : Bool) (L : List Bool) :
 #print axioms pop1
 #print axioms pop2
 #print axioms pop3
+/-- Complete rightmost-to-rightmost local stack rewrites. -/
+theorem rewriteLarge (v : Bool) (L : List Bool) :
+    run0 (table v) 47 (A ([false,false,false,false]++L) H) =
+      some (A ([false,false,false]++I++L) H) := by cases v <;> rfl
+theorem rewriteOne (v : Bool) (L : List Bool) :
+    run0 (table v) 71 (A ([false]++I++[false,false,false]++L) H) =
+      some (A ([false,false,false,false,false,false,false]++I++L) H) := by cases v <;> rfl
+theorem rewriteTwo (v : Bool) (L : List Bool) :
+    run0 (table v) 75 (A ([false,false]++I++[false,false,false]++L) H) =
+      some (A ([false,false]++I++[false,false]++I++L) H) := by cases v <;> rfl
+#print axioms rewriteLarge
+#print axioms rewriteOne
+#print axioms rewriteTwo
 end BB6.Agent50ZeroLFPair
