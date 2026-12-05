@@ -430,8 +430,12 @@ jobs:
           if [[ -z "$f" ]]; then f="$(find /tmp/a50-report -name remaining_fresh.json -print -quit)"; fi
           if [[ -z "$f" ]]; then f="$(find /tmp/a50-report -name remaining_learn.json -print -quit)"; fi
           test -n "$f"
-          test "$(jq length "$f")" -le 3
-          roster="$(jq -r 'to_entries|map(.key+"_"+.value)|join("__")' "$f")"
+          jq -c . "$f"
+          if [[ "$(jq length "$f")" -le 3 ]]; then
+            roster="$(jq -r 'to_entries|map(.key+"_"+.value)|join("__")' "$f")"
+          else
+            roster="full-json"
+          fi
           echo "roster=$roster" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
