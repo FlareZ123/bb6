@@ -161,6 +161,7 @@ theorem chain (v : V) (a k : Nat) (L R : List Bool) :
     have h := trans (pair v a L (W k++R)) (ih (a+1) (true::L) R)
     rw [show a+1+k+2=a+(k+1)+2 by omega] at h
     have hw : I k++true::L=I (k+1)++L := by
+      change I k++true::L=true::(I k++L)
       simpa only [List.append_assoc,List.cons_append,List.nil_append] using
         congrArg (fun xs => xs++L) (rep_snoc [true] k)
     rw [hw] at h
@@ -214,7 +215,7 @@ private theorem rot (n : Nat) :
 
 private theorem prepExit (v : V) (n : Nat) :
     Path v (E (w "10"++I n) (rep (digit v) n++w "100")) (prepared v n) := by
-  cases v
+  cases v with
   | r10 => exact ⟨2,rfl⟩
   | r21 =>
     change Path V.r21 (E (w "10"++I n) (rep (w "10") n++w "100")) _
@@ -233,7 +234,7 @@ private theorem prep (v : V) (n : Nat) :
 
 private theorem finishPrepared (v : V) (k : Nat) :
     Path v (prepared v (k+1)) (X (k+2)) := by
-  cases v
+  cases v with
   | r10 =>
     have h := finishNormal V.r10 (k+1) k 1
     rw [show k+1+1+k+1+3=2*(k+2)+2 by omega] at h
