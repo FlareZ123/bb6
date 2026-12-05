@@ -106,7 +106,7 @@ theorem double_even_chain_run {n : Nat} {s t : DoubleParams}
     ∃ steps, n≤steps ∧ run steps (doubleSection s.k s.j s.b u s.rho tag) =
       some (doubleSection t.k t.j t.b u t.rho tag) := by
   induction h with
-  | nil s => exact ⟨0,by omega,rfl⟩
+  | nil s => exact ⟨0,by omega,by rw [run]⟩
   | cons h₁ h₂ ih =>
     obtain ⟨a,ha,ha'⟩ := double_even_link_run h₁ u tag
     obtain ⟨b,hb,hb'⟩ := ih
