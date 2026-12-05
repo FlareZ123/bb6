@@ -21,7 +21,10 @@ theorem C0_recover_sealed (n : Nat) {k L M} (ht : TailRun [Reply.c,Reply.c] k L 
     induction j with
     | zero => rfl
     | succ j ih => simp [pairs,ih,Nat.mul_succ,List.replicate_succ]
-  rw [show 18+k+6*n=18+6*n+k by omega] at H'
+  have hl : List.replicate n 4++4::4::M=List.replicate (n+2) 4++M := by
+    rw [List.replicate_succ',List.replicate_succ']
+    simp [List.append_assoc]
+  rw [hl,show 18+k+6*n=18+6*n+k by omega] at H'
   have H'' : OpenRun (18+6*n+k) (offer ⟨C,L,[0]⟩ (ExtendedToken.sealed n).word)
       ⟨C,List.replicate (n+2) 4++M,[0]⟩ := by
     simpa [offer,ExtendedToken.word,hp,Nat.mul_add,List.replicate_succ,
@@ -55,7 +58,16 @@ theorem F2_recover_sealed (n : Nat) (L : List Nat) (hi : GoodWord L) :
       ⟨F,1::(List.replicate n 4++4::2::L),[]⟩ :=
     .step (k := 6) (t := ⟨E,2::L,1::(pairs 1 1 n++[1,0])⟩)
       (by simp [Frontier]) rfl (.step (k := 2) (by simp [Frontier]) rfl h)
-  rw [show 6+(2+(5+6*n))=13+6*n by omega] at h'
+  have hu : pairs 1 1 n++[1,0]=1::(pairs 1 1 n++[0]) := by
+    rw [hp]
+    calc
+      List.replicate (2*n) 1++[1,0] = (List.replicate (2*n) 1++[1])++[0] := by simp
+      _ = List.replicate (2*n+1) 1++[0] := by rw [List.replicate_succ']
+      _ = 1::(List.replicate (2*n) 1++[0]) := by simp [List.replicate_succ]
+  have hl : List.replicate n 4++4::2::L=List.replicate (n+1) 4++2::L := by
+    rw [List.replicate_succ']
+    simp [List.append_assoc]
+  rw [hu,hl,show 6+(2+(5+6*n))=13+6*n by omega] at h'
   have H : OpenRun (13+6*n) (offer ⟨F,L,[2]⟩ (ExtendedToken.sealed n).word)
       ⟨F,1::(List.replicate (n+1) 4++2::L),[]⟩ := by
     simpa [offer,ExtendedToken.word,hp,Nat.mul_add,List.replicate_succ,
@@ -133,7 +145,9 @@ def cPadBlocks (n : Nat) : List (List Bool) → List (List Bool)
   | xs::rest => (List.replicate n false++xs)::rest
 
 def cPadBottom (n : Nat) (blocks : List (List Bool)) (bs : List Bool) : List Bool :=
-  if blocks.isEmpty then List.replicate n false++bs else bs
+  match blocks with
+  | [] => List.replicate n false++bs
+  | _::_ => bs
 
 private theorem bval_pad (n : Nat) (bs : List Bool) :
     bval (List.replicate n false++bs)=2^n*bval bs := by
@@ -160,7 +174,7 @@ theorem cPad_size (n : Nat) (blocks : List (List Bool)) (bs : List Bool) :
   | nil =>
     simp [cPadBlocks,cPadBottom,cSize,bval_pad,Nat.pow_add,← Nat.mul_sub_left_distrib]
   | cons xs rest =>
-    simp only [cPadBlocks,cPadBottom,List.isEmpty_cons,if_false,cSize,List.length_append,
+    simp only [cPadBlocks,cPadBottom,cSize,List.length_append,
       List.length_replicate,bval_pad,Nat.pow_add]
     rw [Nat.mul_assoc,← Nat.mul_sub_left_distrib]
 
