@@ -15,6 +15,8 @@ D1=1LE: `1RB---_1RC---_0RD---_0LD1LE_------_------`. The exact census run 461228
 
 - [D116TernaryFrame.lean](D116TernaryFrame.lean): new A1-hole table `1RB---_1RC1RF_0RD1RA_0LD1LE_1LB0LE_1LE0RB`. P(n,R)=C(0 1^(3n+1)01111,R), Q(n,R)=C(1^(3n+2)01111,R). The arbitrary-tail induction proves P(0,0^(3n)0R) -> Q(n,0R): three lower-block traversals coupled to the two reset words 010 and 001. From blank at move 78, P(k+2,[]) returns with k increased by one. Original dependency closure from artifact 15936720588 compiled locally on Lean 4.36.0-rc2; ready/growth [propext, Quot.sound], never [propext, Classical.choice, Quot.sound]. Remote CI and bank registration pending.
 
+- [D116FiveBlock.lean](D116FiveBlock.lean): two exact C1-hole variants `1RB1RE_1RC0RC_0RD---_0LD1LE_1RA0LF_0RE0LF` and `1RB1RF_1RC0RC_0RD---_0LD1LE_0RF0LE_1RA1LF`. A(n)=C(0 1^(5n+3)0), H(n)=C(00 1^(5n+2)0), B(n)=C(0 1^(5n+5)0). The mutually inductive Digit/End00 lemmas consume 0^(5n)000b0R (to A or H at n+1) and 0^(5n)00R (to B at n), with opaque R. From blank at move 13, B(n,[]) grows to B(n+1,[]) through A and H. One parametric proof treats both variants; two literal never wrappers compiled locally with only [propext, Classical.choice, Quot.sound]. Remote CI and bank registration pending.
+
 ## Next missing proof
 
 Close the 14 exact residual keys with new symbolic certificates, then consume the complete exact bank in the D116 original-source Cover. The original 145 recovered candidate certificates still require their source parent-tree acceptance; the 16 checked manual leaves do not establish that acceptance. D116 is the Raw36 D1=1LE direct premise.

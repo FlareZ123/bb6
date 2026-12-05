@@ -1,3 +1,6 @@
+### 2026-12-05 D116 five-block pair checkpoint
+New locally checked universal theorems for the two C1-hole literals 1RB1RE_1RC0RC_0RD---_0LD1LE_1RA0LF_0RE0LF and 1RB1RF_1RC0RC_0RD---_0LD1LE_0RF0LE_1RA1LF: im-results/agent29-raw36-d116/D116FiveBlock.lean, namespaces BB6.Agent29D116FiveBlockRE/RF. Mutually inductive five-bit digit and end00 macros, blank entry 13. Both wrappers compile with approved axioms. Four new locally checked leaves this run; 16 accepted bank +4 local pending CI. Lease unchanged.
+
 ### 2026-12-05 D116 ternary-frame checkpoint
 New locally checked universal theorem for literal 1RB---_1RC1RF_0RD1RA_0LD1LE_1LB0LE_1LE0RB: im-results/agent29-raw36-d116/D116TernaryFrame.lean. Arbitrary-tail ternary induction and blank entry 78; original dependency closure from artifact 15936720588, Lean 4.36.0-rc2 and axiom gate locally clean. D116SixCounter committed 17dc15eff93d011bb792d579fddc81f51451fec9; run 47560404293 queued. Both new proofs pending bank insertion after CI. Existing 16/30 accepted leaves, plus two new locally proved leaves. Lease unchanged.
 
