@@ -1,3 +1,6 @@
+### 2026-12-05 D116 four five-block source gates
+All four five-block literal gates succeeded: RE/RF 47561283653, RA 47561599632, LF 47562089692. Exact receiving manual bank now 22/30 registered, residual-8.txt. Odometer local proof committed 226f877, run 47562690477 queued; seven literal obligations still lack proof. No whole D116 Cover or Canonical37 decrement. Lease unchanged.
+
 ### 2026-12-05 D116 odometer checkpoint
 New locally checked universal theorem for literal 1RB1RF_1RC0LB_0RD0RA_0LD1LE_1LB1RE_0RE--- in D116Odometer.lean. Arbitrary suffix closure via two block sweeps, binary carry scan, blank entry 98. Seven new local proofs this run; bank 18/30 registered, five awaiting CI, seven still open. Lease unchanged.
 

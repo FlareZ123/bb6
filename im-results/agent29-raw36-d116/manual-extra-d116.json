@@ -142,5 +142,37 @@
       "D116TernaryFrame",
       "BB6.Agent29D116TernaryFrame"
     ]
+  ],
+  [
+    "1RB1RE_1RC0RC_0RD---_0LD1LE_1RA0LF_0RE0LF",
+    [
+      "h",
+      "D116FiveBlock",
+      "BB6.Agent29D116FiveBlockRE"
+    ]
+  ],
+  [
+    "1RB1RF_1RC0RC_0RD---_0LD1LE_0RF0LE_1RA1LF",
+    [
+      "h",
+      "D116FiveBlock",
+      "BB6.Agent29D116FiveBlockRF"
+    ]
+  ],
+  [
+    "1RB0RF_1RC1RA_0RD---_0LD1LE_1RF0LE_1LA0RF",
+    [
+      "h",
+      "D116FiveBlockRA",
+      "BB6.Agent29D116FiveBlockRA"
+    ]
+  ],
+  [
+    "1RB1LF_1RC1RA_0RD---_0LD1LE_1RF0LE_1LA0RF",
+    [
+      "h",
+      "D116FiveBlockLF",
+      "BB6.Agent29D116FiveBlockLF"
+    ]
   ]
 ]
