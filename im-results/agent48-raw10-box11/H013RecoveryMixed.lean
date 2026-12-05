@@ -259,7 +259,7 @@ theorem C0_recover_mixed (ts : List CMixToken) (blocks : List (List Bool))
           induction blocks with
           | nil => intro r; simp [cDemand]
           | cons xs rest ih => intro r; exact ih _
-        have hh := hd (xs::rest) 1
+        have hh : cDemand (xs::rest) 2 % 2 = 0 := hd (xs::rest) 1
         omega
     have hstep : ∃ vs es j, cSize vs es=tok.size (cSize blocks bs) ∧
         (EvenBlocks blocks → EvenBlocks vs) ∧
