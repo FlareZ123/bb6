@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [v6, v7, v8]
+        options: [v6, v7, v8, v9]
         default: v7
 permissions:
   contents: read
@@ -74,7 +74,7 @@ jobs:
           name: raw133-grouped-source
           path: /tmp/f13-src
       - uses: actions/download-artifact@v4
-        if: inputs.mode == 'v7' || inputs.mode == 'v8'
+        if: inputs.mode == 'v7' || inputs.mode == 'v8' || inputs.mode == 'v9'
         with:
           github-token: ${{ github.token }}
           run-id: 47278451804
@@ -88,7 +88,7 @@ jobs:
           name: raw133-join6-v7
           path: /tmp/v8-inputs/v7
       - uses: actions/download-artifact@v4
-        if: inputs.mode == 'v8'
+        if: inputs.mode == 'v8' || inputs.mode == 'v9'
         with:
           github-token: ${{ github.token }}
           run-id: 47484463303
@@ -108,13 +108,22 @@ jobs:
           run-id: 47486053712
           name: compiled-lean-source-closure
           path: /tmp/v8-inputs/last
+      - uses: actions/download-artifact@v4
+        if: inputs.mode == 'v9'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47492019127
+          name: raw133-grouped-source
+          path: /tmp/f21-src
       - name: Consume accepted Covers at six-hole cut
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [ "${{ inputs.mode }}" = v8 ]; then
+          if [ "${{ inputs.mode }}" = v9 ]; then
+            python "$NEIGHBOR/join6_f13_ci.py" v9 /tmp/f05-src /tmp/v9-inputs /tmp/v9-merged /tmp/v9 /tmp/f06-src /tmp/f1ra-src /tmp/f07-src /tmp/f02-src /tmp/f13-src /tmp/f11-src /tmp/f01-src /tmp/f21-src
+          elif [ "${{ inputs.mode }}" = v8 ]; then
             for run in 47464299799 47484463303 47486053712; do
               test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
             done
