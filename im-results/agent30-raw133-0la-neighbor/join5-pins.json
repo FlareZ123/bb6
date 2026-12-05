@@ -228,5 +228,35 @@
     15815360103,
     "0cba4097ad057867917e9cb2a6845d1eebc2bdc69d4a924b30c8e03ee21c4ed7",
     "Agent10Raw133F11"
+  ],
+  "join6v8": [
+    47486307339,
+    15918572339,
+    "c613ed330a34bea70680c9c3d1bb9ffeb9ad245d4c6404da41a7b00c5773d230",
+    "Agent30Raw133Join6V8"
+  ],
+  "f21": [
+    47492019127,
+    15920564336,
+    "4bafde12ba77400d428e0c941c88ac33cfd04a295f9e42b98bbf1e8e8d422b44",
+    "Agent10Raw133F21"
+  ],
+  "f21tokens": [
+    47493363671,
+    15921457815,
+    "202e350e0ab41b43d5a80bb1a96e4990bb2a4ec8c8544f2923b18c46a342e5ab",
+    "F21ThreeTokenProof"
+  ],
+  "f21odometer": [
+    47511325117,
+    15929067853,
+    "9d22f86432a8cca56b34963a4cfd6353fad5b316cc079fcf14aeddc3710ebf7a",
+    "F21AlternatingOdometer"
+  ],
+  "f21mixed": [
+    47543632786,
+    15942895813,
+    "7b1ee3ad893b2ede1f0eb9b6e5f2e4431328ea663fadfbdf60d98cea6ca83009",
+    "F21MixedRadixProof"
   ]
 }
