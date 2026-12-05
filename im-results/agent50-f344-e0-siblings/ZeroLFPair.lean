@@ -201,4 +201,17 @@ theorem rightPass (v : Bool) (ns : List Nat) (L : List Bool) :
       have hh := join0 h h'
       simpa only [passCost,runs,stack,rep,List.singleton_append,List.append_assoc] using hh
 #print axioms rightPass
+/-- Short-gap left pop rules, leaving the arbitrary deeper tape unchanged. -/
+theorem pop1 (v : Bool) (L : List Bool) :
+    run0 (table v) 49 (A ([false]++I++[false,false]++L) H) =
+      some (A L (H++[false,true,true,true,true,true,true,true,true])) := by cases v <;> rfl
+theorem pop2 (v : Bool) (L : List Bool) :
+    run0 (table v) 44 (A ([false,false]++I++[false,false]++L) H) =
+      some (A L (H++[false,true,true,true,true,false,true,true,true,true])) := by cases v <;> rfl
+theorem pop3 (v : Bool) (L : List Bool) :
+    run0 (table v) 49 (A ([false,false,false]++I++[false,false,false,false]++L) H) =
+      some (A L (H++[false,false,true,true,true,true,true,true,false,true,true,true,true])) := by cases v <;> rfl
+#print axioms pop1
+#print axioms pop2
+#print axioms pop3
 end BB6.Agent50ZeroLFPair
