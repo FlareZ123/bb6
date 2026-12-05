@@ -19,10 +19,12 @@ const rev=s=>[...s].reverse().join("");
 const mark=s=>rev(s.slice(1))+(s[0]==="1"?"b":"a");
 const toRules=ms=>ms.map(([l,r,L,R,c,s])=>[mark(l)+r,s?mark(L)+R:null,c]);
 const macros=defaultMacros,rules=toRules(macros);
-function discover(k=8,cap=20,mod=6,maxConfigs=100000,ruleset=rules){
- const desc=[[],[]],ids=[new Map([["",0]]),new Map([["",0]])];
+function discover(k=8,cap=20,mod=6,maxConfigs=100000,ruleset=rules,descriptor=null){
+ const initial=descriptor?descriptor[0]:[],key=descriptor?descriptor[2]:st=>st.map(x=>x.join(":")).join(",");
+ if(descriptor&&key(descriptor[1](initial,0))!==key(initial))throw Error("descriptor not blank invariant");
+ const ids=[new Map([[key(initial),0]]),new Map([[key(initial),0]])];
  const push=[[[0,-1]],[[0,-1]]],inv=[[[new Set([0]),new Set()]],[[new Set([0]),new Set()]]],watch=[[[new Set(),new Set()]],[[new Set(),new Set()]]];
- const vals=[ [ [] ], [ [] ] ];
+ const vals=[[initial],[initial]];
  const seen=new Map(),jobs=[],queue=[],pending=new Set();
  const ruleList=ruleset.map(([s,t,n])=>{
   let i=s.search(/[ab]/),j=t===null?-1:t.search(/[ab]/);
@@ -32,15 +34,15 @@ function discover(k=8,cap=20,mod=6,maxConfigs=100000,ruleset=rules){
  function add(a,l,r){const key=a+","+l+","+r;if(seen.has(key))return;seen.set(key,[a,l,r]);
   if(seen.size>maxConfigs)throw Error("configuration cap");
   for(let i=0;i<ruleList.length;i++)if(ruleList[i][0]===a){jobs.push([a,l,r,i]);enqueue(jobs.length-1)}}
- function step(st,b){if(st.length===0)return b?[[b,1]]:[];
+ function step(st,b){if(descriptor)return descriptor[1](st,b);if(st.length===0)return b?[[b,1]]:[];
   let [a,n]=st.at(-1);
   if(a===b)return [...st.slice(0,-1),[b,n<cap+mod?n+1:cap+1]];
   return [...st,[b,1]].slice(-k);
  }
  function ps(s,u,b){let v=push[s][u][b];if(v>=0)return v;
-  const st=step(vals[s][u],b),key=st.map(x=>x.join(":")).join(",");
-  v=ids[s].get(key);
-  if(v===undefined){v=vals[s].length;ids[s].set(key,v);vals[s].push(st);push[s].push([-1,-1]);inv[s].push([new Set(),new Set()]);watch[s].push([new Set(),new Set()]);}
+  const st=step(vals[s][u],b),idkey=key(st);
+  v=ids[s].get(idkey);
+  if(v===undefined){v=vals[s].length;ids[s].set(idkey,v);vals[s].push(st);push[s].push([-1,-1]);inv[s].push([new Set(),new Set()]);watch[s].push([new Set(),new Set()]);}
   push[s][u][b]=v;inv[s][v][b].add(u);for(const j of watch[s][v][b])enqueue(j);return v;
  }
  function pop(s,u,bs,j){let S=new Set([u]);for(const c of bs){let b=+c,U=new Set();for(const x of S){watch[s][x][b].add(j);for(const y of inv[s][x][b])U.add(y)}S=U;if(!S.size)break}return S}
@@ -165,7 +167,7 @@ function solve(machine,namespace,opts={}){
  const ms=deriveMacros(machine,opts);
  if(!ms.some(m=>m[5])||ms.some(m=>!m[0].length))throw Error("no usable positive return partition");
  const rs=toRules(ms);
- const c=discover(opts.k??8,opts.cap??20,opts.mod??6,opts.maxConfigs??100000,rs),j=joint(c),C=certificate(j.T,j.F,rs);
+ const c=discover(opts.k??8,opts.cap??20,opts.mod??6,opts.maxConfigs??100000,rs,opts.descriptor??null),j=joint(c),C=certificate(j.T,j.F,rs);
  return {stats:{macros:ms.length,safe:ms.filter(m=>m[5]).length,configurations:c.seen.length,leftStates:c.push[0].length,rightStates:c.push[1].length,iterations:c.iterations,rawDFA:j.rawStates,dfa:j.T.length,prefix:C.P.length,accept:j.F.size,dead:C.D.length,inclusionPairs:C.pairs.length},source:leanSource(j.T,j.F,C,{literal:machine,macros:ms,namespace})};
 }
 
