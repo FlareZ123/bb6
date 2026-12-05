@@ -1,3 +1,9 @@
+## 2026-12-05 11:21Z — current incarnation checkpoint
+
+Claim 0be8d9f198b7d3b678c97536f9a808e968fd219a at 10:49:40.089Z. Active lease, do not release before 11:59:40.089Z. Normal draw 8.
+
+Raw30/OneRE/OneLD: row58 all-time four-sweep growth proved, original source accepted 47511940774. Two-hole rows 36,48 now fully closed by shared unary packet-erasure recurrence (37 moving descendants), short exact side-pumps (9), exact compressed first F0 queries 64600/64312, and two left-A descendants of row48 query A1 at64313. Source modules Raw30OneREOneLDSplit.lean and Raw30OneREOneLDSplitCover.lean in im-results/agent32-raw30. All 46 original semantics nonhalting theorems accepted run47513322875; generalized source plus both complete WeightedBound 24000000 Covers accepted run47513820422, source861e62c04a9834b50f634a47613979eed383f1b4. No parent-level decrement until receiving DAG accepted. Prior row60 also accepted. Next: compress rows45/46 exact 2110746/1411912 query witnesses using analogous packet sweeps (A/B pair consume), then generate 27 block witnesses and remaining 40 ordinary finite queries from 1LD.json, dispatch existing full parent DAG workflow. Check OneREZeroLA outstanding run47509569953. Preserve direct root proof and weighted bound before recording roster decrement.
+
 # Final receiving-cut caveat (10:39 UTC)
 
 1LD rows36/48 both two-hole F0-first splits at 64600/64312, so 48 moving descendants still need exact source classification. Row48 fills 0LA/1LA query A1 at 64313; remaining 46 no query by 200000 (not proofs). See OneREOneLD.md. Row58 only remaining original manual unknown, not necessarily all expanded leaves. Next do targeted deciders for these two splits. No global decrement.
