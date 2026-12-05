@@ -3,6 +3,9 @@ Usage: python3 block_pair_cert.py TABLE WIDTH LEFT_DEPTH RIGHT_DEPTH LABEL [CAP]
 All certificates start in a blank block at its leftmost cell. No trace limit.
 Depth may be an integer window size or mode:k:threshold:period, where mode 0
 extends equal-symbol runs and mode 1 extends bitwise-complement runs.
+Adaptive syntax v:default;symbol=depth;previous,symbol=depth and
+r:mode:k:t:m;symbol=mode:k:t:m. Only discovery changes; the same
+original-machine Lean checker verifies every generated edge and joint row.
 """
 import sys, os
 from collections import defaultdict,deque
@@ -24,8 +27,15 @@ def discover(table,w,ld,rd,cap):
     states=[[()],[()]];ids=[{():0},{():0}];depth=[ld,rd]
     def push(side,old,b):
         par=depth[side];prev=states[side][old]
-        if isinstance(par,int):
-            z=(prev+(b,))[-par:]
+        if isinstance(par,dict) and 'run' in par:
+            mode,k,t,m=par.get(b,par['run'])
+            if not prev and b==0:z=()
+            elif prev and ((prev[-1][0]==b) if mode==0 else (prev[-1][0]^b)==(2**w-1)):
+                n=prev[-1][1];z=prev[:-1]+((b,n+1 if n<t+m-1 else t),)
+            else:z=(prev+((b,1),))[-k:]
+        elif isinstance(par,(int,dict)):
+            k=par if isinstance(par,int) else par.get((prev[-1],b),par.get(b,par[None])) if prev else par.get(b,par[None])
+            z=(prev+(b,))[-k:]
             while z and z[0]==0:z=z[1:]
         else:
             mode,k,t,m=par
@@ -111,6 +121,26 @@ def emit(table,w,ld,rd,label,cap=20000):
     Path('Raw30'+label+'.lean').write_text('\n'.join(lines)+'\n')
 if __name__=='__main__':
     def parse(x):
+        if x.startswith('v:'):
+            base,*rules=x[2:].split(';')
+            out={None:int(base)}
+            for rule in rules:
+                key,value=rule.split('=')
+                key=tuple(map(int,key.split(','))) if ',' in key else int(key)
+                out[key]=int(value)
+            assert all(v>0 for v in out.values())
+            return out
+        if x.startswith('r:'):
+            base,*rules=x[2:].split(';')
+            def runparam(s):
+                mode,k,t,m=map(int,s.split(':'))
+                assert mode in (0,1) and min(k,t,m)>0
+                return mode,k,t,m
+            out={'run':runparam(base)}
+            for rule in rules:
+                key,value=rule.split('=')
+                out[int(key)]=runparam(value)
+            return out
         if ':' not in x:return int(x)
         mode,k,t,m=map(int,x.split(':'))
         assert mode in (0,1) and min(k,t,m)>0
