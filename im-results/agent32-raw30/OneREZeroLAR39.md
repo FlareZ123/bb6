@@ -1,6 +1,6 @@
 # Raw30 / C1=1RE / E0=0LA / row39: a three-residue stack grammar
 
-Exact table `1RB0LE1RC1LE0RD1RE1LB---0LA0RF1RD1RC`; D1 absent. All-time paper proof below; Lean gate pending. This is a local cylinder, not a parent Cover.
+Exact table `1RB0LE1RC1LE0RD1RE1LB---0LA0RF1RD1RC`; D1 absent. **Original-source Lean accepted:** [run 47497516763](https://github.com/FlareZ123/bb6/actions/runs/47497516763), source 717acc7e7893016282e0b8689b36d224f13af594, artifact 15922969166 sha256:117910b28cccd7b71946d595d5f979a476b0f82e2c5218229f806e22c99eec6d. This is a local cylinder, not a parent Cover.
 
 Write Z(q,L,R) for the nearest-first zipper, L includes the current cell. Trailing zero padding is implicit. Let P=110 and S(n,W)=Z(F,00W,01^(2n)). At primitive step 9 the authentic blank orbit reaches S(0,11).
 
