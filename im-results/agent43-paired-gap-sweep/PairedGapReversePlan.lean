@@ -201,7 +201,7 @@ theorem altEven_correct (v : Variant) (p : PosPhase) (a k : Nat) (hp : p≠.mark
   | a =>
     have h := nscan_X_even v true a gs b k
     simpa only [altEven,PosPhase.word,PosPhase.q,periodicState,ite_true,List.nil_append,
-      Nat.mul_add,← Nat.mul_assoc,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using h
+      Nat.mul_add,← Nat.mul_assoc,Nat.add_assoc,Nat.add_comm,Nat.add_left_comm,Nat.mul_comm] using h
   | b =>
     have h := nscan_X_even v false a gs b k
     simpa only [altEven,PosPhase.word,PosPhase.q,periodicState,Bool.false_eq_true,ite_false,List.nil_append,
@@ -210,6 +210,7 @@ theorem altEven_correct (v : Variant) (p : PosPhase) (a k : Nat) (hp : p≠.mark
     intro R
     have h := rightC_xs v (2*k) (sepWord a gs b) R
     rw [show 2*(2*k)=4*k by omega] at h
+    simp only [altEven,PosPhase.q,PosPhase.word,Nat.zero_mul,Nat.zero_add,Nat.add_zero,List.nil_append]
     change run v (4*k) (rc C (sepWord a gs b) (xs (2*k)++R)) =
       some (rc C (sepWord (a+2*k) gs b) R)
     simpa only [sepWord,← List.append_assoc,xs_add,Nat.add_comm] using h
@@ -221,7 +222,10 @@ theorem altOne_correct (v : Variant) (p : PosPhase) (a : Nat) (hp : p≠.marked)
   cases p with
   | a => simpa [altOne,PosPhase.q,PosPhase.word] using nscan_X_A v a gs b
   | b => simpa [altOne,PosPhase.q,PosPhase.word,Nat.add_comm] using nscan_X_B v a gs b
-  | c => intro R; rfl
+  | c =>
+    intro R
+    simp only [altOne,PosPhase.q,PosPhase.word,Nat.zero_mul,Nat.zero_add,Nat.add_zero,List.nil_append]
+    rfl
   | marked => exact False.elim (hp rfl)
 
 def altRun (p : PosPhase) (a n : Nat) : ReversePlan :=
@@ -236,7 +240,9 @@ theorem altRun_correct (v : Variant) (p : PosPhase) (a n : Nat) (hp : p≠.marke
   let h := altEven p a (n/2)
   have he := altEven_correct v p a (n/2) hp
   by_cases hn : n%2=0
-  · rw [if_pos hn,show n=2*(n/2) by omega]
+  · rw [if_pos hn]
+    have heq : xs (2*(n/2)) = xs n := congrArg xs (by omega)
+    rw [heq] at he
     exact he
   · rw [if_neg hn]
     have hm : h.phase≠.marked := by rw [show h.phase=p from altEven_phase p a (n/2)]; exact hp
@@ -295,6 +301,7 @@ theorem copyGap_correct (v : Variant) (a g : Nat) (ha : 2≤a) :
     (copyGap a g).realizes v .marked a (revCode g) := by
   intro gs b R
   have h := right_gap v g (sepWord a gs b) R
+  simp only [copyGap,PosPhase.word,PosPhase.q,Nat.zero_mul,Nat.zero_add,Nat.add_zero,List.singleton_append]
   change run v (2*g+15) (rc B (mark++sepWord a gs b) (revCode g++R)) =
     some (rc B (mark++sepWord (g+2) ((a-2)::gs) b) R)
   rw [gap_eq] at h
@@ -407,6 +414,7 @@ theorem reverseD_audit (v : Variant) (pre : List Nat) (W : List Bool)
     RightExit v D (gaps pre++W)
       (leftCost pre+n+(plan.coeff*sepCost gs b+plan.bias))
       plan.phase.q (plan.phase.word plan.first (plan.inserted++gs) b) := by
+  dsimp only
   intro R
   exact chain v (chain v (left_gaps v pre W R) (h (revCodes pre++R)))
     (compileReverse_audit v p a pre ha gs b R)
