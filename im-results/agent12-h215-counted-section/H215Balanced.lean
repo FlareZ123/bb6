@@ -91,7 +91,7 @@ theorem balanced_compact_defect (k q p rho kind : Nat)
         rw [h2,show c0Base 2=0 by rfl,Nat.zero_add]
         exact .extended (3*a) r 1 1 hr (by omega) (by omega) (by omega) hm
       · have hz' : z=1+2*a+r := by simpa [c0Eat,h2] using hz
-        have ht : c0Tail s=markTail := by simp [c0Tail,h2,markTail]
+        have ht : c0Tail s=markTail := by simp [c0Tail,h2,markTail] <;> rfl
         have hb : c0Base s=1 := by simp [c0Base,h2]
         rw [ht,hb]
         have hm : 2*k+3*q+p+3*rho+compactSize 0+3≤2*(1+3*a)+0+3*1+3*r := by
