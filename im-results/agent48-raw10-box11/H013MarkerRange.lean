@@ -20,7 +20,7 @@ theorem D1_to_F2 {k L M} (h : OpenRun k ⟨D,L,[]⟩ ⟨F,M,[]⟩)
     | step hf hn hr => exact .step (by simp [Frontier]) hn hr
   have ht : OpenRun 0 ⟨F,M,[2]⟩ ⟨F,M,[2]⟩ := .stop (Or.inl (by simp [Frontier]))
   have h' : OpenRun k ⟨B,L,[2]⟩ ⟨F,M,[2]⟩ := by
-    simpa [offer] using hb.then_offer (show Inv ⟨B,L,[]⟩ from ⟨by simp,hi⟩)
+    simpa [offer,Nat.add_zero] using hb.then_offer (show Inv ⟨B,L,[]⟩ from ⟨by simp,hi⟩)
       [2] (by simpa [offer] using ht)
   exact .step (by simp [Frontier]) rfl h'
 
