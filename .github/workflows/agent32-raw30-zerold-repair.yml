@@ -27,13 +27,14 @@ jobs:
           LEAN_NUM_THREADS: 1
         run: |
           set -euo pipefail
-          python3 im-results/agent32-raw30/recover_onere_zerold.py 2>&1 | tee /tmp/raw30-repair.log
+          python3 im-results/agent32-raw30/resume_onere_zerold.py 2>&1 | tee /tmp/raw30-repair.log
           cd /tmp/raw30
           cp /tmp/raw30-repair.log check.log
           # Resource-only option: no new axioms or changed statement.
-          printf '#!/bin/sh\nexec lean -s 65536 "$@"\n' > /tmp/lean-deep
+          printf '#!/bin/sh\nexec lean -s 524288 "$@"\n' > /tmp/lean-deep
           chmod +x /tmp/lean-deep
           export LEAN=/tmp/lean-deep
+          ulimit -s unlimited
           python3 build_dag.py proof 2 2>&1 | tee -a check.log
           (cd proof; export LEAN_PATH=.:..:../deps; /tmp/lean-deep -o Raw30OneREZeroLDRoot.olean Raw30OneREZeroLDRoot.lean) 2>&1 | tee -a check.log
           if grep -Eq 'sorryAx|native_decide|error:' check.log; then exit 1; fi
