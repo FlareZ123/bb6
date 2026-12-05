@@ -5,6 +5,9 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  OneREOneLB)
+    cp OneREOneLB-blocks.tsv block-hard.manifest
+    late_count=36 ;;
   OneREZeroRF)
     cp OneREZeroRF-blocks.tsv block-hard.manifest
     late_count=47 ;;
@@ -636,7 +639,7 @@ done < block-hard.manifest
 while read -r id table; do
   if ! grep -q "^$table " extra-child.manifest; then
     limit=20000
-    if [[ "$label" == OneREZeroLF || "$label" == OneREZeroRF ]]; then limit=30000; fi
+    if [[ "$label" == OneREZeroLF || "$label" == OneREZeroRF || "$label" == OneREOneLB ]]; then limit=30000; fi
     if [[ "$label" == ZeroREOneLD || "$label" == ZeroREOneLF ]]; then
       input=1LF-partial
       if [[ "$label" == ZeroREOneLD ]]; then input=1LD-partial; fi

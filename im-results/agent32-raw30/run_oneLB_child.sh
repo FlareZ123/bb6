@@ -3,6 +3,7 @@
 set -euo pipefail
 label=${1:?branch label}
 case "$label" in
+  OneREOneLB) root="1RB---1RC---0RD1RE1LB---1LB---------"; nodes=624721; open=29707; ng=27575; runs=2075 ;;
   OneREZeroRF) root="1RB---1RC---0RD1RE1LB---0RF---------"; nodes=467641; open=21958; ng=21220; runs=673 ;;
   OneREZeroLF) root="1RB---1RC---0RD1RE1LB---0LF---------"; nodes=770881; open=40197; ng=38111; runs=2041 ;;
   OneREZeroLB) root="1RB---1RC---0RD1RE1LB---0LB---------"; nodes=495073; open=24821; ng=23641; runs=1157 ;;
@@ -77,7 +78,7 @@ g++ -std=c++17 -O3 ngram.cpp -o ngram
 g++ -std=c++17 -O3 run_fast.cpp -o run_fast
 ./discover "$root" 500 8 "$prefix"
 bound=2000
-if [[ "$label" == OneREZeroLF || "$label" == OneREZeroRF ]]; then bound=30000; fi
+if [[ "$label" == OneREZeroLF || "$label" == OneREZeroRF || "$label" == OneREOneLB ]]; then bound=30000; fi
 if [[ "$label" == OneREZeroLB ]]; then bound=24000000; fi
 if [[ "$label" == OneREZeroLD ]]; then bound=200000; fi
 if [[ "$label" == ZeroREOneLD ]]; then bound=100000; fi
@@ -86,6 +87,13 @@ if [[ "$label" == ZeroREOneRD || "$label" == ZeroREOneLE || "$label" == ZeroREOn
 if [[ "$label" == ZeroLAOneLA || "$label" == ZeroLAOneLE ]]; then bound=20000; fi
 if [[ "$label" == OneLCOneLE ]]; then bound=150000000000; fi
 if [[ "$label" == OneLCOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDOneRE || "$label" == OneLCZeroRB || "$label" == OneLCOneLA || "$label" == OneLCOneRD ]]; then bound=20000; fi
+if [[ "$label" == OneREOneLB ]]; then
+  while read -r table; do
+    ./discover "$table" 30000 8 "$prefix-splice"
+    test "$(wc -l < "$prefix-splice.tsv")" = 25
+    python3 splice_raw30_cut.py "$prefix" "$prefix-splice" "$table"
+  done < OneREOneLB-splits.tsv
+fi
 if [[ "$label" == OneREZeroLD ]]; then
   while read -r ty t table; do
     [[ "$ty" == 1 && "$table" == *---*---* ]] || continue
@@ -317,7 +325,7 @@ elif [[ "$label" == OneLBZeroRA ]]; then
   cat > extra-child.manifest <<'EOF'
 1RB0LE1RC0RA0RD1LB1LB1RE1LA0LF1LE--- Raw30OneLBZeroRAGrowth BB6.Agent32Raw30OneLBZeroRAGrowth never
 EOF
-elif [[ "$label" == OneREZeroRF || "$label" == OneREZeroLF || "$label" == ZeroREOneLD || "$label" == ZeroREOneLF || "$label" == ZeroREOneRD || "$label" == ZeroREOneLE || "$label" == ZeroREOneRF || "$label" == ZeroREZeroLE || "$label" == ZeroREZeroRF || "$label" == ZeroREOneLC || "$label" == ZeroREOneLA || "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF || "$label" == ZeroLAZeroLE || "$label" == ZeroLAZeroRE || "$label" == ZeroLAOneLE || "$label" == ZeroLAZeroLB || "$label" == ZeroLAOneLB || "$label" == ZeroLAOneLD || "$label" == ZeroLAOneRD || "$label" == ZeroLAOneLA || "$label" == ZeroLAOneRE || "$label" == OneLCOneLE || "$label" == OneLCOneRE || "$label" == OneLCZeroLE || "$label" == ZeroLDOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
+elif [[ "$label" == OneREOneLB || "$label" == OneREZeroRF || "$label" == OneREZeroLF || "$label" == ZeroREOneLD || "$label" == ZeroREOneLF || "$label" == ZeroREOneRD || "$label" == ZeroREOneLE || "$label" == ZeroREOneRF || "$label" == ZeroREZeroLE || "$label" == ZeroREZeroRF || "$label" == ZeroREOneLC || "$label" == ZeroREOneLA || "$label" == ZeroREZeroLD || "$label" == ZeroREZeroLF || "$label" == ZeroLAZeroLE || "$label" == ZeroLAZeroRE || "$label" == ZeroLAOneLE || "$label" == ZeroLAZeroLB || "$label" == ZeroLAOneLB || "$label" == ZeroLAOneLD || "$label" == ZeroLAOneRD || "$label" == ZeroLAOneLA || "$label" == ZeroLAOneRE || "$label" == OneLCOneLE || "$label" == OneLCOneRE || "$label" == OneLCZeroLE || "$label" == ZeroLDOneRE || "$label" == ZeroLDOneLE || "$label" == ZeroLDZeroLE || "$label" == ZeroLDOneLA || "$label" == ZeroLDOneRD || "$label" == ZeroLDZeroRE || "$label" == ZeroLDOneLB || "$label" == OneLBOneLA || "$label" == OneLBZeroLE || "$label" == OneLBOneLE || "$label" == OneLBOneRE ]]; then
   bash check_remaining_blocks.sh "$label" "$prefix"
 elif [[ "$label" == OneLBZeroRE ]]; then
   python3 specialize.py 2

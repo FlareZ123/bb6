@@ -1,0 +1,3 @@
+# E0=1LB candidate closure
+
+Local exact census before splits: 624625 nodes, 29649 open, 27513 NGram, 2075 run/block, 61 hard. Four two-hole literals query F0 at 590,542,1042,994 respectively. Complete 24-move splits leave 62 open grandchildren, all close by NGram or run (local NGram 62), plus 30 immediate cycle and 4 one-hole queries. Expected spliced counts 624721 nodes, 29707 open, 27575 NGram, 2075 run/block, 57 hard =21 aligned-block candidates (manifest) and 36 late replay. Four asymmetric aligned-block invariants require 13038 joint rows each. Bound 30000; original-source exhaustive gate pending. No new decrement claimed.
