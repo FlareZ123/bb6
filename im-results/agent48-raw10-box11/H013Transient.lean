@@ -109,7 +109,8 @@ theorem odd_wrap_two (n : Nat) (L : List Nat) (hi : GoodWord L) :
       ⟨E,1::(List.replicate n 4++0::L),[]⟩ := by
   have hg : GoodWord (2::L) := good_append (L := [2]) (by simp [GoodWord,allowed]) hi
   have H := D_one_E (D_zero_power_E n 7 (D_two_E L) hg) (good_pairs_zero n _ hg)
-  simpa [Nat.add_comm,Nat.add_left_comm,Nat.add_assoc] using H
+  rw [show 13+10*n=6+(10*n+7) by omega]
+  exact H
 
 /-- A delimiter 1 over a C-chain is serviced by two C calls.
 The maximal even block then becomes a new C layer of the same width. -/
