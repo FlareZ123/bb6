@@ -166,12 +166,12 @@ theorem splitFirstZero (bs : List Bool) :
 theorem padded (bs : List Bool) : ZE (counter (bs++[false])) (counter bs) := by
   refine ⟨rfl,?_,?_⟩
   · apply pe_cons
-    rw [encL_app,← List.append_nil (encL bs)]
-    exact pe_append _ (pe_zeros 2)
+    rw [encL_app]
+    simpa [encL,rep] using pe_append (encL bs) (pe_zeros 2)
   · apply pe_cons
     apply pe_cons
-    rw [encR_app,← List.append_nil (encR bs)]
-    exact pe_append _ (pe_zeros 2)
+    rw [encR_app]
+    simpa [encR,rep] using pe_append (encR bs) (pe_zeros 2)
 
 theorem counter_next (bs : List Bool) :
     ∃ t bs' z', 0<t ∧ run0 table t (counter bs) = some z' ∧ ZE (counter bs') z' := by
