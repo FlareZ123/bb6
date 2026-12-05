@@ -6,6 +6,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 ## Exact results and executable replay
 
+- [Lifted dirty halt ancestry](LiftedHaltAncestry.md): all nine, arbitrary-depth ordinary-funded and one-collision/actual-peak-funded source stacks cannot first-even into **any** positively lifted dirty B halt tower; more generally no internal factor `20 3^a 20 3^b 4` with `b<=8`. Exact/sound terminal image closure, no root-domain invariant or literal decision. [Checker](lifted-halt-ancestry.js), [receipt](lifted-halt-ancestry-certificate.json).
+
 - [Raw period-three checksum](Checksum.md): an exact F4 conservation law for 1RA and 1LC, uniqueness within affine exponential state potentials, and infinite residue-class exclusions for arbitrarily deep halt towers. The other seven have explicit F0 defects. [Executable finite algebra](checksum.js). Not a complete separator.
 
 - [Total recursive phase evaluation](RecursivePhase.md): arbitrary finite natural gap words, any number of simultaneous underfundings, exact first event or explicit ray, signed credit/cap and random-access clock. Strict rank descent on recursive suffixes, and a closed-form ray-wrapper law. [Solver](recursive-phase.js), [test](test-recursive-phase.js).
