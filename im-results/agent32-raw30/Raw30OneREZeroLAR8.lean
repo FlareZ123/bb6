@@ -82,7 +82,7 @@ theorem eraseRun (k : Nat) (X Y : List Bool) :
       false::false::false::(rep [false] k ++ Y) := by
     calc
       _ = rep [false] (k+1) ++ (rep [false] 2 ++ Y) := rfl
-      _ = rep [false] (k+1+2) ++ Y := by rw [reps_add,List.append_assoc]
+      _ = rep [false] (k+1+2) ++ Y := by simp only [reps_add,List.append_assoc]
       _ = rep [false] (3+k) ++ Y := by rw [show k+1+2=3+k by omega]
       _ = _ := by rw [reps_add,List.append_assoc]; rfl
   have H1 := sweepB (k+1) (false::X) (false::false::Y)
