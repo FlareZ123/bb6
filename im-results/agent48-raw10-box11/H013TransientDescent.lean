@@ -90,7 +90,7 @@ theorem extended_descent_aux (n : Nat) (frames : List ExtendedFrame)
         have henter : Path 8 ⟨D,1::0::1::extendedWord rest (1::bitsL bs++T),U⟩
             ⟨B,extendedWord rest (1::bitsL bs++T),tok.word++U⟩ := pass_enter _ _
         obtain ⟨q',hq',hpath'⟩ := hpath.startB_general hq
-refine ⟨ts++[tok],ds,8+K,q',?_,hl,hpar,hmax,hq',?_⟩
+        refine ⟨ts++[tok],ds,8+K,q',?_,hl,hpar,hmax,hq',?_⟩
         · simp [tok,ExtendedToken.kind,ExtendedFrame.kind,hk]
         · simpa [extendedWord,List.append_assoc] using path_append henter hpath'
       | double =>
