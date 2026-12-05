@@ -129,6 +129,19 @@ def generate():
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
+            if TAG == "OLF0LA":
+                expected={1660:"1RB1LB1RC1LD0RD1RE1LD0RE0RC0LF0LA---",2133:"1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LE",2135:"1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LF"}
+                assert i in expected and table==expected[i] and kind==f"M{i}"
+                if i==1660:
+                    ns="BB6.Agent9Raw55OLF0LA1660"
+                    cert[i]=f".proven {ns}.table {ns}.never"
+                    modules[i]="Raw55OLF0LA1660Growth"
+                else:
+                    ns="BB6.Agent9Raw55OLF0LA213x"
+                    variant=str(i==2135).lower()
+                    cert[i]=f".proven ({ns}.parent {variant}) ({ns}.never {variant})"
+                    modules[i]="Raw55OLF0LA213xCorrelated"
+                continue
             if TAG == "OLF1RA":
                 assert (i,kind,table)==(874,"Growth874","1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB")
                 cert[i] = ".proven BB6.Agent9Raw55OLF874Macro.table BB6.Agent9Raw55OLF874Cycle.never"
