@@ -3,7 +3,7 @@
  * A-return rewrites. The final DFA certificate is independently checked by Lean;
  * no part of this discovery algorithm is trusted by the theorem. */
 const literal="1RB0LF1RC0RE0RD1RA1LE---0LA0RA1RA0LB";
-const macros=[
+const defaultMacros=[
  ["0","000","11","01",5,true],
  ["0","001","","",0,false],
  ["0","010","0111","",3,true],
@@ -17,13 +17,14 @@ const macros=[
 ];
 const rev=s=>[...s].reverse().join("");
 const mark=s=>rev(s.slice(1))+(s[0]==="1"?"b":"a");
-const rules=macros.map(([l,r,L,R,c,s])=>[mark(l)+r,s?mark(L)+R:null,c]);
-function discover(k=8,cap=20,mod=6,maxConfigs=100000){
+const toRules=ms=>ms.map(([l,r,L,R,c,s])=>[mark(l)+r,s?mark(L)+R:null,c]);
+const macros=defaultMacros,rules=toRules(macros);
+function discover(k=8,cap=20,mod=6,maxConfigs=100000,ruleset=rules){
  const desc=[[],[]],ids=[new Map([["",0]]),new Map([["",0]])];
  const push=[[[0,-1]],[[0,-1]]],inv=[[[new Set([0]),new Set()]],[[new Set([0]),new Set()]]],watch=[[[new Set(),new Set()]],[[new Set(),new Set()]]];
  const vals=[ [ [] ], [ [] ] ];
  const seen=new Map(),jobs=[],queue=[],pending=new Set();
- const ruleList=rules.map(([s,t,n])=>{
+ const ruleList=ruleset.map(([s,t,n])=>{
   let i=s.search(/[ab]/),j=t===null?-1:t.search(/[ab]/);
   return [s[i],rev(s.slice(0,i)),s.slice(i+1),t===null?null:t[j],t===null?"":t.slice(0,j),t===null?"":rev(t.slice(j+1)),n];
  });
@@ -75,7 +76,7 @@ function joint({push,inv,seen}){
  }
  return {...minimize(T,F),rawStates:T.length};
 }
-function certificate(T,F){
+function certificate(T,F,ruleset=rules){
  const run=(q,w)=>{for(const c of w)q=T[q]["01ab".indexOf(c)];return q};
  const P=new Set([0]);for(const q of P)for(let b=0;b<2;b++)P.add(T[q][b]);
  const live=new Set(F),rev=T.map(()=>[]);for(let q=0;q<T.length;q++)for(let b=0;b<2;b++)rev[T[q][b]].push(q);
@@ -84,11 +85,12 @@ function certificate(T,F){
  if(!F.has(run(0,"a"))||T[0][0]!==0||[...F].some(q=>!F.has(T[q][0])))throw Error("blank/padding failed");
  const todo=[],pairs=new Set();
  function add(q,r){if(D.has(q)||q===r)return;const key=q+","+r;if(!pairs.has(key)){pairs.add(key);todo.push([q,r])}}
- for(const q of P)for(const [s,t] of rules){let x=run(q,s);if(t===null){if(!D.has(x))throw Error("unsafe DFA")}else add(x,run(q,t))}
+ for(const q of P)for(const [s,t] of ruleset){let x=run(q,s);if(t===null){if(!D.has(x))throw Error("unsafe DFA")}else add(x,run(q,t))}
  for(const [q,r] of todo){if(F.has(q)&&!F.has(r))throw Error("rewrite not closed");for(let b=0;b<2;b++)add(T[q][b],T[r][b])}
  return {P:[...P].sort((a,b)=>a-b),D:[...D].sort((a,b)=>a-b),pairs:todo.sort((a,b)=>a[0]-b[0]||a[1]-b[1])};
 }
-function leanSource(T,F,C){
+function leanSource(T,F,C,opts={}){
+ const literal=opts.literal??"1RB0LF1RC0RE0RD1RA1LE---0LA0RA1RA0LB",macros=opts.macros??defaultMacros,ns=opts.namespace??"BB6.Agent30Raw133F01Last";
  const N=T.length,mask=S=>[...S].reduce((a,q)=>a|(1n<<BigInt(q)),0n).toString();
  const bool=s=>"["+[...s].map(x=>x==="1"?"true":"false").join(",")+"]";
  const tree=(L,R,ms)=>{
@@ -101,7 +103,7 @@ function leanSource(T,F,C){
   return "(."+ (left?"left":"right")+" "+branch("0")+" "+branch("1")+")";
  };
  const parent=literal.match(/.{3}/g).map(t=>t==="---"?"none":"some ⟨"+(t[0]==="1")+","+(t[1]==="R")+","+(t.charCodeAt(2)-65)+"⟩").join(", ");
- return "import HardRootChecks\nimport CorrelatedBlankCore\nimport F02CorrelatedProof\n\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n\nnamespace BB6.Agent30Raw133F01Last\nopen BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent19HardRoot\nopen BB6Coverage.Agent31Pump BB6.CorrelatedMacro BB6.CorrelatedSection\nopen BB6.CorrelatedPeriodic\n\ndef parent : PartialMachine := forgetHaltRows (literal ["+parent+"])\n\ndef tree : Tree := "+tree("","",macros)+"\n\n"+
+ return "import HardRootChecks\nimport CorrelatedBlankCore\nimport F02CorrelatedProof\n\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\n\nnamespace "+ns+"\nopen BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent19HardRoot\nopen BB6Coverage.Agent31Pump BB6.CorrelatedMacro BB6.CorrelatedSection\nopen BB6.CorrelatedPeriodic\n\ndef parent : PartialMachine := forgetHaltRows (literal ["+parent+"])\n\ndef tree : Tree := "+tree("","",macros)+"\n\n"+
  "def trans : Array (Array (Fin "+N+")) := #[\n"+T.map((r,q)=>"  #["+[...r,q].join(",")+"]").join(",\n")+"]\n"+
  "def symbolIndex : Sym → Nat\n  | .zero => 0\n  | .one => 1\n  | .a => 2\n  | .b => 3\n  | .stop => 4\n"+
  "def acceptMask : Nat := "+mask(F)+"\ndef preMask : Nat := "+mask(C.P)+"\ndef deadMask : Nat := "+mask(C.D)+"\n"+
@@ -124,13 +126,50 @@ function leanSource(T,F,C){
  "theorem section_progress (z : Z0) (hz : BB6.CorrelatedBlank.Section dfa z) :\n  ∃ k z', 0 < k ∧ run0 parent k z = some z' ∧ BB6.CorrelatedBlank.Section dfa z' :=\n  BB6.CorrelatedBlank.step dfa certificate parent tree tree_checked shapes_checked pre_checked dead_checked good_checked rules_checked zero_checked pad_checked z hz\n"+
  "theorem never (m : Machine) (hm : compatible parent m) : NeverHalts m :=\n  BB6.Agent10F02Correlated.never_of_section parent (BB6.CorrelatedBlank.Section dfa) 0 _ rfl entry section_progress m hm\n"+
  "theorem cover (B : Nat) : Cover (WeightedBound B) parent := by\n  apply Cover.leaf\n  intro m hm\n  exact weighted_never B m (never m hm)\n"+
- "#print axioms tree_checked\n#print axioms good_checked\n#print axioms rules_checked\n#print axioms never\n#print axioms cover\nend BB6.Agent30Raw133F01Last\n";
+ "#print axioms tree_checked\n#print axioms good_checked\n#print axioms rules_checked\n#print axioms never\n#print axioms cover\nend "+ns+"\n";
 }
 function generate(){
  const c=discover(),j=joint(c),C=certificate(j.T,j.F);
  return {stats:{configurations:c.seen.length,leftStates:c.push[0].length,rightStates:c.push[1].length,iterations:c.iterations,rawDFA:j.rawStates,dfa:j.T.length,prefix:C.P.length,accept:j.F.size,dead:C.D.length,inclusionPairs:C.pairs.length},source:leanSource(j.T,j.F,C)};
 }
+
+/** Exact first-return prefix tree, obtained by symbolic execution.
+ * Unsafe leaves include actual missing instructions and capped cases.
+ * A proof is emitted only if every such leaf is excluded by the DFA. */
+function deriveMacros(machine,{depth=14,steps=80,leaves=8192}={}){
+ const p=machine.match(/.{3}/g);
+ if(p.length!==12||p.some(x=>x!=="---"&&!/^[01][LR][A-F]$/.test(x)))throw Error("bad table");
+ const out=[];
+ function go(li,ri){
+  if(out.length>=leaves)throw Error("macro leaf cap");
+  let l=li,r=ri,q=0,n=0;
+  function branch(side){
+   if(li.length+ri.length>=depth){out.push([li,ri,"","",0,false]);return}
+   for(let b of ["0","1"])go(side===0?li+b:li,side===1?ri+b:ri);
+  }
+  for(;;){
+   if(!l.length){branch(0);return}
+   if(q===0&&n>0){out.push([li,ri,l,r,n,true]);return}
+   if(n>=steps){out.push([li,ri,"","",0,false]);return}
+   let m=p[2*q+Number(l[0])];
+   if(m==="---"){out.push([li,ri,"","",0,false]);return}
+   if(m[1]==="R"&&!r.length){branch(1);return}
+   q=m.charCodeAt(2)-65;n++;
+   if(m[1]==="R"){l=r[0]+m[0]+l.slice(1);r=r.slice(1)}
+   else {r=m[0]+r;l=l.slice(1)}
+  }
+ }
+ go("","");return out;
+}
+function solve(machine,namespace,opts={}){
+ const ms=deriveMacros(machine,opts);
+ if(!ms.some(m=>m[5])||ms.some(m=>!m[0].length))throw Error("no usable positive return partition");
+ const rs=toRules(ms);
+ const c=discover(opts.k??8,opts.cap??20,opts.mod??6,opts.maxConfigs??100000,rs),j=joint(c),C=certificate(j.T,j.F,rs);
+ return {stats:{macros:ms.length,safe:ms.filter(m=>m[5]).length,configurations:c.seen.length,leftStates:c.push[0].length,rightStates:c.push[1].length,iterations:c.iterations,rawDFA:j.rawStates,dfa:j.T.length,prefix:C.P.length,accept:j.F.size,dead:C.D.length,inclusionPairs:C.pairs.length},source:leanSource(j.T,j.F,C,{literal:machine,macros:ms,namespace})};
+}
+
 if(typeof require!=="undefined"&&require.main===module){
  const o=generate();require("node:fs").writeFileSync(process.argv[2]||"F01LastCorrelated.lean",o.source);console.log(JSON.stringify(o.stats));
 }
-module.exports={generate,discover,joint,certificate,rules,macros};
+module.exports={generate,discover,joint,certificate,rules,macros,deriveMacros,solve};
