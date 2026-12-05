@@ -1503,6 +1503,10 @@ jobs:
             lean -o Raw30OneREOneLDSplitCover.olean Raw30OneREOneLDSplitCover.lean 2>&1 | tee cover.log
             test "$(grep -Ec "'BB6[.]Agent32Raw30OneREOneLDSplit[.]R(36|48)[.]cover' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" cover.log)" = 2
             ! grep -Eq 'sorryAx|native_decide|error:' cover.log
+            cp "$GITHUB_WORKSPACE/im-results/agent32-raw30/Raw30OneREOneLDLate.lean" .
+            lean -o Raw30OneREOneLDLate.olean Raw30OneREOneLDLate.lean 2>&1 | tee late.log
+            test "$(grep -Ec "'BB6[.]Agent32Raw30OneREOneLDLate[.]R(45|46)[.]cover' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" late.log)" = 2
+            ! grep -Eq 'sorryAx|native_decide|error:' late.log
           elif [ "$mod" = Raw30OneREOneLDR58 ]; then
             grep -E "'BB6[.]Agent32Raw30OneREOneLDR58[.]never' depends on axioms: \[propext, (Classical.choice, )?Quot.sound\]" check.log
           elif [ "$mod" = Raw30OneREOneLDR60 ]; then
