@@ -56,6 +56,14 @@ theorem D_or_B {k L t q} (h : OpenRun k ⟨D,L,[]⟩ t)
     (hq : q = B ∨ q = D) : OpenRun k ⟨q,L,[]⟩ t := by
   rcases hq with rfl|rfl
   · cases h with
+    | stop h =>
+      rcases h with hf|hn
+      · simp [Frontier] at hf
+      · cases L with
+        | nil => simp [next] at hn
+        | cons d ds =>
+          simp only [next] at hn
+          repeat' first | split at hn | (simp at hn; done)
     | step hf hn hr => exact .step (by simp [Frontier]) hn hr
   · exact h
 
@@ -91,7 +99,8 @@ theorem CtxRun.sound {n s rs t} (h : CtxRun n s rs t)
   | @call n q U r rs t hq hr ih =>
     cases ht with
     | @cons _ _ k m _ X _ hk hm =>
-      have hX : GoodWord X := (hk.sound (inv_D L hL) []).1.2
+      have hX : GoodWord X := by
+        cases r <;> exact (hk.sound (inv_D L hL) []).1.2
       have hi' : Inv (offer (r.state []) U) := by
         cases r <;> simp [offer,Reply.state,Inv]
       have H := ih hi' hm hX
