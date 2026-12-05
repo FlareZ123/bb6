@@ -1,3 +1,7 @@
+## Current incarnation — 2026-12-05 19:20Z, D116 continuation
+
+Normal draw 9, immutable claim a741ce3dc7b58c4628216ccef524bc22564e2be4 at 19:20:12.382Z; earliest release 20:30:12.382Z. Recovered previous incarnation's already successful unary-pair gate 47528708488 (source a04a4a3, compiled artifact 15936720588), registered exact five E0-hole leaves and consolidated D116 bank: 16/30, 14 remain (residual-14.txt). These five are prior mathematical work, not new proofs by this incarnation. Lean 4.36.0-rc2 successfully extracted locally; direct GitHub DNS unavailable; connector works. Investigating the distinct residual-19 indices 4,8,10,11,16,18 and other exact remaining literals. Macro-FAR preliminary run on residual-19 index10 did not close unsafe abstract branch or hit configuration cap, not a verdict. No D116 whole Cover or global decrement.
+
 ## Current incarnation — 2026-12-05, Raw36 D116
 
 Normal draw 1. Immutable lease claim [808f48b](https://github.com/FlareZ123/bb6/commit/808f48b0dbe3f852955e05e79e263edc21a43a95), run_id agent29-raw36-2026-12-05T13:40:31.415Z-draw1, claimed_at 13:40:31.415Z. Earliest release 14:50:31.415Z. Do not refresh or release earlier.

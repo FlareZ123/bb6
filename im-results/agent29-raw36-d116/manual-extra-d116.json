@@ -86,5 +86,45 @@
       "D116TernaryCounter",
       "BB6.Agent29D116TernaryCounter.RB_RB"
     ]
+  ],
+  [
+    "1RB0LE_1RC1LB_0RD0RF_0LD1LE_---1LA_1RB1RF",
+    [
+      "h",
+      "D116UnaryPairGrowth",
+      "BB6.Agent29D116UnaryPairGrowth.R10"
+    ]
+  ],
+  [
+    "1RB1RA_1RC1LB_0RD0RA_0LD1LE_---0LF_1RA1LE",
+    [
+      "h",
+      "D116UnaryPairGrowth",
+      "BB6.Agent29D116UnaryPairGrowth.R21"
+    ]
+  ],
+  [
+    "1RB1RA_1RC1LB_0RD0RA_0LD1LE_---0LF_1RA1RD",
+    [
+      "h",
+      "D116UnaryPairGrowth",
+      "BB6.Agent29D116UnaryPairGrowth.R22"
+    ]
+  ],
+  [
+    "1RB1RA_1RC1LB_0RD0RA_0LD1LE_---1LF_1LB0LE",
+    [
+      "h",
+      "D116UnaryPairGrowth",
+      "BB6.Agent29D116UnaryPairGrowth.R23"
+    ]
+  ],
+  [
+    "1RB1RA_1RC1LB_0RD0RA_0LD1LE_---1LF_1RB0LE",
+    [
+      "h",
+      "D116UnaryPairGrowth",
+      "BB6.Agent29D116UnaryPairGrowth.R24"
+    ]
   ]
 ]
