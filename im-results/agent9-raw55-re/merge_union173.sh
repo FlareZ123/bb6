@@ -7,8 +7,9 @@ mkdir -p "$art"
 
 # Each run is a completed source-accepted local refinement.
 # Union172 preserves the six ZeroRD removals from the 101-row baseline.
-# BatchA and BatchB contain the frozen complete E1=1RE subparent banks.
-ids=(47001332803 47224150027 47224159714)
+# BatchA through D contain the accepted ten E1=1RE children. The final two
+# gates contain four accepted E1=0LF child partitions.
+ids=(47001332803 47224150027 47224159714 47287161046 47421024247 47419325446 47422098712)
 for id in "${ids[@]}"; do
   test "$(gh run view "$id" --repo "$GITHUB_REPOSITORY" --json status,conclusion --jq '.status+":"+(.conclusion // "")')" = completed:success
   gh run download "$id" --repo "$GITHUB_REPOSITORY" --name compiled-lean-source-closure --dir "$art/$id"
