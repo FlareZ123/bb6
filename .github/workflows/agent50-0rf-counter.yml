@@ -5,7 +5,7 @@ on:
       target:
         description: Exact one-hole symbolic proof to check
         type: choice
-        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914]
+        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914, 0LF944]
         default: 0RD2273
 permissions:
   contents: read
@@ -35,6 +35,7 @@ jobs:
             0LF5240) mod=ZeroLF5240 ;;
             0LF5271) mod=ZeroLF5271 ;;
             0LF13914) mod=ZeroLF13914 ;;
+            0LF944) mod=ZeroLF944 ;;
             *) exit 2 ;;
           esac
           theorem="BB6.Agent50${mod}.never"
