@@ -1,6 +1,6 @@
 # H013/H369: open-stream normalization, nested counters, and exact clocks
 
-Status 2026-12-04: **structural theorem, not a row decision**. Agent 48 continued the two remaining one-hole cylinders in Raw10 Box11 E0=2. All new code is in this intermediate directory. No weighted Cover decrement has been made.
+Status 2026-12-05: **structural theorem, not a row decision**. Agent 48 continued the two remaining one-hole cylinders in Raw10 Box11 E0=2. All new code is in this intermediate directory. No weighted Cover decrement has been made.
 
 ## Complete factorization
 
@@ -33,3 +33,14 @@ The prepared bad configurations A(154014,[]) for H013 and A(200,[]) for H369 alr
 ## Arbitrary farther blocks
 
 NestedCarry extends the exact geometric range to an arbitrary good-word suffix T, unchanged during nonoverflowing increments. When the current block 14(00)^a T reaches its maximum even value, the remaining carry is explicitly delegated to the next block: if D(T,[]) normalizes in k steps to C(M,[]), D(14(00)^a T,[]) normalizes to F(1 4^(a+1) M,[]) in 28+10a+k; if the next block returns E(M,[]), the exact endpoint is C(4^(a+2) M,[0]) in 25+10a+k. This is a compositional carry propagation theorem over arbitrary farther words, not only a fixed-size example. The other boundary modes still need a genuine orbit invariant. Initial source gate 47402367439 checked both PairRange theorems with only propext, Classical.choice, Quot.sound, but failed in the later C++ compile step due to missing Boost headers; the workflow now installs libboost-dev. Overflow source CI 47401880072 passed.
+
+
+## Actual A-return ranges and first marker
+
+The exact primitive-clock A sections now follow from the abstract F iterations, not a simulator:
+
+* H013AReturn.lean (7b2a5e00; Lean gate 47465380622): write W(a,L)=4(10)^a L. If FIter(2^a,k,L,M), there is an actual Path of length 15+21*2^a+k from A(W(a,L)) to A(W(a+1,M)), passing through the short A(100(10)^a L) return. Thus r such pairs use b=2^(a+r)-2^a base normalizations. With L=1 bits T, v'=v+2b and clock K+10pop(v')=64b+15r+10pop(v); the arbitrary good suffix T is preserved. Condition v'<2^width.
+* H369AReturn.lean (4a155485; Lean gate 47465890577): A((10)^a L) -> A(0(10)^a M) -> A((10)^(a+1) N), each leg consuming 2^a F normalizations, with K1+14=21*2^a+k1 and K2+9=21*2^a+k2. The binary specialization across r pairs gives v'=v+4b, K+23r+10pop(v')=128b+10pop(v).
+* H013MarkerRange.lean (9278bc36; Lean gate 47466393723): D(1L) sends a successful F normalization of L to F with pending 2, adding 3. F2 absorbs a 12 pair in 20, inserting 101. Therefore D(101L) lifts a single F normalization to D(101M)->F(101M) with overhead 28, rather than the doubling overhead of 10. Consequently actual A(W(a+1,1L)) to A(W(a+r+1,1M)) uses b base F normalizations and overhead 49b+15r. L=1 bits T gives v'=v+2b and K+10pop(v')=92b+15r+10pop(v). This is the post-first-overflow marked regime.
+
+All three gates passed in pinned Lean with standard axioms only. No blank-root all-time closure is claimed. In the exact finite orbit the first unmarked binary section starts at A6, first marked section A12, and the next marker appears at A18. The theorem for that next marker and its overflow is under source check; the next goal is an actual parametric overflow bridge and a closed family, not a longer finite trace.
