@@ -39,6 +39,17 @@ spec = {
 remaining_file, expected_bound, proofs = spec[move]
 assert bound == expected_bound and bound >= c["bound"]
 remaining = json.loads((data/remaining_file).read_text())
+if move == "0RA":
+    # The cancelled full-parent artifact retains the original unresolved roster
+    # even after every row was classified. Recover the exact remaining set from
+    # its accumulated direct and late proofs, checking the literal row identity.
+    for i, t in list(remaining.items()):
+        if i in c["direct"]:
+            assert c["direct"][i][2] == t, (i,t)
+            del remaining[i]
+        elif i in c.get("late", {}):
+            assert c["late"][i][3] == t, (i,t)
+            del remaining[i]
 late_specs = {
     "0RF": {"29270": (21053, 1, 1, "1RB0RC0LA---1LD0LE1LE1LA0RF1LD1RA1RF")},
     "1LA": {
