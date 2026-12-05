@@ -212,4 +212,16 @@ theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalt
     | some c => rfl
 
 #print axioms never
+namespace R38
+def table : PartialMachine := BB6.Agent32Raw30OneREOneRFUnary.table false
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30OneREOneRFUnary.never false m hm
+#print axioms never
+end R38
+namespace R46
+def table : PartialMachine := BB6.Agent32Raw30OneREOneRFUnary.table true
+theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
+  BB6.Agent32Raw30OneREOneRFUnary.never true m hm
+#print axioms never
+end R46
 end BB6.Agent32Raw30OneREOneRFUnary
