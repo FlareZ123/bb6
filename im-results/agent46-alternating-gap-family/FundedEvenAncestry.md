@@ -54,8 +54,18 @@ For depth6, p=3125. The two terminal templates are alternative points in the sam
 
 The source restrictions are intentionally stated as necessary conditions; this proof does not need to establish existence of every source in the table. Every candidate now has bounded outer counter (at most 28121), at most six 4's, and three final source counters (75+2K,14,1), with the same unbounded K as the target.
 
-## Authentic ancestry filter for depth4 lead-clock candidates
+## Authentic ancestry filter for all funded candidate families
 
-Intersect each of the 251 depth4 affine candidate families with the exact descending canonical range R_d (inverse-exact-range.js). For the two affine unary runs use the orbit-period intersection method in depth-three-range.js, preserving their common K. Through range depth 150, 25 of the 251 families have empty intersection, excluding them from all authentic returns without a K cutoff. 226 remain; no claim that any is reachable. The larger depth5/6 source families have not been subjected to this expensive filter.
+Intersect the 1,501 affine families above with the exact descending canonical range R_d (inverse-exact-range.js), retaining the two correlated runs with lengths a+9K and 75+2K. The intervening symbols and all other run lengths are constant within each family. After the fixed prefix, the first run's DFA state sequence under increasing K is a finite transient followed by a cycle of period p. For each transient index, test the second run directly. For each cycle position j, K=K0+j+pt, the state after the first run is constant and the second run advances by 2p symbols as t increases. Its unary state sequence is again a finite transient followed by a cycle. Thus intersection with the entire family is exactly a finite set and a finite union of arithmetic progressions, never a bounded simulation of K.
 
-Reproduce: node funded-even-ancestry.js. The JSON receipt includes every matching terminal cell, exact guards and output coefficients, plus the surviving lead families. The result uses established borrowing/terminal identities and finite language or affine computations, not a new source-Lean theorem or global Cover decrement.
+At range depth 150 (29,799 DFA states):
+
+| Source depth | Families | Empty intersection | Finite nonempty | Infinite nonempty |
+| --- | ---: | ---: | ---: | ---: |
+| 4 | 251 | 25 | 0 | 226 |
+| 5 | 1,249 | 24 | 0 | 1,225 |
+| 6 | 1 | 0 | 0 | 1 |
+
+The depth-four result reproduces the earlier lead-clock filter. The 24 depth-five exclusions are new and hold for every authentic canonical return at every K. The remaining 1,452 families are only overapproximate candidates: nonempty intersection does not imply actual reachability. This filter alone does not close dirty or underfunded ancestry.
+
+Reproduce with `node funded-affine-range.js 150`. It prints the counts at each selected depth and the explicit empty family descriptors at the final depth. The integer unary cycle calculation was executed in V8 with the pinned exact finite transducer and range construction from bf35ce7b. There is no new Lean acceptance or global Cover decrement. The earlier terminal-cell certificate is reproduced separately with `node funded-even-ancestry.js`; its JSON receipt retains the original lead-clock filter and all matching terminal guards.
