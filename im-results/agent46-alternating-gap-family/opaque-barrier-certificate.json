@@ -1,0 +1,89 @@
+{
+  "standard": [
+    [
+      "0RA",
+      2,
+      8
+    ],
+    [
+      "1RA",
+      2,
+      8
+    ],
+    [
+      "0RE",
+      2,
+      8
+    ],
+    [
+      "1LB",
+      2,
+      8
+    ],
+    [
+      "0RB",
+      2,
+      12
+    ],
+    [
+      "1LA",
+      3,
+      12
+    ],
+    [
+      "0LE",
+      3,
+      12
+    ]
+  ],
+  "lc": [
+    {
+      "f": "0LC",
+      "d": 2,
+      "cases": 32,
+      "exceptions": [
+        "direct-r0-1"
+      ],
+      "rounds": 8
+    },
+    {
+      "f": "0LC",
+      "d": 3,
+      "cases": 32,
+      "exceptions": [],
+      "rounds": 8
+    },
+    {
+      "f": "1LC",
+      "d": 3,
+      "cases": 40,
+      "exceptions": [
+        "direct-r1-s0",
+        "direct-r2-s0",
+        "secondary-s0"
+      ],
+      "rounds": 22
+    },
+    {
+      "f": "1LC",
+      "d": 4,
+      "cases": 40,
+      "exceptions": [],
+      "rounds": 22
+    }
+  ],
+  "broad": {
+    "variants": 9,
+    "badInternalFactors": 0,
+    "badCutFactors": 0
+  },
+  "diagnostics": {
+    "localPrefixes": 2000,
+    "copy": 1695,
+    "halt": 18,
+    "exposure": 287,
+    "mixedProfiles": 900,
+    "even": 897,
+    "haltMixed": 3
+  }
+}

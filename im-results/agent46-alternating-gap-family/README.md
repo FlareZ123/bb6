@@ -94,3 +94,5 @@ All counts exclude a future undefined instruction. The six standard canonical ma
 - [PostClean.md](PostClean.md): exact arbitrary-depth post-clean depletion transfer (all nine at odd depth, 0RE/1LB at even depth), partial and dirty clocks, 792 diagnostics; no root verdict.
 
 - [PostCleanAll.md](PostCleanAll.md): even-depth depletion extended to every literal variant; exact output/cost/count/one F0 gate at t=3; extra slack guards for LC variants.
+
+- [Opaque barrier shielding](OpaqueBarrier.md): extends inner-funded first-phase decisions to arbitrary suffix behind a positive gap-3 run at an internal gap-2 leaf; exact variant-specific depth thresholds, shallow seam exceptions, and conditional lifted-halt ancestry exclusion. [Executable](opaque-barrier.js), [certificate](opaque-barrier-certify.js).
