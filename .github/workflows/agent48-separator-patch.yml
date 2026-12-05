@@ -69,6 +69,9 @@ jobs:
             grep -F "H013Separator.TriCarry.sound' depends on axioms:" H013Exception.log
             grep -F "H013Separator.radix_locate_exception' depends on axioms:" H013Descent.log
             grep -F "H013Separator.radix_even_exception' depends on axioms:" H013Descent.log
+            grep -F "H013Separator.RadixContinuation.tokens' depends on axioms:" H013Descent.log
+            grep -F "H013Separator.C0_recover_ones' depends on axioms:" H013Descent.log
+            grep -F "H013Separator.C0_recover_first' depends on axioms:" H013Descent.log
             exit 0
           fi
           if [ '${{ inputs.target }}' = h013-ripple ]; then
