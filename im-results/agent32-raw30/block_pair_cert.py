@@ -4,7 +4,7 @@ All certificates start in a blank block at its leftmost cell. No trace limit.
 Depth may be an integer window size or mode:k:threshold:period, where mode 0
 extends equal-symbol runs and mode 1 extends bitwise-complement runs.
 """
-import sys
+import sys, os
 from collections import defaultdict,deque
 from functools import lru_cache
 from pathlib import Path
@@ -64,17 +64,32 @@ def emit(table,w,ld,rd,label,cap=20000):
     states,edges,rows,n=discover(table,w,ld,rd,cap)
     print(label,'joint states',n,'DFA states',[len(s) for s in states],'edges',[sum(map(len,e.values())) for e in edges])
     ns='BB6.Agent32Raw30'+label
+    fast=os.environ.get('FAST_BLOCK_PAIR')=='1'
     def b(x):return str(bool(x)).lower()
     def sym(x):return f'(Sym.ofCode {x})'
     def vec(xs):return '#[\n'+',\n'.join(xs)+'\n]'
     def lis(xs):return '['+','.join(xs)+']'
-    lines=[f'import BlockPair{w}','set_option maxRecDepth 100000','set_option maxHeartbeats 0',f'namespace {ns}',f'open BB6BlockFAR{w} BB6.Agent32BlockPair{w}',f'-- {table}','def M : Table := fun q b => match q.val,b with']
+    lines=[f'import {"Fast" if fast else ""}BlockPair{w}','set_option maxRecDepth 100000','set_option maxHeartbeats 0',f'namespace {ns}',f'open BB6BlockFAR{w} BB6.Agent32{"Fast" if fast else ""}BlockPair{w}',f'-- {table}','def M : Table := fun q b => match q.val,b with']
     for i in range(12):
         mv=table[3*i:3*i+3]
         if mv!='---':lines.append(f'  | {i//2},{b(i%2)} => some ⟨{b(int(mv[0]))},{b(mv[1]=="R")},{ord(mv[2])-65}⟩')
     lines+=['  | _,_ => none','def table : BB6Coverage.PartialMachine := partialTable M']
     data=[vec(lis(f'({old},{sym(x)})' for old,x in sorted(edges[side][i])) for i in range(len(states[side]))) for side in range(2)]
-    data+=[vec(lis(f'⟨⟨{q},{b(d)},{sym(a)},{r}⟩,{dst}⟩' for q,d,a,r,dst in sorted(rows[i])) for i in range(len(states[0])))]
+    def row(q,d,a,r,dst):
+        return f'⟨⟨{q},{b(d)},{sym(a)},{r}⟩,{dst}⟩'
+    def sparse(items):
+        items=list(items)
+        if not items:return '.empty'
+        if len(items)==1 and items[0][0]==0:return f'(.leaf {items[0][1]})'
+        return '(.branch '+sparse((i//2,v) for i,v in items if not i%2)+' '+sparse((i//2,v) for i,v in items if i%2)+')'
+    if fast:
+        def rowmap(i):
+            items=[(((2*q+int(d))*(2**w)+a)+(12*2**w)*r,row(q,d,a,r,dst)) for q,d,a,r,dst in sorted(rows[i])]
+            assert len(items)==len(set(k for k,_ in items))
+            return sparse(items)
+        data+=[vec(rowmap(i) for i in range(len(states[0])))]
+    else:
+        data+=[vec(lis(row(q,d,a,r,dst) for q,d,a,r,dst in sorted(rows[i])) for i in range(len(states[0])))]
     lines.append('def C : Cert := ⟨'+','.join(data)+'⟩')
     # Split kernel reduction into independently checked row ranges.  This avoids
     # a single giant decide proof retaining every reduction in memory.
@@ -82,7 +97,8 @@ def emit(table,w,ld,rd,label,cap=20000):
     if n <= 300:
         row_proofs=['theorem rows_ok : C.rowsCheck M = true := by decide']
     else:
-        chunks=[(i,min(16,len(states[0])-i)) for i in range(0,len(states[0]),16)]
+        size=8 if fast else 16
+        chunks=[(i,min(size,len(states[0])-i)) for i in range(0,len(states[0]),size)]
         for j,(i,k) in enumerate(chunks):
             row_proofs.append(f'theorem rows_chunk{j} : (List.range\' {i} {k}).all (C.rowsAt M) = true := by decide')
         ranges=' ++ '.join(f"List.range' {i} {k}" for i,k in chunks)
