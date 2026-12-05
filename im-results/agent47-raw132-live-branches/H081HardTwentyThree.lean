@@ -18,7 +18,7 @@ theorem bottom_twenty_three_image (h r : Nat) (hh : 0<h) :
     simpa only [F,q,show 16*(4*r+1)+7=64*r+23 by omega,
       show 3*(4*r+1)+2=12*r+5 by omega] using h1
   have h2 := sect_odd_burst_one (3*r+1) (36*r+18) (F.map flagDigit) [6] (by omega)
-  have h2' : LiveAt _ (carrierState (12*r+5) .middle F)
+  have h2' : LiveAt ((12*(3*r+1)+6+5*(36*r+18))+pairCost (36*r+18) (3*r+1)+(10+(36*r+18)+(3*r+1))) (carrierState (12*r+5) .middle F)
       (sect (List.replicate (2*q-1) 1 ++ 2::List.replicate h 1) 3 [39*r+19,9*r+12]) := by
     simpa only [carrierState,CarrierKind.d,CarrierKind.e,F,List.map_append,
       List.map_cons,flags_unary,flagDigit,ite_true,boostRuns,
@@ -55,7 +55,7 @@ theorem front_even_one_four (a b c d : Nat) (ha : 0<a) (he : a%2=0)
   · have hh : h+1=2*(a/4) := by omega
     rw [hh] at h1
     have h2 := finish_even (w+q) (a/4) (boostRuns (q+1) [d]) (by omega)
-    have h2' : LiveAt _ (sect ((w+q)::List.replicate (2*(a/4)) 1) 3 (boostRuns (q+1) [d]))
+    have h2' : LiveAt (pairCost (w+q) (a/4)+(8+(w+q)+a/4)) (sect ((w+q)::List.replicate (2*(a/4)) 1) 3 (boostRuns (q+1) [d]))
         (sect [] 1 [c-1+b/4+a/4,d+3*(b/4+a/4+2+a%4/2)]) := by
       simpa only [boostRuns,w,q,hm,Nat.zero_div,Nat.add_zero,
         show d+3*(b/4+1)+3*(a/4+1)=d+3*(b/4+a/4+2) by omega] using h2
@@ -63,7 +63,7 @@ theorem front_even_one_four (a b c d : Nat) (ha : 0<a) (he : a%2=0)
   · have hh : h+1=2*(a/4)+1 := by omega
     rw [hh] at h1
     have h2 := finish_odd (w+q) (a/4) (boostRuns (q+1) [d]) (by omega)
-    have h2' : LiveAt _ (sect ((w+q)::List.replicate (2*(a/4)+1) 1) 3 (boostRuns (q+1) [d]))
+    have h2' : LiveAt (pairCost (w+q) (a/4)+(9+6*(w+q+a/4))+(8+(w+q)+a/4)) (sect ((w+q)::List.replicate (2*(a/4)+1) 1) 3 (boostRuns (q+1) [d]))
         (sect [] 1 [c-1+b/4+a/4,d+3*(b/4+a/4+2+a%4/2)]) := by
       simpa only [boostRuns,w,q,show a%4/2=1 by omega,
         show d+3*(b/4+1)+3*(a/4+2)=d+3*(b/4+a/4+2+1) by omega] using h2
