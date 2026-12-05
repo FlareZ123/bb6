@@ -1,0 +1,18 @@
+# E0=1LF: exact new hard-leaf bank
+First discovery run 47528591609; exact successful 1LF leaf bank artifact 15935693790, SHA256 40cf82b85dca2d5cef6e069becd57b5f794ce06384bb6432741c90cef8a0b9fe.
+Three direct nonhalting certificates accepted; remaining_fresh.json has eight exact rows.
+
+| id | table | status |
+|---|---|---|
+|3882|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA|open|
+|3885|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC|open|
+|8080|1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF|open|
+|8228|1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB|open|
+|10427|1RB0RC0LA---1LD0RE1LE1LC1LF0LD1RA1RF|open|
+|11529|1RB0RC0LA---1LD0RF1LE0LD1LF1RE1RA0LD|open|
+|27883|1RB0RC0LA---1LD0RF1LE0RA1LF0LD1RC0LE|explicit unbounded proof, original source gate pending|
+|34119|1RB0RC0LA---1LD0RE1LE0RF1LF0LE1RD1RA|open|
+
+27883: F, head at right frontier, blank-right zipper after 1768 literal steps has left word P++T. For every arbitrary left suffix L, 283 exact steps transform (F,P++L,[]) to (F,P++B++L,[]), with |P|=45, B=101101010. Induction on rep B gives exact unbounded execution with constant 283-step growth. Local Lean copied-interface test passed; actual original-source gate required. No entire-parent closure or global decrement claimed.
+
+Simulation clues (not proofs): 10427 grows alternating 10 on left with a fixed-width active core; 11529 grows 100 on left; 34119 grows 101010101 on left with sweeps; 8228 has long alternating blocks and 3882/3885 complex run-length blocks. The latter pair differ only F1.
