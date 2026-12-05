@@ -29,6 +29,10 @@ pending-token grammar; prove enough capacity at authentic exceptional
 entries. The full pending stack may contain several 12 tokens, and the
 arithmetic capacity hypotheses above are not yet a global orbit invariant.
 
-## Sealed F counters (candidate)
+## Sealed F counters (exact-import gate 47506979003 PASS)
 
-The `H013Seal.lean` extension is needed for post-overflow words: the highest bit is encoded as `5` (zero) or `01` (one); the other high bits retain the ordinary encoding, with fixed low zero and initial `1`. Width zero is `15`. Each of r F calls advances phase by one and wraps q times, requesting exactly q F calls from the suffix. Exact clock potential: K+10 pop(out)+15 q = 43 r+10 pop(in)+tail clock. Ordinary counter wrap correction was 11; sealed correction is 15. `101` is a unit-demand F->F pass of cost 28 per request. Local signature-stub preflight succeeded, four elementary context proofs still require exact-import gate. No global closure claimed.
+The `H013Seal.lean` extension is needed for post-overflow words: the highest bit is encoded as `5` (zero) or `01` (one); the other high bits retain the ordinary encoding, with fixed low zero and initial `1`. Width zero is `15`. Each of r F calls advances phase by one and wraps q times, requesting exactly q F calls from the suffix. Exact clock potential: K+10 pop(out)+15 q = 43 r+10 pop(in)+tail clock. Ordinary counter wrap correction was 11; sealed correction is 15. `101` is a unit-demand F->F pass of cost 28 per request. Local signature-stub preflight succeeded, four elementary context proofs now passed the exact-import gate. No global closure claimed.
+
+## Unified extended network (candidate)
+
+`H013Extended.lean` combines the ordinary and sealed counter, doubler, and unit-demand pass. Demand is exactly the existing dyadic staircase after forgetting the pass and projecting the seal to an ordinary counter. Execution and clock include the encoding-specific wrap corrections, with arbitrary interleavings. `ExtendedUpdate.capacity_sub` proves the exact remaining capacity is debited by the number of requests already performed, not merely bounded; `A_extended_to_exception` gives the maximal ordinary A prefix and identifies the next exceptional pair. Local signature preflight passed. Next prove exceptional descent and recovery for the extended grammar.
