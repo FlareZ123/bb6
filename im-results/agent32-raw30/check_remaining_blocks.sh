@@ -5,6 +5,9 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  OneREZeroLF)
+    cp OneREZeroLF-blocks.tsv block-hard.manifest
+    late_count=30 ;;
   ZeroREOneLD)
     python3 prepare_1LD_partial.py 1LD.json 1LD-partial
     test ! -s 1LD-partial/open-hard.tsv
@@ -630,6 +633,7 @@ done < block-hard.manifest
 while read -r id table; do
   if ! grep -q "^$table " extra-child.manifest; then
     limit=20000
+    if [[ "$label" == OneREZeroLF ]]; then limit=30000; fi
     if [[ "$label" == ZeroREOneLD || "$label" == ZeroREOneLF ]]; then
       input=1LF-partial
       if [[ "$label" == ZeroREOneLD ]]; then input=1LD-partial; fi
