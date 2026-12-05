@@ -10,6 +10,7 @@ shapes=collections.Counter()
 bad=[]
 depth=0
 max_depth=0
+budget_rows=[]
 epochs=0
 
 def cparse(w):
@@ -107,6 +108,15 @@ def instrument(net):
         # identical descent, retaining actual frames and phase changes
         fr,(n,x)=net
         assert not h.netsafe(net,1)
+        nominal=n-1;minimum=nominal;worst=1
+        for t,w,y in reversed(fr):
+            nominal+=w if t in 'OS' else -1 if t=='D' else 0
+            minimum=min(minimum,nominal)
+        for t,w,y in fr:
+            if t=='D':worst*=2
+            elif t in 'OS':worst=((worst+(1<<w)-1)>>w)+1
+            else:worst+=1
+        budget_rows.append((n,nominal,minimum,worst,1<<n,len(fr)))
         cost=0;tokens=[]
         while fr:
             t,w,y=fr[0];fr=fr[1:]
@@ -158,3 +168,8 @@ print("CONTEXTS",len(ctx_counts),"max prefix",max(map(lambda k:len(k[0]),ctx_cou
 for key,n in ctx_examples.items():
     if n>=2 or len(key[0])<=6:print("CTX",key,n)
 
+
+print("BUDGET CHECK",len(budget_rows),"minimum suffix exponent",min(r[2] for r in budget_rows),
+      "pessimistic budget failures",sum(r[3]>r[4] for r in budget_rows))
+print("first failures",[(n,m,j,k.bit_length(),s.bit_length(),l) for n,m,j,k,s,l in budget_rows if k>s][:10])
+print("min margin (bit-length)",min(s.bit_length()-k.bit_length() for n,m,j,k,s,l in budget_rows))
