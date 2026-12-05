@@ -1381,3 +1381,7 @@ H215Marked original-source CI 47518767822 succeeded at 921c263. H215Pair adds th
 ### Generalized critical marked-pair phase
 
 H215Pair passed original-source CI 47519624370. H215NestedGeneral removes the special F parameter relation: arbitrary k,q,rho with j=3q+1 and marked pair suffix enter the exact cubic inner shuttle. Odd k+2rho returns to TerminalOutcome with growth (including q=0); even k+2rho reduces to NestedEvenOutput, a precise double-block payload or a bounded-width marker frame. Three new literal identities, exact even/odd positive-triple core clocks and transport to Frontier. Local copied-interface preflight passed; original-source CI pending. Remaining: double-block/frame closure and extended defect. No verdict or global frontier decrement.
+
+### Right-frame scan and discharge
+
+H215NestedGeneral original-source CI 47520734161 passed. H215Frame proves arbitrary-suffix even-defect and C0 exit clocks and the mass-bounded unary_frame_scan, completely closes marker-free frames, and discharges marked frames into either a B1 terminal payload with arbitrary triple count or a fresh defect before a large terminal payload. Both lifted theorems use literal original semantics. Local copied-interface preflight passed; original-source CI pending. Remaining: terminal scan with arbitrary triple count, double/defect payload recursion and extended defect. The marked-frame result is not global closure.
