@@ -87,8 +87,10 @@ theorem zeroSweep (j a : Nat) (X : List Bool) :
         rep [true] (2*a+1) ++ O⟩ := by
   have e : true::(rep [true] (2*(3*j+a)) ++ O) =
       rep [true] (3*(2*j)) ++ (rep [true] (2*a+1) ++ O) := by
-    change rep [true] (1+2*(3*j+a)) ++ O = _
-    rw [show 1+2*(3*j+a)=3*(2*j)+(2*a+1) by omega,reps_add,List.append_assoc]
+    calc
+      _ = rep [true] 1 ++ (rep [true] (2*(3*j+a)) ++ O) := rfl
+      _ = rep [true] (1+2*(3*j+a)) ++ O := by rw [reps_add,List.append_assoc]
+      _ = _ := by rw [show 1+2*(3*j+a)=3*(2*j)+(2*a+1) by omega,reps_add,List.append_assoc]
   -- join only after aligning the intermediate right word
   have H1 := enter X (rep [true] (2*(3*j+a)) ++ O)
   rw [e] at H1
@@ -114,7 +116,7 @@ theorem zero2 (j : Nat) (X : List Bool) :
       some ⟨5,false::false::true::false::(rep P (2*j+1) ++ true::true::true::X),[false,false]⟩ := by
   have H := join0 (zeroSweep j 2 X) (finish2 (rep Q (2*j) ++ true::true::X) [])
   rw [show 19+6*j=6+6*j+13 by omega]
-  simpa only [rep, List.append_assoc,rotate] using H
+  simpa only [rep, List.append_assoc,rotate,P,List.cons_append,List.nil_append] using H
 
 theorem terminal (j : Nat) :
     run0 table (16+6*j) (S (3*j+1) [true,false,false]) =
@@ -122,9 +124,10 @@ theorem terminal (j : Nat) :
   have H1 := terminalK [] (rep [true] (2*(3*j+1)) ++ O)
   have e : true::true::(rep [true] (2*(3*j+1)) ++ O) =
       rep [true] (3*(2*j+1)) ++ (true::O) := by
-    change rep [true] (2+2*(3*j+1)) ++ O = _
-    rw [show 2+2*(3*j+1)=3*(2*j+1)+1 by omega,reps_add,List.append_assoc]
-    rfl
+    calc
+      _ = rep [true] 2 ++ (rep [true] (2*(3*j+1)) ++ O) := rfl
+      _ = rep [true] (2+2*(3*j+1)) ++ O := by rw [reps_add,List.append_assoc]
+      _ = _ := by rw [show 2+2*(3*j+1)=3*(2*j+1)+1 by omega,reps_add,List.append_assoc]
   rw [e] at H1
   have H2 := sweep (2*j+1) [true,true,true] (true::O)
   have H3 := finish0 (rep Q (2*j+1) ++ [true,true,true]) []
@@ -138,8 +141,7 @@ theorem phaseSucc (n : Nat) : phase (n+1) = phase n + 1 := by
   omega
 theorem add12 (r : Fin 3) : (r+1)+2=r := by
   apply Fin.ext
-  simp [Fin.val_add]
-  omega
+  simp [Fin.val_add] <;> omega
 theorem phaseN (n : Nat) (r : Fin 3) (h : phase n = r) :
     n = 3*(n/3)+r.val := by
   have e := congrArg Fin.val h
@@ -218,15 +220,15 @@ theorem advance (r : Fin 3) (W : List Bool) (hs : Safe r W) (n : Nat) (hn : phas
     have h := phaseN n r hn
     have hr : r=0 ∨ r=1 ∨ r=2 := by omega
     rcases hr with hr|hr|hr
-    · subst r
+    · rw [hr] at h
       have e : n=3*(n/3) := by simpa using h
       rw [e]
       exact transport (padL _ [] 1) (goodZero0 _ [] Safe.terminal)
-    · subst r
+    · rw [hr] at h
       have e : n=3*(n/3)+1 := by simpa using h
       rw [e]
       exact transport (padL _ [] 1) (goodZero1 _ [] (Safe.nil 0))
-    · subst r
+    · rw [hr] at h
       have e : n=3*(n/3)+2 := by simpa using h
       rw [e]
       exact transport (padL _ [] 1) (goodZero2 _ [] (Safe.nil 1))
@@ -256,8 +258,7 @@ theorem advance (r : Fin 3) (W : List Bool) (hs : Safe r W) (n : Nat) (hn : phas
     rw [phaseSucc,hn]
     have e : (r+1)+1=r+2 := by
       apply Fin.ext
-      simp [Fin.val_add]
-      omega
+      simp [Fin.val_add] <;> omega
     exact Safe.pair (r+1) _ (by rw [e]; exact hh)
 
 theorem next {z : Z0} (hg : Good z) :
