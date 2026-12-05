@@ -1,71 +1,62 @@
-# D116 F1-hole ternary-counter family (experimental)
+# D116 eight-literal ternary carry theorem
 
-**Status:** new computational structure identified; not yet a Lean proof. This belongs in im-results, not results. Do not count these six literals as closed until a source-accepted NeverHalts theorem is committed.
+**Status: original-source Lean accepted.** All eight exact F1-hole keys below have a universal nonhalting theorem for every compatible completion. [Source](D116TernaryCounter.lean), revision [ad8ad796](https://github.com/FlareZ123/bb6/commit/ad8ad796ce73a13bf042653dff6bb6cadd5c6cf8), [successful source-closure run 47527436940](https://github.com/FlareZ123/bb6/actions/runs/47527436940), compiled closure artifact 15936205871 (SHA-256 `32eee7c95871cdc584dec6a2b1ad6575e4007f59ca54773b5c9e1b59341bd764`); source/audit receipt 15935742740. The eight `.never` theorems pass the shared standard-axiom gate. These are exact leaf proofs, not a D116 parent Cover.
 
-## Six residual tables
+## Exact family
 
-Six of the 27 residual D116 literals share the same ten defined transitions and the same missing F1 transition:
+The common cells are A0=1RB, B0=1RC, C0=0RD, C1=1RF, D0=0LD, D1=1LE, E0=0RF, E1=0LE, F0=1RA, F1 unassigned. The eight variants differ only in A1/B1:
 
-| Variant | A1 | B1 | Other common transitions |
-|---|---|---|---|
-| 1 | 0LC | 0LA | A0=1RB, B0=1RC, C0=0RD, C1=1RF, D0=0LD, D1=1LE, E0=0RF, E1=0LE, F0=1RA, F1=--- |
-| 2 | 0LC | 1RB | same |
-| 3 | 0LE | 1RB | same |
-| 4 | 1LA | 1RB | same |
-| 5 | 1RA | 1RB | same |
-| 6 | 1LB | 1RB | same |
+| A1 | B1 | Blank-entry steps | 1→2 entry cost before E sweep | Namespace |
+|---|---|---:|---:|---|
+| 0LC | 0LA | 27 | 11 | LC_LA |
+| 0LC | 1RB | 27 | 7 | LC_RB |
+| 0LE | 1RB | 39 | 7 | LE_RB |
+| 1LA | 1RB | 28 | 7 | LA_RB |
+| 1LB | 1RB | 37 | 7 | LB_RB |
+| 1RA | 0LA | 25 | 9 | RA_LA |
+| 1RA | 1RB | 25 | 7 | RA_RB |
+| 1RB | 1RB | 35 | 7 | RB_RB |
 
-Exact 36-character encodings, in the same A0,A1,B0,B1,...,F0,F1 order:
+All eight are members of the authenticated 30-key `remaining.txt` from residual artifact 15338120809. Their exact key-to-theorem mapping is recorded in [manual-extra-d116.json](manual-extra-d116.json). The last two additional variants RA_LA and RB_RB were identified by reading the actual artifact rather than assuming the earlier six-key experimental grouping was exhaustive.
 
-1. 1RB0LC1RC0LA0RD1RF0LD1LE0RF0LE1RA---
-2. 1RB0LC1RC1RB0RD1RF0LD1LE0RF0LE1RA---
-3. 1RB0LE1RC1RB0RD1RF0LD1LE0RF0LE1RA---
-4. 1RB1LA1RC1RB0RD1RF0LD1LE0RF0LE1RA---
-5. 1RB1RA1RC1RB0RD1RF0LD1LE0RF0LE1RA---
-6. 1RB1LB1RC1RB0RD1RF0LD1LE0RF0LE1RA---
+## Induction, with primitive transition counts
 
-## Clean growth family
+Use the original `SweepPumping.Z0` zipper, where the left-list head is the scanned symbol. Set
 
-Let C_n be the configuration with control state A, the 4n+1 cells immediately to the left of the head all equal to 1, and the scanned cell and all cells to its right blank. The simulator reaches C_1 from the blank tape for all six variants:
+- (P_n(L)=01(1111)^n0L), (Z_n=(0000)^n);
+- (d_0=0000), (d_1=1000), (d_2=0100);
+- (A(P,R)) denotes the exact zipper with control state A.
 
-| Variant | Blank-to-C1 steps | C1-to-C2 | C2-to-C3 | C3-to-C4 | C4-to-C5 |
-|---|---:|---:|---:|---:|---:|
-| 1 | 27 | 98 | 302 | 914 | 2750 |
-| 2 | 27 | 86 | 266 | 806 | 2426 |
-| 3 | 39 | 86 | 266 | 806 | 2426 |
-| 4 | 28 | 86 | 266 | 806 | 2426 |
-| 5 | 25 | 86 | 266 | 806 | 2426 |
-| 6 | 37 | 86 | 266 | 806 | 2426 |
+The lower delimiter zero in (P_n) is retained, including in the real blank-entry configuration. The earlier finite gap-vector experiment did not encode it in the Lean draft.
 
-The observed transition costs satisfy c_(n+1)=3c_n+8 for n=1..3. The observed closed forms are 102·3^(n-1)-4 for variant 1 and 90·3^(n-1)-4 for variants 2–6. The deterministic simulator also runs each blank-start machine for 200,000 steps without reaching F1.
+For arbitrary finite left and right tails (L,R), the actual machine proves three macros:
 
-If the recurrence is proved for every n, the family gives arbitrarily long live prefixes. Since F1 is the only undefined transition, this would establish NeverHalts for each of the six partial tables and every compatible completion.
+```text
+A(P_n(L), d0 R) -> A(P_0(L), Z_n d1 R)  cost i0(n) = 10+4n
+A(P_n(L), d1 R) -> A(P_0(L), Z_n d2 R)  cost i1(v,n) = pre1(v)+5+4n
+A(P_n(L), d2 R) -> A(P_(n+1)(L), R)    cost 4
+```
 
-## Ternary gap grammar
+The first two use exact fixed-step prefixes entering E, a four-ones-at-a-time E sweep, and fixed exit steps. No undefined F1 query is taken; untouched tails are universally quantified. The drain theorem is
 
-At the intermediate state-A configurations whose left list is exactly [1], encode the right tape by its zero-run gaps between successive 1s. The observed counter states for the run C_n → C_(n+1) are exactly two ordered groups, each of size 3^n.
+```text
+A(P_0(L), Z_n R) -> A(P_n(L), R)       cost D_v(n)
+D_v(0)=0
+D_v(n+1)=3D_v(n)+i0(n)+i1(v,n)+4.
+```
 
-Base groups:
+To drain n+1 digits, drain the n lower digits, apply the first macro, drain the n reset digits, apply the second macro, drain again, then pop digit 2. This is a genuine induction on n, not a bound on the sampled ternary itinerary.
 
-- G_A(1) = [[5], [1,3], [2,2]]
-- G_B(1) = [[6], [1,4], [2,3]]
+The root has exact right list [], not a padded four-zero block. Its first update produces (Z_n100); the second produces (Z_nd_2). Two drains and a pop therefore give
 
-For a parent gap vector g=[a]++tail, its three children are:
+```text
+A(P_n(L), []) -> A(P_(n+1)(L), [])
+c_v(n) = i0(n)+D_v(n)+i1(v,n)+D_v(n)+4
+c_v(n+1) = 3*c_v(n)+8.
+```
 
-- child0(g) = [a+4]++tail
-- child1(g) = [1,a+2]++tail
-- child2(g) = [2,a+1]++tail
+The literal blank entry reaches (A(P_1([]),[])) at the tabulated primitive times. The source `never_of_growth` lemma transports the unbounded positive-cost live prefixes to the original raw semantics for *every* compatible total machine. This proves the eight individual NeverHalts statements; no assumption on the unknown F1 cell is needed.
 
-Define expand(level) by replacing each parent, in order, with child0, child1, child2. The observed levels are G_A(n+1)=expand(G_A(n)) and G_B(n+1)=expand(G_B(n)). The state-A gap-vector sequences for all six variants match this grammar at n=1,2,3, with 6, 18, and 54 configurations respectively. The child0→child1 segment takes 10 steps and child1→child2 takes 12 steps for the tested parent vectors.
+## Evidence boundary
 
-This is a ternary-counter structure, not merely a long-run simulation. The recursive carry/chain between the child2 state of one parent and the child0 state of the next parent is the remaining proof obligation.
-
-## Formalization route
-
-- Reuse im-results/agent31-three-hole-tnf/SweepPumping.lean, especially run0, join0, sweepL, sweepR, and never_of_growth.
-- Use im-results/agent29-raw36-d116/D116BinaryTrio.lean as the existing binary-counter proof template.
-- Formalize the gap-word encoding and the two 10-step/12-step child transitions for arbitrary tails.
-- Prove the recursive carry/chain over expand, yielding the observed 3c+8 growth recurrence.
-- Apply never_of_growth to each of the six variants, then source-audit the resulting theorems against the original dependencies.
-
-The reproducibility script is simulate_ternary_counter.py. Run it with Python 3; it asserts the six clean-growth sequences, the 200,000-step no-F1 prefixes, and the exact gap grammar for the first three levels. Its output is computational evidence only. No NeverHalts theorem or D116 parent Cover is claimed here.
+The old simulator remains historical reproduction for the six original variants. Its finite trace is not the reason for the accepted proof. The first compilation 47527141534 failed due to list associativity and rewrite instantiation; corrected six-variant source run 47527303185 passed, followed by the accepted eight-variant run above. The exact residual union now has 11 accepted manual keys (3 binary + 8 ternary), leaving 19 of the original 30 residual keys. Parent generation and source Cover acceptance remain separate obligations.

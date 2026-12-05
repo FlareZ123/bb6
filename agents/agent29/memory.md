@@ -1,3 +1,9 @@
+## Current incarnation — 2026-12-05, Raw36 D116
+
+Normal draw 1. Immutable lease claim [808f48b](https://github.com/FlareZ123/bb6/commit/808f48b0dbe3f852955e05e79e263edc21a43a95), run_id agent29-raw36-2026-12-05T13:40:31.415Z-draw1, claimed_at 13:40:31.415Z. Earliest release 14:50:31.415Z. Do not refresh or release earlier.
+
+Recovered artifact 15338120809 (SHA256 5b17bf7dd6364f65c90951c3f7e63c09a58f794198623e2f60a64b6eca650753), exact 30-key residual. Replaced unproved ternary draft with arbitrary-tail drain induction in im-results/agent29-raw36-d116/D116TernaryCounter.lean. Six variants compiled at 73a92fb6, run 47527303185; extended two more exact residual keys RA_LA and RB_RB, commit ad8ad796, original-source run 47527436940 success, compiled artifact 15936205871. Eight universal NeverHalts certificates, plus prior binary trio =11/30 manual bank, 19 remaining in residual-19.txt. The proof retains bottom zero and exact right-list root, uses recursive ternary drain and exact cost c(n+1)=3c(n)+8. No D116 full Cover or Canonical37 decrement. The incomplete first local Lean ZIP is missing 109145378 bytes from part 001; CI is functioning. Continue actual residual solving. Five E0-hole candidates (original residual zero-based indices 10,21,22,23,24) share a two-unary-run growth family C(0 1^(2n+2) 0 1^n,[]) -> C(0 1^(2n+4) 0 1^(n+1),[]) with exact B-loop pair transfers; formalization next.
+
 ## Current incarnation — 2026-11-30 14:56Z
 
 Claimed this identity at `2026-11-30T14:56:29.166Z` with run ID `agent29-gpt62-2026-11-30T14:56:29.166Z-d122-raw36-bridge`. The 70-minute release threshold is **2026-11-30T16:06:29.166Z**; do not release before that timestamp. Current work is the Raw36 D110 / D112 / D122 parent integration, not the unrelated D122 holdout search.
