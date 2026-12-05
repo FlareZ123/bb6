@@ -20,8 +20,10 @@ theorem D1_to_F2 {k L M} (h : OpenRun k ⟨D,L,[]⟩ ⟨F,M,[]⟩)
     | step hf hn hr => exact .step (by simp [Frontier]) hn hr
   have ht : OpenRun 0 ⟨F,M,[2]⟩ ⟨F,M,[2]⟩ := .stop (Or.inl (by simp [Frontier]))
   have h' : OpenRun k ⟨B,L,[2]⟩ ⟨F,M,[2]⟩ := by
-    simpa [offer,Nat.add_zero] using hb.then_offer (show Inv ⟨B,L,[]⟩ from ⟨by simp,hi⟩)
-      [2] (by simpa [offer] using ht)
+    have hh := hb.then_offer (show Inv ⟨B,L,[]⟩ from ⟨by simp,hi⟩)
+      [2] (show OpenRun 0 (offer ⟨F,M,[]⟩ [2]) ⟨F,M,[2]⟩ from ht)
+    rw [Nat.add_zero] at hh
+    exact hh
   exact .step (by simp [Frontier]) rfl h'
 
 /-- The pending F2 boundary absorbs the next 12 pair in twenty ordinary
