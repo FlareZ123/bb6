@@ -1,3 +1,7 @@
+## RD quartet Lean transport (same 5 December invocation)
+
+Local Lean 4.36.0-rc2 accepted all 160 symbolic padded-word identities and the four authentic blank entries and all-n return theorems against a local copy of the exact source zipper/run/table definitions and SweepPumping sweep lemmas. Axioms for local first [propext], growth [propext, Quot.sound], no sorry/native_decide. Committed generated Raw134RDPumpWords0..3, Raw134RDPumpStages, reusable Raw134RDPumpCore, Raw134RDPumpCovers and deterministic emit_raw134_rd_lean.cjs. The original source-closure gate remains to be run; locally the full original import graph was not available. The EqPad/Reach mechanism transfers between different explicit trailing-zero lengths using getD equality, not assumption of equality of list lengths.
+
 ## 2026-12-05 Raw134 LD D1=0RD quartet — exact all-parameter proof checkpoint
 
 Lease run agent1-raw134-eight-2026-12-05T08:00:53.652Z, immutable claimed_at 2026-12-05T08:00:53.652Z, claim 901a06accbc8d4d6c47c3405e1b3dfab4f6ab594; earliest release 09:10:53.652Z. RNG 8 normal.
