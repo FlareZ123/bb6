@@ -5,6 +5,18 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  OneREZeroLA)
+    for mod in SweepPumping Raw30OneREZeroLECounter Raw30OneREZeroLAR8 Raw30OneREZeroLAR8Returns Raw30OneREZeroLAR17 Raw30OneREZeroLAR39 Raw30OneREZeroLAR44; do
+      "$LEAN" -o "$mod.olean" "$mod.lean"
+    done
+    cat >> extra-child.manifest <<'EOF'
+1RB1LA1RC0LB0RD1RE1LB---0LA1RF1RB0RE Raw30OneREZeroLAR8Returns BB6.Agent32Raw30OneREZeroLAR8Returns never
+1RB1LA1RC0RF0RD1RE1LB1RC0LA---0RF0LE Raw30OneREZeroLAR17 BB6.Agent32Raw30OneREZeroLAR17 never
+1RB0LE1RC1LE0RD1RE1LB---0LA0RF1RD1RC Raw30OneREZeroLAR39 BB6.Agent32Raw30OneREZeroLAR39 never
+1RB0RF1RC1LE0RD1RE1LB---0LA0RA1LD0LF Raw30OneREZeroLAR44 BB6.Agent32Raw30OneREZeroLAR44 never
+EOF
+    cp OneREZeroLA-blocks.tsv block-hard.manifest
+    late_count=29 ;;
   OneREOneLB)
     cp OneREOneLB-blocks.tsv block-hard.manifest
     late_count=36 ;;

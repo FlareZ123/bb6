@@ -81,3 +81,6 @@ This establishes every recurrence on the entire indicated family. All transfer r
 ## Reproduction
 
 [OneREZeroLAR44Returns.py](OneREZeroLAR44Returns.py) independently checks the authentic 18074-step seed and 150 randomized return identities by exact primitive replay, with fixed random seed 44. This test is secondary to the above symbolic proof. Formal source integration remains the next task.
+
+
+**Original-source acceptance:** [47509302189](https://github.com/FlareZ123/bb6/actions/runs/47509302189), source 80ad368aed772ee02ad2f0511bcdaba724e04865, SUCCESS. The exact source theorem `BB6.Agent32Raw30OneREZeroLAR44.never` is accepted with only standard axioms. The full 0LA Cover is a separate proof obligation.
