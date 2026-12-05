@@ -14,6 +14,10 @@ for f,h in c["sha256"].items(): assert sha(data/f) == h, f
 for f,h in c["tool_sha256"].items(): assert sha(tools/f) == h, f
 for module,_,_ in c["direct"].values(): assert (prior/(module+".lean")).is_file(), module
 spec = {
+    "1LA": ("remaining_fresh.json", 22000, {
+        "17176": ("OneLA17176", "1RB0RC0LA1RD1LD0LE1LE0RD1LA1LF---0LA"),
+        "17181": ("OneLA17181", "1RB0RC0LA1RD1LD0LE1LE0RD1LA1LF---1LD"),
+        "26093": ("OneLA26093", "1RB0RC0LA0RF1LD1LE1LE---1LA0LC0RC1RF")}),
     "0RB": ("remaining_learn.json", 14413, {
         "1446": ("ZeroRB1446", "1RB0RC0LA1RA1LD1RF1LE1LA0RB0LD0RE---"),
         "1624": ("ZeroRB1624", "1RB0RC0LA1RA1LD0RE1LE1LF0RB0LD---1LC")}),
@@ -27,18 +31,24 @@ spec = {
 remaining_file, expected_bound, proofs = spec[move]
 assert bound == expected_bound and bound >= c["bound"]
 remaining = json.loads((data/remaining_file).read_text())
-late = "1RB0RC0LA---1LD0LE1LE1LA0RF1LD1RA1RF"
+late_specs = {
+    "0RF": {"29270": (21053, 1, 1, "1RB0RC0LA---1LD0LE1LE1LA0RF1LD1RA1RF")},
+    "1LA": {
+        "5402": (14656, 5, 0, "1RB0RC0LA1RB1LD1RA1LE0LF1LA1LD---1RE"),
+        "8244": (15434, 5, 0, "1RB0RC0LA0LC1LD1RA1LE0LF1LA1LD---1RE"),
+        "8257": (15178, 5, 0, "1RB0RC0LA0LC1LD1RA1LE1LF1LA1LD---0RC")}
+}
+late = late_specs.get(move, {})
 expected = {i: table for i, (module, table) in proofs.items()}
-if move == "0RF":
-    expected["29270"] = late
+expected.update({i: row[3] for i, row in late.items()})
 assert remaining == expected, remaining
 for i, (module, table) in proofs.items():
     assert i not in c["direct"]
     c["direct"][i] = [module, "BB6.Agent50"+module+".never", table]
-if move == "0RF":
+for i, (steps, expect_q, expect_a, table) in late.items():
     tape, q, head = set(), 0, 0
-    actions = [late[i:i+3] for i in range(0,36,3)]
-    for n in range(21054):
+    actions = [table[i:i+3] for i in range(0,36,3)]
+    for n in range(steps+1):
         a = int(head in tape)
         tr = actions[2*q+a]
         if tr == "---": break
@@ -46,9 +56,9 @@ if move == "0RF":
         else: tape.discard(head)
         head += 1 if tr[1] == "R" else -1
         q = ord(tr[2])-65
-    assert (n,q,a,tr) == (21053,1,1,"---")
+    assert (n,q,a,tr) == (steps,expect_q,expect_a,"---")
     assert n+1+5 <= bound
-    c.setdefault("late",{})["29270"] = [n,q,a,late]
+    c.setdefault("late",{})[i] = [n,q,a,table]
 c["bound"] = bound
 cfg.write_text(json.dumps(c,indent=2)+"\n")
 out.mkdir(parents=True,exist_ok=True)
