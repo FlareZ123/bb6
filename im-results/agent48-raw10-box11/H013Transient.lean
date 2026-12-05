@@ -88,7 +88,9 @@ theorem D_zero_power_F (n : Nat) {k L M} (h : OpenRun k ⟨D,L,[]⟩ ⟨F,M,[]�
     clear H
     induction n with
     | zero => rfl
-    | succ n ih => simp only [pairs,List.cons_append]; rw [ih]
+    | succ n ih =>
+      change 0::0::(pairs 0 0 n++0::0::L)=0::0::(pairs 0 0 (n+1)++L)
+      rw [ih]
   rw [he,show 10*n+(10+k)=10*(n+1)+k by omega] at H
   exact H
 
