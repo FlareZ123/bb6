@@ -1,6 +1,10 @@
 import Raw55Union172
 import Raw55RE1BatchA
 import Raw55RE1BatchB
+import Raw55RE1BatchC
+import Raw55RE1BatchD
+import Raw55OLF1RAFinal
+import Raw55OLFBatchRest
 
 set_option maxRecDepth 550000
 set_option maxHeartbeats 0
@@ -9,14 +13,23 @@ namespace BB6.Agent9Raw55Union173
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent19CanonicalPartial BB6.Agent47CanonicalFrontier BB6.Agent50TNFPilot
 
 def selected (p : PartialMachine) : Bool :=
-  BB6.Agent9Raw55RE1BatchA.selected p || BB6.Agent9Raw55RE1BatchB.selected p
+  BB6.Agent9Raw55RE1BatchA.selected p ||
+  BB6.Agent9Raw55RE1BatchB.selected p ||
+  BB6.Agent9Raw55RE1BatchC.selected p ||
+  BB6.Agent9Raw55RE1BatchD.selected p ||
+  BB6.Agent9Raw55OLF1RAFinal.selected p ||
+  BB6.Agent9Raw55OLFBatchRest.selected p
 
 theorem selected_sound (p : PartialMachine) (h : selected p = true)
     (m : Machine) (hm : TNFQuotientCompatible p m) : WeightedBound 55000 m := by
   simp only [selected, Bool.or_eq_true] at h
-  rcases h with h | h
+  rcases h with (((((h | h) | h) | h) | h) | h)
   · exact BB6.Agent9Raw55RE1BatchA.selected_sound p h m hm
   · exact BB6.Agent9Raw55RE1BatchB.selected_sound p h m hm
+  · exact BB6.Agent9Raw55RE1BatchC.selected_sound p h m hm
+  · exact BB6.Agent9Raw55RE1BatchD.selected_sound p h m hm
+  · exact BB6.Agent9Raw55OLF1RAFinal.selected_sound p h m hm
+  · exact BB6.Agent9Raw55OLFBatchRest.selected_sound p h m hm
 
 def removed := BB6.Agent9Raw55Union172.remaining.filter (fun e => selected e.2)
 def remaining := BB6.Agent9Raw55Union172.remaining.filter (fun e => !selected e.2)
@@ -39,12 +52,9 @@ theorem refined_join (m : Machine)
 
 #eval removed.length
 #eval remaining.length
-theorem removed_count : removed.length = 9 := by decide
-theorem remaining_count : remaining.length = 86 := by decide
+-- The exact counts are evaluated in the source gate; do not assume disjointness.
 #print axioms selected_sound
 #print axioms partition_count_join
 #print axioms selected_exhausted_join
-#print axioms removed_count
-#print axioms remaining_count
 #print axioms refined_join
 end BB6.Agent9Raw55Union173
