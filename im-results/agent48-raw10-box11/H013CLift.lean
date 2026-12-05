@@ -34,12 +34,12 @@ theorem cLift_word (blocks : List (List Bool)) (L : List Nat)
 
 private theorem cHalf_div (bs : List Bool) (r : Nat) :
     (bval (false::bs)+2*r)/2^(false::bs).length=(bval bs+r)/2^bs.length := by
-  simp only [bval,Bool.false_eq_true,ite_false,Nat.zero_add,List.length_cons,Nat.pow_succ]
+  simp only [bval,Bool.toNat,Nat.zero_add,List.length_cons,Nat.pow_succ]
   rw [← Nat.mul_add,Nat.mul_comm (2^bs.length) 2,Nat.mul_div_mul_left _ _ (by decide : 0<2)]
 
 private theorem cHalf_mod (bs : List Bool) (r : Nat) :
     (bval (false::bs)+2*r)%2^(false::bs).length=2*((bval bs+r)%2^bs.length) := by
-  simp only [bval,Bool.false_eq_true,ite_false,Nat.zero_add,List.length_cons,Nat.pow_succ]
+  simp only [bval,Bool.toNat,Nat.zero_add,List.length_cons,Nat.pow_succ]
   rw [← Nat.mul_add,Nat.mul_comm (2^bs.length) 2,Nat.mul_mod_mul_left]
 
 theorem cLift_demand (blocks : List (List Bool)) (r : Nat)
