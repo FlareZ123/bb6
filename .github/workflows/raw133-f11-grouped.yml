@@ -1,10 +1,10 @@
-name: Raw133 exact grouped receiving cut (F11 / F01)
+name: Raw133 exact grouped receiving cut (F11 / F01 / F03)
 on:
   workflow_dispatch:
     inputs:
       mode:
         type: choice
-        options: [repair, full, f01]
+        options: [repair, full, f01, f03]
         default: repair
 permissions:
   contents: read
@@ -18,7 +18,7 @@ jobs:
       branches: ${{ steps.plan_full.outputs.branches || steps.plan_repair.outputs.branches || steps.plan_f01.outputs.branches }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
+      FAMILY: ${{ inputs.mode == 'f03' && 'f03' || inputs.mode == 'f01' && 'f01' || 'f11' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -57,15 +57,15 @@ jobs:
           run-id: 47276463215
           name: raw133-grouped-core
           path: /tmp/grouped-core
-      - name: Replay F01 frozen exact recipes
+      - name: Replay frozen F01/F03 exact recipes
         id: plan_f01
-        if: inputs.mode == 'f01'
+        if: inputs.mode == 'f01' || inputs.mode == 'f03'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          python "$NEIGHBOR/grouped_ci.py" plan f01 /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
+          python "$NEIGHBOR/grouped_ci.py" plan "$FAMILY" /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
       - name: Repair unused sentinel in exact frozen source archive
         id: plan_repair
         if: inputs.mode == 'repair'
@@ -84,7 +84,7 @@ jobs:
           retention-days: 14
 
   grouped_shard:
-    if: inputs.mode == 'full' || inputs.mode == 'f01'
+    if: inputs.mode == 'full' || inputs.mode == 'f01' || inputs.mode == 'f03'
     needs: grouped_plan
     name: Shared FAR bank ${{ matrix.move }} part ${{ matrix.part }}
     runs-on: ubuntu-latest
@@ -95,7 +95,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.shards) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
+      FAMILY: ${{ inputs.mode == 'f03' && 'f03' || inputs.mode == 'f01' && 'f01' || 'f11' }}
       MOVE: ${{ matrix.move }}
       PART: ${{ matrix.part }}
     steps:
@@ -118,7 +118,7 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [[ "$FAMILY" == f01 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
+          if [[ "$FAMILY" == f01 || "$FAMILY" == f03 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
           python "$NEIGHBOR/$script" shard /tmp/grouped-src /tmp/grouped-core "$MOVE" "$PART" /tmp/grouped-shard
       - uses: actions/upload-artifact@v4
         if: success()
@@ -139,7 +139,7 @@ jobs:
       matrix: ${{ fromJSON(needs.grouped_plan.outputs.branches) }}
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
+      FAMILY: ${{ inputs.mode == 'f03' && 'f03' || inputs.mode == 'f01' && 'f01' || 'f11' }}
       MOVE: ${{ matrix.move }}
     steps:
       - uses: actions/checkout@v4
@@ -175,7 +175,7 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [[ "$FAMILY" == f01 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
+          if [[ "$FAMILY" == f01 || "$FAMILY" == f03 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
           python "$NEIGHBOR/$script" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
       - uses: actions/upload-artifact@v4
         if: success()
@@ -191,7 +191,7 @@ jobs:
     timeout-minutes: 25
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
-      FAMILY: ${{ inputs.mode == 'f01' && 'f01' || 'f11' }}
+      FAMILY: ${{ inputs.mode == 'f03' && 'f03' || inputs.mode == 'f01' && 'f01' || 'f11' }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -212,7 +212,7 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [[ "$FAMILY" == f01 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
+          if [[ "$FAMILY" == f01 || "$FAMILY" == f03 ]]; then script=grouped_ci.py; else script=grouped_f11_ci.py; fi
           python "$NEIGHBOR/$script" parent /tmp/grouped-src /tmp/grouped-children /tmp/grouped-merged /tmp/grouped-parent
       - uses: actions/upload-artifact@v4
         with:

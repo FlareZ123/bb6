@@ -1,0 +1,123 @@
+{
+  "root": "1RB0LF1RC---0RD---1LE---0LA------0LD",
+  "query": 11,
+  "slot": 5,
+  "baseResidual": 427,
+  "remaining": 12,
+  "branches": [
+    {
+      "x": 0,
+      "remaining": []
+    },
+    {
+      "x": 1,
+      "remaining": []
+    },
+    {
+      "x": 2,
+      "remaining": []
+    },
+    {
+      "x": 3,
+      "remaining": []
+    },
+    {
+      "x": 4,
+      "remaining": []
+    },
+    {
+      "x": 5,
+      "remaining": []
+    },
+    {
+      "x": 6,
+      "remaining": [
+        "1RB0LF1RC---0RD0RA1LE0RE0LA1LE0LD0LD",
+        "1RB0LF1RC---0RD0RA1LE0RE0LA1LE1RC0LD",
+        "1RB0LF1RC1LB0RD0RA1LE1LF0LA---1RB0LD"
+      ]
+    },
+    {
+      "x": 7,
+      "remaining": [
+        "1RB0LF1RC0RB0RD0RB1LE0RB0LA---0LC0LD",
+        "1RB0LF1RC1LC0RD0RB1LE0RB0LA---0LC0LD",
+        "1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LD",
+        "1RB0LF1RC---0RD0RB1LE0RA0LA0RC1LE0LD"
+      ]
+    },
+    {
+      "x": 8,
+      "remaining": []
+    },
+    {
+      "x": 9,
+      "remaining": []
+    },
+    {
+      "x": 10,
+      "remaining": []
+    },
+    {
+      "x": 11,
+      "remaining": []
+    },
+    {
+      "x": 12,
+      "remaining": []
+    },
+    {
+      "x": 13,
+      "remaining": [
+        "1RB0LF1RC0LB0RD1LB1LE0RB0LA---1LB0LD"
+      ]
+    },
+    {
+      "x": 14,
+      "remaining": []
+    },
+    {
+      "x": 15,
+      "remaining": []
+    },
+    {
+      "x": 16,
+      "remaining": []
+    },
+    {
+      "x": 17,
+      "remaining": []
+    },
+    {
+      "x": 18,
+      "remaining": [
+        "1RB0LF1RC---0RD1RA1LE0RE0LA0RA1LC0LD",
+        "1RB0LF1RC---0RD1RA1LE0RF0LA0RE0RE0LD"
+      ]
+    },
+    {
+      "x": 19,
+      "remaining": []
+    },
+    {
+      "x": 20,
+      "remaining": []
+    },
+    {
+      "x": 21,
+      "remaining": [
+        "1RB0LF1RC---0RD1RD1LE1RC0LA0RE1LA0LD"
+      ]
+    },
+    {
+      "x": 22,
+      "remaining": []
+    },
+    {
+      "x": 23,
+      "remaining": [
+        "1RB0LF1RC---0RD1RF1LE0RD0LA0RA0RE0LD"
+      ]
+    }
+  ]
+}
