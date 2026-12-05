@@ -34,6 +34,7 @@ theorem marked_one_scan_v (k q v rho : Nat) (hk : 2≤k+2*rho) :
   have h₁ := one_zero_block k q (2*rho) (cons true blank) (Z (v+1) blank)
   have hz : Z q (Z (v+1) blank)=Z (q+v+1) blank :=
     (rep_add [true,false,true] q (v+1) blank).trans (congrArg (fun n => Z n blank) (by omega))
+  unfold pushCorridor at h₁
   rw [hz] at h₁
   have h₂ := marked_one_bridge (k+2*rho-2) (Z (q+v) blank)
   rw [show k+2*rho-2+3=k+2*rho+1 by omega] at h₂
