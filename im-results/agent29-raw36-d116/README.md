@@ -13,6 +13,8 @@ D1=1LE: `1RB---_1RC---_0RD---_0LD1LE_------_------`. The exact census run 461228
 
 - [D116SixCounter.lean](D116SixCounter.lean): new B1-hole table `1RB0RF_1RC---_0RD1RF_0LD1LE_1LD1RC_0RE0RA`. Write F(b,n,R) for the F-section with left b 0^(2n) 11 and right R. The arbitrary-tail drain F(0,0,0^(4k)000bR) -> F(b,2k+2,R) follows by simultaneous lower-block/carry induction; nine composable paths drain the high digit. From the actual blank entry at move 54, F(0,2(k+1),[]) grows to F(0,2(k+2),[]) with positive cost. Original dependency closure from artifact 15936720588 compiled locally on Lean 4.36.0-rc2: drain/growth [propext, Quot.sound], never [propext, Classical.choice, Quot.sound]. Remote CI and bank registration pending. No new complete Cover is claimed.
 
+- [D116TernaryFrame.lean](D116TernaryFrame.lean): new A1-hole table `1RB---_1RC1RF_0RD1RA_0LD1LE_1LB0LE_1LE0RB`. P(n,R)=C(0 1^(3n+1)01111,R), Q(n,R)=C(1^(3n+2)01111,R). The arbitrary-tail induction proves P(0,0^(3n)0R) -> Q(n,0R): three lower-block traversals coupled to the two reset words 010 and 001. From blank at move 78, P(k+2,[]) returns with k increased by one. Original dependency closure from artifact 15936720588 compiled locally on Lean 4.36.0-rc2; ready/growth [propext, Quot.sound], never [propext, Classical.choice, Quot.sound]. Remote CI and bank registration pending.
+
 ## Next missing proof
 
 Close the 14 exact residual keys with new symbolic certificates, then consume the complete exact bank in the D116 original-source Cover. The original 145 recovered candidate certificates still require their source parent-tree acceptance; the 16 checked manual leaves do not establish that acceptance. D116 is the Raw36 D1=1LE direct premise.
