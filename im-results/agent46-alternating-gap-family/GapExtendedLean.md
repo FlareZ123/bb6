@@ -14,3 +14,7 @@ The exact kernel and proof stack are local-check artifacts until the full reposi
 ## Reproduce
 
 Use the repository's existing original dependency files, copy the six GapExtended*.lean modules and GapKernel.lean into the same Lean path, compile dependencies in Frontier, Symmetry, RootShift, SparseZipper, SweepPumping, GapKernel order, then GapExtendedKernel, GapExtendedDecoder, GapExtendedSpan, GapExtendedClock, GapExtendedOrbit, GapExtendedSource, using Lean 4.36.0-rc2. The new workflow is a path-triggered source-closure check for this proof stack only.
+
+## Full repository source acceptance
+
+The path-triggered GitHub Actions source closure passed in [run 47584689695](https://github.com/FlareZ123/bb6/actions/runs/47584689695), at commit `fbbc56ce1a2faa80f2607d77f24a551ff36fa643`. This supersedes any earlier pending-source status in this note. No literal decision or frontier decrement follows.

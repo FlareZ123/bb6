@@ -1,0 +1,19 @@
+# All-nine last-write barrier for noninitial 20g
+
+This strengthens the earlier [separated-factor lemma](SeparatedFactorAncestry.md), and includes the two previously missing double-separator maps. It is independent of ordinary funding, number of underfundings, input depth, and authentic reachability.
+
+**Theorem.** In any successful canonical return of any of the nine variants, if the output contains a noninitial occurrence of `20g`, g >= 2, then every gap strictly after this occurrence is literally copied, contiguously and in order, from the untouched suffix of the input. Here noninitial means the 2 is not the first symbol of the distinguished 20 prefixed by the even decoder. For the six standard variants the same conclusion holds for every natural g, including zero and one.
+
+The statement concerns unchanged suffix copying, not just equality of some unrelated input factor. The optional 1LB increment state is not counted as copy: its first emitted gap has been modified. For the three extended variants the threshold 2 is sharp: the checker supplies actual accepted counterexample words at threshold 1.
+
+**Proof.** Run each of the exact streamed canonical transducers (odd-rank.js and odd-rank-extended.js) with its two possible initial decoder parities. Mark each emitted gap as copied iff the incoming scanner is in its absorbing unmodified-copy state. End-of-input paths must be accepting. The initial even marker is emitted before the monitor begins.
+
+The nondeterministic five-state monitor restarts at every gap, selects an occurrence of 2 followed by 0 followed by g >= threshold, and accepts if a subsequent gap is not marked copied. Acceptance is absorbing. The reachable product graph on scanner, decoder and monitor states has no accepting end path for any claimed threshold, as exhausted by [separated-factor-all.js](separated-factor-all.js) and its [receipt](separated-factor-all-certificate.json).
+
+All natural input gaps are covered: for g >= 12, the guards and scanner/decoder successors stabilize; every variable emitted gap is g plus an offset at least -7 (inspect the exact actions, including the 0LE rescan of g-3). Such gaps are >2, and only the four classes 0,1,2,>=3 are observed by the monitor. Thus 12 represents the whole ray. The 12/13 comparison is a regression diagnostic, not the proof of that unbounded fact. No input-length or counter bound is used. Because copy is absorbing and each ordinary copy edge emits exactly its current input gap, the entire witnessed suffix is literally contiguous and unchanged.
+
+**Consequences.** For any a >= 1, every occurrence of `20 3^a 20 W` away from the distinguished initial marker has the second 20 and all of W in the unmodified suffix. More strongly, the entire tail `3^(a-1) 20 W` is unchanged, and the same holds with the first 3 replaced by any g >= 2. Thus in a first birth of the common dirty halting prefix B = `20 3^19 20 3^4 4 3` at a noninitial position, the predecessor must already contain the terminal suffix beginning with `3^18 20 3^4 4 3` (with exactly the same following W). No simultaneous interior manufacture of the separated dirty tags is possible. Arbitrarily deep chains of such positive-run markers cannot have more than their first noninitial marker changed in one return.
+
+This is an exact one-return ancestry restriction, not a proof of authentic exclusion of all lifted B towers. In particular a newly produced marker may still be attached at the scanner exit to a preexisting low-credit tail. Closing the root orbit requires ruling out the requisite low-credit suffix births or proving a suitable inductive global restriction. No whole-machine decision or frontier decrement is claimed.
+
+Reproduce: `node separated-factor-all.js`. The finite product proof is at the established canonical-map level, not yet a Lean formalization.
