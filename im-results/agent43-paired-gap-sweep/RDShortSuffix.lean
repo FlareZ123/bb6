@@ -258,42 +258,5 @@ theorem rd_bad_suffix_exit (R : List Bool) :
     ((congrArg (packedLocalIter .RD 30245) packed_start).trans
       (join0_60.trans (congrArg (fun z => some (PackedLocalResult.crossed B z)) packed_finish.symm))) R
 
-theorem rd_bad_suffix_return (gs : List Nat) :
-    run .RD (leftCost gs+rightCost gs+30259)
-      (rc B ([true,true] ++ (gaps gs ++ gaps [0,7,1,5])) []) =
-    some (rc B ([true,true] ++ (gaps (1::gs) ++ badSuffix)) []) := by
-  let R := revCodes gs ++ finish
-  have h0 : run .RD 3 (rc B ([true,true] ++ (gaps gs ++ gaps [0,7,1,5])) []) =
-      some (lc D (gaps gs ++ gaps [0,7,1,5]) finish) := by rfl
-  have h1 := left_gaps .RD gs (gaps [0,7,1,5]) finish
-  have h2 := rd_bad_suffix_exit R
-  have h3 := right_gaps .RD gs badSuffix finish
-  have h4 : run .RD 11 (rc B (mark ++ gaps gs ++ badSuffix) finish) =
-      some (rc B ([true,true] ++ (gaps (1::gs) ++ badSuffix)) []) := by rfl
-  have h := chain .RD (chain .RD (chain .RD (chain .RD h0 h1) h2) h3) h4
-  rw [show 3+leftCost gs+30245+rightCost gs+11=leftCost gs+rightCost gs+30259 by omega] at h
-  exact h
-
-/-- An infinite family of all-positive prepared sections with only one
-    short gap (if all prefix gaps are >=3) that nevertheless halt. -/
-theorem rd_bad_suffix_halts (gs : List Nat) :
-    run .RD (3*leftCost gs+2*rightCost gs+30332)
-      (rc B ([true,true] ++ (gaps gs ++ gaps [0,7,1,5])) []) = none := by
-  have h := rd_bad_suffix_return gs
-  have hh := short_negative_halts .RD (1::gs) 6 (true::xs 142)
-  have ht : run .RD ((leftCost gs+rightCost gs+30259)+
-      (2*leftCost (1::gs)+rightCost (1::gs)+42))
-      (rc B ([true,true] ++ (gaps gs ++ gaps [0,7,1,5])) []) = none := by
-    change iter (step .RD) _ _ = none
-    rw [iter_add]
-    change (run .RD (leftCost gs+rightCost gs+30259) _).bind _ = none
-    rw [h]
-    exact hh
-  rw [show (leftCost gs+rightCost gs+30259)+
-      (2*leftCost (1::gs)+rightCost (1::gs)+42)=3*leftCost gs+2*rightCost gs+30332
-      by simp [leftCost,rightCost]; omega] at ht
-  exact ht
-
 #print axioms rd_bad_suffix_exit
-#print axioms rd_bad_suffix_halts
 end BB6.Agent43.PairedGapSweep
