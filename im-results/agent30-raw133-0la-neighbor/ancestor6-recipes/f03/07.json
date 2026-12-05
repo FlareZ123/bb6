@@ -2013,9 +2013,17 @@
     {
       "t": "1RB0LF1RC1LA0RD0RB1LE0RA0LA---1LA0LD",
       "result": [
-        "unknown"
+        "far",
+        [
+          "xorRle",
+          6,
+          3,
+          1,
+          4
+        ],
+        12000
       ],
-      "states": null
+      "states": 2163
     },
     {
       "t": "1RB0LF1RC1LC0RD0RB1LE0RA0LA---1LA0LD",
@@ -2155,9 +2163,17 @@
     {
       "t": "1RB0LF1RC1LA0RD0RB1LE0RA0LA---1LC0LD",
       "result": [
-        "unknown"
+        "far",
+        [
+          "xorRle",
+          6,
+          3,
+          3,
+          2
+        ],
+        12000
       ],
-      "states": null
+      "states": 2733
     },
     {
       "t": "1RB0LF1RC---0RD0RB1LE0LD0LA0RA1LD0LD",

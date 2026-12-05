@@ -1252,9 +1252,17 @@
     {
       "t": "1RB0LF1RC0LB0RD1LB1LE0RC0LA---0RE0LD",
       "result": [
-        "unknown"
+        "far",
+        [
+          "xorRle",
+          1,
+          4,
+          1,
+          4
+        ],
+        12000
       ],
-      "states": null
+      "states": 6988
     },
     {
       "t": "1RB0LF1RC0LB0RD1LB1LE0RB0LA---1LB0LD",
@@ -1266,9 +1274,17 @@
     {
       "t": "1RB0LF1RC0LB0RD1LB1LE0RC0LA---1RB0LD",
       "result": [
-        "unknown"
+        "far",
+        [
+          "xorRle",
+          1,
+          4,
+          1,
+          4
+        ],
+        12000
       ],
-      "states": null
+      "states": 6753
     },
     {
       "t": "1RB0LF1RC0RA0RD1LB1LE---0LA0LD1LA0LD",

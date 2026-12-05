@@ -2934,9 +2934,16 @@
     {
       "t": "1RB0LF1RC---0RD1RD1LE1RF0LA0RE1LA0LD",
       "result": [
-        "unknown"
+        "far",
+        [
+          "modGram",
+          5,
+          2,
+          "ones"
+        ],
+        12000
       ],
-      "states": null
+      "states": 3714
     },
     {
       "t": "1RB0LF1RC1RE0RD1RD1LE1LF0LA1RB---0LD",
