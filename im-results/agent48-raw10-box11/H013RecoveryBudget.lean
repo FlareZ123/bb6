@@ -24,7 +24,16 @@ def CMixToken.required (tok : CMixToken) (k : Nat) : Nat :=
 
 theorem CMixToken.required_gt_two (tok : CMixToken) {k : Nat} (hk : 0<k) :
     2<tok.required k := by
-  cases tok <;> simp only [CMixToken.required,recoveryCeil] <;> omega
+  cases tok with
+  | counter n =>
+    change 2<2*((k-1)/2^(n+1)+1)+1
+    exact Nat.lt_of_lt_of_le (by decide : 2<3)
+      (Nat.add_le_add_right (Nat.mul_le_mul_left 2 (Nat.le_add_left 1 _)) 1)
+  | second => simp [CMixToken.required]; omega
+  | sealed n =>
+    change 2<(k-1)/2^(n+2)+1+2
+    exact Nat.lt_of_lt_of_le (by decide : 2<3)
+      (Nat.add_le_add_right (Nat.le_add_left 1 _) 2)
 
 theorem CMixToken.required_iff (tok : CMixToken) {k s : Nat} (hk : 0<k) :
     tok.required k≤s ↔ k≤tok.size s := by
