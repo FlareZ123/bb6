@@ -152,4 +152,53 @@ theorem largeBlankPop (v : Bool) (L : List Bool) :
 #print axioms push
 #print axioms pushAfterZero
 #print axioms largeBlankPop
+theorem pushEnd (v : Bool) (n : Nat) (L : List Bool) :
+    run0 (table v) (n+12) (A (false::L) (H++O (n+3))) =
+      some (A (Z (n+1)++I++L) H) := by
+  have h0 := beginSweep v L (O n++[true,true])
+  have h1 := scan v n (false::(I++L)) [true,true]
+  have h2 := endBlank v (Z n++false::(I++L))
+  have h := join0 (join0 h0 h1) h2
+  have ho : O (n+3) = true::(O n++[true,true]) := by
+    rw [show n+3=(n+2)+1 by omega]
+    change [true]++O (n+2) = true::(O n++[true,true])
+    unfold O
+    rw [repAdd [true] n 2]
+    rfl
+  have hz : Z n++false::(I++L) = Z (n+1)++I++L := by
+    unfold Z
+    rw [repAdd [false] n 1]
+    simp only [rep,List.append_assoc,List.singleton_append]
+    rfl
+  rw [ho]
+  rw [hz] at h
+  simpa only [List.append_assoc,List.cons_append,List.nil_append,List.singleton_append,
+    show 5+n+7=n+12 by omega] using h
+
+def runs : List Nat → List Bool
+  | [] => []
+  | [n] => O (n+3)
+  | n::k::ns => O (n+3)++false::runs (k::ns)
+def stack : List Nat → List Bool → List Bool
+  | [], L => false::L
+  | n::ns,L => stack ns (Z n++I++L)
+def passCost : List Nat → Nat
+  | [] => 0
+  | n::ns => n+12+passCost ns
+
+theorem rightPass (v : Bool) (ns : List Nat) (L : List Bool) :
+    run0 (table v) (passCost ns) (A (false::L) (H++runs ns)) =
+      some (A (stack ns L) H) := by
+  induction ns generalizing L with
+  | nil => simp [passCost,runs,stack,run0]
+  | cons n ns ih =>
+    cases ns with
+    | nil =>
+      simpa only [passCost,runs,stack,Nat.add_zero,rep,List.singleton_append,List.cons_append,List.append_assoc,List.nil_append] using pushEnd v n L
+    | cons k ns =>
+      have h := push v n L (runs (k::ns))
+      have h' := ih (Z n++I++L)
+      have hh := join0 h h'
+      simpa only [passCost,runs,stack,rep,List.singleton_append,List.append_assoc] using hh
+#print axioms rightPass
 end BB6.Agent50ZeroLFPair
