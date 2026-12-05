@@ -868,3 +868,5 @@ InverseEven.md / inverse-even.js: each successful odd return adds at least one l
 
 ## 2026-12-04 18:22 UTC checkpoint (active lease)
 Copyless exact run transport proved locally in GapRunTransport.lean; new depth-four capped odd graph acyclic after absorbing ray wrappers (six variants, max 3748). See CounterTransport.md. Work in progress: source-driven graph certificate, triple-wrapper collision and authentic ancestry. No root verdict yet.
+
+- Peak-credit formalization: GapPeak.lean generalizes CreditTrace to zero leading increments, exact prefix guard, terminal credit balance and counted even/halt lifts. Local Lean 4.36.0-rc2 interface-model preflight passed; original-source workflow acceptance outstanding; existing agent46-gap-kernel workflow updated, no dispatch connector available. Continue exact first crossing on compressed profiles.

@@ -60,3 +60,7 @@ Run `node test-general-credit-lift.js`. The exact BigInt diagnostics compare all
 - 144 explicit LC halt-lift pairs across all six tags and 36 checks of the parametric family, including s=10^80 via closed-form collision computation.
 
 The algebra and finite collision proof justify the arbitrary-depth theorem; the tests check the implementation seams. Local execution of the original-source Lean closure has not been performed for this result. The next missing quantifier is a second genuinely underfunded wrapper around a collided child. It needs a random-access first-event trace with a prefix-maximum/first-crossing operation, rather than merely the summary used here, or an invariant of the actual root that excludes this configuration. No literal decision, weighted Cover or Canonical37 decrement follows.
+
+
+## Lean interface preflight (six standard variants)
+`GapPeak.lean` defines `peakCredit` recursively and proves its exact prefix-sum characterization, positivity and balance of terminal credit, a generalized stripped `ProfileTrace` (allowing zero leading increment), and its counted odd/even/F1 lifts. It imports the existing `GapBorrow` lemmas. Local Lean 4.36.0-rc2 accepted the proof against a minimal interface model with the imported lemmas assumed; **this is not full original-source acceptance**. The existing manual kernel workflow now includes this module and checks exported theorem axioms. No new workflow was created. The connector does not expose a dispatch operation in this session; an actual workflow run remains outstanding.
