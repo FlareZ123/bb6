@@ -1,0 +1,13 @@
+# Remaining 0LF pair 5522/5598: exact synchronous equivalence and right-sweep reduction
+
+Both tables are encoded by ZeroLFPair.table (false=5522, true=5598); they differ only E1 (1RA versus 1RC), D1 absent. Only D0 enters E, writing 1 immediately to E's right. Consequently E1's choice of A versus C is followed by identical A1/C1. The relation equates tapes and states except A1/C1, and carries the E-right-1 invariant. stepRelated and relatedRun prove synchronous successful-run equivalence for all primitive durations from blank; blankAgreement proves equal definedness. Thus the remaining two leaves are one mathematical obligation, not two independent machines. This is a reduction, NOT a proof of nonhalting.
+
+Use A(l,r) with scanned bit in l, both lists nearest-first; H=1011, I=1111. The source also proves, for arbitrary L,R and n:
+- A(0L,H 1^(n+3) 0R) -> A(0^(n+1) I L,H R) in n+12.
+- A(0L,H 0 1^(n+4) 0R) -> A(0^(n+3) I L,H R) in n+18.
+- A(0000L,H) -> A(0L,H 01111) in 29.
+These are valid for either variant and do not touch D1. A rightward sweep transforms a list of ones-runs into a left stack of zero-runs separated by I; then a complicated leftward reorganization starts. The remaining task is closure of the leftward rewrite grammar, not resimulating the pair independently.
+
+Observed A-left-frontier words after prefix 10110 have ones-run lengths [4], [0,6,4], [10,4], [14,4,4], [4,14,4,4,4,4], [0,6,18,4,4,4,4,4], [10,18,4,4,4,4,4], etc. The leading 0,6 transient converts to 10 in 29 steps. A naive grammar allowing arbitrary 10 in the tail is false: [10,10] reaches D1. Rightmost A(H) stack gap observations include even first gap and internal gaps 1,2,4,5,8,9,11,12,15,16 with runs of four or eight ones. These samples are not a proven invariant. Seek a refined run-length transducer; do not infer safety from the samples.
+
+Local Lean 4.36.0-rc2 accepted blankAgreement, push, pushAfterZero, largeBlankPop against copied core, axioms propext and Quot.sound. Source closure CI dispatched separately. No global decrement claimed.
