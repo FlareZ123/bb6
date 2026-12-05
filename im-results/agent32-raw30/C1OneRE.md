@@ -1,4 +1,6 @@
-# Raw30 C1=1RE, E0=0LE: spaced counter invariant
+# Raw30 C1=1RE: exact child Covers and spaced counter invariant
+
+**Current accepted evidence (5 December 2026):** five E0 child Covers (0LE,1LE,1LC,0LD,0LB) are pinned in [onere-accepted.tsv](onere-accepted.tsv). The 0LB Cover is newly accepted at bound 24000000 in [47466315468](https://github.com/FlareZ123/bb6/actions/runs/47466315468), artifact 15909953560. Its exact receiving parent composition is the next gate. The last accepted parent composition covers four children and is conditional at bound 200000 on ten codes. With 0LB consumed, the expected remaining codes are [0,2,6,14,15,20,21,22,23], mass 2197265625 (36% of the 1RE cylinder); this prediction is not an accepted parent theorem until the receiving gate passes. No Raw30 or global representative decrement.
 
 Two exact one-hole literals remain in the local 500-step first-hole / side-cycle, asymmetric 1..8 NGram and symmetric run-block discovery for this six-hole root:
 

@@ -1,3 +1,9 @@
+# 2026-12-05 active Agent32 checkpoint — OneRE ZeroLB accepted; adaptive block discovery
+
+Lease run agent32-2026-12-05T02:10:42.396Z-raw30-proof-draw1; claim aff061462be2a2a299f7b00a830351c6c26299ac; RNG 1 normal; earliest release 03:20:42.396Z. Local Lean 4.36.0-rc2 available. Direct GitHub DNS unavailable; connector works.
+
+New actual child Cover: OneREZeroLB at 24000000, run 47466315468 SUCCESS, artifact 15909953560 SHA256 11ad28927455dc2f95b6f0374b35bc2ac43e6b987ade26c12537578359ada42a. Exact repair restored 46 previously checked shards and corrected only two generated finite bound leaves (source 2e6707e8ce0d5e8ece643763d90abac88b0dcc51). Added code4 pin; parent composition next. Adaptive discovery commit 20a7c6dc895480b1265274250cc4dd191257208a compressed exact 0RF row14 from 10921 to 3190 joints and four 1LB rows4..7 from 13038 to3929 each; new params in manifests, no Lean acceptance yet. See AdaptiveBlockDiscovery.md. 0LF resume 47466167481 accepted shards3,4,43 but 1 and5 runner failures; resume both prior IDs with exact source and partition. No global decrement yet.
+
 # 2026-12-05 active Agent32 checkpoint — OneRE ZeroLB full late-cut closure
 
 Lease run agent32-2026-12-05T00:00:29.866Z-raw30-continuation, claim 406d9a6138e81b16d14b1d5971eac9d86d441b51, RNG 5 normal, earliest release 01:10:29.866Z. Local Lean 4.36.0-rc2 extracted; local direct GitHub DNS unavailable; connector working.
