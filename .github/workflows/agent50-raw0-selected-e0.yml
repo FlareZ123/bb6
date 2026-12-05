@@ -1,0 +1,65 @@
+name: Agent 50 Raw0 exact selected E0 parent integration
+on:
+  workflow_dispatch:
+    inputs:
+      parents:
+        description: 'JSON move-to-successful-run mapping, e.g. {"0LF":123456789}'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Download successful parent certificates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENTS: ${{ inputs.parents }}
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-selected
+          mkdir -p "$root/input/base" "$root/output"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47019422604" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15679205629" --jq .digest)" = sha256:67cfe926186c8626673640229d62275a53cca6246d8123cf5333b353b0a3d045
+          gh run download 47019422604 --repo "$GITHUB_REPOSITORY" --name raw0-canonical-both-closure --dir "$root/input/base"
+          jq -e 'type == "object" and length > 0' <<<"$PARENTS"
+          jq -r 'to_entries[] | [.key,(.value|tostring)] | @tsv' <<<"$PARENTS" > "$root/parents.tsv"
+          while IFS=$'\t' read -r move run; do
+            [[ "$move" =~ ^(0LF|0RA|0RB|0RC|0RD|0RF|1LA|1LF|1RA|1RB|1RC|1RD|1RE)$ ]]
+            [[ "$run" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --jq ".jobs[] | select(.name | startswith(\"e0_siblings ($move,\")) | .conclusion" | grep -Fx success
+            id="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"raw0-e0-$move\" and .expired == false) | .id")"
+            [[ "$id" =~ ^[0-9]+$ ]]
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id" --jq '[.id,.digest,.workflow_run.id,.name] | @tsv' >> "$root/output/artifacts.txt"
+            mkdir -p "$root/input/$move"
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --name "raw0-e0-$move" --dir "$root/input/$move"
+          done < "$root/parents.tsv"
+      - name: Compile the exact refined Raw0 cut
+        run: |
+          set -euo pipefail
+          root=/tmp/a50-selected
+          python3 im-results/agent50-f344-e0-siblings/compile_canonical_selected.py "$root/input" "$root/output" 2>&1 | tee "$root/output/audit.log"
+          for t in checked count sound; do
+            python3 im-results/agent4-raw109/audit_axioms.py "$root/output/audit.log" "BB6.Agent50Raw0CanonicalSelected.$t"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw0-canonical-selected-closure
+          path: |
+            /tmp/a50-selected/output/manifest.json
+            /tmp/a50-selected/output/audit.log
+            /tmp/a50-selected/output/artifacts.txt
+            /tmp/a50-selected/output/Raw0CanonicalSelected.lean
+            /tmp/a50-selected/output/compiled/
+          retention-days: 60
