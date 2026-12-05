@@ -6,8 +6,8 @@ First discovery run 47528591609; successful 1RA leaf-bank artifact 15935903818, 
 |---|---|---|
 |3450|1RB0RC0LA1LB1LD1RA1LE1LA1RA0LF1LD---|open|
 |10718|1RB0RC0LA0LF1LD0RD1LE1RC1RA1LB0LA---|original-source Lean accepted 47529876291|
-|11784|1RB0RC0LA---1LD0RD1LE1RF1RA0LF0RB0LE|open|
-|11879|1RB0RC0LA---1LD0RD1LE1RF1RA0LF1RB0LE|open|
+|11784|1RB0RC0LA---1LD0RD1LE1RF1RA0LF0RB0LE|original-source Lean accepted 47533186027|
+|11879|1RB0RC0LA---1LD0RD1LE1RF1RA0LF1RB0LE|original-source Lean accepted 47533186027|
 |12307|1RB0RC0LA---1LD0RD1LE1RC1RA1LF0LA0LB|original-source Lean accepted 47529876291|
 |23425|1RB0RC0LA1LB1LD0LF1LE1LA1RA0LC0RE---|open|
 |23450|1RB0RC0LA1LB1LD0LF1LE0LE1RA0LC0RE---|open|
@@ -19,4 +19,6 @@ First discovery run 47528591609; successful 1RA leaf-bank artifact 15935903818, 
 
 10718 (false) and 12307 (true): same right-frontier family after 1053 steps in D. Left zipper P++T, right empty; for every arbitrary suffix L the exact 427-step macro returns P++B++L, with P=001001100110101010010 and B=11010101010101001. Induction gives unbounded executions for both tables. Copied-interface local Lean check passed. Original-source Lean gate 47529876291 passed.
 
-Simulation leads, not proofs: 11784/11879 grow left with short periodic active frontier, 3450/23425/23450/25711/25991 sweep growing intervals, 26414/26415 share the expanding 110 prefix, 34324 has 100 and 110 blocks.
+11784/11879: source-accepted shared 40-cell right-zipper growth, state E with left [1]. At steps 1521/1321 respectively, right zipper P++T, P=00110011001, T=111001111111111110011111111111111. For arbitrary suffix R the 1734/1508-step exact macro maps P++R to P++B++R, B=1110011111111111100111111111111001111111. `OneRAFrontierPair.lean`, original-source gate 47533186027. Four of the twelve frozen hard leaves are now accepted; eight remain.
+
+Simulation leads, not proofs: 3450/23425/23450/25711/25991 sweep growing intervals, 26414/26415 share the expanding 110 prefix, 34324 has 100 and 110 blocks.
