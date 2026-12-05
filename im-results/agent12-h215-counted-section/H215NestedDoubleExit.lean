@@ -43,13 +43,13 @@ theorem nested_double_safe_exit (a eps t : Nat) (ha : a%2=0) (ha' : 4≤a)
     ∃ (steps : Nat) (s : DoubleParams), 0<steps ∧ run steps
       (B1 (P (3*a) (ZZ (Ones (4+eps) (P (6*t+9) (J t (cons true blank)))))) (K (Z eps blank))) =
       some (doubleSection s.k s.j s.b (3*t+1) s.rho 0) ∧
-      7≤s.k ∧ 8≤s.b ∧ s.j≤s.k ∧ s.rho≤1 ∧
+      7≤s.k ∧ 10≤s.b ∧ s.j≤s.k ∧ s.rho≤1 ∧
       (s.k%2≠1 ∨ s.j%3≠2) := by
   let s := nestedDoubleParams a eps t
   have hj : s.j≤s.k := by dsimp [s,nestedDoubleParams]; omega
   have hr : s.rho≤1 := by dsimp [s,nestedDoubleParams]; omega
   have hm : 24≤doubleOuterMass s := by unfold doubleOuterMass; dsimp [s,nestedDoubleParams]; omega
-  let L := 6*t+1
+  let L := 6*t-1
   have hD : (doubleImbalance s).natAbs≤L := by
     rw [show s=nestedDoubleParams a eps t by rfl,nested_double_imbalance]
     dsimp [L]
@@ -60,7 +60,7 @@ theorem nested_double_safe_exit (a eps t : Nat) (ha : a%2=0) (ha' : 4≤a)
   obtain ⟨n,u,hn,hchain,hk,hb',hj',hr',hout⟩ := double_active_exit_safe s L hj hr hm hD' hb
   obtain ⟨m,hm',h₂⟩ := double_even_chain_run hchain (3*t+1) 0
   have hb'' := double_chain_inner hchain
-  have hbs : 8≤u.b := by dsimp [s,nestedDoubleParams,L] at hb'' hn; omega
+  have hbs : 10≤u.b := by dsimp [s,nestedDoubleParams,L] at hb'' hn; omega
   exact ⟨steps+m,u,by omega,chain h₁ h₂,hk,hbs,hj',hr',hout⟩
 
 /-- In the large even nested-defect branch reached from a balanced critical
@@ -72,7 +72,7 @@ theorem critical_balanced_even_chain_exit (k q rho t a eps : Nat)
     (he : eps≤1) (ha : a%2=0) (ha' : 4≤a) :
     ∃ (steps : Nat) (s : DoubleParams), 0<steps ∧ run steps (pairSection k (3*q+1) rho 1) =
       some (doubleSection s.k s.j s.b (3*t+1) s.rho 0) ∧
-      7≤s.k ∧ 8≤s.b ∧ s.j≤s.k ∧ s.rho≤1 ∧
+      7≤s.k ∧ 10≤s.b ∧ s.j≤s.k ∧ s.rho≤1 ∧
       (s.k%2≠1 ∨ s.j%3≠2) := by
   have hat : a≤t := by omega
   obtain ⟨n,s,hn,h₃,hk,hb,hj',hr',hout⟩ := nested_double_safe_exit a eps t ha ha' hat he
