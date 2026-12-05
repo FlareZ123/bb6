@@ -68,7 +68,7 @@ theorem C0_recover_to_F (pre : List CPrefixToken) (bridge : F2Bridge)
 #print axioms F2_recover_bridge
 #print axioms C0_recover_to_F
 
-/-- The four-frame grammar alone does not imply nonhalting. This
+/- The four-frame grammar alone does not imply nonhalting. This
 concrete D configuration has a short exact halting execution. It is
 not asserted to be reachable from the blank root. -/
 set_option maxRecDepth 10000 in
