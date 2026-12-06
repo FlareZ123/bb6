@@ -25,7 +25,7 @@ The accepted theorems use only the standard profile `propext`, `Classical.choice
 
 ## New Far block selector
 
-`FarExitSelector.lean` complements the High selector. A maximal Far block exits to exactly one of terminal, Equal, High, or Middle; a Middle exit has next anchor `4*A+6 = 4^(j+1)*(a+2)-2`, equivalently `4*A+8=4^(j+1)*(a+2)`. Its source-closure run is [47619593502](https://github.com/FlareZ123/bb6/actions/runs/47619593502) (pending at the time this note was written).
+`FarExitSelector.lean` complements the High selector. A maximal Far block exits to exactly one of terminal, Equal, High, or Middle; a Middle exit has next anchor `4*A+6 = 4^(j+1)*(a+2)-2`, equivalently `4*A+8=4^(j+1)*(a+2)`. Its source-closure and theorem-axiom audit passed in [47619593502](https://github.com/FlareZ123/bb6/actions/runs/47619593502).
 
 ## Next mathematical step
 
