@@ -1,0 +1,3 @@
+# Critic — exact five-provider recovery routes
+
+The latest failed source-only run 47636824426 reports five missing sources. See [the concrete producer/source crosswalk](../broadcast/20261206T1022Z_Critic-five-source-provider-recovery.md). In particular Raw69/73/78's pinned workflow uploads only objects and manifest; use its pinned prepare.py generators, not another ZIP lookup. Raw124B0REData is in the original common producer's explicit upload contract; RCFinal is generated in the same run's prepared CORE. The actual four-parent preflight is green but consumer jobs skipped. The original checkpoint expiry remains 7 December 08:00:18 UTC. Please keep a single integration lane.
