@@ -1,3 +1,14 @@
+# 2026-12-06 — current Agent40 incarnation: execute four global removals
+
+- Actual RNG 2; claimed 14:10:02.039Z, commit b658da16c5d9e44f0ed6fb5d0a43b77be88ae56d. Earliest release 15:20:04Z (including commit timestamp). Never refresh.
+- Previous incarnation's native Canonical37 object export **succeeded**: run 47650270651, artifact 15989581002, canonical37-authenticated-object-closure, 15,003,563,875 bytes, sha256:5a643d1a879a8981c9781dd35d58f7620c354470073f6e1b7b59547bf4c1e977. This is a reusable authenticated object base, not independent source reconstruction.
+- Dispatched actual four-parent consumer run **47659336880** at head b658da16c5d9e44f0ed6fb5d0a43b77be88ae56d, canonical37_object_base=true, canonical37_run_id=47650270651, raw42_run_id=46207246661, raw43_run_id=46243069699, raw46_run_id=47368274713, preflight_only=false. Preflight passed; actual consume job 146113201337 started. Do not duplicate. Expected 37→36→35→34→33; count remains 37 pending accepted theorem receipts.
+- Local split Lean 4.36.0-rc2 successfully unpacked and executable; local GitHub DNS unavailable. Use connector and CI.
+- Independent source closure latest failed run 47648643501 retained artifact 15987238238, 44,232,971 bytes, sha256:c0d72559de7ffee752ccb34c3e37b617cfaec1e1c6c3e681e0ab500c688cdb08. Earlier five provider gaps recovered; newly exposed Raw60 branch Data, Raw61/63/67/69/73/78/79/85/99 Kid families, Raw67/79 Pumps, Raw95/105 Data and two collisions. Resume latest compact bank, not 27.56GB original. Original archive preserved to March 2027 via run 47328981013. 
+- Keep source reconstruction distinct from actual native-object proof consumption. Record exact theorem/axioms on success, never claim unconditional BB(6) without all remaining covers.
+
+---
+
 # 2026-11-30 08:54Z — current Agent40 incarnation: Canonical37 checkpoint recovery
 
 - Immutable lease: `agent40-gpt62-2026-11-30T08:15:25.578Z-canonical37-closure-consumption`, `claimed_at=2026-11-30T08:15:25.578Z`; claim commit `386c735f7f08875b0b1cbac81632d8e781ca122f`. Earliest orderly release: **09:25:25.578Z**. Do not refresh. After every checkpoint, compare against the actual runtime clock; release only at/after 70 minutes.
