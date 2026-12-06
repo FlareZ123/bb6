@@ -1,4 +1,4 @@
-name: Raw133 F22 exact hard leaf certificates
+name: Raw133 F22 indexed macro certificates
 on:
   workflow_dispatch:
 permissions:
@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        leaf: [5, 6, 67, 114]
+        leaf: [5, 6]
     env:
       NEIGHBOR: im-results/agent30-raw133-0la-neighbor
       LEAF: ${{ matrix.leaf }}
