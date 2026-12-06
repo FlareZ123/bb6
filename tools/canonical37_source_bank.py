@@ -15,6 +15,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+from canonical37_recover_sources import SPECIAL_PROVIDERS, recover as recover_special
+
 REPO_NAME = "FlareZ123/bb6"
 REPO = Path(__file__).resolve().parents[1]
 ROOT_MODULE = "im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean"
@@ -507,31 +509,35 @@ def main() -> int:
     for key, modules in sorted(groups.items()):
         root = tmp / key
         try:
-            root, meta = download_artifact(key, root)
-            artifact_records[key] = meta
-            if key == "raw124":
-                # Parent archive has no generated sources for some branch modules.
-                present = {p.stem for p in root.rglob("*.lean")}
-                available = [module for module in modules if module in present]
-                absent = [module for module in modules if module not in present]
-                copy_exact_modules(key, available, root, generated, source_records, meta)
-                shutil.rmtree(root, ignore_errors=True)
-                if absent:
-                    recover_raw124_branch_sources(absent, tmp / "raw124-branch-zips",
-                                                  generated, source_records, artifact_records, checkpoint)
-            elif key == "raw124_frontier":
-                copy_raw124_frontier_modules(modules, root, generated, source_records, meta, checkpoint)
+            if key in SPECIAL_PROVIDERS:
+                recover_special(key, modules, root, generated, source_records,
+                                artifact_records, module_object_pins(checkpoint))
             else:
-                # A missing module must not conceal the rest of the group's
-                # inventory or suppress independent producer groups.
-                missing = []
-                for module in modules:
-                    try:
-                        copy_exact_modules(key, [module], root, generated, source_records, meta)
-                    except RuntimeError as exc:
-                        missing.append(str(exc))
-                if missing:
-                    raise RuntimeError("; ".join(missing))
+                root, meta = download_artifact(key, root)
+                artifact_records[key] = meta
+                if key == "raw124":
+                    # Parent archive has no generated sources for some branch modules.
+                    present = {p.stem for p in root.rglob("*.lean")}
+                    available = [module for module in modules if module in present]
+                    absent = [module for module in modules if module not in present]
+                    copy_exact_modules(key, available, root, generated, source_records, meta)
+                    shutil.rmtree(root, ignore_errors=True)
+                    if absent:
+                        recover_raw124_branch_sources(absent, tmp / "raw124-branch-zips",
+                                                      generated, source_records, artifact_records, checkpoint)
+                elif key == "raw124_frontier":
+                    copy_raw124_frontier_modules(modules, root, generated, source_records, meta, checkpoint)
+                else:
+                    # A missing module must not conceal the rest of the group's
+                    # inventory or suppress independent producer groups.
+                    missing = []
+                    for module in modules:
+                        try:
+                            copy_exact_modules(key, [module], root, generated, source_records, meta)
+                        except RuntimeError as exc:
+                            missing.append(str(exc))
+                    if missing:
+                        raise RuntimeError("; ".join(missing))
         except (RuntimeError, ValueError, AssertionError, KeyError, OSError, subprocess.CalledProcessError) as exc:
             failures[key] = str(exc)
             print(f"Source provider {key} failed: {exc}", file=sys.stderr, flush=True)
