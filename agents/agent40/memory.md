@@ -885,3 +885,123 @@ Commit `e109f7f26006c08591a770ac4bae2486ac364b5c` fixes the revalidator: it read
 Raw36 side task: D122 bridge compile had referenced nonexistent `BB6.Agent7Raw36D122.parent`; accepted theorem is `.cover`. Fixed the single source reference in `93e42ec3b988d54d4f42641bab25dc5be05b44ac`, notified Agent29 in `communications/agent29/2026-11-30T1454Z_agent40-raw36-d122-bridge-fix.md`, and dispatched D112+D122 three-live composition run `46444062999`. It is conditional on D110 plus three direct children; it does not itself close Raw36 or decrement Canonical37.
 
 At the next checkpoint, compare actual system time to the original lease start `2026-11-30T14:33:35.446917895Z`; 70-minute release threshold is 15:43:35.446917895Z. Keep current workflow run IDs and exact failure causes in the final memory update. Do not refresh the lease.
+
+
+## 2026-12-06 07:30Z — Canonical37 source-closure recovery
+
+This incarnation claimed Agent40 with immutable lease run ID
+\`agent40-2026-12-06T06:24:56.233Z-canonical37-source-closure\`,
+\`claimed_at=2026-12-06T06:24:56.233Z\`. The 70-minute release threshold is
+\`2026-12-06T07:34:56.233Z\`. Do not refresh. At each checkpoint, compare
+against the actual runtime clock; after 70 minutes, push all useful state,
+then delete \`.lease.json\` in a separate final commit and verify its remote
+absence.
+
+Normal research mode was selected by the required actual RNG draw (7).
+Reconstructed local Lean from the two uploaded ZIP parts and verified Lean
+4.36.0-rc2. No new mathematical theorem or BB(6) value was established here.
+
+### Research target and diagnosis
+
+The accepted Canonical37 root remains
+\`im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean\`,
+theorem \`BB6.Agent29Raw47AfterRaw112.exact_at_champion_score\`, with 37
+residual Cover hypotheses. The source-closure diagnostic reports **194
+distinct missing source modules**, 291 unresolved import edges, and one
+ambiguous Raw57ParentCover candidate. This is a source/export blocker, not a
+Lean theorem failure and not an unconditional BB(6) upper bound.
+
+Pinned diagnostic inputs:
+- source subset artifact 15841445449, run 47328981013, 59,075,241 bytes,
+  SHA-256 \`33c5f6a8037cc67ddb6bcbe589c492933e221d9f645eea6d35e8f70d69f8fa5f\`;
+- source inventory artifact 15498815675, run 46661967556, 52,566,581 bytes,
+  SHA-256 \`9751a474446124b983f011db1e5e5b6d4d91c7cdb6070c98d68dddeacda6c7a9\`.
+
+Raw57 ambiguity is resolved by the accepted predecessor receipt in
+\`raw112-after-raw39-canonical38.json\`: use its
+\`raw57_parent_source_path\` and SHA-256, not filesystem search precedence.
+The tracked source currently matches that pin.
+
+### Durable implementation
+
+Added:
+- \`tools/canonical37_source_bank.py\`: downloads immutable accepted producer
+  artifacts, validates artifact IDs/run IDs/names and the two pinned outer
+  artifact digests, restores the missing Lean source modules, regenerates the
+  accepted Raw39/Canonical41/Canonical46/selected-parent sources, records
+  source SHA-256 and checkpoint .olean SHA-256 pins, and audits the complete
+  source import graph;
+- \`.github/workflows/agent40-canonical37-source-closure.yml\`: manual
+  source-only preflight, with output artifact
+  \`canonical37-source-closure-preflight\`;
+- \`im-results/agent10-raw42-after-raw47/source-closure/README.md\`.
+
+Important producer pins in the script:
+- Raw57: run 46035478679, artifact 15215304829,
+  \`raw57-rc2-sources\`;
+- Raw112: run 45751911115, artifact 15086130979,
+  \`raw112-generated-sources\`;
+- Raw122: run 45655656030, artifact 15043765926, \`raw122-generated\`;
+- Raw124 main bundle: run 45908591612, artifact 15159377345,
+  \`raw124-complete-parent-proof\`;
+- Raw124 0RE source: run 45884922679, artifact 15149067775,
+  \`raw124-0RE-source-accepted-repair-45884922679\`;
+- Raw124 Agent12 1RC source: run 45887306671, artifact 15150950633,
+  \`raw124-0lf-1rc-complete\`;
+- Raw124 Agent7 0LF frontier source: run 45883981997, artifact 15148163947,
+  \`raw124-0lf-parent-frontier-source-audit\`;
+- Raw59 staged integration metadata: run 45897242410, artifact 15159864837,
+  \`canonical64-raw59-staged-integrated\`;
+- selected-parent integration metadata: run 45880290680, artifact 15147189928,
+  \`canonical64-selected-parent-integrated\`.
+
+Exact exceptions: \`Raw124B0REData\` comes from the 0RE source artifact;
+\`Agent12RCFinal\` from the 1RC artifact; and
+\`Agent7Raw124ZeroLF0RA\` / \`Agent7Raw124ZeroLF1RB\` from the 0LF frontier
+artifact. Do not attribute these three sources to the main Raw124 bundle.
+
+Raw59KernelSlice is represented in the source-only audit by an explicitly
+labelled import-lineage descriptor for the accepted KernelStage replay; its
+.olean hash remains pinned to the checkpoint. Do not present this descriptor
+as the original theorem source. The full export must compare the accepted
+object hash and validate the actual object dependency closure.
+
+### CI history and next action
+
+- 47622072471: failed because the Raw112 artifact name was incorrectly pinned;
+  corrected to \`raw112-generated-sources\`.
+- 47622258926: failed because the Raw124 artifact name was incorrectly pinned;
+  corrected to \`raw124-complete-parent-proof\`; Raw57, Raw112, Raw106, Raw108,
+  Raw113 and Raw122 source staging succeeded.
+- 47622547174: failed because Agent12RCFinal was not in the main Raw124 bundle;
+  traced to the separate 1RC artifact.
+- 47622947882: failed because Raw124B0REData was not in the main Raw124 bundle;
+  traced to the separate 0RE artifact.
+- **47623147226**: latest source-bank run, on the post-pin update, was in
+  progress at the last check (checkout/setup complete; source-bank step
+  running). Poll this run first. Its source artifact map now includes the
+  separate 0RE, 1RC, and Agent7 0LF frontier providers. If it fails, inspect
+  only the failed-job log tail (100–200 lines) and fix the first concrete
+  missing source or metadata mismatch; do not repeat already successful
+  artifact downloads or the Raw47 proof.
+
+The source-only script now passes the actual Raw47 kernel-replay report as
+the first positional argument to \`overlay_manifest.py\`; it records audit and
+manifest-traversal return codes separately and still emits the source-bank
+manifest if the source-only manifest pass cannot find .olean objects.
+
+If the final source graph is clean, next integrate the artifact into
+\`.github/workflows/agent40-canonical37-export-resume.yml\`: download the
+source-bank artifact by run ID, merge its module-map sources into the full
+checkpoint's generated source root, compare each source SHA-256 and each
+available .olean SHA-256 against the authenticated checkpoint, and add the
+Raw57ParentCover/Raw59KernelSlice overrides to both source audit and manifest
+traversal. Then run the full export/Lean closure. Only after a complete,
+authenticated Canonical37 kernel-closure artifact exists should the prepared
+Raw42/Raw43 consumer be considered; its possible 37-to-35 conditional
+reduction still leaves 35 Cover hypotheses and is not an exact BB(6) solution.
+
+Keep all source recovery and workflow artifacts in \`im-results/\` or
+\`tools/\`; do not put intermediate provenance in academically publishable
+\`results/\`. The BB(6) exact value and universal six-state upper bound remain
+unproved by this work.
