@@ -134,7 +134,7 @@ def replay_dag_plan(*, producer_files, base, work, report, output, names,
         if m not in affected and not (base / (m + '.olean')).is_file():
             dest = output / files[m].name
             if space_gate:
-                space_gate(output, 'Raw43 before unaffected object install')
+                space_gate(output, prefix + ' before unaffected object install')
             object_installer(files[m], dest)
             copied.append(dest.name)
     report.update(mode='dag-chunked-lean-replay', chunk_size=chunk_size,
@@ -202,7 +202,7 @@ def replay_dag_plan(*, producer_files, base, work, report, output, names,
     def run(s: dict):
         stage = s['stage']
         if space_gate:
-            space_gate(output, 'Raw43 before replay ' + stage)
+            space_gate(output, prefix + ' before replay ' + stage)
         imports_file = work / (stage + '.imports.txt')
         objects_file = work / (stage + '.objects.txt')
         write_lines(imports_file, s['imports'])

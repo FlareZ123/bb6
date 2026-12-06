@@ -23,13 +23,13 @@ theorem count33 : roster33.length = 33 :=
   BB6.Agent12Raw46AfterCanonical34Conditional.count33
 
 theorem sound_integrated :
-    ∀ m, compatible root m →
+    ∀ m, compatible BB6.Agent50TNFPilot.root m →
       WeightedBound 6766859 m ∨
         ∃ e ∈ roster33, TNFQuotientCompatible e.2 m :=
   BB6.Agent12Raw46AfterCanonical34Conditional.conditional_sound p46_cover
 
 theorem sound_at (B : Nat) (hFloor : 6766859 ≤ B) :
-    ∀ m, compatible root m →
+    ∀ m, compatible BB6.Agent50TNFPilot.root m →
       WeightedBound B m ∨
         ∃ e ∈ roster33, TNFQuotientCompatible e.2 m := by
   intro m hm

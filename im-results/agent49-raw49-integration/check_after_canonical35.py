@@ -347,7 +347,11 @@ def main():
     parser.add_argument("--chunk-size", type=int, default=64)
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--resume-from", type=Path)
+    parser.add_argument("--canonical36-delta-run-id", type=int)
+    parser.add_argument("--canonical36-delta-pin")
     args = parser.parse_args()
+    if bool(args.canonical36_delta_run_id) != bool(args.canonical36_delta_pin):
+        parser.error("both Canonical36 remote producer and pin are required")
 
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
@@ -363,8 +367,15 @@ def main():
     revision = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=REPO, text=True).strip()
     assert os.environ.get("GITHUB_SHA", revision) == revision
-    assert raw42_receipt["source_revision"] == revision
+    # Current Raw43 is always source-checked at this revision. An older Raw42
+    # is allowed only when Raw43 carries the independently authenticated delta
+    # receipt and the same exact remote producer/pin is supplied again.
     assert raw43_receipt["source_revision"] == revision
+    if args.canonical36_delta_run_id is None:
+        assert raw42_receipt["source_revision"] == revision
+        assert raw43_receipt.get("raw42_remote_resume") is None
+    else:
+        assert raw43_receipt["raw42_remote_resume"] is not None
     assert raw42_receipt["previous_residual_count"] == 37
     assert raw42_receipt["remaining_residual_count"] == 36
     assert raw43_receipt["previous_residual_count"] == 36
@@ -385,6 +396,14 @@ def main():
     raw42 = load_raw42_consumer()
     raw43 = load_raw43_consumer()
     api_json = raw42.a29.raw47.c.a68.api_json
+    if args.canonical36_delta_run_id is not None:
+        from successor_delta import authenticate_remote_delta
+        receipt = authenticate_remote_delta(
+            args.raw42_work, args.canonical36_delta_pin,
+            args.canonical36_delta_run_id, 42, api_json)
+        assert raw43_receipt["raw42_remote_resume"] == receipt
+        assert receipt["head_sha"] == raw42_receipt["source_revision"]
+        assert receipt["source_receipt_sha256"] == sha(raw42_receipt_path)
     artifact_meta = authenticate_raw49_artifacts(api_json)
     transfer = artifact_meta["aggregate"]
     assert transfer["run_head_sha"] == RAW49_TRANSFER_HEAD
@@ -430,6 +449,8 @@ def main():
     assert producer_map.get("Raw49C80Counter") is not None
     producer_files = list(producer_map.values())
 
+    from immutable_object_views import hardlink_object, merge_objects, require_space, allocated_inventory
+    require_space(linked, "Raw49 before replay")
     tool = raw42.a29.raw39.compile_stage_kernel(work, linked)
     report, objects, _ = raw43.relocate_dag_chunked(
         producer_files=producer_files,
@@ -443,16 +464,15 @@ def main():
         allow_compatible=True,
         chunk_size=args.chunk_size,
         jobs=args.jobs,
-        resume_from=args.resume_from,
+        resume_from=args.resume_from, object_installer=hardlink_object,
+        space_gate=require_space,
     )
     assert report["complete"], report
-    for obj in sorted(objects.rglob("*.olean")):
-        dest = linked / obj.relative_to(objects)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.exists():
-            assert sha(dest) == sha(obj), (dest, obj)
-        else:
-            shutil.copy2(obj, dest)
+    require_space(linked, "Raw49 before immutable object merge")
+    merged = merge_objects(objects, linked)
+    print(f"Raw49 immutable merge: {merged} object paths", flush=True)
+    allocated_inventory(linked, work)
+    require_space(linked, "Raw49 before final source checks")
 
     module_order, module_index = import_closure(
         work / "raw49-kernel-replay/module-index.jsonl", "Raw49Complete")
