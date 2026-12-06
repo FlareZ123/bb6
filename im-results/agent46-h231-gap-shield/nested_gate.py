@@ -79,7 +79,33 @@ def repair(R):
                 operations=ops,paired_calls=calls)
 
 if __name__=='__main__':
-    import sys
-    for s in sys.argv[1:]:
+    import argparse
+    from paired_return import normal_step, digest
+    p=argparse.ArgumentParser()
+    p.add_argument('--roots',type=int,default=0,
+                   help='advance authentic empty-B roots; stop at first nested feedback')
+    p.add_argument('words',nargs='*',help='prepared token words X/Y')
+    args=p.parse_args()
+    for s in args.words:
         assert set(s)<=set('XY')
         print(repair(blocks(s)))
+    if args.roots:
+        S=strip((('Y',2),));C=3
+        for root in range(1,args.roots+1):
+            if root==args.roots:
+                print('root',root,'clock',C,'sha256',digest(S),flush=True)
+                break
+            z=normal_step(S)
+            if z is not None:
+                S,c=z;C+=c;continue
+            d=repair(unstrip(S))
+            info={k:v for k,v in d.items() if k not in ('left','right')}
+            print('terminal root',root,'absolute_entry_clock',C,info,flush=True)
+            if d['status']=='nested':
+                # Preserve exact gate rather than asserting adjacency or halt.
+                import json
+                with open('nested-entry.json','w') as f:
+                    json.dump(dict(root=root,absolute_clock=C+d['clock'],**d),f)
+                break
+            assert d['status']=='return'
+            S=strip(d['right']);C+=d['clock']
