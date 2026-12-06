@@ -268,13 +268,17 @@ def extract_checkpoint(archive, target, *, object_subset=False):
     with zipfile.ZipFile(archive) as z:
         raw, m, inventory = check_inventory(z)
         selected = select_objects(m, inventory) if object_subset else set(inventory)
-        need = sum(inventory[n]["size"] for n in selected)
-        require(shutil.disk_usage(target.parent).free > need + 1024**3,
-                f"insufficient disk: selected checkpoint needs {need} bytes")
         target.mkdir(parents=False, exist_ok=False)
         (target / "checkpoint.json").write_bytes(raw)
-        for name in sorted(selected):
+        extracted = set()
+
+        def extract(name):
             p = target / name
+            if name in extracted:
+                return p
+            require(name in selected, f"unselected archive member: {name}")
+            require(shutil.disk_usage(target.parent).free > inventory[name]["size"] + 1024**3,
+                    f"insufficient disk for selected member: {name}")
             p.parent.mkdir(parents=True, exist_ok=True)
             h = hashlib.sha256()
             count = 0
@@ -285,12 +289,44 @@ def extract_checkpoint(archive, target, *, object_subset=False):
                     dst.write(chunk)
             require(count == inventory[name]["size"] and h.hexdigest() == inventory[name]["sha256"],
                     f"checkpoint payload mismatch: {name}")
+            extracted.add(name)
+            return p
+
+        if object_subset:
+            # Follow the real native import DAG from the accepted root.
+            # Unrelated producer downloads remain in the authenticated ZIP.
+            from canonical37_native_graph import reachable, module_rel
+            for name in sorted(selected):
+                if not name.endswith(".olean"):
+                    extract(name)
+            parent = PurePosixPath(m["acceptance"]["root"]).parent
+            def member(module):
+                return (parent / module_rel(module)).as_posix()
+            native, std, version = reachable(
+                ROOT_MODULE, lambda module: extract(member(module)),
+                lambda module: member(module) in selected,
+                progress=lambda n,q: print(f"Native reachable objects: {n}; queue {q}",flush=True))
+            # The original acceptance validator checks the complete selected
+            # conservative-extension module set, including unused members.
+            report = read(target / "raw47-kernel-replay" / "report.json")
+            for module in report["selected_producer_modules"]:
+                extract(member(module))
+            write(target / "native-object-graph.json", {
+                "root": ROOT_MODULE, "lean_version": version, "standard_imports": std,
+                "modules": native,
+            })
+        else:
+            need = sum(inventory[n]["size"] for n in selected)
+            require(shutil.disk_usage(target.parent).free > need + 1024**3,
+                    f"insufficient disk: full checkpoint needs {need} bytes")
+            for name in sorted(selected):
+                extract(name)
     if object_subset:
         require(validate(target, ORIGINAL["proof_revision"]) == m["acceptance"],
                 "accepted checkpoint validation mismatch")
     else:
         verify(target, str(ORIGINAL["run_id"]), ORIGINAL["proof_revision"])
-    return m, len(selected)
+    return m, len(extracted)
 
 
 def restore(target, transport, object_subset):
