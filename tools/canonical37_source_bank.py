@@ -256,6 +256,111 @@ def provider_for(module: str) -> str:
             return provider
     raise RuntimeError(f"no pinned producer source artifact for missing module {module}")
 
+def recover_raw124_branch_sources(modules: list[str], tmp: Path, generated: Path,
+                                  records: dict, artifacts: dict, checkpoint: dict) -> None:
+    """Recover missing Raw124 sources from the original accepted branch audits.
+
+    The aggregate parent archive contains the composed object bank, not every
+    generated source. Use the already-pinned branch catalogue, authenticate
+    each ZIP, and require the source manifest's object hash to match the
+    accepted checkpoint before selecting a source. No candidate is accepted
+    merely because its module name matches.
+    """
+    import ast
+
+    catalogue = REPO / "im-results/agent2-tnf-raw124/assemble_raw124_parent_partial.py"
+    tree = ast.parse(catalogue.read_text())
+    assignments = [node for node in tree.body if isinstance(node, ast.Assign)
+                   and any(isinstance(t, ast.Name) and t.id == "ARTIFACTS" for t in node.targets)]
+    if len(assignments) != 1 or not isinstance(assignments[0].value, ast.List):
+        raise RuntimeError("Raw124 branch catalogue has unexpected structure")
+    specs = []
+    for node in assignments[0].value.elts:
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Name) or node.func.id != "dict" or node.args:
+            raise RuntimeError("Raw124 branch catalogue entry is not a literal dict")
+        specs.append({kw.arg: ast.literal_eval(kw.value) for kw in node.keywords})
+    if len(specs) != 21 or len({spec["aid"] for spec in specs}) != len(specs):
+        raise RuntimeError("Raw124 branch catalogue size or uniqueness changed")
+
+    pins = module_object_pins(checkpoint)
+    pending = set(modules)
+    rejected = {module: [] for module in modules}
+    tmp.mkdir(parents=True, exist_ok=True)
+    for spec in specs:
+        if not pending:
+            break
+        key = "raw124_branch_" + spec["label"]
+        ARTIFACTS[key] = (spec["run"], spec["aid"], spec["name"])
+        PINNED_OUTER[key] = {"size": spec["size"], "digest": "sha256:" + spec["sha"]}
+        meta = artifact_metadata(key)
+        archive_path = tmp / f"{spec['aid']}.zip"
+        with archive_path.open("wb") as stream:
+            subprocess.run(["gh", "api", f"repos/{REPO_NAME}/actions/artifacts/{spec['aid']}/zip"],
+                           cwd=REPO, stdout=stream, check=True)
+        if sha_file(archive_path) != spec["sha"]:
+            raise RuntimeError(f"Raw124 branch archive digest mismatch: {spec['aid']}")
+        artifacts[key] = meta
+        try:
+            with zipfile.ZipFile(archive_path) as archive:
+                names = archive.namelist()
+                manifests = []
+                for name in names:
+                    if Path(name).name != "manifest.json":
+                        continue
+                    data = json.loads(archive.read(name))
+                    claim = data.get("claim") or {}
+                    if claim.get("theorem") == spec["theorem"] and claim.get("weighted_bound") == spec["bound"]:
+                        manifests.append((name, data))
+                if len(manifests) != 1:
+                    raise RuntimeError(f"Raw124 branch manifest not unique: {spec['aid']}")
+                manifest_name, manifest = manifests[0]
+                if "4.36.0-rc2" not in str(manifest.get("lean_version", "")):
+                    raise RuntimeError(f"Raw124 branch compiler version mismatch: {spec['aid']}")
+                if manifest.get("proof_source_revision") != meta["head_sha"]:
+                    raise RuntimeError(f"Raw124 branch revision mismatch: {spec['aid']}")
+                entries = {entry["module"]: entry for entry in manifest["modules"]}
+                if spec["root"] not in entries:
+                    raise RuntimeError(f"Raw124 branch root absent: {spec['aid']}")
+                for module in sorted(pending & entries.keys()):
+                    entry = entries[module]
+                    pin = pins.get(module)
+                    if pin is None or entry.get("olean_sha256") != pin["olean_sha256"]:
+                        rejected[module].append((spec["aid"], entry.get("olean_sha256")))
+                        continue
+                    candidates = [name for name in names if Path(name).name == module + ".lean"
+                                  and sha_bytes(archive.read(name)) == entry["source_sha256"]]
+                    if not candidates:
+                        rejected[module].append((spec["aid"], "source missing or hash mismatch"))
+                        continue
+                    member = sorted(candidates)[0]
+                    target = generated / (module + ".lean")
+                    payload = archive.read(member)
+                    if target.exists() and sha_file(target) != entry["source_sha256"]:
+                        raise RuntimeError(f"Raw124 recovered source collision: {module}")
+                    target.write_bytes(payload)
+                    records[module] = {
+                        "provider": key,
+                        "producer_run_id": spec["run"],
+                        "artifact_id": spec["aid"],
+                        "artifact_name": spec["name"],
+                        "artifact_digest": meta["digest"],
+                        "artifact_member_path": member,
+                        "source_path": member,
+                        "bank_path": target.name,
+                        "source_sha256": entry["source_sha256"],
+                        "branch_manifest_path": manifest_name,
+                        "branch_manifest_sha256": sha_bytes(archive.read(manifest_name)),
+                        "branch_olean_sha256": entry["olean_sha256"],
+                    }
+                    pending.remove(module)
+                    print(f"Recovered {module} from exact Raw124 branch {spec['label']} ({spec['aid']})", flush=True)
+        finally:
+            archive_path.unlink(missing_ok=True)
+    if pending:
+        details = {module: rejected[module] for module in sorted(pending)}
+        raise RuntimeError(f"Raw124 source recovery incomplete; unmatched checkpoint objects: {details}")
+
+
 def generate_canonical_sources(work: Path, generated: Path) -> dict:
     export_dir = REPO / "im-results/agent10-raw42-after-raw47"
     sys.path.insert(0, str(export_dir))
@@ -363,8 +468,19 @@ def main() -> int:
     for key, modules in sorted(groups.items()):
         root, meta = download_artifact(key, tmp / key)
         artifact_records[key] = meta
-        copy_exact_modules(key, modules, root, generated, source_records, meta)
-        shutil.rmtree(root, ignore_errors=True)
+        if key == "raw124":
+            # Parent archive has no generated sources for some branch modules.
+            present = {p.stem for p in root.rglob("*.lean")}
+            available = [module for module in modules if module in present]
+            absent = [module for module in modules if module not in present]
+            copy_exact_modules(key, available, root, generated, source_records, meta)
+            shutil.rmtree(root, ignore_errors=True)
+            if absent:
+                recover_raw124_branch_sources(absent, tmp / "raw124-branch-zips",
+                                              generated, source_records, artifact_records, checkpoint)
+        else:
+            copy_exact_modules(key, modules, root, generated, source_records, meta)
+            shutil.rmtree(root, ignore_errors=True)
 
     # Verify the two large generated-module producer artifacts without
     # downloading their multi-gigabyte object closures.
