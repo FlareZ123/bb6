@@ -59,3 +59,8 @@ DangerCompressedBounds.lean (3dd85172c37df7705c4de7e79f72d4a7df72277a) proves th
 ## Virtual backward test for every compressed Far-to-small entry
 
 FrontierVirtual.lean (4575cbfd63fa95def8af2512866e47b122ec67cd), locally compiled with standard axioms only, extends the earlier moving-target virtual inverse to arbitrary compressed frontier records. VRep is the common high-part relation 7(a+2)+x=2^p X, 7(d+3)+y=2^p Y. Exact backward High transports (x,y) to (x+y/2+7,y/2) with y even and drops p by one; Far transports to (x/4,y+3(x/4)+42) with x divisible by four and drops p by two. root_virtual_window proves by strong induction that authentic Root and sufficiently large real coordinates force acceptance of the low-only virtual window of weight n whenever n+2<=p and both shifted real counters >=2^(n+3). For a compressed anchor T=4(a+2) with phase c=1 or 2, the Far-to-small producer (a,3a+c) has low seed (L/4,3(L/4)+7(3-c)) at exponent p-2. farSmall_window gives a necessary reachability filter for every compressed direct-suffix entry, without materializing T. It does not show all such low seeds reject, nor exclude other non-direct producers. No BB(6) count change.
+
+
+## Exact high-guard automaton
+
+[GuardMarkov.md](GuardMarkov.md) establishes the exact four-region high guard for k≥1, ten reachable signature-path controls, a Θ(1.754877666^i) residue-cylinder count, explicit Ω(log k) prepared histories and improved uniform density exponent 0.74703842 for the Far/Equal entry parameter set. GuardMarkov.lean independently kernel-checks the table and integer count inequality; the source-frontier composition and asymptotic statements are paper-level.
