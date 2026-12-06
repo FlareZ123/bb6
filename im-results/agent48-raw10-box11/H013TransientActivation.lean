@@ -221,7 +221,7 @@ theorem extended_activation (frames : List ExtendedFrame) (bs : List Bool)
     extended_descent frames bs (d.delimiter++L) U hg hbad
   obtain ⟨i,hip,hact⟩ := activation_saturated d ds (by omega) hmax ht hi
   have hgood : GoodWord (1::bitsL ds++d.delimiter++L) :=
-    good_one (good_append (good_append (bits_good ds) (d.good (by simp [GoodWord]))) hi)
+    good_one (by simpa [List.append_assoc] using good_append (bits_good ds) hg)
   let V := (ts.map ExtendedToken.word).flatten++U
   have hp0 := (hact.sound (inv_D _ hgood) V).2
   have heq : activationState d ds M V=activationState d bs M V := by
