@@ -1,0 +1,201 @@
+[
+  {
+    "status": "BAD_ADMITTED",
+    "K": 5,
+    "W": 4,
+    "N": 500,
+    "initial": 237,
+    "allowed": 639,
+    "rounds": [
+      {
+        "round": 0,
+        "dfa": 121,
+        "nodes": 315,
+        "edges": 483,
+        "live": 253,
+        "outputStates": 1227,
+        "added": 107
+      },
+      {
+        "round": 1,
+        "dfa": 145,
+        "nodes": 409,
+        "edges": 736,
+        "live": 320,
+        "outputStates": 1988,
+        "added": 69
+      },
+      {
+        "round": 2,
+        "dfa": 159,
+        "nodes": 506,
+        "edges": 995,
+        "live": 389,
+        "outputStates": 2685,
+        "added": 67
+      },
+      {
+        "round": 3,
+        "dfa": 174,
+        "nodes": 552,
+        "edges": 1129,
+        "live": 422,
+        "outputStates": 3224,
+        "added": 98
+      },
+      {
+        "round": 4,
+        "dfa": 200,
+        "nodes": 603,
+        "edges": 1257,
+        "live": 459,
+        "outputStates": 3507,
+        "added": 61
+      }
+    ],
+    "bad": [
+      -101,
+      1,
+      1,
+      0
+    ],
+    "word": [
+      -100,
+      -1,
+      -101,
+      1,
+      3,
+      1,
+      2,
+      1,
+      0,
+      1,
+      -103
+    ],
+    "nodes": 579,
+    "edges": 1172,
+    "ms": 110
+  },
+  {
+    "status": "BAD_ADMITTED",
+    "K": 6,
+    "W": 6,
+    "N": 3000,
+    "initial": 987,
+    "allowed": 8720,
+    "rounds": [
+      {
+        "round": 0,
+        "dfa": 594,
+        "nodes": 765,
+        "edges": 1029,
+        "live": 646,
+        "outputStates": 2549,
+        "added": 380
+      },
+      {
+        "round": 1,
+        "dfa": 733,
+        "nodes": 977,
+        "edges": 1546,
+        "live": 831,
+        "outputStates": 4006,
+        "added": 361
+      },
+      {
+        "round": 2,
+        "dfa": 856,
+        "nodes": 1230,
+        "edges": 2128,
+        "live": 1049,
+        "outputStates": 6219,
+        "added": 402
+      },
+      {
+        "round": 3,
+        "dfa": 988,
+        "nodes": 1510,
+        "edges": 2767,
+        "live": 1262,
+        "outputStates": 8909,
+        "added": 780
+      },
+      {
+        "round": 4,
+        "dfa": 1262,
+        "nodes": 1860,
+        "edges": 3682,
+        "live": 1576,
+        "outputStates": 11917,
+        "added": 882
+      },
+      {
+        "round": 5,
+        "dfa": 1534,
+        "nodes": 2284,
+        "edges": 4801,
+        "live": 1930,
+        "outputStates": 14782,
+        "added": 604
+      },
+      {
+        "round": 6,
+        "dfa": 1697,
+        "nodes": 2645,
+        "edges": 5735,
+        "live": 2218,
+        "outputStates": 18659,
+        "added": 850
+      },
+      {
+        "round": 7,
+        "dfa": 1924,
+        "nodes": 2979,
+        "edges": 6787,
+        "live": 2504,
+        "outputStates": 22301,
+        "added": 984
+      },
+      {
+        "round": 8,
+        "dfa": 2204,
+        "nodes": 3372,
+        "edges": 7903,
+        "live": 2822,
+        "outputStates": 24825,
+        "added": 1174
+      },
+      {
+        "round": 9,
+        "dfa": 2527,
+        "nodes": 3773,
+        "edges": 9151,
+        "live": 3163,
+        "outputStates": 27269,
+        "added": 1316
+      }
+    ],
+    "bad": [
+      -101,
+      1,
+      1,
+      0
+    ],
+    "word": [
+      -100,
+      -1,
+      -101,
+      1,
+      3,
+      1,
+      2,
+      1,
+      0,
+      1,
+      -103
+    ],
+    "nodes": 2302,
+    "edges": 4031,
+    "ms": 1547
+  }
+]
