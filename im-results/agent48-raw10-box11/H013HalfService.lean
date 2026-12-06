@@ -81,7 +81,7 @@ private theorem half_sealed_wrap (n : Nat) {k L M}
     have h1 : OpenRun 5 ⟨D,5::L,[]⟩ ⟨C,0::1::L,[]⟩ :=
       .step (by simp [Frontier]) rfl (.stop (Or.inl (by simp [Frontier])))
     have H := half_pair h1 (D01_lift_F h hi)
-    simpa [sealBlock] using H
+    simpa [sealBlock,Nat.add_assoc] using H
   | succ n =>
     have h0 := good_append (L := [0,1]) (by simp [GoodWord,allowed]) hi
     have h1 := binary_carry 0 (pairs 0 0 n++0::1::L) (good_pairs_zero n _ h0)
