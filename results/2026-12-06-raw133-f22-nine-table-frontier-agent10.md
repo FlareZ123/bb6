@@ -1,0 +1,92 @@
+# Raw133 F22: exact residual reduction and new unbounded counter proofs
+
+**Theorem (6 December 2026).** For the six-hole Raw133 cylinder
+`P = 1RB0LF_1RC---_0RD---_1LE---_0LA---_------`,
+the kernel-accepted `BB6.Agent10Raw133Join6V11.six_hole_cover_of_remaining`
+at weighted bound 2^280 requires exactly eight five-hole receiving literals:
+F1 indices 03,09,14,15,16,17,20,22 (in write/direction/state order).
+The direct cut mass is 8*25^5 = 78,125,000. V11 consumes the unconditional
+F08, F10 and F19 Covers at 10^6 and the previously checked Covers.
+Relative to the 11-branch V10 source this is three fewer branches; relative
+to the strongest prior 10-branch receiving cut this is two fewer.
+No decrement of the global Canonical37 root roster follows yet.
+
+**F22 refinement.** Let P22 be P with F1=1RE. The discovery roster of 142
+residual partial tables is reduced to 26 by a new exact conditional
+parent theorem, and to **nine** by
+`BB6.Agent10Raw133F22V2.cover_of_remaining`.
+The conclusion is `Cover (WeightedBound 1000000) P22`, conditional only
+on the nine literal Covers at that same bound. The 24 child checks, table
+partition in both directions, and all 17 discharged literal Covers are
+checked in Lean. In particular this is a source-consumed refinement, not
+just a list of independently solved machines. The underlying index roster
+is zero-based in the frozen F22 discovery artifact.
+
+## New unbounded nonhalting proofs
+
+In each case `cover (B : Nat)` holds for arbitrary B. Every compatible
+completion is nonhalting: the proof uses exact arbitrary-tail macro
+equalities and structural induction, not simulation to a finite cutoff.
+
+* Index 132, `1RB0LF1RC---0RD0RB1LE1RA0LA0RE1LE1RE`.
+  Let C(n,U) denote the A configuration at the left of the inclusive
+  right word 101(000111)^n U, with blank left tail, U=00011, V=0001101.
+  Step 59 reaches C(0,U). The exact advances are C(n,U) -> C(n+1,V)
+  in 96n+155 steps and C(n,V) -> C(n+1,U) in 96n+147 steps.
+  The two alternating sweeps have strictly positive clocks and cover
+  all n; their induction is over the number of six-bit blocks.
+  [F22P132GrowthProof.lean](../im-results/agent30-raw133-0la-neighbor/F22P132GrowthProof.lean),
+  [accepted run 47650619874](https://github.com/FlareZ123/bb6/actions/runs/47650619874).
+* Index 58, `1RB0LF1RC0RA0RD0RE1LE0LF0LA---1LA1RE`.
+  At the A/zero section the right stack has a growing (10)^n prefix and
+  an overlapping ternary counter. The encoded tail is `code false ds`,
+  with digit carry rewrites d0=00v, d1=001v.tail, d2=01v (v has a leading
+  zero). For arbitrary n and digit list ds the exact section transformation
+  is (n,ds) -> (n+1,inc ds). Arbitrary-length carry push/pop costs 4/6;
+  zero and one increments cost 8. This jointly proves prefix growth and
+  counter progress without assuming a fixed finite tape size.
+  [F22P58GrowthProof.lean](../im-results/agent30-raw133-0la-neighbor/F22P58GrowthProof.lean),
+  [accepted run 47651887081](https://github.com/FlareZ123/bb6/actions/runs/47651887081).
+* Index 97, `1RB0LF1RC0RA0RD1RA1LE1RE0LA---1LA1RE`.
+  The same independent prefix grows by one block, with ternary digits
+  encoded by disjoint 000,001,010 cells (`code true ds`).
+  Carry push/pop costs 3/9; zero/one increments 8/10.
+  The same (n,ds) -> (n+1,inc ds) all-length proof applies.
+  [F22P97GrowthProof.lean](../im-results/agent30-raw133-0la-neighbor/F22P97GrowthProof.lean),
+  [accepted run 47652108152](https://github.com/FlareZ123/bb6/actions/runs/47652108152).
+* Indices 67 and 114: independently accepted finite abstract
+  reachability (FAR) certificates using modulo-block and block-RLE
+  descriptors respectively. Exact replay generator
+  [replay_f22_hard.cjs](../im-results/agent30-raw133-0la-neighbor/replay_f22_hard.cjs);
+  successful individual leaf jobs 146088169596 and 146088169621 in
+  [run 47651435218](https://github.com/FlareZ123/bb6/actions/runs/47651435218).
+  Other jobs in that run were not accepted; only these two were received.
+
+The prior twelve accepted counter proofs are consumed from
+F22TernaryCarryProof, F22TwoBitCounterProof, F22FiveBitCounterProof and
+F22ShiftedTernaryProof. All source theorem audits allow only
+propext, Classical.choice and Quot.sound.
+
+## Reproducible source receiving proofs
+
+| Exact theorem | Accepted run | Artifact / digest |
+|---|---|---|
+| [V11](../im-results/agent30-raw133-0la-neighbor/Agent10Raw133Join6V11.lean) | [47649225938](https://github.com/FlareZ123/bb6/actions/runs/47649225938) | 15987856534 / 18dd6a9813c22cd79ff993295a6f21483d53872dbc0763d628bf0e0cc8507da1 |
+| [F22 conditional parent](../im-results/agent30-raw133-0la-neighbor/Agent10Raw133F22.lean) | [47653136741](https://github.com/FlareZ123/bb6/actions/runs/47653136741) | 15989131915 / 19eb79723dfd3c46f295b9f79a382dfde2771ff5ced5a36e68f0f272f047a325 |
+| [F22 V2](../im-results/agent30-raw133-0la-neighbor/Agent10Raw133F22V2.lean) | [47653498725](https://github.com/FlareZ123/bb6/actions/runs/47653498725) | 15988998223 / 8cb62672a2936182bd1a40f5614e3321e126516e33f50468483ba11d2baa8e4c |
+
+The original F22 bank run 47649872762 accepted 23 of 24 child
+receivers. Its single X03/015 bank was interrupted twice.
+[The recovery script](../im-results/agent30-raw133-0la-neighbor/f22_recover_ci.py) substitutes a smaller
+phase-block quotient for that exact bank, rechecks just that bank and
+its child, and receives all 24 into the parent. It authenticates
+each accepted predecessor job and artifact digest. The V2 receiving
+script consumes the exact source-and-object closures of that parent and
+the seventeen Cover theorems; it does not rerun discovery.
+[Pin manifest](../im-results/agent30-raw133-0la-neighbor/f22-v2-pins.json).
+
+**Remaining:** F22 roster indices 5,6,66,75,87,110,111,113,131,
+with exact literal rows in the V2 source. No claim that these nine
+nonhalt or halt; no claim that F22 is unconditional. The original
+one-hole index roster and the frozen descriptor inputs are discovery
+artifacts, while the formal theorem depends on exact checked tables.
