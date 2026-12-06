@@ -1,0 +1,23 @@
+# OLF1LE/990: exact late first query by compressed contextual replay
+
+**Status at 01:06 UTC, 6 December 2026:** the exact gap reduction is source-accepted [47589260952](https://github.com/FlareZ123/bb6/actions/runs/47589260952). The full 6184-node corrected replay and its physical `lastReached` theorem compiled with local Lean 4.36.0-rc2, on the copied exact run0/padding core. The theorem's axiom print is `[propext, Quot.sound]`. The original-repository full semantic/weighted Cover gate [47591255497](https://github.com/FlareZ123/bb6/actions/runs/47591255497) is pending; do not promote the weighted result before the original-source gate passes.
+
+## Exact numerical result and proof
+
+Literal `1RB---_1RC1RB_0RD1RA_1LD0RE_0RB0LF_1LE0LF`; only A1 unassigned. Source codes `[7,24,11,7,13,3,14,17,5,20,18,20]`.
+
+The source-accepted [gap rules](Raw55OLF990Gap.lean) describe E-entry, B-scan with scanned-one count n, and E-pop. Left words encode a zero as 0 and a positive m as m ones followed by zero; right gaps g encode g zeros followed by one. The seed E([], [0,1,1]) occurs at primitive time 10. Every safe gap edge is proved to be a padded exact primitive run with the displayed nonnegative cost. The only omitted scan suffix is [1,0,...], which reaches A1 after two successful moves.
+
+The exact finite orbit takes 48,672,584 safe gap edges, with accumulated primitive cost 136,333,184 after the seed. It reaches B-scan n=9 with left 2070-symbol stack and right [1,0,2,5,1,6,1]. The final two moves reach A1 at **136,333,196 successful primitive transitions**. Independent direct primitive simulation confirms head 82, nonblank support [-14263,102], with A1 unassigned. Setting A1 to halt gives halt-inclusive score 136,333,197; by the existing one-hole theorem the other 24 ordinary completions never halt. The candidate weighted Cover is 136,333,202.
+
+## Compressed certificate, not a simulator trust assumption
+
+[discover_990_trace.cpp](discover_990_trace.cpp) emits a deterministic local-rule trace and checks its clock independently against direct primitive simulation. Re-Pair compresses recurring adjacent rule pairs; when no pair repeats, the remainder is joined in a balanced tree. There are 242 leaf instances, 6184 total nodes, 3941 compressed word definitions, roughly 1.3 MB generated Lean source.
+
+A node is a two-tail prefix rewrite with source/target scan markers, left and right consumed and emitted prefixes, optional empty-tail guards, and exact primitive clock. To compose two nodes, for each stack unify b++X = c++Y where b is the first node's output prefix and c is the second's input prefix. If b is a prefix of c, X=extra++Y; if c is a prefix of b, Y=extra++X. Propagate empty-tail constraints and reject inconsistent extensions. The parent starts/ends at the resulting prefixes, with costs added. This construction is purely untrusted discovery: [generate_990_replay.py](generate_990_replay.py) generates explicit universally quantified Lean `Trace` theorems, one per node. Each local leaf is an actual `Edge` constructor; every internal node uses `Trace.joinCast` with kernel-checked equality of the middle configuration, initial/final configuration and cost. No native_decide or assumed trace validity. The [core](Raw55OLF990ReplayCore.lean) proves Trace.sound by induction on the abstract proof tree, converting to original padded Reach. The [wrapper](Raw55OLF990ReplayCover.lean) composes seed, trace, and unsafe two moves with explicit indices to avoid elaborator expansion, then transports to uniform full-machine query and the weighted Cover.
+
+Reproduce via `python im-results/agent9-raw55-re/generate_990_replay.py` and the shared pinned source-closure workflow on `Raw55OLF990ReplayCover.lean`, suffix `.weighted_codes`. The uncorrected 47590293833 failed from implicit list-prefix elaboration; 0446a55707f53ee1282881a56288fdb5f48bd3f1 fixes it with explicit joinCast. Local full corrected grammar compiled in ~6 minutes, ~2.8GB RSS, 26.7MB olean. The final explicit-index wrapper fix cabd5a6baed701d0e537b686c084b5cc6a9ffa56 avoids an additional recursion-depth failure.
+
+## Parent integration
+
+The frozen OLF1LE bank [47421468835](https://github.com/FlareZ123/bb6/actions/runs/47421468835) also includes source-accepted 434 (query 84192029983184723) and 847 (nonhalting). [Raw55OLF1LELongChecks.lean](Raw55OLF1LELongChecks.lean) and [Raw55OLFBatch1LEFinal.lean](Raw55OLFBatch1LEFinal.lean) prepare the full bank with exact .last proofs without reducing astronomical runs. The parent needs bound 84192029983184729, not 100006. Do not count as accepted until both the original 990 gate and parent source gate pass. No universal BB(6) conclusion.
