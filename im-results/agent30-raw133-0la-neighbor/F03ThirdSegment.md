@@ -1,8 +1,8 @@
 # Third F03 residual: exact recursive segment proof using blank-tail dilation
 
-**Paper-level nonhalting proof, not yet source-accepted.** Literal
+**Source-accepted all-time nonhalting proof.** Literal
 `1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LD` (B1 is the only hole).
-This is the third entry of F03FiveGraft.remainingTables (first of the new F03ThreeGraft). Do not count as a receiving Cover until Lean transport and graft compile.
+This is the third entry of F03FiveGraft.remainingTables (first of the new F03ThreeGraft). Lean transport and the exact receiving two-obligation graft passed [CI run 47639345527](https://github.com/FlareZ123/bb6/actions/runs/47639345527).
 
 ## Exact primitive identities
 
@@ -70,4 +70,4 @@ Every step is a finite derivation, none queries X. The cycle consumes 14 explici
 ```
 For any n choose a physically equivalent initial blank zipper supplying 21+14n zeros after the initial 11. The framed entrance and n cycles give 9+8n normalized steps, hence at least that many finite F derivations, and thus unbounded primitive blank-prefix lengths. This quantification over padding is rigorous because every such zipper embeds into the *same* original infinite blank configuration. No assumption of the limit of finite traces or of termination of G outside these derivations is used. Therefore the authentic machine never queries B1, and all compatible completions are nonhalting.
 
-Next: Lean finite derivation and liveness proof, then adapt scan and nested transport from F03PairTransport. The paired proof's fixed padded blank transport is insufficient here; use a padding family indexed by desired path length, and prove identical physical embed for every family member.
+Formal proof: `F03ThirdCalc.lean` finite derivations, prefix dilation, and seed_live; `F03ThirdTransport.lean` exact scan and nested transport, padded_embed, never and cover; `F03TwoGraft.lean` exact receiving theorem and remaining_count=2. The padding family is indexed by desired path length and every member is proved to embed into the same blank configuration. Source-accepted in run 47639345527. No complete F03 or global decrement yet.
