@@ -11,6 +11,7 @@ This folder contains a source-checked bridge from the one-hole literal's blank r
 - `HighExitSelector.lean` packages the terminal / Equal / Far / Middle first-exit cases.
 - `BlockTrace.lean` proves the original H/F suffix relation is equivalent to a sequence of nonempty weighted High/Far blocks.
 - `RootBlockTrace.lean` attaches that weighted block representation to the root's last-anchor decomposition.
+- `BlockMerge.lean` proves adjacent High/High and Far/Far blocks can be coalesced without changing their total source-move count or weighted clock.
 
 Source-closure and axiom audits:
 - ClockSource: [47617951170](https://github.com/FlareZ123/bb6/actions/runs/47617951170)
@@ -18,6 +19,7 @@ Source-closure and axiom audits:
 - HighExitSelector: [47619408433](https://github.com/FlareZ123/bb6/actions/runs/47619408433)
 - BlockTrace: [47621062696](https://github.com/FlareZ123/bb6/actions/runs/47621062696)
 - RootBlockTrace: [47621307600](https://github.com/FlareZ123/bb6/actions/runs/47621307600)
+- BlockMerge: [47621540838](https://github.com/FlareZ123/bb6/actions/runs/47621540838)
 
 The accepted theorems use only the standard profile `propext`, `Classical.choice`, and `Quot.sound`.
 
@@ -27,6 +29,6 @@ The accepted theorems use only the standard profile `propext`, `Classical.choice
 
 ## Next mathematical step
 
-The High and Far selectors now give the complete local branch classification for each maximal homogeneous block, and `BlockTrace` packages arbitrary H/F suffixes as weighted homogeneous blocks. `RootBlockTrace.lean` now proves that every root-to-gate path factors through a last small-second anchor followed by an exact weighted H/F block trace. The next step is to normalize this block trace into maximal alternating High/Far blocks, apply the exit selectors, and extract the reset-to-reset map on small-second anchors. The key remaining question is whether the authentic root anchor chain can ever satisfy a terminal exit equation. Do not return to fixed-depth inverse-residue sieves for the known long tails: their unbounded High prefixes defeat every fixed depth. The new gap coordinates are intended to carry the nonuniform, root-specific information those sieves discard.
+The High and Far selectors now give the complete local branch classification for each maximal homogeneous block, and `BlockTrace` packages arbitrary H/F suffixes as weighted homogeneous blocks. `RootBlockTrace.lean` now proves that every root-to-gate path factors through a last small-second anchor followed by an exact weighted H/F block trace. The next step is to use the merge lemmas to normalize this block trace into alternating maximal High/Far blocks, apply the exit selectors, and extract the reset-to-reset map on small-second anchors. The key remaining question is whether the authentic root anchor chain can ever satisfy a terminal exit equation. Do not return to fixed-depth inverse-residue sieves for the known long tails: their unbounded High prefixes defeat every fixed depth. The new gap coordinates are intended to carry the nonuniform, root-specific information those sieves discard.
 
 The exact clock and cutoff corollary are summarized in [the publishable result note](../../results/2026-12-06-f321-exact-clock-and-high-exit-agent2.md). They do not prove a uniform bound on `D`, decide F321, or reduce the global Canonical37 count.
