@@ -15,7 +15,7 @@ If k pairs were scanned, their primitive cost is the sum of W(a_i)=2a_i+8+2(a_i 
 
 ## Proof and reproducibility
 
-* [F224Clock.lean](F224Clock.lean) adds WordClock, macro_word_clock, WordClock.macro, macro_clock_unique, macro_count_pairs, macro_count_tiles and normal_span. Local Lean 4.36.0-rc2 accepted these against the literal copied original Scan, Sweep, Macro, WordStep declarations (no substitute axioms). Axioms: propext and Quot.sound, with Classical.choice additionally in macro_clock_unique; normal_span uses only propext. Source-closure CI 47676980889 first failed before Lean due to duplicate module names Raw131F224. The root-specific override in f2cd10a5dfb55114033ae6896dec1b67db91c1c2 selects the exact Agent46 source. Full closure is separate from the local isolated-declaration check.
+* [F224Clock.lean](F224Clock.lean) adds WordClock, macro_word_clock, WordClock.macro, macro_clock_unique, macro_count_pairs, macro_count_tiles and normal_span. Local Lean 4.36.0-rc2 accepted these against the literal copied original Scan, Sweep, Macro, WordStep declarations (no substitute axioms). Axioms: propext and Quot.sound, with Classical.choice additionally in macro_clock_unique; normal_span uses only propext. Source-closure CI 47676980889 first failed before Lean due to duplicate module names Raw131F224. The root-specific override in f2cd10a5dfb55114033ae6896dec1b67db91c1c2 selects the exact Agent46 source. Full original source closure then passed in [47677407620](https://github.com/FlareZ123/bb6/actions/runs/47677407620), auditing macro_count_pairs.
 * [fast.cpp](fast.cpp) uses an implicit treap with parity-aware summaries and subtree sums; splits the scanned prefix at first odd-position non-1, and reuses ordinary spans. Seed and forward cost are exact. Machine-sized counts are uint64_t, clock unsigned 128-bit; at observed horizon all values fit. It is not a kernel-certified implementation.
 * [check.py](check.py) independently evaluates the bit-level and run-level maps on all 19,530 nonempty run lists of lengths 1..6 over {0,1,2,3,4}, and compares first 1500 authentic roots (tape, state and exact reported primitive time) with a primitive interpreter through 1,403,564 moves.
 
@@ -31,3 +31,23 @@ Local ten-million-transition run took 35.0035 seconds. At macro 10,000,000: 3,34
 ## Open mathematical issue
 
 Danger is a scanned prefix followed by 0001, equivalently terminal run case b=c=0,d>0. It would suffice to prove no adjacent zero-length runs at any authentic root. It is not inductive on arbitrary words: for example a terminal b=2 followed by an existing 0 can create adjacent zero runs. Some stronger pair/parity restrictions also fail. Exact bounded-alphabet safety preimages grew to 16,134 minimized states by horizon 31 without stabilizing. Forward/reverse small DFA synthesis and naive leading-tile saturation did not give an inductive certificate. These failures have no bearing on the machine's actual verdict. The very low observed exceptional scan count and exact reusable-span law suggest a structure-aware defect dynamics proof rather than more brute-force simulation.
+
+## Arbitrarily long clean queue consumption
+
+[F224Queue.lean](F224Queue.lean) (source closure [47678404257](https://github.com/FlareZ123/bb6/actions/runs/47678404257) passed for queueA_iter; queueA_closed polynomial extension was subsequently checked locally) proves:
+
+* Every complete macro increases explicit right-word length by at least 1 and at most 6, and costs at most 3 times input length + 16 primitive moves.
+* A clean queue is a sequence of A=(3,1), B=(4,1) followed by final run 3. For any tile list Q, two exact macros send A Q to Q B B with clock 32|Q|+74.
+* For arbitrary m and Q, A^m Q goes to Q B^(2m) after exactly 2m completed macros, at primitive cost 48m²+32m|Q|+26m. No assumption on Q's A/B order. This is a safe chain over the original Macro relation, not a heuristic recurrence.
+
+A further symbolic run-map certificate [b_return.py](b_return.py) yields, for k>=2, the exact 64-sweep return
+B^k -> A B A^9 B A B^(k+2),
+with primitive clock 5460+160k. The certificate computes the finite base path for k=2, with an arbitrary inserted span B^n at a marked run boundary. Each of the 64 steps accepts one of the following exact insertion cases, so the path extends uniformly to arbitrary n:
+
+1. Marker at a scanned pair boundary, incoming pending count 3: normal-span identity preserves B^n and pending 3. If pending is not 3, the base pair must be B; the first of the n+1 B's absorbs the pending count and the remaining n are preserved.
+2. Marker lies in the untouched suffix: the inserted B^n is copied literally.
+3. Marker at the terminal b=4, with next run 1: the first B contributes the same b=4 to the turn, and the remaining 1 and n B pairs are the unchanged suffix.
+
+These are exhaustive **for this marked finite path**, not for arbitrary paths. In scanned cases each inserted B contributes 16 primitive moves; in suffix and terminal cases no extra clock. There are exactly 10 scanned cases and base clock 5780 for k=2. This is a mathematical finite symbolic certificate (not yet a Lean-checked theorem). The script additionally tests n=1,2,7 at every local step. The 64-sweep chain output still has a mixed B/A head after the first A is consumed, so it does not yield an all-time safety argument. This is the next obstacle, not a new verdict.
+
+The leading-tile and all-span stutter abstractions tested in this incarnation did not reach a fixed point: universal saturation of every maximal A span above thresholds 2,3,4,6 (periods 1,2,3,2) retained the seed but exceeded a 100,000 subset-state cap after 12--15 safety-preimage rounds. Avoid repeating these bounded abstractions without a stronger hypothesis about defect propagation.
