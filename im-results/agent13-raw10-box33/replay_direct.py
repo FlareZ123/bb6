@@ -306,6 +306,11 @@ def run_direct(args):
             mod=f'Box33D18V6M{i}';nm=f'v18v6m{i}'
             known[t]=nm
             known_specs[nm]=(mod,f'BB6.Agent13.{mod}','')
+    if (d,v)==(18,6):
+        for i,t,arg in [(26,(8,1,11,16,1,13,18,22,6,0,17,3),'true'),(27,(8,1,11,16,1,13,18,22,6,0,11,3),'false')]:
+            nm=f'v18v6m{i}'
+            known[t]=nm
+            known_specs[nm]=('Box33D18V6Pair','BB6.Agent13.Box33D18V6Pair',f' {arg}')
     if (d,v)==(18,20):
         known[(8,0,11,23,1,13,18,2,20,4,9,21)]='v18v20m5'
         known_specs['v18v20m5']=('Box33D18V20M5','BB6.Agent13.Box33D18V20M5','')
