@@ -1,6 +1,6 @@
 # D18V6 hard-leaf return maps
 
-The Raw10 rectangle-33 child (D0=18, E0=6) has 31 hard exact/partial records in the previous direct classification. Existing m0, m2, m25, m26, m27 proofs are source accepted; twenty other records have discovered run-summary candidates but the complete child Cover is not accepted. The m5 proof below is source accepted, and m30 has passed a local Lean check with the same literal relative-stream semantics; m30's source bridge requires the shared source-closure audit. Do not count the child or global Canonical37 as discharged.
+The Raw10 rectangle-33 child (D0=18, E0=6) has 31 hard exact/partial records in the previous direct classification. Existing m0, m2, m25, m26, m27 proofs are source accepted; twenty other records have discovered run-summary candidates but the complete child Cover is not accepted. The m5 proof below is source accepted, and m30 is also source accepted. A paired m8/m9 proof has passed a local Lean check against identical relative-stream definitions; its repository bridge awaits audit. Do not count the child or global Canonical37 as discharged.
 
 ## m5: four-cell radix counter
 
@@ -24,6 +24,21 @@ Here 0 denotes the zero digit (0,0), not one tape bit. The empty list can always
 
 Exact table `[8,0,11,14,1,13,18,24,6,17,19,16]`, with A1 the halt. Keep the same C(k,a,w) phase, and replace the low phase by A0 with blank left and right 01 followed by the digit stream. The authentic blank enters L([]) in exactly 10 steps. The abstract successors in the m5 table are unchanged; the respective primitive costs become 12, 8, 4k+14, 4, and 4k+12. The E1 transition clears a unary run leftward, then E0/B0/C0 reconstruct the fixed prefix 01, using one of the erased zeros. Its exact return identity is proved for all positive unary lengths. No A1 visit is needed.
 
-`Box33D18V6M30.lean` checks locally with standard axioms only, including the 10-step blank entry. Source audit pending.
+`Box33D18V6M30.lean` checks locally with standard axioms only, including the 10-step blank entry. Original-source audit [47663989156](https://github.com/FlareZ123/bb6/actions/runs/47663989156) passed at source commit 6d30f32eaa20f2d91b34ae5be02f9ef9c1a00b91.
 
-Remaining without a new proof: m8 (partial), m9, m11, m17. No complete D18V6 Cover, Raw10 parent Cover, or global count decrement is claimed.
+## m8 / m9: one counter proof for a partial cylinder and a slowed variant
+
+m8 = `[8,-1,11,22,1,13,18,13,6,-1,4,21]` has arbitrary A1 and E1 instructions, so its proof covers all 625 completions. m9 = `[8,0,11,22,1,13,18,13,6,21,4,15]` has A1 halt and replaces the F1 step by a three-step excursion through D0/E1 (whenever the left adjacent cell is zero). The exact local proof accepts arbitrary A1 and, in m8, arbitrary E1 as callbacks.
+
+Both use the same low root L(w) as m30; the carry is now K(k,w) = A0 with left 1^(4k+1) and right digit stream w. Both enter L([(1,0)]) in 15 steps. Exact successors:
+
+| From | To | m8 cost | m9 cost |
+|---|---|---:|---:|
+| L(w) | K(0,w) | 8 | 10 |
+| K(k,(0,a)::w) | L(0^k ++ (1,a)::w) | 4k+8 | 4k+8 |
+| K(k,(1,1)::w) | K(k+1,w) | 8 | 12 |
+| K(k,(1,0)::w) | L(0^k ++ (0,1)::w) | 4k+20 | 4k+20 |
+
+The key general macro clears an arbitrary positive unary left run preceded by a zero, with arbitrary exterior streams. The short and long variants differ only in the cost of the safe F1 excursion. All identities and positive progress have passed local Lean (propext, Quot.sound only); `Box33D18V6M89.lean` supplies the exact source table projections and partial compatibility theorem. Source audit pending.
+
+Remaining without a new proof: m11 and m17. No complete D18V6 Cover, Raw10 parent Cover, or global count decrement is claimed.
