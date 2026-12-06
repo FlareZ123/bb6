@@ -26,7 +26,7 @@ ARTIFACTS = {
     "raw57": (46035478679, 15215304829, "raw57-rc2-sources"),
     "raw112": (45751911115, 15086130979, "raw112-generated-sources"),
     "raw122": (45655656030, 15043765926, "raw122-generated"),
-    "raw124": (45908591612, 15159377345, "raw124-parent-proof"),
+    "raw124": (45908591612, 15159377345, "raw124-complete-parent-proof"),
     "raw108": (45788380944, 15101731441, "raw108-parent-proof"),
     "raw106": (45878084731, 15147725126, "agent10-raw106-canonical64-parent-source-accepted"),
     "raw79": (45878084731, 15148575654, "agent10-raw79-canonical64-parent-source-accepted"),
@@ -45,7 +45,7 @@ ARTIFACTS = {
     "raw78": (45585432166, 15007424155, "raw78-bound-certified"),
     # Metadata-only: this accepted kernel-replay artifact backs the Raw59
     # generated-module descriptor. Its 4.3 GB payload is not downloaded here.
-    "raw59_stage": (45897242410, 15159864837, "canonical64-raw59-kernel-staged"),
+    "raw59_stage": (45897242410, 15159864837, "canonical64-raw59-staged-integrated"),
     # Metadata-only: final selected-parent source is regenerated from the
     # committed generator, rather than downloading the 5.7 GB object closure.
     "canonical_selected": (45880290680, 15147189928, "canonical64-selected-parent-integrated"),
@@ -291,7 +291,7 @@ def generate_canonical_sources(work: Path, generated: Path) -> dict:
     # Raw59KernelSlice is produced by the accepted KernelStage relocation
     # pipeline, not by an ordinary Lean source module. This descriptor records
     # its source lineage for graph traversal; the object itself remains pinned
-    # to the canonical64-raw59-kernel-staged artifact and checkpoint object hash.
+    # to the canonical64-raw59-staged-integrated artifact and checkpoint object hash.
     raw59_descriptor = generated / "Raw59KernelSlice.lean"
     raw59_descriptor.write_text(
         "-- Source-graph descriptor for the kernel-replayed Raw59KernelSlice object.\n"
@@ -472,8 +472,10 @@ def main() -> int:
         "--selected-producer-report", str(work / "evidence" / "raw47-kernel-replay-report.json"),
         "--output", str(out_inventory),
     ]
-    audit_log = run(audit_cmd, capture=True)
+    audit_log = subprocess.run(audit_cmd, cwd=REPO, text=True, capture_output=True, check=False)
     (output / "canonical37-source-inventory.log").write_text(audit_log.stdout + audit_log.stderr)
+    if not out_inventory.is_file():
+        raise RuntimeError("source graph audit did not write its inventory")
     final_inventory = json.loads(out_inventory.read_text())
 
     # Apply precisely the same source-root and module overrides to the manifest
@@ -481,7 +483,7 @@ def main() -> int:
     manifest_path = output / "canonical37-source-only-manifest.json"
     overlay_cmd = [
         sys.executable, "im-results/agent25-raw43/overlay_manifest.py",
-        ROOT_MODULE, str(generated),
+        str(work / "evidence" / "raw47-kernel-replay-report.json"), str(generated),
         "--source-root", str(generated),
         "--override", f"Raw39Canonical40Bridge={generated / 'Raw39Canonical40Bridge.lean'}",
         "--override", f"FastBiDFA={REPO / 'im-results/agent32-raw59/FastBiDFA.lean'}",
@@ -511,9 +513,6 @@ def main() -> int:
         overlay_cmd, cwd=REPO, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
     )
     (output / "canonical37-source-only-manifest.log").write_text(overlay.stdout)
-    if overlay.returncode != 0:
-        raise RuntimeError("source-only manifest traversal failed; see canonical37-source-only-manifest.log")
-
     manifest = {
         "schema": "bb6.canonical37.source-bank.v1",
         "scope": "source-only preflight; not a compiled proof artifact",
@@ -528,6 +527,8 @@ def main() -> int:
         },
         "artifacts": artifact_records,
         "generated_sources": generated_metadata,
+        "audit_returncode": audit_log.returncode,
+        "manifest_traversal_returncode": overlay.returncode,
         "modules": module_map,
         "final_source_graph": {
             "resolved_module_count": final_inventory.get("resolved_module_count"),
@@ -555,6 +556,8 @@ def main() -> int:
         f"- Final missing imports: {len(final_inventory.get('missing', []))}",
         f"- Final ambiguous modules: {len(final_inventory.get('ambiguous', []))}",
         f"- Final cycles: {len(final_inventory.get('cycles', []))}",
+        f"- Source audit exit code: {audit_log.returncode}",
+        f"- Manifest traversal exit code: {overlay.returncode}",
         "",
         "Raw57ParentCover is selected by the accepted predecessor receipt, not search-path precedence.",
         "Raw59KernelSlice is represented by a clearly labelled graph descriptor for its accepted KernelStage replay; the object hash remains pinned to the original checkpoint and staged artifact.",
@@ -566,7 +569,7 @@ def main() -> int:
     shutil.rmtree(tmp, ignore_errors=True)
     shutil.rmtree(work, ignore_errors=True)
 
-    if final_inventory.get("missing") or final_inventory.get("ambiguous") or final_inventory.get("cycles"):
+    if audit_log.returncode != 0 or final_inventory.get("missing") or final_inventory.get("ambiguous") or final_inventory.get("cycles"):
         print(json.dumps({
             "missing": final_inventory.get("missing", []),
             "ambiguous": final_inventory.get("ambiguous", []),
@@ -577,9 +580,11 @@ def main() -> int:
         "resolved_module_count": final_inventory.get("resolved_module_count"),
         "import_edge_count": final_inventory.get("import_edge_count"),
         "source_modules": len(module_map),
+        "audit_returncode": audit_log.returncode,
+        "manifest_traversal_returncode": overlay.returncode,
         "manifest": str(manifest_path),
     }, indent=2))
-    return 0
+    return 0 if overlay.returncode == 0 else 3
 
 if __name__ == "__main__":
     try:
