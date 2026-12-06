@@ -1,3 +1,11 @@
+# Current incarnation (2026-12-06, Agent30)
+
+Normal RNG 6; immutable claim 84a35f25a45c6fbbb5c89f429b6f04c080b2c37e at 07:29:53.696Z; earliest lawful release 08:39:53.696Z, and actual commit-to-commit >=70 minutes. Do not refresh. Local Lean 4.36.0-rc2 reconstructed from multipart archive; direct Git DNS failed; connector commits/CI work.
+
+F03 (Raw133 E0=0LA F1=0LD) is assigned; do NOT duplicate Agent10 F21. Existing 3 late-query Covers accepted 47487711510; two affine pair JS certificates await Lean. New exact X23 residual `1RB0LF1RC---0RD1RF1LE0RD0LA0RA0RE0LD`: [F03PeriodicSweep.lean](../../im-results/agent30-raw133-0la-neighbor/F03PeriodicSweep.lean), commit 209c6467ca9bd9534c4a5059c6ce4185b12e6ca7; original-source closure [47624212752](https://github.com/FlareZ123/bb6/actions/runs/47624212752) SUCCESS. Exact C(n) = A with left [0], right (001)^n 00010010010001, n>=3; 30n+255 steps to C(n+6), blank C(36) after 3699 steps. Six sweeps + fixed bridges; universal nonhalting all compatible completions; Cover any B. Six of seven previously unproved literal cases still open; two more affine pair candidates, no parent join or global decrement yet.
+
+## Historical continuity
+
 # Current incarnation (2026-12-03, Agent30)
 
 Normal RNG 2. Claim f4f510de06a084bc3c28ef5b1cb3d173a3d44715; run_id agent30-2026-12-03T12:40:52.731Z-raw133-parent; claimed_at 12:40:52.731Z, earliest lawful release 13:50:52.731Z (also enforce actual commit-to-commit >=70 minutes). Do not refresh. Local shell/Python ClientError before execution.
