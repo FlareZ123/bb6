@@ -92,7 +92,7 @@ theorem stable_recovery_step (q : RecoveryMode) (fs : List ExtendedFrame) (bs : 
     (t : ExtendedToken) (T : List Nat) (hT : GoodWord T)
     (hw : 0<bs.length) (hb : bval bs%2=0)
     (hfit : 0<t.kind.reserve (min (extendedSize fs bs) (freshReserve fs bs))) :
-    ∃ (s : RecoveryShape) K, s.valid ∧
+    ∃ (s : RecoveryShape) (K : Nat), s.valid ∧
       t.kind.reserve (min (extendedSize fs bs) (freshReserve fs bs))≤s.budget ∧
       Feed K ((RecoveryShape.stable q fs bs).state T) t.word (s.state T) := by
   let L := extendedWord fs (1::(bitsL bs++T))
