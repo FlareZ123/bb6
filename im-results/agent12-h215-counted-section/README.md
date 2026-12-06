@@ -229,3 +229,8 @@ Local Lean 4.36.0-rc2 accepted the exact literal identities and parameterized sw
 ### Critical marked scan after corridor transport
 
 `H215CriticalScan.lean` joins the exceptional wide residue-one cut to the existing cubic critical phase without replaying the unary drain. Odd critical corridors return directly to `BalancedSection` at mass at least `15*t+3*q+35`; even critical corridors return to `PostDoubleCut 32`, preserving the remaining post-double obligations. All wide separator residues now reduce to the same existing grammar/cuts. This is not a blank-orbit closure theorem.
+
+
+### Quantitative even critical exit (CI pending)
+
+The new candidate strengthens the shrinking double-chain invariant: `doubleOuterMass(s)+2*s.b+n ≤ doubleOuterMass(t)+2*t.b` after n links, while `3*j≤2*k` is preserved. The generated nested branch uses `L=t+3` rather than `6*t-1`, yielding at least `5*t+6` surviving inner pairs. All even critical subbranches are targeted with mass floor `15*t+17`; this would preserve the entire input mass through critical scan and wide-corridor entry, rather than reducing the guarantee to 32. Full Lean CI is required before using these strengthened results.
