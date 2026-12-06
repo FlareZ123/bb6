@@ -126,8 +126,18 @@ def relocate_chunked(*, producer_files, base, work, root_module, root_names,
             "kernel_comparison",
         )
         for key in stable:
-            if prior.get(key) != report.get(key):
+            before, after = prior.get(key), report.get(key)
+            if key == "kernel_comparison" and isinstance(before, dict) and isinstance(after, dict):
+                # Absolute checkout paths can differ; the comparator source digest cannot.
+                before = {k: v for k, v in before.items() if k != "source"}
+                after = {k: v for k, v in after.items() if k != "source"}
+            if before != after:
                 raise ValueError("resume plan mismatch at " + key)
+        # Raw42 checkpoints preserve the actual selected-name plan, not just its count.
+        for name in ("relocation.txt", "roots.txt"):
+            saved = resume_from / name
+            if saved.is_file() and sorted(saved.read_text().splitlines()) != sorted((work / name).read_text().splitlines()):
+                raise ValueError("resume relocation plan mismatch at " + name)
         prior_groups = prior.get("chunks", [])
         if not isinstance(prior_groups, list):
             raise ValueError("resume chunks must be a list")

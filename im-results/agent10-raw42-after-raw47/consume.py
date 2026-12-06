@@ -18,6 +18,7 @@ REPO = HERE.parents[1]
 SIBLINGS = HERE.parent
 sys.path.insert(0, str(REPO / "tools"))
 from immutable_object_views import hardlink_object, merge_objects, require_space, allocated_inventory
+import raw42_replay_checkpoint as raw42_checkpoint
 sys.path.insert(0, str(HERE))
 import export_canonical37 as canonical37_export
 
@@ -435,8 +436,15 @@ def main() -> int:
     ap.add_argument("--raw112-run-id", type=int, default=46146501930)
     ap.add_argument("--onele-run", type=int, default=46114235329)
     ap.add_argument("--chunk-size", type=int, default=64)
+    ap.add_argument("--raw42-resume-from", type=Path)
+    ap.add_argument("--raw42-resume-run-id", type=int)
+    ap.add_argument("--raw42-resume-manifest-sha256")
     ap.add_argument("--allow-in-progress-parent", action="store_true")
     args = ap.parse_args()
+    resume_args = (args.raw42_resume_from, args.raw42_resume_run_id,
+                   args.raw42_resume_manifest_sha256)
+    if any(resume_args) and (not all(resume_args) or not args.canonical37_object_base):
+        ap.error("Raw42 resume requires all three resume arguments and explicit object-base mode")
 
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
@@ -525,6 +533,20 @@ def main() -> int:
         assert len(raw47_roots) == 1, [str(path) for path in raw47_roots]
         linked = raw47_roots[0].parent
 
+    resume_receipt = None
+    if args.canonical37_object_base:
+        transport_inputs = raw42_checkpoint.inputs(REPO, canonical37_receipt, parent_receipt, args.chunk_size)
+        raw42_checkpoint.write(evidence / "raw42-transport-inputs.json", transport_inputs)
+        if args.raw42_resume_from is not None:
+            resume_receipt = raw42_checkpoint.authenticate(
+                args.raw42_resume_from, args.raw42_resume_run_id,
+                args.raw42_resume_manifest_sha256, transport_inputs, a29.raw47.c.a68.api_json)
+            raw42_checkpoint.write(evidence / "raw42-resume-receipt.json", resume_receipt)
+    inventory_roots = [linked, args.raw42_artifact_dir, work]
+    if args.raw42_resume_from is not None:
+        inventory_roots.append(args.raw42_resume_from)
+        if linked.stat().st_dev != args.raw42_resume_from.stat().st_dev:
+            raise OSError("Raw42 saved replay and predecessor must share a filesystem")
     # Object aliases are immutable. These source checks must create fresh names.
     for module in ("Raw42AfterCanonical37Conditional", "Raw42KernelBridge",
                    "Raw42Canonical36AfterRaw47"):
@@ -534,7 +556,7 @@ def main() -> int:
     if linked.stat().st_dev != producer_objects[0].stat().st_dev:
         raise OSError("Raw42 producer and predecessor must share a filesystem")
     require_space(work, "Raw42 before conditional source check")
-    allocated_inventory(linked, args.raw42_artifact_dir, work)
+    allocated_inventory(*inventory_roots)
     cond_root, cond_profiles = a29.raw39.source_check(
         HERE / "Raw42AfterCanonical37Conditional.lean",
         linked,
@@ -543,6 +565,7 @@ def main() -> int:
     )
     assert all(set(ax) <= ALLOWED for ax in cond_profiles.values())
 
+    require_space(work, "Raw42 before native kernel plan")
     tool = a29.raw39.compile_stage_kernel(work, linked)
     report, staged_objects, names = relocate_chunked(
         producer_files=producer_objects,
@@ -557,12 +580,13 @@ def main() -> int:
         chunk_size=args.chunk_size,
         object_installer=hardlink_object,
         space_gate=require_space,
+        resume_from=args.raw42_resume_from,
     )
     assert report["complete"]
     require_space(linked, "Raw42 before immutable object merge")
     merged = merge_objects(staged_objects, linked)
     print(f"Raw42 immutable merge: {merged} object paths", flush=True)
-    allocated_inventory(linked, args.raw42_artifact_dir, work)
+    allocated_inventory(*inventory_roots)
     require_space(linked, "Raw42 before bridge and final source checks")
 
     parent_name = report["root_names"][PARENT_LITERAL]
@@ -638,6 +662,7 @@ end BB6.Agent10Raw42KernelBridge
         "raw47_checkpoint": checkpoint_receipt,
         "canonical37_predecessor": canonical37_receipt,
         "raw42_parent": parent_receipt,
+        "raw42_replay_checkpoint": resume_receipt,
         "raw42_parent_manifest_revision": parent_manifest[
             "proof_source_revision"
         ],

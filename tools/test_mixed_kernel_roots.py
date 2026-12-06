@@ -98,6 +98,18 @@ class MixedRoots(unittest.TestCase):
                     self.assertIn("does not depend on any axioms", p.stdout)
                     shutil.rmtree(merged)
                     self.assertEqual({p: digest(p) for p in original_hashes}, original_hashes)
+                    if method is relocate_chunked:
+                        restored, restored_objects, _ = relocate_chunked(
+                            **common, work=root / "resumed", root_names=requested,
+                            object_installer=hardlink_object, space_gate=require_space,
+                            resume_from=root / suffix)
+                        self.assertTrue(restored["complete"])
+                        self.assertEqual(restored["staged_root"], report["staged_root"])
+                        stage = report["staged_root"] + ".olean"
+                        self.assertTrue((restored_objects / stage).samefile(objects / stage))
+                        p = run(["lean", str(check)], root,
+                                os.pathsep.join(map(str, [restored_objects, base])))
+                        self.assertIn("does not depend on any axioms", p.stdout)
             for root_name in ("mixMissing", "mixOutside"):
                 with self.subTest(root=root_name):
                     with self.assertRaisesRegex(ValueError, "0 owners"):
