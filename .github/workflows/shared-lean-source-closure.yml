@@ -2197,6 +2197,11 @@ jobs:
             printf -v id '%02d' "$n"
             node G16GenerateRules.js "$n" > "generated/G16M${id}Rules.lean"
           done
+      - name: Generate exact compressed Raw55 OLF990 trace
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55OLF990ReplayCover.lean' }}
+        run: |
+          set -euo pipefail
+          python im-results/agent9-raw55-re/generate_990_replay.py
       - name: Compile exact transitive Lean source, reject compiler errors
         if: ${{ inputs.preparation_profile != 'raw40-a1lc-enumerate' && !startsWith(inputs.preparation_profile, 'raw132-') }}
         env:
@@ -2652,6 +2657,9 @@ jobs:
               provenance+=(--provenance-input im-results/agent13-block-far/generate.py)
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55OLF990ReplayCover.lean" ]]; then
+            provenance+=(--provenance-input im-results/agent9-raw55-re/generate_990_replay.py --provenance-input im-results/agent9-raw55-re/discover_990_trace.cpp)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union169.lean" ]]; then
             overrides+=(--source-root /tmp/lean-source-closure/compiled)
