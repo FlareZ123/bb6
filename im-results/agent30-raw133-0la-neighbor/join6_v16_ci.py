@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Consume the independently accepted P75/P111 Covers into accepted V15."""
+"""Consume the independently accepted P75 Covers into accepted V15."""
 import json
 import sys
 from pathlib import Path
@@ -32,8 +32,8 @@ def main(inputs, merged, out):
     names = [ns + x for x in ("fine_exact","fine_reverse","solved_cover","fine_discharge","f22_cover_of_remaining","six_hole_cover_of_remaining","coarse_count","fine_count","fine_holes","cylinder_mass_sum")]
     data = g.compile_sources([HERE / "Agent10Raw133Join6V16.lean"], out, sources,
                              base.bundle(merged), [PINS, Path(__file__)], names, jobs=2)
-    assert {"Agent10Raw133Join6V15","F22P75WordMachine","F22P111LateQuery"} <= set(data["precompiled_core"]["reused_modules"])
-    print("SIX-HOLE V16: 7 coarse five-hole + 2 fine one-hole obligations", flush=True)
+    assert {"Agent10Raw133Join6V15","F22P75WordMachine"} <= set(data["precompiled_core"]["reused_modules"])
+    print("SIX-HOLE V16: 7 coarse five-hole + 3 fine one-hole obligations", flush=True)
 
 if __name__ == "__main__":
     main(*(Path(x) for x in sys.argv[1:]))
