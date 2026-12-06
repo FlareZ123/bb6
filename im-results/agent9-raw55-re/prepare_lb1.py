@@ -75,6 +75,12 @@ def auto_batch(ids):
                     assert str(i) not in spec["counters"]
                     spec["counters"][str(i)]=[literal,f"M{i}"]
                 missing=[]
+            if batch=="Raw55OLFBatch1LBFinal":
+                assert tag=="OLF1LB" and rid==47421459901
+                literal="1RB1RE1RC0LA0RD0RA1LD0RE0LB0LF1LB---"
+                assert missing==[[14,literal]] and "14" not in spec["counters"]
+                spec["counters"]["14"]=[literal,"Packet14"]
+                missing=[]
             if batch=="Raw55OLF1RAFinal":
                 assert tag=="OLF1RA" and rid==46846668610
                 literal="1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB"

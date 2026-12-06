@@ -1,0 +1,5 @@
+import Raw55OLFBatch1LBFinalGenerated
+#print axioms BB6.Agent9Raw55OLFBatch1LBFinal.refined
+#print axioms BB6.Agent9Raw55OLFBatch1LBFinal.selected_sound
+#print axioms BB6.Agent9Raw55OLFBatch1LBFinal.removed_count
+#print axioms BB6.Agent9Raw55OLFBatch1LBFinal.remaining_count

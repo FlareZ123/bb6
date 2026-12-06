@@ -142,6 +142,11 @@ def generate():
                     cert[i]=f".proven ({ns}.parent {variant}) ({ns}.never {variant})"
                     modules[i]="Raw55OLF0LA213xCorrelated"
                 continue
+            if TAG == "OLF1LB":
+                assert (i,kind,table)==(14,"Packet14","1RB1RE1RC0LA0RD0RA1LD0RE0LB0LF1LB---")
+                cert[i] = ".proven BB6.Agent9Raw55OLF1LB14.table BB6.Agent9OLF14Bridge.never"
+                modules[i] = "Raw55OLF14Bridge"
+                continue
             if TAG == "OLF1RA":
                 assert (i,kind,table)==(874,"Growth874","1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB")
                 cert[i] = ".proven BB6.Agent9Raw55OLF874Macro.table BB6.Agent9Raw55OLF874Cycle.never"
