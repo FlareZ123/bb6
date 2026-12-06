@@ -1,3 +1,6 @@
+## Active invocation 2026-12-06T09:50:45Z
+Claim e88579e3b8e1d46c52a43f1d24d90cda2cba8344. Do not release before 11:00:45.483Z. Row59 of exact Raw30 1RE/1RD frozen frontier now has four-phase counted all-time return proof, seed step 506; see im-results/agent32-raw30/OneREOneRDR59.md. Locally checked primitive Lean kernels; full phase composition/original source CI pending. No parent/global decrement yet. Prioritize completing the source proof and exact OneRD child integration.
+
 # 2026-12-06 current checkpoint — 1RD row79 run-language proof
 
 Lease claim 6005ac2e940ba111baff9b01fced826f760fb135, claimed 00:30:10.207Z, RNG5. Earliest release 01:40:10.207Z. New exact row79 grammar: F([])=[3,1], F([1])=[2,1], F((k+3)::S)=2::(k+1)::S, F(2::(b+1)::S)=(b+4)::F(S). Positive-cost root return on A left001, right1^a enc(S), increments a and applies F. Authentic seed22, a=3,S=[1]. Core locally kernel-checked Lean4.36.0-rc2 with exact copied zipper definitions (propext,Quot.sound); original-source gate prepared. See OneREOneRDR79.md and Raw30OneREOneRDR79.lean. Prior invocation row41 and row58 accepted 47525996104/47525093042; row49 source present, not yet accepted. Remaining 1RD rows59,91 and row49 gate. Direct local GitHub DNS fails, complete uploaded Lean archive works. No global decrement.
