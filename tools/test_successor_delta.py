@@ -1,5 +1,6 @@
 """Actual Lean import test with synthetic receipts; no BB6 source claim."""
 import argparse
+import copy
 import os
 from pathlib import Path
 import shutil
@@ -8,7 +9,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from successor_delta import (STAGES, AGENT_BY_RAW, PREDECESSOR_RECEIPT_KEY,
-                             RAW46_CLAIM, RAW46_MEMBERSHIP, export, materialize, sha, write)
+                             RAW46_CLAIM, RAW46_MEMBERSHIP, REMOTE_WORKFLOW, REMOTE_STEPS,
+                             authenticate_remote_delta, export, materialize, sha, write)
 
 from immutable_object_views import merge_objects, digest
 
@@ -122,7 +124,7 @@ class SuccessorTest(unittest.TestCase):
                 out = root / f'delta{raw}'
                 args = argparse.Namespace(raw=raw, repo=repo, linked=linked, work=work, output=out,
                                           delta=deltas, delta_pin=pins, base_pin=base_pin, parent_artifact=producer)
-                with patch.dict(os.environ, {'GITHUB_SHA': rev}):
+                with patch.dict(os.environ, {'GITHUB_SHA': rev, 'GITHUB_RUN_ID': '4242'}):
                     if raw == 46:
                         wrong = {**receipt, 'raw49_predecessor_sha256': '0'*64}
                         write(path, wrong)
@@ -137,6 +139,52 @@ class SuccessorTest(unittest.TestCase):
                 # Every archived object must share the accepted inode; no duplicate disk copy.
                 for archived in (out / "objects").rglob("*.olean"):
                     self.assertTrue(archived.samefile(linked / archived.relative_to(out / "objects")))
+                if raw == 42:
+                    # A later invocation can consume this exact accepted delta
+                    # even if the original workflow failed *after* export.
+                    pin = sha(out / 'delta.json')
+                    endpoint = 'repos/FlareZ123/bb6/actions/runs/4242'
+                    job, source_step, export_step = REMOTE_STEPS[42]
+                    remote = {
+                        endpoint: {'status': 'completed', 'conclusion': 'failure',
+                                   'event': 'workflow_dispatch', 'path': REMOTE_WORKFLOW,
+                                   'head_sha': rev},
+                        endpoint + '/jobs?per_page=100': {'jobs': [
+                            {'name': job, 'steps': [
+                                {'name': source_step, 'conclusion': 'success'},
+                                {'name': export_step, 'conclusion': 'success'}]}]},
+                        endpoint + '/artifacts': {'artifacts': [
+                            {'id': 42, 'name': 'canonical36-kernel-delta',
+                             'expired': False, 'digest': 'sha256:' + 'a'*64}]},
+                    }
+                    authenticated = authenticate_remote_delta(out, pin, 4242, 42, remote.__getitem__)
+                    self.assertEqual(authenticated['source_receipt_sha256'], prev_receipt)
+                    self.assertEqual(authenticated['remaining_residual_count'], 36)
+                    self.assertEqual(authenticated['delta_sha256'], pin)
+                    with self.assertRaisesRegex(ValueError, 'remote delta pin mismatch'):
+                        authenticate_remote_delta(out, '0'*64, 4242, 42, remote.__getitem__)
+                    for key, update, message in (
+                        (endpoint, {'status': 'in_progress'}, 'wrong completed successor producer'),
+                        (endpoint, {'head_sha': '0'*40}, 'remote successor identity mismatch'),
+                        (endpoint + '/jobs?per_page=100', {'jobs': [
+                            {'name': job, 'steps': [
+                                {'name': source_step, 'conclusion': 'failure'},
+                                {'name': export_step, 'conclusion': 'success'}]}]},
+                         'producer did not accept'),
+                        (endpoint + '/artifacts', {'artifacts': [
+                            {'name': 'canonical36-kernel-delta', 'expired': True}]},
+                         'missing or ambiguous successor artifact'),
+                    ):
+                        bad = copy.deepcopy(remote)
+                        bad[key].update(update)
+                        with self.assertRaisesRegex(ValueError, message):
+                            authenticate_remote_delta(out, pin, 4242, 42, bad.__getitem__)
+                    resumed = root / 'resumed-canonical36'
+                    chain36 = materialize(pristine, base_pin, [out], [pin], resumed)
+                    self.assertEqual(chain36[0]['source_receipt_sha256'], prev_receipt)
+                    self.assertTrue((resumed / (final + '.olean')).samefile(
+                        out / 'objects' / (final + '.olean')))
+                    shutil.rmtree(resumed)
                 deltas.append(out)
                 pins.append(sha(out / 'delta.json'))
                 predecessor = final
