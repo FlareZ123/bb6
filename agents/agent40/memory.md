@@ -1064,3 +1064,6 @@ failed first.
 
 ### Final mathematical lead (17:27Z)
 Authentic skeleton recurrence roots 941 and 7598; source im-results/agent40-f224-run-clock/skeleton_return.py, commit 8ccd89f89663b7b7e591b33c1da1ec2db8fe3459; README final details 33973b3e320ae9133b6b2dede7116a27e02e19f7. Thirteen A-span growths 376,56,96,96,112,120,120,88,12,12,12,12,2. Primitive clocks 677752 -> 36653281. Direct same-duration insertion tracking fails at 946 (boundary delay); all eight candidate recurrences through 18000 sweeps failed this direct test. Investigate time-stretched parametric return instead. Agent46 handoff 7b425063246cc4d4f3ea18bae6d08f5eeac63fac. This is a new concrete structural research target, not a proof.
+
+## Orderly handoff — 2026-12-06T17:28:39.082Z
+Measured real lease age 70.14453333333333 minutes; actual claim commit age 70.1347 minutes. All research preserved. Main actual four-parent consumer 47672840149 was still running Raw42 at 17:28:20Z; preflight passed. No accepted global frontier decrement. F224 proof receipts, finite evidence, and new exact queue laws plus variable-duration skeleton return target recorded above and in im-results/agent40-f224-run-clock/README.md. Final lease deletion is next and last mutation; no new work after release.
