@@ -1,0 +1,58 @@
+{
+  "F22TernaryCarryProof": [
+    47651891685,
+    15988837306,
+    "9e46be40025a706ba051b78c6d2f8eef1ec7efba0a979ae7af8c94dd1efafd9f",
+    "F22TernaryCarryProof"
+  ],
+  "F22FiveBitCounterProof": [
+    47637407109,
+    15982077607,
+    "6cac7774a2a6125b495664ec7d0087090ed00f0c513db5a666def9ed3ad8d365",
+    "F22FiveBitCounterProof"
+  ],
+  "F22TwoBitCounterProof": [
+    47637730130,
+    15982129763,
+    "94f2cf9ddb8d60ea1cda26d0272775ff6d737ef982f0e4728b6c0a9ae8d1a6db",
+    "F22TwoBitCounterProof"
+  ],
+  "F22ShiftedTernaryProof": [
+    47638138883,
+    15982783099,
+    "19d95ca8a531b2e3c44f78ad0e194f15513b8b7ed67b429ec147efd94be812f6",
+    "F22ShiftedTernaryProof"
+  ],
+  "F22P58GrowthProof": [
+    47651887081,
+    15989065573,
+    "b499587daa1dffcf6c1604b3abd9c0f762bf69c39cccde27db67e0630093239a",
+    "F22P58GrowthProof"
+  ],
+  "F22P97GrowthProof": [
+    47652108152,
+    15989011530,
+    "aa4c3128866b91d7bf33677a9d24eabe3e39b49714b9054578f8213a76c141f9",
+    "F22P97GrowthProof"
+  ],
+  "F22P132GrowthProof": [
+    47650619874,
+    15988301997,
+    "e24bfbb2af7465fdb310ffbf16a3dcd4a0f57bba27209380bae01e3d7c0607b1",
+    "F22P132GrowthProof"
+  ],
+  "F22Hard67": [
+    47651435218,
+    15988921124,
+    "45024b7b2d333d491dd5618f2494442b72b6bae75bb42d86b47313afd20fa944",
+    "F22Hard67",
+    146088169596
+  ],
+  "F22Hard114": [
+    47651435218,
+    15988123603,
+    "dcee58e241dfe1a10303b78217ea1571e537e48468e77e9f02af82e7d1b206a8",
+    "F22Hard114",
+    146088169621
+  ]
+}
