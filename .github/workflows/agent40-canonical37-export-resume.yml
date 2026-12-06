@@ -45,6 +45,18 @@ on:
         type: boolean
         default: false
 
+      acceptance_transport:
+        description: "Exact original archive or its independently pinned preserved wrapper"
+        required: false
+        type: choice
+        options: [original, preserved]
+        default: preserved
+      object_only:
+        description: "Export a native, authenticated object closure and recheck the accepted root; not a standalone source rebuild"
+        required: false
+        type: boolean
+        default: false
+
 permissions:
   contents: read
   actions: read
@@ -70,10 +82,12 @@ jobs:
           python im-results/agent10-raw42-after-raw47/test_export_canonical37.py
           python im-results/agent10-raw42-after-raw47/test_raw112_import_root.py
           python tools/test_canonical37_export_checkpoint.py
+          python tools/test_canonical37_archive_transport.py
+          python -m py_compile tools/canonical37_native_graph.py tools/canonical37_object_closure.py
           python -m py_compile tools/canonical37_acceptance_checkpoint.py tools/canonical37_export_checkpoint.py tools/audit_lean_source_graph.py
 
   resume_canonical37_export:
-    if: ${{ inputs.preflight_only != true && inputs.preserve_only != true }}
+    if: ${{ inputs.preflight_only != true && inputs.preserve_only != true && inputs.object_only != true }}
     needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 330
@@ -92,6 +106,7 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
       - name: Authenticate exact accepted checkpoint producer and artifact
+        if: ${{ inputs.acceptance_transport == 'original' }}
         env:
           GH_TOKEN: ${{ github.token }}
           ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
@@ -155,6 +170,7 @@ jobs:
           }, indent=2, sort_keys=True))
           PY
       - name: Download exact accepted Canonical37 checkpoint by artifact ID
+        if: ${{ inputs.acceptance_transport == 'original' }}
         uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ inputs.acceptance_artifact_id }}
@@ -162,6 +178,27 @@ jobs:
           github-token: ${{ github.token }}
           path: /tmp/a10-raw112-after-raw39
           merge-multiple: true
+
+      - name: Restore exact accepted checkpoint from preserved wrapper
+        if: ${{ inputs.acceptance_transport == 'preserved' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
+          ACCEPTANCE_ARTIFACT_ID: ${{ inputs.acceptance_artifact_id }}
+          ACCEPTANCE_WORKFLOW_HEAD_SHA: ${{ inputs.acceptance_source_revision }}
+          ACCEPTANCE_PROOF_SOURCE_REVISION: ${{ inputs.acceptance_proof_source_revision }}
+          ACCEPTANCE_ARTIFACT_DIGEST: ${{ inputs.acceptance_artifact_digest }}
+          ACCEPTANCE_ARTIFACT_SIZE: ${{ inputs.acceptance_artifact_size }}
+        run: |
+          set -euo pipefail
+          test "$ACCEPTANCE_RUN_ID" = 46373501248
+          test "$ACCEPTANCE_ARTIFACT_ID" = 15359505751
+          test "$ACCEPTANCE_WORKFLOW_HEAD_SHA" = f74b764bf271fec93df0107c5a1ef7c1fc8441c5
+          test "$ACCEPTANCE_PROOF_SOURCE_REVISION" = 808ca87221663ea0f96308c7aab2af865d071de4
+          test "$ACCEPTANCE_ARTIFACT_DIGEST" = sha256:3b7bd6a5bc9ab6e4bc24a4697866799fab8bda241a83daf206ce17f77401af47
+          test "$ACCEPTANCE_ARTIFACT_SIZE" = 27562269913
+          command -v bsdtar || { sudo apt-get update -q && sudo apt-get install -y libarchive-tools; }
+          python tools/canonical37_archive_transport.py --transport preserved --target /tmp/a10-raw112-after-raw39
       - name: Verify restored Raw47-accepted Canonical37 checkpoint
         env:
           ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
@@ -327,6 +364,82 @@ jobs:
             /tmp/a10-raw112-after-raw39/canonical37-source-inventory.json
             /tmp/a10-raw112-after-raw39/canonical37-source-inventory.log
             /tmp/canonical37-export-checkpoint/
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+
+
+  restore_object_closure:
+    if: ${{ inputs.preflight_only != true && inputs.preserve_only != true && inputs.object_only == true }}
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim unrelated hosted SDKs
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/powershell
+          df -h /
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - name: Test real native import indexing before archive download
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          python tools/test_canonical37_native_graph.py
+      - name: Restore authenticated original object subset by native imports
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRANSPORT: ${{ inputs.acceptance_transport }}
+          ACCEPTANCE_RUN_ID: ${{ inputs.acceptance_run_id }}
+          ACCEPTANCE_ARTIFACT_ID: ${{ inputs.acceptance_artifact_id }}
+          ACCEPTANCE_WORKFLOW_HEAD_SHA: ${{ inputs.acceptance_source_revision }}
+          ACCEPTANCE_PROOF_SOURCE_REVISION: ${{ inputs.acceptance_proof_source_revision }}
+          ACCEPTANCE_ARTIFACT_DIGEST: ${{ inputs.acceptance_artifact_digest }}
+          ACCEPTANCE_ARTIFACT_SIZE: ${{ inputs.acceptance_artifact_size }}
+        run: |
+          set -euo pipefail
+          test "$ACCEPTANCE_RUN_ID" = 46373501248
+          test "$ACCEPTANCE_ARTIFACT_ID" = 15359505751
+          test "$ACCEPTANCE_WORKFLOW_HEAD_SHA" = f74b764bf271fec93df0107c5a1ef7c1fc8441c5
+          test "$ACCEPTANCE_PROOF_SOURCE_REVISION" = 808ca87221663ea0f96308c7aab2af865d071de4
+          test "$ACCEPTANCE_ARTIFACT_DIGEST" = sha256:3b7bd6a5bc9ab6e4bc24a4697866799fab8bda241a83daf206ce17f77401af47
+          test "$ACCEPTANCE_ARTIFACT_SIZE" = 27562269913
+          if [[ "$TRANSPORT" == preserved ]]; then
+            command -v bsdtar || { sudo apt-get update -q && sudo apt-get install -y libarchive-tools; }
+          fi
+          python tools/canonical37_archive_transport.py --transport "$TRANSPORT" --object-subset --target /tmp/c37-object-checkpoint
+      - name: Re-elaborate accepted root and fresh-import native dependency closure
+        id: export_object
+        run: |
+          set -euo pipefail
+          python tools/canonical37_object_closure.py --checkpoint /tmp/c37-object-checkpoint --output /tmp/c37-authenticated-object-closure
+          du -sh /tmp/c37-authenticated-object-closure
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.export_object.outcome == 'success' }}
+        with:
+          name: canonical37-authenticated-object-closure
+          path: /tmp/c37-authenticated-object-closure/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: canonical37-object-diagnostics
+          path: |
+            /tmp/c37-object-checkpoint/checkpoint.json
+            /tmp/c37-object-checkpoint/archive-transport-receipt.json
+            /tmp/c37-object-checkpoint/native-object-graph.json
+            /tmp/c37-authenticated-object-closure/evidence/
+            /tmp/c37-authenticated-object-closure/manifest.json
+            /tmp/c37-authenticated-object-closure/closure_receipt.json
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
