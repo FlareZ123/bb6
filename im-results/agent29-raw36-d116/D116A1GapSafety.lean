@@ -6,6 +6,7 @@ namespace BB6.Agent7D116A1GapSafety
 open BB6Coverage BB6Coverage.Agent31Pump
 open BB6.Agent7D116A1GapStack
 open BB6.Agent7D116A1GapPDS hiding pop
+abbrev table := BB6.Agent7D116A1GapStack.table
 abbrev P := BB6.Agent7D116A1GapPDS.pop
 def clip (n : Nat) : Fin 3 := ⟨min n 2,by omega⟩
 def top : List Nat → Fin 3
