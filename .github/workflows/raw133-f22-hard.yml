@@ -1,0 +1,37 @@
+name: Raw133 F22 exact hard leaf certificates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  leaf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        leaf: [5, 6, 67, 114]
+    env:
+      NEIGHBOR: im-results/agent30-raw133-0la-neighbor
+      LEAF: ${{ matrix.leaf }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check single exact certificate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python "$NEIGHBOR/f22_hard_ci.py" "$LEAF" "/tmp/f22-hard-src/$LEAF" "/tmp/f22-hard-base" "/tmp/f22-hard-out"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f22-hard-${{ matrix.leaf }}
+          path: /tmp/f22-hard-out/
+          retention-days: 30
