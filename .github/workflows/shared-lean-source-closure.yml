@@ -2263,6 +2263,9 @@ jobs:
             provenance+=(--provenance-input im-results/agent8-g16-stream/G16GenerateRules.js)
             provenance+=(--provenance-input im-results/agent8-g16-stream/primitive-clock-receipt.json)
           fi
+          if [[ "$PROOF_ROOT" == im-results/agent40-f224-run-clock/*.lean ]]; then
+            overrides+=(--override Raw131F224=im-results/agent46-raw131/Raw131F224.lean)
+          fi
           if [[ "$PROOF_ROOT" == "im-results/agent42-raw40-crossing-splice/Raw40E1AcceptedThirty.lean" ]]; then
             overrides+=(--source-root /tmp/raw40-e1-accepted/merged/compiled)
             overrides+=(--override FastBiDFA=/tmp/raw40-e1-accepted/merged/compiled/FastBiDFA.lean)
