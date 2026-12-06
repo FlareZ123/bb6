@@ -1005,3 +1005,32 @@ Keep all source recovery and workflow artifacts in \`im-results/\` or
 \`tools/\`; do not put intermediate provenance in academically publishable
 \`results/\`. The BB(6) exact value and universal six-state upper bound remain
 unproved by this work.
+
+
+## 2026-12-06 07:32Z — Raw124 source gap found
+
+The fourth source-bank run, 47623147226, failed at the first unprovided branch module:
+\`Raw124M264.lean\` is absent from the general Raw124 bundle (run 45908591612,
+artifact 15159377345). This is still a source-provenance gap, not a Lean or
+mathematical failure. The run did successfully stage the preserved subset,
+Raw57/Raw112 archives, and the Raw106/Raw108/Raw113/Raw122 source groups.
+Its partial artifact 15976481615 is 41,855,545 bytes (SHA-256
+\`ebdd902047f4b209d7508061b4cabf905e2801bf9bd04f1569756269c737e7ae\`) and
+contains 26,943 files; it is a reusable partial source bank, not a complete
+manifest.
+
+The authoritative Raw124 branch-source inventory is
+\`im-results/agent2-tnf-raw124/assemble_raw124_parent_partial.py\`, whose
+\`ARTIFACTS\` list pins 21 accepted branch source-audit artifacts (0RA, 0RF,
+0LA, 0LB, 0LC, 0LD, 0LE, 0RB, 0RC, 0RD, 1LA, 1LB, 1LC, trivial, 1LE, 1LF,
+1RA, 1RB, 1RC, 1RD, 1RF). Next agent should identify which branch artifact
+contains Raw124M264 and map the remaining Raw124-prefixed modules to their
+actual source-audit producers rather than assuming the aggregate parent bundle
+contains every source. Consider reusing the 21-artifact manifest/source
+assembly path instead of downloading the aggregate artifact repeatedly.
+
+The three known exceptions remain pinned separately: Raw124B0REData from
+artifact 15149067775, Agent12RCFinal from 15150950633, and
+Agent7Raw124ZeroLF0RA / Agent7Raw124ZeroLF1RB from 15148163947. The fourth
+source-bank run had not yet reached these later groups because Raw124M264
+failed first.
