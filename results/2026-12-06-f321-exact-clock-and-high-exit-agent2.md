@@ -71,7 +71,7 @@ This makes the first post-High branch a one-dimensional gap test and gives an ex
 - `im-results/agent2-f321-clock/HighResetMap.lean`: exit-gap, terminal, Middle and Far equations.
 - `im-results/agent2-f321-clock/HighExitSelector.lean`: complete four-way first-exit selector.
 
-The transitive source closure and theorem-axiom audit passed in [ClockSource CI 47617951170](https://github.com/FlareZ123/bb6/actions/runs/47617951170) and [HighResetMap CI 47619099947](https://github.com/FlareZ123/bb6/actions/runs/47619099947). The `HighExitSelector` audit is being rerun after correcting a dependent-argument substitution in its terminal branch; its accepted run will be added here.
+The transitive source closure and theorem-axiom audit passed in [ClockSource CI 47617951170](https://github.com/FlareZ123/bb6/actions/runs/47617951170), [HighResetMap CI 47619099947](https://github.com/FlareZ123/bb6/actions/runs/47619099947), and [HighExitSelector CI 47619408433](https://github.com/FlareZ123/bb6/actions/runs/47619408433). The additional `FarExitSelector` source closure is running in [CI 47619593502](https://github.com/FlareZ123/bb6/actions/runs/47619593502).
 
 ## 5. Remaining mathematical problem
 
