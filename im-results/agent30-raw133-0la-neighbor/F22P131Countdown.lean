@@ -70,5 +70,8 @@ theorem decrement (n : Nat) (L R : List Bool) :
   rw [show 6*n+3+7+6*n=12*n+10 by omega] at h
   simpa only [List.append_assoc] using h
 
+theorem entry : run0 parent 31 ⟨0,[],[]⟩ = some (cfg [] (A++P++[false])) := by rfl
+
+#print axioms entry
 #print axioms decrement
 end BB6.Agent10F22P131
