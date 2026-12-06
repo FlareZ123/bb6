@@ -46,8 +46,8 @@ theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
         right
         exact ⟨by omega,hguard,rfl,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
-      have hlen : j+(n+1)=j+(1+n) := by omega
-      simpa [hlen] using hrun
+      have hlen : j+(n+1)=j+1+n := by omega
+      exact hlen ▸ hrun
 
 /-- A block trace is a finite sequence of homogeneous High or Far blocks,
     retaining both the number of source moves and the exact weighted clock. -/
@@ -108,24 +108,24 @@ theorem HFRun.toBlockTrace {n a d A D : Nat}
 /-- Conversely, each weighted block trace expands to the original H/F run. -/
 theorem HFBlockTrace.toHFRun {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : HFRun n a d A D := by
-  induction h generalizing B C with
+  induction h generalizing A D with
   | nil a d =>
       exact HFRun.nil a d
   | high hb hr ih =>
-      exact hb.prependToHFRun ih
+      exact hb.prependToHFRun (ih hr)
   | far hb hr ih =>
-      exact hb.prependToHFRun ih
+      exact hb.prependToHFRun (ih hr)
 
 /-- The block decomposition preserves the exact weighted source Trace. -/
 theorem HFBlockTrace.toTrace {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : Trace a d t A D := by
-  induction h generalizing B C with
+  induction h generalizing A D with
   | nil a d =>
       exact Trace.nil a d
   | high hb hr ih =>
-      exact Trace.append hb.trace ih
+      exact Trace.append hb.trace (ih hr)
   | far hb hr ih =>
-      exact Trace.append hb.trace ih
+      exact Trace.append hb.trace (ih hr)
 
 /-- Equivalence between the original H/F suffix relation and its weighted
     homogeneous-block representation. -/
