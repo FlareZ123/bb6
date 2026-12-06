@@ -1,0 +1,13 @@
+# P110: unbounded scans and outer transport (not a Cover)
+
+Exact literal: 1RB0LF1RC0RB0RD0RF1LE0RD0LA---1LA1RE. Sole F22 fine obligation after V17.
+
+F22P110MacroCore.lean locally checked; five printed theorems use only propext and Quot.sound. Exact parameterized transitions, not empirical extrapolations. B(L,w) is a call and A(L,w) a return. A B scan over k ones moves k zeros to the left. The D scan over j+1 ones in a 1^k 00 1^{j+1} 0 suffix produces a new left block 0^j 1 0^k 1 and calls B on 01R, in k+j+6 transitions. The 010, 000, 0110 cases have their own unbounded laws; return laws reduce one or two left bits at a time.
+
+Most useful reduction: P=101, Q=100. B(L,10 Q^n R) reaches B(P^n L,10R) in 5n steps; A(P^n L,R) reaches A(L,Q^n R) in 5n steps. Thus A(P^n,R) reaches B(P^n,10R) in 10n+3 steps. Outer transport count is irrelevant to the core update.
+
+## Failed abstractions
+
+Finite call-word abstraction that closes P111/P113 does not close P110. Increasing finite B/D scan caps merely relocates spurious bad transitions: 8/8 still reaches 100111111111. Tested call-frame prefix tags, frame-stack depths through eight, parity and length refinements; deeper abstractions reach spurious 0111/10111. Normalization of the outer 100 blocks helps concrete cost but does not remove abstract counterexamples. Reverse exact input/output summary searches with n-grams, capped runs and gap runs failed or hit caps. Exact right words with abstract physical left bit stacks similarly failed. No abstract path is a concrete halting witness.
+
+Next: correlated exact input/output language for core returns, or relational inductive invariant on recursive frames and words. Use the unbounded scan laws rather than rediscovering finite prefix rules. Do not mark the residual closed.
