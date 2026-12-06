@@ -91,7 +91,7 @@ theorem pad_word (n : Nat) (fs : List ExtendedFrame) (bs : List Bool) (T : List 
         change 1::4::(sealBits (List.replicate (n+1) false++[true])++L) =
           1::(List.replicate (n+2) 4++0::1::L)
         rw [pad_sealBits (n+1) true []]
-        rfl
+        simp [sealBits,List.replicate_succ,List.append_assoc]
 
 theorem extendedSize_nil_even (bs : List Bool) (hw : 0<bs.length)
     (hb : bval bs%2=0) :
@@ -189,12 +189,12 @@ theorem pad_fresh_ge (n : Nat) (fs : List ExtendedFrame) (bs : List Bool)
       simp only [padFrames,padBottom,freshReserve_cons,
         ExtendedFrame.kind,FrameKind.reserve,List.length_append,List.length_replicate,Nat.pow_add,
         Nat.mul_assoc]
-      simpa only [Nat.pow_succ,Nat.mul_assoc] using hp (2^xs.length*(freshReserve rest bs-1))
+      simpa only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul,Nat.mul_assoc] using hp (2^xs.length*(freshReserve rest bs-1))
     | sealed xs =>
       simp only [padFrames,padBottom,freshReserve_cons,
         ExtendedFrame.kind,FrameKind.reserve,List.length_append,List.length_replicate,Nat.pow_add,
         Nat.mul_assoc]
-      simpa only [Nat.pow_succ,Nat.mul_assoc] using hp (2^xs.length*(freshReserve rest bs-1))
+      simpa only [Nat.pow_succ,Nat.pow_zero,Nat.one_mul,Nat.mul_assoc] using hp (2^xs.length*(freshReserve rest bs-1))
     | double =>
       simp only [padFrames,padBottom,freshReserve_cons,
         ExtendedFrame.kind,FrameKind.reserve,List.length_replicate]
