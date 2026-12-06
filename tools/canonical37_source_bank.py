@@ -59,6 +59,10 @@ PINNED_OUTER = {
         "size": 59075241,
         "digest": "sha256:33c5f6a8037cc67ddb6bcbe589c492933e221d9f645eea6d35e8f70d69f8fa5f",
     },
+    "raw124_frontier": {
+        "size": 254377789,
+        "digest": "sha256:43ff61e9d9e64e4bc8a71f2c8dd9f748a98c3b01be6d0c3dbadcc533b54aa343",
+    },
     "diagnostics": {
         "size": 52566581,
         "digest": "sha256:9751a474446124b983f011db1e5e5b6d4d91c7cdb6070c98d68dddeacda6c7a9",
@@ -67,6 +71,7 @@ PINNED_OUTER = {
 
 PREFIX_PROVIDER = (
     ("Raw122", "raw122"),
+    ("Raw124ZeroLF", "raw124_frontier"),
     ("Raw124", "raw124"),
     ("Raw108", "raw108"),
     ("Raw106", "raw106"),
@@ -180,6 +185,39 @@ def copy_exact_modules(key: str, modules: list[str], root: Path, generated: Path
             "artifact_digest": metadata["digest"],
             "artifact_member_path": str(source.relative_to(root)),
         })
+
+def copy_raw124_frontier_modules(modules: list[str], root: Path, generated: Path,
+                                 records: dict, meta: dict, checkpoint: dict) -> None:
+    manifest_path = find_one(root, "frontier.manifest.json")
+    manifest = json.loads(manifest_path.read_text())
+    claim = manifest.get("claim") or {}
+    if (claim.get("theorem") != "BB6.Agent2Raw124ZeroLFParentFrontier.parent_cut"
+            or claim.get("parent_table") != "1RB---_1RC---_0RD---_1LD1RE_---1LF_0LF"
+            or manifest["proof_source_revision"] != meta["head_sha"]):
+        raise RuntimeError("Raw124 0LF frontier receipt mismatch")
+    pins = module_object_pins(checkpoint)
+    entries = {item["module"]: item for item in manifest["modules"]}
+    sources = list(root.rglob("*.lean"))
+    for module in modules:
+        entry = entries[module]
+        if entry["olean_sha256"] != pins[module]["olean_sha256"]:
+            raise RuntimeError(f"Raw124 0LF checkpoint object mismatch: {module}")
+        candidates = [p for p in sources if p.stem == module and sha_file(p) == entry["source_sha256"]]
+        if not candidates:
+            raise RuntimeError(f"Raw124 0LF source hash unmatched: {module}")
+        source = sorted(candidates)[0]
+        copy_unique(source, generated, records, {
+            "provider": "raw124_frontier",
+            "producer_run_id": meta["run_id"],
+            "artifact_id": meta["artifact_id"],
+            "artifact_name": meta["name"],
+            "artifact_digest": meta["digest"],
+            "artifact_member_path": str(source.relative_to(root)),
+            "branch_manifest_sha256": sha_file(manifest_path),
+            "branch_olean_sha256": entry["olean_sha256"],
+        })
+        print(f"Recovered {module} from exact Raw124 0LF frontier ({meta['artifact_id']})", flush=True)
+
 
 def copy_prefix_modules(key: str, prefix: str, root: Path, generated: Path,
                         records: dict, metadata: dict, exclude: set[str] | None = None) -> None:
@@ -465,22 +503,47 @@ def main() -> int:
         else:
             groups.setdefault(provider, []).append(module)
 
+    failures = {}
     for key, modules in sorted(groups.items()):
-        root, meta = download_artifact(key, tmp / key)
-        artifact_records[key] = meta
-        if key == "raw124":
-            # Parent archive has no generated sources for some branch modules.
-            present = {p.stem for p in root.rglob("*.lean")}
-            available = [module for module in modules if module in present]
-            absent = [module for module in modules if module not in present]
-            copy_exact_modules(key, available, root, generated, source_records, meta)
+        root = tmp / key
+        try:
+            root, meta = download_artifact(key, root)
+            artifact_records[key] = meta
+            if key == "raw124":
+                # Parent archive has no generated sources for some branch modules.
+                present = {p.stem for p in root.rglob("*.lean")}
+                available = [module for module in modules if module in present]
+                absent = [module for module in modules if module not in present]
+                copy_exact_modules(key, available, root, generated, source_records, meta)
+                shutil.rmtree(root, ignore_errors=True)
+                if absent:
+                    recover_raw124_branch_sources(absent, tmp / "raw124-branch-zips",
+                                                  generated, source_records, artifact_records, checkpoint)
+            elif key == "raw124_frontier":
+                copy_raw124_frontier_modules(modules, root, generated, source_records, meta, checkpoint)
+            else:
+                # A missing module must not conceal the rest of the group's
+                # inventory or suppress independent producer groups.
+                missing = []
+                for module in modules:
+                    try:
+                        copy_exact_modules(key, [module], root, generated, source_records, meta)
+                    except RuntimeError as exc:
+                        missing.append(str(exc))
+                if missing:
+                    raise RuntimeError("; ".join(missing))
+        except (RuntimeError, ValueError, AssertionError, KeyError, OSError, subprocess.CalledProcessError) as exc:
+            failures[key] = str(exc)
+            print(f"Source provider {key} failed: {exc}", file=sys.stderr, flush=True)
+        finally:
             shutil.rmtree(root, ignore_errors=True)
-            if absent:
-                recover_raw124_branch_sources(absent, tmp / "raw124-branch-zips",
-                                              generated, source_records, artifact_records, checkpoint)
-        else:
-            copy_exact_modules(key, modules, root, generated, source_records, meta)
-            shutil.rmtree(root, ignore_errors=True)
+        (output / "source-bank-recovery.json").write_text(json.dumps({
+            "artifacts": artifact_records,
+            "recovered": {module: source_records[module] for module in missing_modules if module in source_records},
+            "failures": failures,
+        }, indent=2) + "\n")
+    if failures:
+        raise RuntimeError(f"Source provider failures (all groups attempted): {failures}")
 
     # Verify the two large generated-module producer artifacts without
     # downloading their multi-gigabyte object closures.
