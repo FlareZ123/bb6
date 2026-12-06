@@ -343,6 +343,7 @@ theorem never (b : Bool) (m : Machine) (hm : compatible (variant b) m) : NeverHa
     have H := zrun_sound (variant b) m hm t paddedZ z' h
     rw [padded_embed] at H
     rw [show t=n+(t-n) by omega,run_append] at H
+    change (run m n blank).bind (run m (t-n)) = some (embed z') at H
     cases he : run m n blank with
     | none => simp [he] at H
     | some c => rfl
