@@ -21,10 +21,11 @@ theorem dormant_first_progress (outer fs : List ExtendedFrame) (x : DormantSpec)
   have hg : GoodWord W := extended_good outer
     (x.word_good (extended_good fs (good_one (good_append (bits_good bs) hT))))
   have hb : 0<x.outerBudget outer fs bs := by
-    by_contra hn
-    have hz : x.outerBudget outer fs bs=0 := by omega
-    rw [hz,tokenReserve_zero] at hfit
-    omega
+    by_cases hn : 0<x.outerBudget outer fs bs
+    · exact hn
+    · have hz : x.outerBudget outer fs bs=0 := by omega
+      rw [hz,tokenReserve_zero] at hfit
+      omega
   by_cases hf : bval x.bits+2*extendedDemand outer 1<2^x.bits.length
   · obtain ⟨gs,ys,k,hl,hp,hkind,hbudget,hiter⟩ :=
       dormant_ordinary x outer fs bs T hT 1 hf
@@ -72,10 +73,11 @@ theorem recovery_progress (s : RecoveryShape) (t : ExtendedToken) (ts : List Ext
       Path K (offer (s.state T) (((t::ts).map ExtendedToken.word).flatten++U))
         (offer (v.state T) ((us.map ExtendedToken.word).flatten++U)) := by
   have hp : 0<t.kind.reserve s.budget := by
-    by_contra hn
-    have hz : t.kind.reserve s.budget=0 := by omega
-    rw [tokenReserve_cons,hz,tokenReserve_zero] at hfit
-    omega
+    by_cases hn : 0<t.kind.reserve s.budget
+    · exact hn
+    · have hz : t.kind.reserve s.budget=0 := by omega
+      rw [tokenReserve_cons,hz,tokenReserve_zero] at hfit
+      omega
   cases s with
   | stable q fs bs =>
     obtain ⟨v,k,hv,hres,hfeed⟩ := stable_recovery_step q fs bs t T hT hvalid.1 hvalid.2 hp

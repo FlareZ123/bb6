@@ -26,9 +26,10 @@ theorem counter_token_word (n : Nat) :
 
 theorem frame_reserve_pos_ge_two (f : FrameKind) {s : Nat}
     (h : 0<f.reserve s) : 2≤s := by
-  by_contra hn
-  have hs : s=0 ∨ s=1 := by omega
-  rcases hs with rfl|rfl <;> cases f <;> simp [FrameKind.reserve] at h
+  by_cases hn : 2≤s
+  · exact hn
+  · have hs : s=0 ∨ s=1 := by omega
+    rcases hs with rfl|rfl <;> cases f <;> simp [FrameKind.reserve] at h
 
 /-- All five recovery tokens at C0, over *arbitrary* stable F frames.
 In addition to a trace, both the actual capacity and the structural
@@ -62,9 +63,10 @@ theorem C0_extended_token (t : ExtendedToken) (fs : List ExtendedFrame) (bs : Li
     simp only [bval_zeros,Nat.add_zero,List.length_replicate] at hc
     refine ⟨gs,ds,13+6*(n+1)+k,by omega,he,?_,?_,?_⟩
     · simp only [ExtendedToken.kind,FrameKind.reserve,gs,hc]
-      rw [show extendedSize fs bs-1=extendedSize us ds by omega]
+      rw [show extendedSize fs bs-1=extendedSize us ds by omega] <;> exact Nat.le_refl _
     · simp only [ExtendedToken.kind,FrameKind.reserve,gs,freshReserve_cons,
         ExtendedFrame.kind,List.length_replicate,hr]
+      exact Nat.le_refl _
     · have H := C0_recover_ones (n+1) ht.tail hg
       rw [show 0::1::(extendedWord us (1::(bitsL ds++T))).tail=0::M from congrArg (List.cons 0) hm] at H
       simpa only [recoveryState,ExtendedToken.c0Mode,counter_token_word,gs,extendedWord,
@@ -75,6 +77,7 @@ theorem C0_extended_token (t : ExtendedToken) (fs : List ExtendedFrame) (bs : Li
     refine ⟨.double::us,ds,13+6*0+k,by omega,he,?_,?_,?_⟩
     · simp only [ExtendedToken.kind,FrameKind.reserve,hc]; omega
     · simp only [ExtendedToken.kind,FrameKind.reserve,freshReserve_cons,ExtendedFrame.kind,hr]
+      exact Nat.le_refl _
     · simpa [recoveryState,ExtendedToken.c0Mode,ExtendedToken.word,pairs,extendedWord,M,hm] using H
   | first =>
     have H := C0_recover_first ht.tail hg

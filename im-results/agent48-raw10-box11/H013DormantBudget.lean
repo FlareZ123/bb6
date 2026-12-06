@@ -56,9 +56,10 @@ theorem ExtendedFrame.actual_zero (f : ExtendedFrame) : f.actual 0=0 := by
 
 theorem DormantSpec.budget_demands (x : DormantSpec) (fs : List ExtendedFrame) (bs : List Bool)
     (h : 0<x.budget fs bs) : x.d.demand<extendedSize fs bs := by
-  by_contra hn
-  have he : extendedSize fs bs-x.d.demand=0 := by omega
-  simp [DormantSpec.budget,DormantSpec.futureSize,he,ExtendedFrame.actual_zero] at h
+  by_cases hn : x.d.demand<extendedSize fs bs
+  · exact hn
+  · have he : extendedSize fs bs-x.d.demand=0 := by omega
+    simp [DormantSpec.budget,DormantSpec.futureSize,he,ExtendedFrame.actual_zero] at h
 
 /-- The activation itself is an exact stable-state transition; the
 outer frames are returned as pending tokens with their original kinds,
@@ -69,7 +70,7 @@ theorem dormant_activate (x : DormantSpec) (outer fs : List ExtendedFrame)
     (hw : 0<x.bits.length)
     (hbad : 2^x.bits.length≤bval x.bits+2*extendedDemand outer 1)
     (hf : x.d.demand<extendedSize fs bs) :
-    ∃ gs cs ts K,
+    ∃ (gs : List ExtendedFrame) (cs : List Bool) (ts : List ExtendedToken) (K : Nat),
       cs.length=bs.length ∧ bval cs%2=bval bs%2 ∧
       (ts.map ExtendedToken.kind).reverse=outer.map ExtendedFrame.kind ∧
       extendedSize gs cs=x.futureSize (extendedSize fs bs) ∧
@@ -103,7 +104,7 @@ activation resource, even through arbitrary outer mixed-radix frames. -/
 theorem dormant_ordinary (x : DormantSpec) (outer fs : List ExtendedFrame)
     (bs : List Bool) (T : List Nat) (hT : GoodWord T) (r : Nat)
     (hf : bval x.bits+2*extendedDemand outer r<2^x.bits.length) :
-    ∃ gs ys K,
+    ∃ (gs : List ExtendedFrame) (ys : List Bool) (K : Nat),
       ys.length=x.bits.length ∧ bval ys%2=bval x.bits%2 ∧
       gs.map ExtendedFrame.kind=outer.map ExtendedFrame.kind ∧
       ({d:=x.d,bits:=ys} : DormantSpec).budget fs bs=x.budget fs bs ∧
@@ -137,9 +138,10 @@ theorem dormant_activate_budget (x : DormantSpec) (outer fs : List ExtendedFrame
         (offer (recoveryState x.frontier (extendedWord gs (1::(bitsL cs++T))))
           ((ts.map ExtendedToken.word).flatten++U)) := by
   have hb : 0<x.budget fs bs := by
-    by_contra hn
-    have hz : x.budget fs bs=0 := by omega
-    simp [DormantSpec.outerBudget,hz,reserveCapacity_zero] at hfit
+    by_cases hn : 0<x.budget fs bs
+    · exact hn
+    · have hz : x.budget fs bs=0 := by omega
+      simp [DormantSpec.outerBudget,hz,reserveCapacity_zero] at hfit
   obtain ⟨gs,cs,ts,k,hl,hp,hkind,hs,hr,hpos,hpath⟩ :=
     dormant_activate x outer fs bs T U hT hw hbad (x.budget_demands fs bs hb)
   refine ⟨gs,cs,ts,k,hl,hp,?_,hpos,hpath⟩
