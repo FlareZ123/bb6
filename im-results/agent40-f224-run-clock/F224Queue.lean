@@ -114,6 +114,24 @@ theorem queueA_iter (m : Nat) (bs : List Bool) :
     rw [he3,he4] at hh
     simpa [t,List.replicate_succ] using hh
 
+theorem aClock_closed (m n : Nat) :
+    aClock m n = 48*m*m+32*m*n+26*m := by
+  induction m generalizing n with
+  | zero => simp [aClock]
+  | succ m ih =>
+    rw [aClock, ih]
+    simp only [Nat.succ_eq_add_one,Nat.mul_add,Nat.add_mul,Nat.mul_one,Nat.one_mul]
+    omega
+
+/-- A closed-form primitive clock for consuming m leading A tiles. -/
+theorem queueA_closed (m : Nat) (bs : List Bool) :
+    MacroChain (cleanQueue (List.replicate m false ++ bs))
+      (cleanQueue (bs ++ List.replicate (2*m) true)) (2*m)
+      (48*m*m+32*m*bs.length+26*m) := by
+  rw [←aClock_closed]
+  exact queueA_iter m bs
+
+#print axioms queueA_closed
 #print axioms queueA_iter
 #print axioms macro_length_growth
 #print axioms macro_clock_bound
