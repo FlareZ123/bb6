@@ -59,7 +59,7 @@ Raw112's earlier sharded recovery failures are superseded by the complete source
 
 ## Route research against the actual current complement
 
-The historical [Canonical37 advisory preflight](../tools/preflight_canonical39_raw.py) uses the [reconstructed Canonical40 manifest](../im-results/agent50-raw47-canonical41/canonical40-raw-index-audit.json) and the three source-accepted predecessor removals. Subtracting the unique literal Raw42 from that list gives the advisory Canonical36 IDs (the exact Lean roster, not this list, is authoritative):
+The [Canonical36 advisory preflight](../tools/preflight_canonical39_raw.py) uses the [reconstructed Canonical40 manifest](../im-results/agent50-raw47-canonical41/canonical40-raw-index-audit.json) and four separately source-accepted removals. Use `--accepted Canonical36` for the latest advisory IDs; the exact Lean roster, not this list, is authoritative:
 
 `0 2 4 6 8 9 10 11 13 15 17 19 21 23 26 30 34 36 38 40 41 43 44 45 46 48 49 54 55 56 131 132 133 134 139 140`.
 
