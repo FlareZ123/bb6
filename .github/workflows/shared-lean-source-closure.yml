@@ -2203,7 +2203,7 @@ jobs:
             node G16GenerateRules.js "$n" > "generated/G16M${id}Rules.lean"
           done
       - name: Generate exact compressed Raw55 OLF990 trace
-        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55OLF990ReplayCover.lean' }}
+        if: ${{ (inputs.root == 'im-results/agent9-raw55-re/Raw55OLF990ReplayCover.lean' || inputs.root == 'im-results/agent9-raw55-re/Raw55OLFBatch1LEFinal.lean') }}
         run: |
           set -euo pipefail
           python im-results/agent9-raw55-re/generate_990_replay.py
@@ -2663,7 +2663,7 @@ jobs:
               provenance+=(--provenance-input im-results/agent49-raw10-box-family/late-source.tar.xz)
             fi
           fi
-          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55OLF990ReplayCover.lean" ]]; then
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55OLF990ReplayCover.lean" || "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55OLFBatch1LEFinal.lean" ]]; then
             provenance+=(--provenance-input im-results/agent9-raw55-re/generate_990_replay.py --provenance-input im-results/agent9-raw55-re/discover_990_trace.cpp)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union169.lean" ]]; then

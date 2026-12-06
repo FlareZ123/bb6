@@ -126,6 +126,7 @@ def generate():
             mod, ns = sweep_modules[i]
             cert[i]=f".proven {ns}.M{i}.table {ns}.M{i}.never"
             modules[i]=mod
+        special_lasts = {}
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
@@ -146,6 +147,18 @@ def generate():
                 assert (i,kind,table)==(14,"Packet14","1RB1RE1RC0LA0RD0RA1LD0RE0LB0LF1LB---")
                 cert[i] = ".proven BB6.Agent9Raw55OLF1LB14.table BB6.Agent9OLF14Bridge.never"
                 modules[i] = "Raw55OLF14Bridge"
+                continue
+            if TAG == "OLF1LE":
+                expected={434:"1RB---1RC0RE0RD1RA1LD0RE0LA0LF1LE1LB",847:"1RB1LA1RC1RE0RD---1LD0RE0RA0LF1LE0LF",990:"1RB---1RC1RB0RD1RA1LD0RE0RB0LF1LE0LF"}
+                assert i in expected and table==expected[i] and kind==f"M{i}"
+                if i==847:
+                    cert[i]=".proven BB6.Agent9Raw55OLF1LE847.table BB6.Agent9Raw55OLF1LE847.never"
+                    modules[i]="Raw55OLF1LE847Grammar"
+                else:
+                    n=84192029983184723 if i==434 else 136333196
+                    cert[i]=f".last {n} (0,true)"
+                    modules[i]="Raw55OLF1LELongChecks"
+                    special_lasts[i]=f"BB6.Agent9OLF1LELongChecks.check{i}"
                 continue
             if TAG == "OLF1RA":
                 assert (i,kind,table)==(874,"Growth874","1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB")
@@ -354,7 +367,7 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
         def inspect(t):
             tag=t[0];stats[tag]+=1
             n=1+sum(inspect(k) for k in t[3]) if tag=="split" else 1
-            if ((tag == "open" and index[t[1]] in long_lasts) or
+            if ((tag == "open" and index[t[1]] in (set(long_lasts)|set(special_lasts))) or
                 (tag == "split" and any(id(k) in long_nodes for k in t[3]))):
                 long_nodes.add(id(t))
             sizes[id(t)]=n
@@ -377,6 +390,8 @@ theorem never{i} (m : Machine) (hm : compatible p{i} m) : NeverHalts m := never 
         def deps(t):
             if t[0]=="open":
                 i = index[t[1]]
+                if i in special_lasts:
+                    return {modules[i]}
                 if i in long_lasts:
                     return {"Raw55IndexedLongQuery"} if long_lasts[i][0] >= 30000 else {"Raw55LongQuery"}
                 return {modules[i]} if i in modules else set()
@@ -427,6 +442,9 @@ theorem c_{name} : zipCheck {B} {p} t_{name} = true :=
   split_checked {p} {n} {slot(s)} k_{name} q_{name} kcheck_{name}
 """
         def local(t,p,name):
+            if t[0]=="open" and index[t[1]] in special_lasts:
+                i=index[t[1]];assert i not in used;used.add(i)
+                return f"def t_{name} : Audit := {cert[i]}\ntheorem c_{name} : zipCheck {B} {p} t_{name} = true := {special_lasts[i]} {p} (by decide)\n"
             if t[0] == "open" and index[t[1]] in long_lasts:
                 i = index[t[1]]
                 steps, s = long_lasts[i]

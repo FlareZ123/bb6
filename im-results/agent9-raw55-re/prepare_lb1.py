@@ -81,6 +81,15 @@ def auto_batch(ids):
                 assert missing==[[14,literal]] and "14" not in spec["counters"]
                 spec["counters"]["14"]=[literal,"Packet14"]
                 missing=[]
+            if batch=="Raw55OLFBatch1LEFinal":
+                assert tag=="OLF1LE" and rid==47421468835
+                expected=[[434,"1RB---1RC0RE0RD1RA1LD0RE0LA0LF1LE1LB"],[847,"1RB1LA1RC1RE0RD---1LD0RE0RA0LF1LE0LF"],[990,"1RB---1RC1RB0RD1RA1LD0RE0RB0LF1LE0LF"]]
+                assert sorted(missing)==expected
+                for i,literal in expected:
+                    assert str(i) not in spec["counters"]
+                    spec["counters"][str(i)]=[literal,f"M{i}"]
+                spec["bound"]=84192029983184729
+                missing=[]
             if batch=="Raw55OLF1RAFinal":
                 assert tag=="OLF1RA" and rid==46846668610
                 literal="1RB0LE1RC1LF0RD---1LD0RE1RD0LF1RA0LB"
@@ -114,6 +123,7 @@ def auto_batch(ids):
     if is_rd:
         assert set(complete)=={"RD0E"+c for c in ("0LF","0RF","1LA","1LB","1LF","1RF")}
     tags=sorted(complete)
+    branch_bound = 84192029983184729 if batch=="Raw55OLFBatch1LEFinal" else 55000
     lines=["import Raw55"+tag+"Data" for tag in tags]
     lines += ["set_option maxRecDepth 100000","set_option maxHeartbeats 0",
               "namespace BB6.Agent9"+batch,
@@ -164,7 +174,7 @@ def auto_batch(ids):
               "    | true => exact Or.inl (selected_sound e.2 hh m hq)"]
     lines += [f"#print axioms literal{i}" for i in range(len(tags))]
     lines += ["#print axioms selected_sound","#print axioms removed_count","#print axioms remaining_count","#print axioms refined","end BB6.Agent9"+batch]
-    (root/(batch+"Generated.lean")).write_text("\n".join(lines)+"\n")
+    (root/(batch+"Generated.lean")).write_text("\n".join(lines).replace("WeightedBound 55000",f"WeightedBound {branch_bound}")+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
 if batch.startswith(("Raw55RE1Batch","Raw55OLFBatch")) or batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55OLF1RAFinal","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
