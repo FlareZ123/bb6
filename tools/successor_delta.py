@@ -27,8 +27,33 @@ STAGES = {
     49: (35, 34, "agent49-raw49-integration", "Raw49AfterCanonical35Conditional",
          "Raw49KernelBridge", "Raw49Canonical34AfterRaw43KernelBridge",
          "canonical34-raw49-after-raw43.json"),
+    46: (34, 33, "agent12-raw46", "Raw46AfterCanonical34Conditional",
+         "Raw46KernelBridge", "Raw46Canonical33AfterRaw49",
+         "canonical33-raw46-after-raw49.json"),
 }
-AGENT_BY_RAW = {42: "Agent10", 43: "Agent25", 49: "Agent49"}
+AGENT_BY_RAW = {42: "Agent10", 43: "Agent25", 49: "Agent49", 46: "Agent12"}
+PREDECESSOR_RECEIPT_KEY = {
+    43: "raw42_predecessor_sha256",
+    49: "raw43_predecessor_sha256",
+    46: "raw49_predecessor_sha256",
+}
+RAW46_CLAIM = {
+    "theorem": "BB6.Agent12Raw46.cover",
+    "parent_table": "1RB---_1RC---_0RD---_1LD0LC_------_------",
+    "weighted_bound": 120000,
+}
+RAW46_MEMBERSHIP = "Raw46Canonical37Conditional"
+
+def validate_raw46_parent(receipt, manifest):
+    parent = receipt["raw46_parent"]
+    require({k: parent.get(k) for k in RAW46_CLAIM} == RAW46_CLAIM,
+            "wrong exact Raw46 parent receipt")
+    require(manifest.get("claim") == RAW46_CLAIM, "wrong exact Raw46 parent manifest")
+    require(parent.get("run_id") == 47368274713 and parent.get("artifact_id") == 15859157581,
+            "wrong pinned Raw46 parent producer")
+    require(manifest.get("workflow", {}).get("run_id") == str(parent["run_id"]),
+            "wrong Raw46 manifest producer run")
+
 
 
 def require(ok, message):
@@ -99,7 +124,7 @@ def inventory(root):
             if p.is_file() and p != root / "delta.json"}
 
 
-def verify_delta(directory, pin, prev_pin, remaining, objects):
+def verify_delta(directory, pin, prev_pin, remaining, objects, prev_receipt=None):
     path = directory / "delta.json"
     require(sha(path) == pin, f"delta pin mismatch: {directory}")
     d = read(path)
@@ -123,6 +148,26 @@ def verify_delta(directory, pin, prev_pin, remaining, objects):
             receipt["axioms"] == d["axioms"] and
             receipt["root_sha256" if raw == 42 else "root_olean_sha256"] == d["root_sha256"],
             "source receipt mismatch")
+    require(d["theorem"] in d["axioms"] and all(set(a) <= ALLOWED for a in d["axioms"].values()),
+            "receipt axiom gate failed")
+    if raw != 42 and prev_receipt is not None:
+        require(receipt[PREDECESSOR_RECEIPT_KEY[raw]] == prev_receipt,
+                "wrong predecessor receipt")
+    if raw == 46:
+        mf = directory / "evidence" / "parent-manifest.json"
+        require(sha(mf) == receipt["raw46_parent"]["manifest_sha256"],
+                "Raw46 parent manifest pin mismatch")
+        validate_raw46_parent(receipt, read(mf))
+        require(d["parent"] == receipt["raw46_parent"], "Raw46 parent receipt mismatch")
+        replay = read(directory / "evidence" / "replay" / "report.json")
+        require(replay["complete"] and replay["staged_root"] == receipt["raw46_transport"]["staged_root"],
+                "Raw46 transport mismatch")
+        by_module = {e["module"]: e for e in d["new_modules"]}
+        for module in (RAW46_MEMBERSHIP, stage[3], stage[4], final):
+            require(module in by_module and by_module[module]["source_kind"] == "checked-source",
+                    f"missing Raw46 checked source: {module}")
+            require(by_module[module]["olean_sha256"] == receipt["source_roots"][module + ".olean"],
+                    f"Raw46 checked object receipt mismatch: {module}")
     require(d["predecessor_objects"] == objects, "delta base inventory mismatch")
     added = {}
     for e in d["new_modules"]:
@@ -143,7 +188,8 @@ def load_chain(base, base_pin, deltas, pins):
     prev_pin, remaining = base_pin, 37
     chain = []
     for directory, pin in zip(deltas, pins):
-        d, objects = verify_delta(directory, pin, prev_pin, remaining, objects)
+        d, objects = verify_delta(directory, pin, prev_pin, remaining, objects,
+                                  chain[-1]["source_receipt_sha256"] if chain else None)
         chain.append(d)
         prev_pin, remaining = pin, d["remaining_residual_count"]
     return objects, chain
@@ -233,8 +279,7 @@ def export(args):
     if raw == 42:
         require(receipt["canonical37_predecessor"]["manifest_sha256"] == args.base_pin, "unauthenticated base pin")
     else:
-        predecessor_key = {43: "raw42_predecessor_sha256",
-                           49: "raw43_predecessor_sha256"}[raw]
+        predecessor_key = PREDECESSOR_RECEIPT_KEY[raw]
         require(receipt[predecessor_key] == chain[-1]["source_receipt_sha256"],
                 "wrong predecessor receipt")
     require(receipt["source_revision"] == subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
@@ -253,6 +298,9 @@ def export(args):
     manifests = list(args.parent_artifact.resolve().rglob("manifest.json"))
     require(len(manifests) == 1 and sha(manifests[0]) == parent["manifest_sha256"], "parent manifest pin mismatch")
     manifest = read(manifests[0])
+    if raw == 46:
+        validate_raw46_parent(receipt, manifest)
+    producer_root = manifests[0].parent / "compiled" if raw == 46 else manifests[0].parent
     producer = {e["module"]: e for e in manifest["modules"]}
     require(len(producer) == manifest["module_count"], "producer manifest duplicates")
     copy(manifests[0], meta / "parent-manifest.json")
@@ -260,13 +308,14 @@ def export(args):
     # these compress well and allow reconstruction after artifact expiration.
     for module, e in sorted(producer.items()):
         rel = module_path(module).with_suffix(".lean")
-        src = manifests[0].parent / rel
+        src = producer_root / rel
         require(sha(src) == e["source_sha256"], f"producer source mismatch {module}")
         copy(src, output / "producer-sources" / rel)
     replay = work / f"raw{raw}-kernel-replay"
     report = read(replay / "report.json")
     require(report["complete"], "incomplete native replay")
-    require(report["staged_root"] == receipt["transport"]["staged_root"], "replay root mismatch")
+    transport_key = "raw46_transport" if raw == 46 else "transport"
+    require(report["staged_root"] == receipt[transport_key]["staged_root"], "replay root mismatch")
     stages = {c["stage"]: c for c in report.get("chunks", [])}
     for p in sorted(replay.glob("*")):
         if p.is_file() and (p.name in {"report.json", "relocation.txt", "module-index.jsonl", "producer-objects.txt", "affected-objects.txt"} or p.name.endswith((".imports.txt", ".objects.txt"))):
@@ -284,6 +333,13 @@ def export(args):
     if raw == 49:
         exact_sources["Raw49Canonical37Membership"] = (
             repo / "im-results" / "agent19-raw49-c80" / "Raw49Canonical37Membership.lean")
+    if raw == 46:
+        exact_sources[RAW46_MEMBERSHIP] = repo / "im-results" / folder / (RAW46_MEMBERSHIP + ".lean")
+        for module, source in exact_sources.items():
+            require(source.is_file(), f"missing Raw46 checked source: {module}")
+            rel = module_path(module).as_posix()
+            require(rel in added and sha(actual[rel]) == receipt["source_roots"][rel],
+                    f"Raw46 checked object receipt mismatch: {module}")
     entries = []
     for rel in added:
         module = Path(rel).with_suffix("").as_posix().replace("/", ".")
@@ -339,7 +395,8 @@ def export(args):
     d["files"] = inventory(output)
     write(output / "delta.json", d)
     pin = sha(output / "delta.json")
-    verify_delta(output, pin, d["predecessor_manifest_sha256"], before, objects)
+    verify_delta(output, pin, d["predecessor_manifest_sha256"], before, objects,
+                 chain[-1]["source_receipt_sha256"] if chain else None)
     print(f"PASS: Canonical{after} additive delta ({len(entries)} modules); delta.json sha256={pin}", flush=True)
 
 
