@@ -258,5 +258,17 @@
     15942895813,
     "7b1ee3ad893b2ede1f0eb9b6e5f2e4431328ea663fadfbdf60d98cea6ca83009",
     "F21MixedRadixProof"
+  ],
+  "join6v9": [
+    47543842727,
+    15943066383,
+    "23e46b481433d76211781b8cfb095398dbab79be93a12112a2262284cd814b5b",
+    "Agent10Raw133Join6V9"
+  ],
+  "f23": [
+    47557649192,
+    15949360276,
+    "501808b513beb7a474ef70aeb3c6b24aebc9065d179fbc6bd9be4faeb518685d",
+    "Agent10Raw133F23"
   ]
 }

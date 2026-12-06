@@ -114,8 +114,38 @@ def v9(f05,inputs,merged,out,f06,f1ra,f07,f02,f13,f11,f01,f21):
     assert {"Agent10Raw133F21","F21ThreeTokenProof","F21AlternatingOdometer","F21MixedRadixProof","Agent30Raw133F01Closed","Agent10Raw133F11"}<=set(data["precompiled_core"]["reused_modules"])
     print("UNCONDITIONAL FIVE-HOLE COVER F21; SIX-HOLE CUT V9: 12 residual ordinary children; labelled mass 117187500",flush=True)
 
+def v10(f05,inputs,merged,out,f06,f1ra,f07,f02,f13,f11,f01,f21,f23):
+    """Consume the accepted F23 parent and V9 closure, without new discovery."""
+    for key in ("join6v9","f23"):
+        base.fetch_pin(key,inputs/key)
+    prepare05(f05)
+    split(f13/"21/Raw133A10F13X21Far009.lean")
+    import json,hashlib
+    repair=json.loads((f11/"sentinel-repair.json").read_text())
+    assert repair["producer_run"]==47276463215 and len(repair["repaired"])==24
+    for name,pin in repair["repaired"].items():
+        assert hashlib.sha256((f11/name).read_bytes()).hexdigest()==pin["repaired_sha256"]
+    sources=[folder/m for folder in (f05,f06,f1ra,f07,f02,f13,f11,f01,f21,f23) for m in base.IDS]
+    prov=[base.PINS_FILE,HERE/"join6_f13_ci.py",HERE/"split_far_bank.py",
+          HERE/"join6_f05_ci.py",f11/"sentinel-repair.json",HERE/"f01_last_macro.cjs"]
+    for move in base.IDS:
+        if move!="18":
+            directory,recipe=base.prepare(move)
+            sources.append(directory);prov.append(recipe)
+    base.run("python3","im-results/agent30-h272-compressed-certificate/generate_rank_cut_shards.py")
+    base.run("node",HERE/"emit_ancestor.cjs",4)
+    sources.append(HERE/"generated-ancestor4")
+    merge(inputs,merged,2)
+    roots=[HERE/"Agent10Raw133Join6V10.lean"]
+    names=["BB6.Agent10Raw133Join6V10."+x for x in ("f23_identity","checked","frontier_count","frontier_mass","frontier_exact","six_hole_cover_of_remaining")]
+    data=g.compile_sources(roots,out,sources,base.bundle(merged),prov,names,jobs=2)
+    assert {"Agent10Raw133F23","F23LateQuery","Agent10Raw133F21Closed","Agent30Raw133F01Closed","Agent10Raw133F11","Agent10Raw133Join5"}<=set(data["precompiled_core"]["reused_modules"])
+    print("UNCONDITIONAL FIVE-HOLE COVER F23; SIX-HOLE CUT V10: 11 residual ordinary children; labelled mass 107421875",flush=True)
+
 if __name__=="__main__":
-    if sys.argv[1]=="v9":
+    if sys.argv[1]=="v10":
+        v10(*(Path(x) for x in sys.argv[2:]))
+    elif sys.argv[1]=="v9":
         v9(*(Path(x) for x in sys.argv[2:]))
     elif sys.argv[1]=="v8":
         v8(*(Path(x) for x in sys.argv[2:]))

@@ -8,7 +8,6 @@ import Agent10Raw133F13
 import Agent10Raw133F11
 import Agent30Raw133F01Closed
 import Agent10Raw133F21Closed
-import Agent10Raw133F08
 import Agent10Raw133F23
 
 namespace BB6.Agent10Raw133Join6V10
@@ -33,7 +32,7 @@ def cut : Cut := .split 6 (5,true) (byCutMove [
 .bounded BB6.Agent10Raw133F05.parent 1000000 (fun m hm => BB6.Agent10Raw133F05.cover.sound m hm),
 .bounded BB6.Agent10Raw133F06.parent 1000000 (fun m hm => BB6.Agent10Raw133F06.cover.sound m hm),
 .bounded BB6.Agent10Raw133F07.parent 1000000 (fun m hm => BB6.Agent10Raw133F07.cover.sound m hm),
-.bounded BB6.Agent10Raw133F08.parent 1000000 (fun m hm => BB6.Agent10Raw133F08.cover.sound m hm),
+.unresolved,
 .unresolved,
 .unresolved,
 .bounded BB6.Agent10Raw133F11.parent 1000000 (fun m hm => BB6.Agent10Raw133F11.cover.sound m hm),
@@ -52,6 +51,7 @@ def cut : Cut := .split 6 (5,true) (byCutMove [
 
 def targetTables : List PartialMachine := [
 child ⟨false,false,3⟩,
+child ⟨false,true,2⟩,
 child ⟨false,true,3⟩,
 child ⟨false,true,4⟩,
 child ⟨true,false,2⟩,
@@ -72,12 +72,12 @@ theorem f01_identity : child ⟨false,false,1⟩ = BB6.Agent30Raw133F01.parent :
 theorem f21_identity : child ⟨true,true,3⟩ = BB6.Agent10Raw133F21.parent :=
   tableOK_sound _ _ (by decide +kernel)
 
-theorem f08_identity : child ⟨false,true,2⟩ = BB6.Agent10Raw133F08.parent := tableOK_sound _ _ (by decide +kernel)
-theorem f23_identity : child ⟨true,true,5⟩ = BB6.Agent10Raw133F23.parent := tableOK_sound _ _ (by decide +kernel)
+theorem f23_identity : child ⟨true,true,5⟩ = BB6.Agent10Raw133F23.parent :=
+  tableOK_sound _ _ (by decide +kernel)
 
 theorem checked : check (2^280) parent 6 cut = true := by decide +kernel
-theorem frontier_count : frontier.length = 10 := by decide +kernel
-theorem frontier_mass : openMass 6 6 cut = 97656250 := by decide +kernel
+theorem frontier_count : frontier.length = 11 := by decide +kernel
+theorem frontier_mass : openMass 6 6 cut = 107421875 := by decide +kernel
 theorem frontier_exact : frontier.all (fun e => targetTables.any (fun t => tableOK e.2 t)) = true := by decide +kernel
 
 theorem six_hole_cover_of_remaining
@@ -97,7 +97,6 @@ theorem six_hole_cover_of_remaining
 #print axioms f11_identity
 #print axioms f01_identity
 #print axioms f21_identity
-#print axioms f08_identity
 #print axioms f23_identity
 #print axioms checked
 #print axioms frontier_count
