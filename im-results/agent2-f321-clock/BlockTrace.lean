@@ -15,7 +15,7 @@ theorem hfRun_prepend {n a d A D B C : Nat}
   | nil =>
       exact HFRun.step (HFRun.nil a d) hm
   | @step n x y X Y B C hpre hlast ih =>
-      simpa [Nat.add_assoc] using HFRun.step ih hlast
+      simpa [Nat.add_assoc] using HFRun.step (ih hm) hlast
 
 /-- A homogeneous High block can be prepended to any H/F suffix. -/
 theorem HighTrace.prependToHFRun {j n a d t u A D B C : Nat}
@@ -28,9 +28,9 @@ theorem HighTrace.prependToHFRun {j n a d t u A D B C : Nat}
       have hm : HFMove (r+d+2) d r (2*d+3) := by
         unfold HFMove
         left
-        exact ⟨by omega,rfl,rfl⟩
+        exact ⟨by omega,by omega,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
-      simpa [Nat.add_assoc] using hrun
+      convert hrun using 1 <;> omega
 
 /-- A homogeneous Far block can be prepended to any H/F suffix. -/
 theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
@@ -43,7 +43,7 @@ theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
       have hm : HFMove a d (4*a+6) (d-3*a) := by
         unfold HFMove
         right
-        exact ⟨hguard,rfl,rfl⟩
+        exact ⟨by omega,hguard,rfl,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
       simpa [Nat.add_assoc] using hrun
 
@@ -97,7 +97,7 @@ theorem HFRun.toBlockTrace {n a d A D : Nat}
         exact ⟨t+highCost D,by simpa [Nat.add_assoc] using hnew⟩
       · rcases hF with ⟨hlo,hhi,rfl,rfl⟩
         have hsingle : FarTrace 1 A D (farCost A D) (4*A+6) (D-3*A) := by
-          simpa using FarTrace.cons hlo (FarTrace.nil (4*A+6) (D-3*A))
+          simpa using FarTrace.cons hhi (FarTrace.nil (4*A+6) (D-3*A))
         have hone : HFBlockTrace 1 (farCost A D) A D (4*A+6) (D-3*A) :=
           HFBlockTrace.far hsingle (HFBlockTrace.nil _ _)
         have hnew := hblocks.append hone
