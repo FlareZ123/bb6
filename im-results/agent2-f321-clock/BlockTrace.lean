@@ -21,7 +21,7 @@ theorem hfRun_prepend {n a d A D B C : Nat}
 theorem HighTrace.prependToHFRun {j n a d t u A D B C : Nat}
     (h : HighTrace j a d t A D) (g : HFRun n A D B C) :
     HFRun (j+n) a d B C := by
-  induction h with
+  induction h generalizing n B C with
   | nil =>
       simpa using g
   | @cons r d j t A D ht ih =>
@@ -36,7 +36,7 @@ theorem HighTrace.prependToHFRun {j n a d t u A D B C : Nat}
 theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
     (h : FarTrace j a d t A D) (g : HFRun n A D B C) :
     HFRun (j+n) a d B C := by
-  induction h with
+  induction h generalizing n B C with
   | nil =>
       simpa using g
   | @cons a d j t A D hguard ht ih =>
@@ -106,7 +106,7 @@ theorem HFRun.toBlockTrace {n a d A D : Nat}
 /-- Conversely, each weighted block trace expands to the original H/F run. -/
 theorem HFBlockTrace.toHFRun {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : HFRun n a d A D := by
-  induction h with
+  induction h generalizing B C with
   | nil a d =>
       exact HFRun.nil a d
   | high hb hr ih =>
@@ -117,7 +117,7 @@ theorem HFBlockTrace.toHFRun {n t a d A D : Nat}
 /-- The block decomposition preserves the exact weighted source Trace. -/
 theorem HFBlockTrace.toTrace {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : Trace a d t A D := by
-  induction h with
+  induction h generalizing B C with
   | nil a d =>
       exact Trace.nil a d
   | high hb hr ih =>
