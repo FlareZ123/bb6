@@ -12,6 +12,7 @@ This folder contains a source-checked bridge from the one-hole literal's blank r
 - `BlockTrace.lean` proves the original H/F suffix relation is equivalent to a sequence of nonempty weighted High/Far blocks.
 - `RootBlockTrace.lean` attaches that weighted block representation to the root's last-anchor decomposition.
 - `BlockMerge.lean` proves adjacent High/High and Far/Far blocks can be coalesced without changing their total source-move count or weighted clock.
+- `HighResetPhase.lean` proves the Middle reset's next phase is 2 exactly when the High exit gap is odd.
 
 Source-closure and axiom audits:
 - ClockSource: [47617951170](https://github.com/FlareZ123/bb6/actions/runs/47617951170)
@@ -20,6 +21,7 @@ Source-closure and axiom audits:
 - BlockTrace: [47621062696](https://github.com/FlareZ123/bb6/actions/runs/47621062696)
 - RootBlockTrace: [47621307600](https://github.com/FlareZ123/bb6/actions/runs/47621307600)
 - BlockMerge: [47621540838](https://github.com/FlareZ123/bb6/actions/runs/47621540838)
+- HighResetPhase: [47621944303](https://github.com/FlareZ123/bb6/actions/runs/47621944303)
 
 The accepted theorems use only the standard profile `propext`, `Classical.choice`, and `Quot.sound`.
 
