@@ -10,6 +10,8 @@ from unittest.mock import patch
 from successor_delta import (STAGES, AGENT_BY_RAW, PREDECESSOR_RECEIPT_KEY,
                              RAW46_CLAIM, RAW46_MEMBERSHIP, export, materialize, sha, write)
 
+from immutable_object_views import merge_objects, digest
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -78,7 +80,8 @@ class SuccessorTest(unittest.TestCase):
                     stages = [{'stage': staged, 'source_modules': [ordinary], 'olean_sha256': sha(linked / (staged + '.olean'))}]
                 else:
                     staged = ordinary
-                    shutil.copy2(obj, linked / obj.name)
+                    self.assertEqual(merge_objects(producer_sources, linked), 1)
+                    self.assertTrue(obj.samefile(linked / obj.name))
                     stages = []
                 write(replay / 'report.json', {'complete': True, 'staged_root': staged, 'chunks': stages})
                 cond_folder = 'agent24-raw49-canonical35' if raw == 49 else folder
@@ -128,6 +131,9 @@ class SuccessorTest(unittest.TestCase):
                             export(args)
                         write(path, receipt)
                     export(args)
+                # Every archived object must share the accepted inode; no duplicate disk copy.
+                for archived in (out / "objects").rglob("*.olean"):
+                    self.assertTrue(archived.samefile(linked / archived.relative_to(out / "objects")))
                 deltas.append(out)
                 pins.append(sha(out / 'delta.json'))
                 predecessor = final
@@ -135,6 +141,12 @@ class SuccessorTest(unittest.TestCase):
             chain = materialize(pristine, base_pin, deltas, pins, fresh)
             self.assertEqual(chain[-1]['remaining_residual_count'], 33)
             self.assertTrue((fresh / (predecessor + '.olean')).is_file())
+            self.assertTrue((fresh / "Base.olean").samefile(pristine / "Base.olean"))
+            final_rel = predecessor + ".olean"
+            self.assertTrue((fresh / final_rel).samefile(deltas[-1] / "objects" / final_rel))
+            baseline = digest(deltas[-1] / "objects" / final_rel)
+            shutil.rmtree(fresh)
+            self.assertEqual(digest(deltas[-1] / "objects" / final_rel), baseline)
             with self.assertRaisesRegex(ValueError, 'delta pin mismatch'):
                 materialize(linked, base_pin, deltas, pins[:-1] + ['0'*64], root / 'badpin')
             with self.assertRaisesRegex(ValueError, 'wrong predecessor manifest'):

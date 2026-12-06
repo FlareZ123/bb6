@@ -18,6 +18,8 @@ import shutil
 import subprocess
 import tempfile
 
+from immutable_object_views import hardlink_object, require_space, allocated_inventory
+
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 STAGES = {
     42: (37, 36, "agent10-raw42-after-raw47", "Raw42AfterCanonical37Conditional",
@@ -92,12 +94,7 @@ def copy(src, dst):
 
 
 def link(src, dst):
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    require(not dst.exists(), f"refusing to replace {dst}")
-    try:
-        os.link(src, dst)
-    except OSError:
-        shutil.copy2(src, dst)
+    hardlink_object(src, dst)
 
 
 def base_objects(base, manifest_pin):
@@ -226,6 +223,7 @@ def audit_import(linked, root, axioms, log):
 def materialize(base, base_pin, deltas, pins, target):
     objects, chain = load_chain(base, base_pin, deltas, pins)
     target.mkdir(parents=True, exist_ok=False)
+    require_space(target, "before fresh import view")
     base_map = base_objects(base, base_pin)
     for rel in base_map:
         link(base / rel, target / rel)
@@ -291,6 +289,9 @@ def export(args):
     added = sorted(set(actual) - set(objects))
     require(root in added, "root absent from additive delta")
     output.mkdir(parents=True, exist_ok=False)
+    if output.stat().st_dev != linked.stat().st_dev:
+        raise OSError("delta output and accepted object bank must share a filesystem")
+    require_space(output, "before successor delta export")
     meta = output / "evidence"
     meta.mkdir()
     copy(receipt_path, meta / receipt_name)
@@ -370,7 +371,7 @@ def export(args):
             source_rel = Path("producer-sources") / module_path(module).with_suffix(".lean")
             source_out = output / source_rel
             kind = "producer-source"
-        copy(actual[rel], output / "objects" / rel)
+        link(actual[rel], output / "objects" / rel)
         entries.append({"module": module, "olean_sha256": digest, "imports": imports,
                         "source_kind": kind, "source_path": source_rel.as_posix(), "source_sha256": sha(source_out)})
     require(all(m in producer for stage in stages.values() for m in stage["source_modules"]),
@@ -385,7 +386,8 @@ def export(args):
          "files": inventory(output)}
     write(output / "delta.json", d)
     pin = sha(output / "delta.json")
-    with tempfile.TemporaryDirectory(prefix="successor-reimport-") as temp:
+    allocated_inventory(linked, output, work, args.parent_artifact)
+    with tempfile.TemporaryDirectory(prefix="successor-reimport-", dir=output.parent) as temp:
         fresh = Path(temp) / "linked"
         materialize(linked, args.base_pin, prior + [output], args.delta_pin + [pin], fresh)
         copy(fresh / "import-audit.log", meta / "import-audit.log")

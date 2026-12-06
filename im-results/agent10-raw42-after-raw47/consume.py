@@ -586,6 +586,7 @@ end BB6.Agent10Raw42KernelBridge
 """,
         encoding="utf-8",
     )
+    assert not (linked / "Raw42KernelBridge.olean").exists()
     bridge_root, bridge_profiles = a29.raw39.source_check(
         bridge_source,
         linked,
@@ -614,6 +615,7 @@ end BB6.Agent10Raw42KernelBridge
     )
     assert PARENT_LITERAL not in text and FINAL_PARENT_THEOREM not in text
     final_source.write_text(text, encoding="utf-8")
+    assert not (linked / "Raw42Canonical36AfterRaw47.olean").exists()
     final_root, final_profiles = a29.raw39.source_check(
         final_source,
         linked,
