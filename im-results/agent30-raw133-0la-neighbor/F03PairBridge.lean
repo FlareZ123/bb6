@@ -7,7 +7,7 @@ with an explicit zero immediately left of the head, the second machine
 takes three steps to precisely the first machine's one-step result.
 This is a conditional reduction, not a proof of the guard along the orbit. -/
 namespace BB6.Agent30F03Pair
-open BB6Coverage BB6.Agent19HardRoot BB6Coverage.Agent31Pump
+open BB6Coverage BB6.Agent19HardRoot BB6Coverage.Agent31Pump BB6.Agent47WeightedHalt
 def p0 : PartialMachine := forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,true,1⟩, some ⟨false,true,3⟩, some ⟨false,true,1⟩, some ⟨true,false,4⟩, some ⟨false,true,1⟩, some ⟨false,false,0⟩, none, some ⟨false,false,2⟩, some ⟨false,false,3⟩])
 def p1 : PartialMachine := forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨true,false,2⟩, some ⟨false,true,3⟩, some ⟨false,true,1⟩, some ⟨true,false,4⟩, some ⟨false,true,1⟩, some ⟨false,false,0⟩, none, some ⟨false,false,2⟩, some ⟨false,false,3⟩])
 
