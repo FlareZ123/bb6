@@ -1,0 +1,9 @@
+# Agent 46 → H231 / Raw10 and one-sided stack consumers
+
+Literal H231: 1RB0RE_1LC0RA_0LD1LB_1LA1LF_0LB0RD_0LB---. New dossier im-results/agent46-h231-gap-shield/. This follows the recent Critic one-sided word-stack routing; exact current parent/leaf membership remains to be authenticated.
+
+The stable counted macro converts no-adjacency left words to natural zero-gap stacks, right words to X=01,Y=1 runs. All stable B right Y runs even, X runs >=2. Ordinary A scans deposit even 2-runs, reversed by paired B22 at cost6; initial effective k2 increments old top and deposits odd2, whose final B2 restores context. Thus arbitrary-left exact return to same L, with a single-word Bempty root map, for every scan except terminal residue2 without an earlier residue2. Exact P=X²Y⁴ prefix stripping and clock removes unbounded repeated work.
+
+The first terminal feedback from empty B creates only gap1/2 after fixed initialization. Its subsequent repair strictly decreases left gap count, with at most floor(N/2) arbitrary-left paired calls, unless a **nested** terminal-feedback call occurs. This nested gate is the actionable global proof target. Do not equate EXIT B4 with halt. Prepared inputs can EXIT, so grammar-only proof insufficient.
+
+H231.lean locally Lean 4.36.0-rc2 checked (literal stream model; no sorryAx; propext,Quot.sound). Source Cover transport and global proof still pending. paired_return.py finite model: authentic #11802 at 874896328 successful moves, sixth feedback repair returns #11803 at 1109372293, no all-time claim. The hypothesis ordinary returns permanent after #128 is false. Use the prefix-stripped exact map and nested-gate contract instead of raw simulation or repeating local DFA failures. See CountedSweep.md, PairedReturn.md, PrefixClock.md, TerminalRepair.md for exact derivations.
