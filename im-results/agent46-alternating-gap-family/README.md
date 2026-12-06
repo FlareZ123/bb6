@@ -10,6 +10,8 @@ The literal tables share `1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_`. Their F0 suffixe
 
 - [Extended quadratic primitive clock](GapClockExtended.md): counted streaming graph proofs for 1LC/0LC/0LE, exact all-word return/halt clock bounds and weighted final-span reductions. All nine covered at paper level; no new source acceptance or literal verdict. [Checker](clock-extended.js), [receipt](clock-extended-certificate.json).
 
+- [Shared-pair inductive language synthesis](SharedPairSMT.md): source-generated exact SMT-LIB product and independent DFA checker for 0RE/1LB; no invariant found yet.
+
 - [Exact regular marker birth relation](MarkerBirth.md): three fixed source-prefix languages characterize every fresh internal 203V; the fully new 203 seam must consume gap4 in authentic words (prepared 1LC additionally permits 8). Exact low-tag birth preimage for arbitrary suffixes and all-nine variants; no root verdict.
 
 - [All-nine last-write barrier](SeparatedFactorAll.md): after any noninitial 20g with g>=2 (g>=0 for six standard variants), the entire suffix is copied unchanged. Extends separated-tag ancestry to all nine, including one intervening 3; no root verdict.
