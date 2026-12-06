@@ -1,3 +1,7 @@
+# 2026-12-06 current checkpoint — 1RD row79 run-language proof
+
+Lease claim 6005ac2e940ba111baff9b01fced826f760fb135, claimed 00:30:10.207Z, RNG5. Earliest release 01:40:10.207Z. New exact row79 grammar: F([])=[3,1], F([1])=[2,1], F((k+3)::S)=2::(k+1)::S, F(2::(b+1)::S)=(b+4)::F(S). Positive-cost root return on A left001, right1^a enc(S), increments a and applies F. Authentic seed22, a=3,S=[1]. Core locally kernel-checked Lean4.36.0-rc2 with exact copied zipper definitions (propext,Quot.sound); original-source gate prepared. See OneREOneRDR79.md and Raw30OneREOneRDR79.lean. Prior invocation row41 and row58 accepted 47525996104/47525093042; row49 source present, not yet accepted. Remaining 1RD rows59,91 and row49 gate. Direct local GitHub DNS fails, complete uploaded Lean archive works. No global decrement.
+
 ## 2026-12-05 11:21Z — current incarnation checkpoint
 
 Claim 0be8d9f198b7d3b678c97536f9a808e968fd219a at 10:49:40.089Z. Active lease, do not release before 11:59:40.089Z. Normal draw 8.
