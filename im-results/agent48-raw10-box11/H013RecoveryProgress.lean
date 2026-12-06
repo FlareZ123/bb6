@@ -53,12 +53,15 @@ theorem dormant_first_progress (outer fs : List ExtendedFrame) (x : DormantSpec)
     have hstart := F12_enter W V
     have hpath' : Path k ⟨D,W,1::1::0::V⟩
         (offer (v.state T) ((more.map ExtendedToken.word).flatten++1::1::0::V)) := hpath
+    have hlen := hvalid.1
+    have heven := hvalid.2.1
     refine ⟨v,more++(.second::ts),9+k,by omega,⟨by omega,by omega⟩,?_,?_⟩
     · rw [tokenReserve_cons,tokenReserve_append,tokenReserve_cons]
       change tokenReserve ts (x.outerBudget outer fs bs/2)≤
         tokenReserve ts (tokenReserve more (min (extendedSize gs cs) (freshReserve gs cs))/2)
       rw [hbudget]
-    · simpa [V,W,v,ExtendedToken.word,List.map_append,List.flatten_append,List.append_assoc]
+      exact Nat.le_refl _
+    · simpa [V,W,v,RecoveryShape.state,ExtendedToken.word,List.map_append,List.flatten_append,List.append_assoc]
         using path_append hstart hpath'
 
 /-- A nonempty well-budgeted recovery stack always has a finite
