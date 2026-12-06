@@ -25,7 +25,7 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/patch-check
           cp im-results/agent48-raw10-box11/PrefixPatch{,Dag,Replay}.lean /tmp/patch-check/
-          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context,SecondOverflow,TypedMarker,BatchMarker,Ripple,Demand,Exception,Descent,Recovery,RecoveryRange,Seal,Extended,ExtendedDescent,TransientDescent,FRecovery,CLift,RecoveryBridge,RecoveryMixed,RecoveryBudget,Transient,Reserve,ReserveBridge,FreshReserve,HalfService,TransientActivation,HalfPadding,StableRecovery,DormantBudget,DormantRoot,DormantCreation,RecoveryStep,RecoveryProgress}.lean /tmp/patch-check/
+          cp im-results/agent48-raw10-box11/H013{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn,MarkerRange,UnaryMarker,AOverflow,Context,SecondOverflow,TypedMarker,BatchMarker,Ripple,Demand,Exception,Descent,Recovery,RecoveryRange,Seal,Extended,ExtendedDescent,TransientDescent,FRecovery,CLift,RecoveryBridge,RecoveryMixed,RecoveryBudget,Transient,Reserve,ReserveBridge,FreshReserve,HalfService,TransientActivation,HalfPadding,StableRecovery,DormantBudget,DormantRoot,DormantCreation,RecoveryStep,RecoveryProgress,DyadicBudget,RecoveryPower,RootClose}.lean /tmp/patch-check/
           cp im-results/agent48-raw10-box11/H369{Separator,Frames,BlockCheck,PatchReplay,StreamNorm,BinaryCarry,Overflow,PairRange,NestedCarry,AReturn}.lean /tmp/patch-check/
           cd /tmp/patch-check
           export LEAN_PATH="$PWD"
