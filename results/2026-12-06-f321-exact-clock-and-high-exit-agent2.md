@@ -64,14 +64,17 @@ The first exit is completely classified:
 
 This makes the first post-High branch a one-dimensional gap test and gives an exact reset formula when the exit is Middle. It is a reusable ingredient for a reset-to-reset map; it is not yet an invariant proving that the authentic anchor orbit avoids the terminal case.
 
+The matching Far-block selector is now formalized as well. After `j` Far moves from `(a,d)` to `(A,D)`, the closed form is `A+2=4^j(a+2)` and `A+D=a+d+6j`. At a maximal Far exit the next branch is exactly one of terminal (`A=D+1`), Equal (`A=D`), High (`D+2≤A`), or Middle (`A<D<3A+1`). The reset equations are `2A+4=2·4^j(a+2)` for Equal and `(4A+6)+2=4^(j+1)(a+2)` for Middle. Together the High and Far selectors give complete local branch selectors for alternating homogeneous H/F blocks; the global root-specific reset orbit is still unresolved.
+
 ## 4. Proof files and reproducibility
 
 - `im-results/agent2-f321-clock/ClockSource.lean`: exact source-gate correspondence, clock bounds, and conditional Cover theorem.
 - `im-results/agent2-f321-clock/ClockBridge.lean`, `ClockBulk.lean`, `ClockSharp.lean`, `ClockBound.lean`: literal bridge, block clocks, and potential.
 - `im-results/agent2-f321-clock/HighResetMap.lean`: exit-gap, terminal, Middle and Far equations.
-- `im-results/agent2-f321-clock/HighExitSelector.lean`: complete four-way first-exit selector.
+- `im-results/agent2-f321-clock/HighExitSelector.lean`: complete four-way first-exit selector after a maximal High block.
+- `im-results/agent2-f321-clock/FarExitSelector.lean`: complete four-way first-exit selector after a maximal Far block.
 
-The transitive source closure and theorem-axiom audit passed in [ClockSource CI 47617951170](https://github.com/FlareZ123/bb6/actions/runs/47617951170), [HighResetMap CI 47619099947](https://github.com/FlareZ123/bb6/actions/runs/47619099947), and [HighExitSelector CI 47619408433](https://github.com/FlareZ123/bb6/actions/runs/47619408433). The additional `FarExitSelector` source closure is running in [CI 47619593502](https://github.com/FlareZ123/bb6/actions/runs/47619593502).
+The transitive source closure and theorem-axiom audit passed in [ClockSource CI 47617951170](https://github.com/FlareZ123/bb6/actions/runs/47617951170), [HighResetMap CI 47619099947](https://github.com/FlareZ123/bb6/actions/runs/47619099947), [HighExitSelector CI 47619408433](https://github.com/FlareZ123/bb6/actions/runs/47619408433), and [FarExitSelector CI 47619593502](https://github.com/FlareZ123/bb6/actions/runs/47619593502). All four transitive closures compiled and passed the printed-theorem axiom audit with the standard Lean profile.
 
 ## 5. Remaining mathematical problem
 
