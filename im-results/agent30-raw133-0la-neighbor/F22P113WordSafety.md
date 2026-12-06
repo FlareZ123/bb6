@@ -1,0 +1,3 @@
+# P113 exact-word / abstract-return-stack safety
+
+This intermediate development addresses the literal P113 D1=1RB table (not the misidentified P111). It uses the two-run, cap-three abstraction only for recursive return frames, keeping the right word exact via a forward-saturated NFA. The generator is a search procedure, not a trusted proof. Lean WordSafety gives the abstract checker soundness. A direct-call variant closes at 180 descriptor states, 360 active controls, 5,595 edges including terminal edges, and 1,841 rows. The concrete machine interpretation and generated certificate are still being prepared. No Cover is claimed yet.
