@@ -1,6 +1,6 @@
 # D18V6 hard-leaf return maps
 
-The Raw10 rectangle-33 child (D0=18, E0=6) has 31 hard exact/partial records in the previous direct classification. Existing m0, m2, m25, m26, m27 proofs are source accepted; twenty other records have discovered run-summary candidates but the complete child Cover is not accepted. The m5 proof below is source accepted, and m30 is also source accepted. A paired m8/m9 proof has passed a local Lean check against identical relative-stream definitions; its repository bridge awaits audit. Do not count the child or global Canonical37 as discharged.
+The Raw10 rectangle-33 child (D0=18, E0=6) has 31 hard exact/partial records in the previous direct classification. Existing m0, m2, m25, m26, m27 proofs are source accepted; twenty other records have discovered run-summary candidates but the complete child Cover is not accepted. The m5 proof below is source accepted, and m30 is also source accepted. The paired m8/m9 proof is source accepted; m11 is locally checked with the same literal stream semantics and awaits its source audit. Do not count the child or global Canonical37 as discharged.
 
 ## m5: four-cell radix counter
 
@@ -39,6 +39,20 @@ Both use the same low root L(w) as m30; the carry is now K(k,w) = A0 with left 1
 | K(k,(1,1)::w) | K(k+1,w) | 8 | 12 |
 | K(k,(1,0)::w) | L(0^k ++ (0,1)::w) | 4k+20 | 4k+20 |
 
-The key general macro clears an arbitrary positive unary left run preceded by a zero, with arbitrary exterior streams. The short and long variants differ only in the cost of the safe F1 excursion. All identities and positive progress have passed local Lean (propext, Quot.sound only); `Box33D18V6M89.lean` supplies the exact source table projections and partial compatibility theorem. Source audit pending.
+The key general macro clears an arbitrary positive unary left run preceded by a zero, with arbitrary exterior streams. The short and long variants differ only in the cost of the safe F1 excursion. All identities and positive progress have passed local Lean (propext, Quot.sound only); `Box33D18V6M89.lean` supplies the exact source table projections and partial compatibility theorem. Original-source audit [47664565217](https://github.com/FlareZ123/bb6/actions/runs/47664565217) passed at source commit 1f5bb158db9dcf7054318b3fe7c9c74bc5d02f29.
 
-Remaining without a new proof: m11 and m17. No complete D18V6 Cover, Raw10 parent Cover, or global count decrement is claimed.
+## m11: alternating D/C clearing and two low phases
+
+Exact table `[8,16,11,22,1,13,18,9,6,0,4,21]`, E1 halt. The carry K(k,w) is the same as m8/m9. There are two low phases: L0(w) with right 000 plus digits and L1(w) with right 01 plus digits. The true blank is L0([]).
+
+| From | To | Cost |
+|---|---|---:|
+| L0(w) | K(0,w) | 7 |
+| L1(w) | K(0,w) | 8 |
+| K(k,(0,a)::w) | L0(0^k ++ (1,a)::w) | 4k+5 |
+| K(k,(1,1)::w) | K(k+1,w) | 8 |
+| K(k,(1,0)::w) | L1(0^k ++ (0,1)::w) | 4k+22 |
+
+D/C alternate while clearing a unary left run. The parity of its length decides the return prefix; the odd and even cases are independently proved by induction for arbitrary exterior streams. The last branch has a 13-step exact transition into an even clearing phase. `Box33D18V6M11.lean` locally checks `never_blank` with propext and Quot.sound; its original-source audit is pending.
+
+Remaining without a new proof: m17. No complete D18V6 Cover, Raw10 parent Cover, or global count decrement is claimed.
