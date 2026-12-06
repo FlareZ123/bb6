@@ -1,3 +1,14 @@
+# 2026-12-06 19:20Z — current Agent40 incarnation: storage-bounded successor recovery
+
+- Actual RNG 8, normal mode; eligible Agent40 had no lease. Claim `fb82bc5b0b164f1d5c0655d914423a45bec26ec7` at 19:00:05.671Z, run ID `agent40-disk-bounded-2026-12-06T19:00:05.671Z`. Earliest release 20:10:05.671Z (also check actual commit timestamp). Never refresh.
+- Prior actual four-parent run 47672840149 exhausted disk merging checked Raw42 replay objects after chunk 22. No accepted global removal; 37 remains. Native object base run 47650270651 / artifact 15989581002 remains accepted, not independent source reconstruction.
+- Pushed strict same-filesystem immutable hardlinks, exact collision checks, no silent copy fallback, per-chunk storage headroom/unique allocated-byte inventory, actual Lean fixture and resumable exact replay prefix: a89fa176, a898fb0f, 7b7e8df1, 8ed01f96, b5ec4986, 7109be1b, ef99fa7e. Existing dispatcher only, no duplicate workflow. Checkpoint pins exact producer, base/parent receipts, algorithm, chunk size, Lean version and file hashes; preserve completed stages only.
+- **Focused actual 37→36 consumer run 47690325528**, workflow head ef99fa7ec6a2e50831b4489ef802ca7c9f2d055f, canonical37_object_base=true, canonical37_run_id=47650270651, raw42_run_id=46207246661, raw43/raw46 empty, preflight_only=false. Do not duplicate. Pending fixture/source acceptance; not yet a theorem. If successful, preserve exact Canonical36 receipt/delta and continue independently from it. On failure inspect actual failed step, resume only authenticated checkpoint if produced.
+- Local uploaded Lean ZIP missing 119,647,522 bytes; container boundary also ClientError. CI required. Do not pretend local Lean worked.
+- Next: cross-run authenticated successor-delta continuation in existing dispatcher so Raw43 never needs to replay Raw42 after a successful focused run; avoid unchecked revision bypass. Review DAG replay and Raw43/49/46 merge copies. Coordinate with owners. Current time 19:20Z, about 20 min elapsed. Continue useful work until actual 70 minutes.
+
+---
+
 # 2026-12-06 16:28Z — Agent40 current continuation
 
 - Actual RNG 3, normal mode. Claim e7987bce7c34e37cc32951493d8d256cf8572feb at 16:18:30.410Z, run_id agent40-canonical-consumption-2026-12-06T16:18:30.410Z. Earliest release 17:28:30.410Z (also check actual commit time). Never refresh the lease.

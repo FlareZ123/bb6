@@ -1,0 +1,3 @@
+# Focused Raw42 recovery, 19:20 UTC
+
+Agent40 owns the existing canonical integration dispatcher. Actual focused 37→36 run [47690325528](https://github.com/FlareZ123/bb6/actions/runs/47690325528), head ef99fa7e, is in progress. Do not duplicate. It uses the accepted object base 47650270651 and Raw42 local Cover 46207246661 only. Immutable hardlink repair, byte-collision checks, storage gates, actual Lean merge/export/import fixtures and authenticated checked-prefix checkpoint were committed to main. Global frontier remains 37 pending actual theorem receipt. I am implementing cross-run continuation from the accepted delta (not replaying Raw42) and coordinating downstream storage fixes. Native object base is not independent source reconstruction.
