@@ -1444,3 +1444,5 @@ Claim 199cb5d1510b78ddceadac349b6a2b6c64ee6b46 at 01:29:55.368Z, draw 5, earlies
 - Critical scan: residue-one wide-corridor CI 47595592999 succeeded; new H215CriticalScan locally compiled against imported theorem interfaces, full source CI pending. Odd branch balanced with quantitative mass; even branch retains PostDoubleCut 32. Next strengthen even mass, post-double closure.
 
 - Added quantitative critical mass candidate H215CriticalMass: stronger double separator balance, total mass with +n per shrinking chain, improved L=t+3 and inner bound 5t+6. Candidate even branch mass 15t+17, preserving original scan mass. Full tracked CI pending.
+
+- H215NearSuffix candidate: near balance 3j≤2k+3, arbitrary suffix terminal/zero scan and pair residues0/2, z≥2 triple absorption yields strong BalancedSection. Next prove left-mass monotone corridor induction, critical marked pair exception explicit. CI pending.

@@ -234,3 +234,8 @@ Local Lean 4.36.0-rc2 accepted the exact literal identities and parameterized sw
 ### Quantitative even critical exit (CI pending)
 
 The new candidate strengthens the shrinking double-chain invariant: `doubleOuterMass(s)+2*s.b+n ≤ doubleOuterMass(t)+2*t.b` after n links, while `3*j≤2*k` is preserved. The generated nested branch uses `L=t+3` rather than `6*t-1`, yielding at least `5*t+6` surviving inner pairs. All even critical subbranches are targeted with mass floor `15*t+17`; this would preserve the entire input mass through critical scan and wide-corridor entry, rather than reducing the guarantee to 32. Full Lean CI is required before using these strengthened results.
+
+
+### Arbitrary-suffix near-balance (candidate, CI pending)
+
+`H215NearSuffix.lean` adds a strengthened suffix grammar with `3*j≤2*k+3`. All terminal scans (including zero-right-stack scans) and noncritical pair scans with separator residues 0/2 are proved by the existing exact macro rules while carrying this bound. A defect with at most five unary cells suffices; absorbing two or more triples removes the slack. Thus the plain payload-frame cut can return directly to `BalancedSection`, not merely the weaker `SuffixOutcome`. The same bound will permit a quantitative corridor induction. Full Lean CI pending.
