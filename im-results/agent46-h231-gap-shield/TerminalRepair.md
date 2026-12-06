@@ -21,3 +21,9 @@ Therefore **a terminal-feedback episode starting from empty B either returns saf
 This is an arbitrary-word theorem, not a finite-root observation. It yields an exact algorithm for the first nested-feedback gate: construct the initial deposit from run counters, perform the fixed terminal feedback and B2, then scan the deposited left stack once in reverse with right paired-map calls at the 12 defects. Stop immediately at the first undefined paired-map call rather than executing huge primitive sweeps or treating a domain exit as a halt.
 
 Prepared roots can reach nested feedback, and some ultimately create adjacency, so the theorem does not decide H231. A source-level induction over this repair invariant and a stronger relation at nested entries are the next useful proof tasks. The sixth authentic episode was repaired computationally; no claim that its pattern is permanent.
+
+## Closed single-block terminal subfamilies
+
+For stable empty-B root R=Y^(6h+2), virtual k=2, the terminal prologue gives L=2^(2h), R'=XXY^6, cost 3+ (13+15*(2h-1) when h>0, else 0) + (21 when h>0, else 19) +41. All 2s pair off by B22; hence exact safe return with right (YYXX)^h XXY^6, additional cost6h. This includes h=0 and the actual initial root.
+
+For R=X^2Y^(6h+2), virtual k=4, terminal prologue gives L=1 2^(2h+1), R'=XXY^6. Pair-remove h pairs; then B2 decrements the remaining 1 to0, prepending XX. B0 pops that zero and reaches A([], XX(YYXX)^h XXY^6), cost5 after the pairs. If h>0 this right word has a nonterminal Y^2 stopper; if h=0 it is X^4Y^6, whose terminal residue is0. In either case the paired theorem returns to empty B, so the entire exceptional episode is safe with exact counted formulas. These arbitrary h results do not depend on finite replay; they close the first nested gate in these two single-block families only.
