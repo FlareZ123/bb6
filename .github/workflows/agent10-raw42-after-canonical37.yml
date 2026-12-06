@@ -22,6 +22,12 @@ on:
         required: false
         type: string
         default: ''
+
+      canonical37_object_base:
+        description: 'Explicitly consume the authenticated native object closure, not a source-complete rebuild'
+        required: false
+        type: boolean
+        default: false
       raw43_run_id:
         description: 'Optional accepted Raw43 parent; when supplied, continue through the accepted Raw49 parent to Canonical34 in the same verified workspace'
         required: false
@@ -91,6 +97,12 @@ jobs:
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile im-results/agent12-raw46/consume_after_raw49.py tools/successor_delta.py
           python tools/test_successor_delta.py
+      - name: Require explicit Canonical37 producer for object mode
+        if: ${{ inputs.canonical37_object_base && inputs.canonical37_run_id == '' }}
+        run: |
+          echo 'Object closure mode requires canonical37_run_id' >&2
+          exit 1
+
       - name: Require direct Canonical37 mode for Raw46
         if: ${{ inputs.raw46_run_id != '' && inputs.canonical37_run_id == '' }}
         run: |
@@ -156,7 +168,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.canonical37_run_id }}
-          name: canonical37-kernel-closure
+          name: ${{ inputs.canonical37_object_base && 'canonical37-authenticated-object-closure' || 'canonical37-kernel-closure' }}
           path: /tmp/canonical37-predecessor
 
       - name: Authenticate and consume Raw42 on Canonical37
@@ -167,6 +179,7 @@ jobs:
           RAW47_RUN_ID: ${{ inputs.raw47_run_id }}
           RAW47_CHECKPOINT_RUN_ID: ${{ inputs.raw47_checkpoint_run_id }}
           CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
+          CANONICAL37_OBJECT_BASE: ${{ inputs.canonical37_object_base }}
           RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
           ONELE_RUN: ${{ inputs.onele_run }}
           RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
@@ -182,12 +195,14 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           if [[ -n "$CANONICAL37_RUN_ID" ]]; then
             [[ "$CANONICAL37_RUN_ID" =~ ^[0-9]+$ ]]
+            base_args=()
+            if [[ "$CANONICAL37_OBJECT_BASE" == true ]]; then base_args+=(--canonical37-object-base); fi
             python im-results/agent10-raw42-after-raw47/consume.py \
               --work /tmp/a10-raw42-canonical36 \
               --raw42-run-id "$RAW42_RUN_ID" \
               --raw42-artifact-dir /tmp/raw42-parent-artifact \
               --canonical37-run-id "$CANONICAL37_RUN_ID" \
-              --canonical37-artifact-dir /tmp/canonical37-predecessor \
+              --canonical37-artifact-dir /tmp/canonical37-predecessor "${base_args[@]}" \
               | tee /tmp/a10-raw42-canonical36.log
           else
             for x in "$RAW47_RUN_ID" "$RAW47_CHECKPOINT_RUN_ID" "$RAW112_RUN_ID" "$ONELE_RUN"; do
@@ -562,7 +577,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.canonical37_run_id }}
-          name: canonical37-kernel-closure
+          name: ${{ inputs.canonical37_object_base && 'canonical37-authenticated-object-closure' || 'canonical37-kernel-closure' }}
           path: /tmp/canonical37-base
       - uses: actions/download-artifact@v4
         with:

@@ -427,6 +427,8 @@ def main() -> int:
     ap.add_argument("--raw47-resume-from", type=Path)
     ap.add_argument("--canonical37-run-id", type=int)
     ap.add_argument("--canonical37-artifact-dir", type=Path)
+    ap.add_argument("--canonical37-object-base", action="store_true",
+                    help="explicitly verify the accepted-checkpoint native object closure")
     ap.add_argument("--raw112-run-id", type=int, default=46146501930)
     ap.add_argument("--onele-run", type=int, default=46114235329)
     ap.add_argument("--chunk-size", type=int, default=64)
@@ -462,8 +464,16 @@ def main() -> int:
 
     checkpoint_receipt = None
     canonical37_receipt = None
+    if args.canonical37_object_base and not direct_predecessor:
+        ap.error("--canonical37-object-base requires an explicit Canonical37 producer")
     if direct_predecessor:
-        canonical37_receipt, predecessor, linked = verify_canonical37(
+        if args.canonical37_object_base:
+            sys.path.insert(0, str(REPO / "tools"))
+            from canonical37_object_closure import verify_canonical37_object
+            verifier = verify_canonical37_object
+        else:
+            verifier = verify_canonical37
+        canonical37_receipt, predecessor, linked = verifier(
             args.canonical37_run_id,
             args.canonical37_artifact_dir.resolve(),
             work,
