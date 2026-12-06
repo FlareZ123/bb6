@@ -199,6 +199,12 @@ theorem activation_saturated (d : ActivationKind) (bs : List Bool) {k L M}
       have he : bval (true::xs)%2≠0 := by simp [bval]; omega
       simpa [activationState,ActivationKind.frame,he,bitsL,hbits,pairs,List.append_assoc] using H
 
+private theorem startB_pos {k L U t} (h : Path k ⟨D,L,U⟩ t)
+    (hk : 0<k) : Path k ⟨B,L,U⟩ t := by
+  cases h with
+  | nil => omega
+  | cons hs hr => exact .cons hs hr
+
 /-- Follow the exact failed F request through any outer extended
 network. At its local transient (not the far bottom), activation takes
 place and the output is a stable extended frame over the updated tail.
@@ -215,21 +221,21 @@ theorem extended_activation (frames : List ExtendedFrame) (bs : List Bool)
     extended_descent frames bs (d.delimiter++L) U hg hbad
   obtain ⟨i,hip,hact⟩ := activation_saturated d ds (by omega) hmax ht hi
   have hgood : GoodWord (1::bitsL ds++d.delimiter++L) :=
-    good_one (good_append (bits_good ds) hg)
+    good_one (good_append (good_append (bits_good ds) (d.good (by simp [GoodWord]))) hi)
   let V := (ts.map ExtendedToken.word).flatten++U
   have hp0 := (hact.sound (inv_D _ hgood) V).2
   have heq : activationState d ds M V=activationState d bs M V := by
     simp [activationState,ActivationKind.frame,hpar,hl]
   have hpath : Path i ⟨D,1::bitsL ds++d.delimiter++L,V⟩ (activationState d bs M V) := by
     by_cases h : bval ds%2=0
-    · simpa [offer,activationState,h,ActivationKind.frame,hpar,hl] using hp0
-    · simpa [offer,activationState,h,ActivationKind.frame,hpar,hl] using hp0
+    · have h' : bval bs%2=0 := by omega
+      simpa [offer,activationState,h,h',ActivationKind.frame,hl] using hp0
+    · have h' : bval bs%2≠0 := by omega
+      simpa [offer,activationState,h,h',ActivationKind.frame,hl] using hp0
   have hpath' : Path i ⟨q,1::bitsL ds++d.delimiter++L,V⟩ (activationState d bs M V) := by
     rcases hq with rfl|rfl
     · exact hpath
-    · cases hpath with
-      | nil => omega
-      | cons hnext hrest => exact .cons hnext hrest
+    · exact startB_pos hpath hip
   exact ⟨ts,j+i,hkind,by omega,by simpa [V,List.append_assoc] using path_append hdesc hpath'⟩
 
 #print axioms activation_even
