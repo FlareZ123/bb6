@@ -12,7 +12,7 @@ set_option maxHeartbeats 0
 
 def parent : PartialMachine := forgetHaltRows (literal [some ⟨true,true,1⟩, some ⟨false,false,5⟩, some ⟨true,true,2⟩, some ⟨false,false,1⟩, some ⟨false,true,3⟩, some ⟨true,false,1⟩, some ⟨true,false,4⟩, some ⟨false,true,1⟩, some ⟨false,false,0⟩, none, some ⟨true,false,1⟩, some ⟨false,false,3⟩])
 def word (s : String) : List Bool := s.toList.map (· == '1')
-def P := word "10010010100101010010110100101100101001010100101101001011010010110010100101010"
+def P := word "100100101001010100101101001011001010010101001011010010110100101100101001010"
 def U := word "10010110"
 def S := word "100101"
 def Q := word "0011001"
