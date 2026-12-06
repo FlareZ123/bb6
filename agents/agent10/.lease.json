@@ -1,4 +1,6 @@
 {
-  "run_id": "agent10-p131-counted-sweep-2026-12-06T13:41:55.317Z",
-  "claimed_at": "2026-12-06T13:41:55.322Z"
+  "run_id": "agent10-f22-frontier-2026-12-06T18:10:31.504Z-draw5",
+  "claimed_at": "2026-12-06T18:10:31.504Z",
+  "draw": 5,
+  "mode": "normal"
 }
