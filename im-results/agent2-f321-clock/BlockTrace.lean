@@ -46,7 +46,7 @@ theorem FarTrace.prependToHFRun {j n a d t A D B C : Nat}
         right
         exact ⟨by omega,hguard,rfl,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
-      have hlen : j+(n+1)=j+(1+n) := by omega
+      have hlen : j+(n+1)=j+1+n := by omega
       exact hlen ▸ hrun
 
 /-- A block trace is a finite sequence of nonempty homogeneous High or Far
@@ -108,36 +108,28 @@ theorem HFRun.toBlockTrace {n a d A D : Nat}
 /-- Conversely, each weighted block trace expands to the original H/F run. -/
 theorem HFBlockTrace.toHFRun {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : HFRun n a d A D := by
-  revert h
-  induction n using Nat.strong_induction_on generalizing t a d A D with
-  | h n ih =>
-      intro h
-      cases h with
-      | nil a d =>
-          exact HFRun.nil a d
-      | @high j m t u a d A D B C hj hb hr =>
-          have hm : m<j+m := by omega
-          exact hb.prependToHFRun (ih m hm hr)
-      | @far j m t u a d A D B C hj hb hr =>
-          have hm : m<j+m := by omega
-          exact hb.prependToHFRun (ih m hm hr)
+  refine HFBlockTrace.rec
+    (motive := fun n t a d A D _ => HFRun n a d A D)
+    ?_ ?_ ?_ h
+  · intro a d
+    exact HFRun.nil a d
+  · intro j m t u a d A D B C hj hb hr ih
+    exact hb.prependToHFRun ih
+  · intro j m t u a d A D B C hj hb hr ih
+    exact hb.prependToHFRun ih
 
 /-- The block decomposition preserves the exact weighted source Trace. -/
 theorem HFBlockTrace.toTrace {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : Trace a d t A D := by
-  revert h
-  induction n using Nat.strong_induction_on generalizing t a d A D with
-  | h n ih =>
-      intro h
-      cases h with
-      | nil a d =>
-          exact Trace.nil a d
-      | @high j m t u a d A D B C hj hb hr =>
-          have hm : m<j+m := by omega
-          exact Trace.append hb.trace (ih m hm hr)
-      | @far j m t u a d A D B C hj hb hr =>
-          have hm : m<j+m := by omega
-          exact Trace.append hb.trace (ih m hm hr)
+  refine HFBlockTrace.rec
+    (motive := fun n t a d A D _ => Trace a d t A D)
+    ?_ ?_ ?_ h
+  · intro a d
+    exact Trace.nil a d
+  · intro j m t u a d A D B C hj hb hr ih
+    exact Trace.append hb.trace ih
+  · intro j m t u a d A D B C hj hb hr ih
+    exact Trace.append hb.trace ih
 
 /-- Equivalence between the original H/F suffix relation and its weighted
     homogeneous-block representation. -/
