@@ -69,3 +69,7 @@ g++ -O3 -std=c++17 capreach.cpp -o /tmp/capreach
 /tmp/capreach 6 8000000
 ```
 For K=7 and 8, ten million expanded states each did not find a dead node (respectively 10,000,184 and 10,000,015 discovered); that is a search limit, not a proof of safety. Future exact-capped synthesis should start at K>=7 or use a richer abstraction retaining correlations between repeated boundary choices. The exponential growth of spurious choices suggests precise handling of large runs, not merely larger automata.
+
+
+## Unclipped run record
+`true_tokens.cpp` uses the deterministic source token rules without clipping. Compile with `g++ -O3 -std=c++17 true_tokens.cpp -o /tmp/d116_true`; run `/tmp/d116_true 3000000000`. Observed 3,000,000,000 macrosteps without a dead configuration; max token 8, max L length 44,355, max R length 44,388. First token records: 1 at step 1, 2 at 3, 3 at 7, 4 at 15, 5 at 62, 6 at 2624, 7 at 219825, 8 at 6195604. This is finite token-model evidence, not a global bounded-value or nonhalting proof. K>=9 would avoid nondeterministic boundary subtraction on that whole observed true trajectory. It does not exclude other abstract paths.
