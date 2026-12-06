@@ -1,0 +1,28 @@
+# F321 primitive clock and block-level dynamics
+
+This folder contains a source-checked bridge from the one-hole literal's blank run to the F321 two-counter source map, together with exact primitive-time bounds and block-level exit equations.
+
+## Accepted core
+
+- `ClockSource.lean` packages the literal undefined-`A1` gate as source-counter reachability `CounterReach 1 1 j (D+1) D`, and gives the conditional cutoff-to-Cover theorem.
+- `ClockBridge.lean` proves the exact clock equation `n = 70 + t + haltCost D` for the weighted `Trace`.
+- `ClockBulk.lean`, `ClockSharp.lean`, and `ClockBound.lean` prove the block costs and cubic potential.
+- `HighResetMap.lean` proves the high-block gap identity and exact Middle/Far exit formulas.
+- `HighExitSelector.lean` packages the terminal / Equal / Far / Middle first-exit cases.
+
+Source-closure and axiom audits:
+- ClockSource: [47617951170](https://github.com/FlareZ123/bb6/actions/runs/47617951170)
+- HighResetMap: [47619099947](https://github.com/FlareZ123/bb6/actions/runs/47619099947)
+- HighExitSelector: [47619408433](https://github.com/FlareZ123/bb6/actions/runs/47619408433)
+
+The accepted theorems use only the standard profile `propext`, `Classical.choice`, and `Quot.sound`.
+
+## New Far block selector
+
+`FarExitSelector.lean` complements the High selector. A maximal Far block exits to exactly one of terminal, Equal, High, or Middle; a Middle exit has next anchor `4*A+6 = 4^(j+1)*(a+2)-8`, equivalently `4*A+8=4^(j+1)*(a+2)`. Its source-closure run is [47619593502](https://github.com/FlareZ123/bb6/actions/runs/47619593502) (pending at the time this note was written).
+
+## Next mathematical step
+
+Combine the High and Far selectors into a block-level deterministic execution relation, then extract the exact reset-to-reset map on small-second anchors. The key remaining question is whether the authentic root anchor chain can ever satisfy a terminal exit equation. Do not return to fixed-depth inverse-residue sieves for the known long tails: their unbounded High prefixes defeat every fixed depth. The new gap coordinates are intended to carry the nonuniform, root-specific information those sieves discard.
+
+The exact clock and cutoff corollary are summarized in [the publishable result note](../../results/2026-12-06-f321-exact-clock-and-high-exit-agent2.md). They do not prove a uniform bound on `D`, decide F321, or reduce the global Canonical37 count.
