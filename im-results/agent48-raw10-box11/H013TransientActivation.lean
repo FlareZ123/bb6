@@ -196,7 +196,7 @@ theorem activation_saturated (d : ActivationKind) (bs : List Bool) {k L M}
       simpa [activationState,ActivationKind.frame,he,bitsL,hbits,List.append_assoc] using H
     · obtain ⟨K,hK,H⟩ := activation_odd d xs.length ht hi
       refine ⟨K,hK,?_⟩
-      have he : bval (true::xs)%2≠0 := by simp [bval]; omega
+      have he : bval (true::xs)%2≠0 := by simp [bval]
       simpa [activationState,ActivationKind.frame,he,bitsL,hbits,pairs,List.append_assoc] using H
 
 private theorem startB_pos {k L U t} (h : Path k ⟨D,L,U⟩ t)
@@ -213,7 +213,7 @@ theorem extended_activation (frames : List ExtendedFrame) (bs : List Bool)
     (d : ActivationKind) (U : List Nat) {k L M}
     (hp : 0<bs.length) (hbad : 2^bs.length≤bval bs+2*extendedDemand frames 1)
     (ht : FIter d.demand k L M) (hi : GoodWord L) :
-    ∃ ts K, (ts.map ExtendedToken.kind).reverse=frames.map ExtendedFrame.kind ∧
+    ∃ (ts : List ExtendedToken) (K : Nat), (ts.map ExtendedToken.kind).reverse=frames.map ExtendedFrame.kind ∧
       0<K ∧ Path K ⟨D,extendedWord frames (1::bitsL bs++d.delimiter++L),U⟩
         (activationState d bs M ((ts.map ExtendedToken.word).flatten++U)) := by
   have hg := d.good hi
