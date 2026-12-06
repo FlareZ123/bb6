@@ -2910,3 +2910,5 @@ Claim 5b8d75a0b7f9e1e022692e720e7ff9c4c4486815, owner agent32-2026-12-05T07:39:5
 - 2026-12-06: original source R79 gate SUCCESS run 47589090154 at 1a2590dbe33c149af8fa2ed6111bb2c064723ece. R91 new proof: typed modular run stacks, all-time positive phase transition, locally kernel-checked through growth on exact copied zipper core; source gate pending. Added gate for prior row49 source too. Only row59 remains mathematically unresolved in 1RD hard rows. Lease still active; earliest release 01:40:10.207Z.
 
 2026-12-06: Seven OneLA manual rows (8,9,35,36,68,98,100) share exact binary increment return; local Lean accepts full recurrence/iteration. Added Raw30OneREOneLACounter.lean and original-source gate. Remaining OneLA manual rows 25,33,39,40,41,60,67,95. See OneREOneLACounter.md.
+
+2026-12-06: OneLA seven-literal counter accepted in original-source run 47639698598 (commit 445661b). New separate row41 fixed-anchor counter: exact 20+4*lead(R) return, seed 28, local Lean accepted; source gate OneREOneLAR41. Remaining OneLA manual rows after successful row41 gate: 25,33,39,40,60,67,95.
