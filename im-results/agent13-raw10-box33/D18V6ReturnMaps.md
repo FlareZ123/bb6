@@ -1,6 +1,6 @@
 # D18V6 hard-leaf return maps
 
-The Raw10 rectangle-33 child (D0=18, E0=6) has 31 hard exact/partial records in the previous direct classification. Existing m0, m2, m25, m26, m27 proofs are source accepted; twenty other records have discovered run-summary candidates but the complete child Cover is not accepted. The m5 proof below is source accepted, and m30 is also source accepted. The paired m8/m9 proof is source accepted; m11 is locally checked with the same literal stream semantics and awaits its source audit. Do not count the child or global Canonical37 as discharged.
+The Raw10 rectangle-33 child (D0=18, E0=6) has 31 hard exact/partial records in the previous direct classification. Existing m0, m2, m25, m26, m27 proofs are source accepted; twenty other records have discovered run-summary candidates but the complete child Cover is not accepted. The m5 proof below is source accepted, and m30 is also source accepted. The paired m8/m9 proof is source accepted; m11 is source accepted; m17 has a local Lean proof and awaits source audit. Do not count the child or global Canonical37 as discharged.
 
 ## m5: four-cell radix counter
 
@@ -53,6 +53,20 @@ Exact table `[8,16,11,22,1,13,18,9,6,0,4,21]`, E1 halt. The carry K(k,w) is the 
 | K(k,(1,1)::w) | K(k+1,w) | 8 |
 | K(k,(1,0)::w) | L1(0^k ++ (0,1)::w) | 4k+22 |
 
-D/C alternate while clearing a unary left run. The parity of its length decides the return prefix; the odd and even cases are independently proved by induction for arbitrary exterior streams. The last branch has a 13-step exact transition into an even clearing phase. `Box33D18V6M11.lean` locally checks `never_blank` with propext and Quot.sound; its original-source audit is pending.
+D/C alternate while clearing a unary left run. The parity of its length decides the return prefix; the odd and even cases are independently proved by induction for arbitrary exterior streams. The last branch has a 13-step exact transition into an even clearing phase. `Box33D18V6M11.lean` locally checks `never_blank` with propext and Quot.sound; original-source audit [47664989589](https://github.com/FlareZ123/bb6/actions/runs/47664989589) passed at source commit 7f05929bbb4521a7bbe303d26810a5fd325a41fe.
 
-Remaining without a new proof: m17. No complete D18V6 Cover, Raw10 parent Cover, or global count decrement is claimed.
+## m17: three-cell radix counter
+
+Exact table `[8,8,11,20,1,13,18,21,6,4,0,9]`, F0 halt. Encode digit (b,a) as baa. Low phases L0/L1 have A0, blank left and right prefixes 0000 / 010 respectively, followed by digits. Carry K(k,b,w) has A scanning b, left 1^(3k+2), right digit stream w.
+
+| From | To | Cost |
+|---|---|---:|
+| L0(w) | K(0,0,w) | 16 |
+| L1(w) | K(0,0,w) | 7 |
+| K(k,b,(0,a)::w) | L0(0^k ++ (1,a)::w) | 3k+6 |
+| K(k,b,(1,1)::w) | K(k+1,1,w) | 3 |
+| K(k,b,(1,0)::w) | L1(0^k ++ (0,1)::w) | 3k+15 |
+
+D/F/C erase in blocks of three, with exact exit at either residue 0 or 2. Both A transitions agree; arbitrary carry scan b is allowed. Blank equals L0([]). `Box33D18V6M17.lean` locally checks all exact arbitrary-tail identities and `never_blank` with propext and Quot.sound. Source audit pending.
+
+All six previously missing hard records now have Lean proofs (m17 still awaiting source acceptance); twenty run-summary candidates still need consumption in the complete child replay. No complete D18V6 Cover, Raw10 parent Cover, or global count decrement is claimed.
