@@ -1,6 +1,6 @@
 # A1-hole residual: exact two-stack run-token reduction
 
-Target `1RB---_1RC1RE_0RD1LD_0LD1LE_1RF0LE_0RC0RA`, one of the last two D116 manual-bank keys. This is a new paper-level reduction, **not yet a nonhalting certificate or a Cover**.
+Target `1RB---_1RC1RE_0RD1LD_0LD1LE_1RF0LE_0RC0RA`, one of the last two D116 manual-bank keys. The complete guarded macro semantics and conditional blank-root nonhalting bridge are **original-source Lean accepted** in [run 47702876623](https://github.com/FlareZ123/bb6/actions/runs/47702876623) on `a3b948837bd89492cb3cd7bdc6064655eab92a2a`. See [D116A1RunTokens.lean](D116A1RunTokens.lean), especially `Step`, `step_sound` and `conditional_never`. This is not yet a nonhalting certificate or a Cover.
 
 ## Representation and complete local rules
 
@@ -37,10 +37,10 @@ At A with left `00 L`, the eight disjoint right-prefix windows are:
 - 01 (10 moves): E with left L and right `1011 T`.
 - 11 (12 moves): E with left L and right `1000 T`.
 
-At E the leading left run is swept; run length 2 is the exceptional return to A, while other positive lengths transfer a token to the right. Empty left returns to A and creates a single one-run. Each rule corresponds to positive primitive time. A precise arbitrary-tail Lean bridge and a closed invariant are the remaining goals.
+At E the leading left run is swept; run length 2 is the exceptional return to A, while other positive lengths transfer a token to the right. Empty left returns to A and creates a single one-run. Each rule corresponds to positive primitive time. The Lean module proves these windows with arbitrary untouched tails, all 15 guarded token steps with positive primitive cost, pointwise zero-padding transport for every `run0` prefix, the exact blank seed, and `conditional_never`: any inductive token predicate containing the seed and admitting a successor at each member gives universal `NeverHalts` for every compatible completion. The only missing premise is such an inductive predicate.
 
 ## Evidence boundary
 
-An independent primitive simulator was run for 100,000 moves from blank; the exact macro evaluator (on run lengths and raw zero-gap counts) matched **all 4,778 consecutive A-return pairs**. No unassigned row occurred in that finite run. A separate 200,000-token-step replay found no bad pattern. Neither observation establishes all-time safety. Finite prefix, factor, and capped local-window overapproximations admit spurious bad configurations; a global regular or pushdown invariant is needed.
+An independent primitive simulator was run for 100,000 moves from blank; the exact macro evaluator (on run lengths and raw zero-gap counts) matched **all 4,778 consecutive A-return pairs**. No unassigned row occurred in that finite run. A separate 200,000-token-step replay found no bad pattern. Neither observation establishes all-time safety. Finite prefix, factor, and capped local-window overapproximations admit spurious bad configurations. The capped two-sided DFA synthesis at token cap 7 returned UNSAT for (left,right) sizes (2,3), (3,3), (3,4), (4,4), (4,5); (5,5) timed out. These are restrictions of an abstraction, not impossibility results for the actual machine. A global regular or pushdown invariant is needed.
 
 This reduction is intended to eliminate the primitive sweep cost from the invariant search, not to change the D116 bank count. The other residual remains independent.
