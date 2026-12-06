@@ -27,6 +27,12 @@ for r in rows:
     else:
         c=r["certificate"]
         blocks.append(f"{t} {c['w']} {depth(c['ld'])} {depth(c['rd'])}")
+# The optimized block parameters may change, but never the exact ordered literals.
+optimized = Path("OneREOneRD-blocks.tsv").read_text().splitlines()
+assert len(optimized)==len(blocks)==75
+assert [line.split()[0] for line in optimized]==[line.split()[0] for line in blocks]
+assert all(len(line.split())==4 for line in optimized)
+blocks = optimized
 assert (len(extra),len(blocks),len(late))==(6,75,12)
 assert max(r["query"] or 0 for r in rows)==3702
 out=Path("onere-1RD-input")

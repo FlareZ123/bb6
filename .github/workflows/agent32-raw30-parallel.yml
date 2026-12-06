@@ -101,7 +101,7 @@ jobs:
           if [[ "$CHILD" == OneREOneRD ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
             cp "$d/"Raw30OneREOneRDR{41,49,58,59,79,91}.lean "$w/"
-            cp "$d/prepare_onere_1RD.py" "$d/discovery-onere-47467721478/1RD.json" "$w/"
+            cp "$d/prepare_onere_1RD.py" "$d/discovery-onere-47467721478/1RD.json" "$d/OneREOneRD-blocks.tsv" "$w/"
           fi
           if [[ "$CHILD" == OneREOneRF ]]; then
             cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"

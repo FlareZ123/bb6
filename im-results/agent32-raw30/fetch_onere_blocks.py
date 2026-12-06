@@ -9,7 +9,7 @@ import hashlib,json,os,re,subprocess,sys,zipfile
 from pathlib import Path
 
 label,source,run_id=sys.argv[1:]
-assert label in ('OneREZeroRF','OneREOneLB') and run_id.isdigit()
+assert label in ('OneREZeroRF','OneREOneLB','OneREOneRD') and run_id.isdigit()
 assert re.fullmatch(r'[0-9a-f]{40}',source)
 repo='FlareZ123/bb6'
 def api(p):
@@ -27,7 +27,7 @@ root=Path('onere-block-inputs')
 root.mkdir(exist_ok=True)
 got={}
 artifacts=api(f'actions/runs/{run_id}/artifacts?per_page=100')['artifacts']
-n=5 if label=='OneREZeroRF' else 8
+n={'OneREZeroRF':5,'OneREOneLB':8,'OneREOneRD':15}[label]
 assert {a['name'] for a in artifacts}=={f'raw30-{label}-block-group-{j}' for j in range(n)}
 for a in artifacts:
     assert not a['expired']

@@ -5,7 +5,7 @@ on:
     inputs:
       branch:
         type: choice
-        options: [OneREZeroRF, OneREOneLB]
+        options: [OneREZeroRF, OneREOneLB, OneREOneRD]
         required: true
       source_ref:
         type: string
@@ -21,7 +21,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        group: ${{ fromJSON(inputs.branch == 'OneREZeroRF' && '[0,1,2,3,4]' || '[0,1,2,3,4,5,6,7]') }}
+        group: ${{ fromJSON(inputs.branch == 'OneREOneRD' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]' || inputs.branch == 'OneREZeroRF' && '[0,1,2,3,4]' || '[0,1,2,3,4,5,6,7]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,6 +55,9 @@ jobs:
           rows=Path(label+'-blocks.tsv').read_text().splitlines()
           if label=='OneREZeroRF':
               groups=[range(0,5),range(5,10),range(10,14),[14],range(15,18)]
+          elif label=='OneREOneRD':
+              assert len(rows)==75
+              groups=[range(i,75,15) for i in range(15)]
           else:
               groups=[range(0,4),[4],[5],[6],[7],range(8,12),range(12,16),range(16,21)]
           assert sorted(j for g in groups for j in g)==list(range(len(rows)))
