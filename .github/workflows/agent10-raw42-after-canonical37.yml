@@ -1,4 +1,4 @@
-name: Agent10 Raw42 after Canonical37 (optional Raw43/Raw49 continuation)
+name: Agent10 Raw42 after Canonical37 (optional Raw43/Raw49/Raw46 continuation)
 
 on:
   workflow_dispatch:
@@ -27,8 +27,13 @@ on:
         required: false
         type: string
         default: ''
+      raw46_run_id:
+        description: 'Optional accepted Raw46 parent (47368274713); continue to Canonical33 in a separate fresh-import job after all three prior deltas are uploaded'
+        required: false
+        type: string
+        default: ''
       preflight_only:
-        description: 'Run only the read-only Canonical37 parent membership preflight and Raw49 integration syntax check'
+        description: 'Run only exact parent preflight, syntax checks and the four-edge regression when Raw46 is selected'
         required: false
         type: boolean
         default: false
@@ -56,16 +61,41 @@ jobs:
         if: ${{ inputs.canonical37_run_id != '' }}
         env:
           RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
+          RAW46_RUN_ID: ${{ inputs.raw46_run_id }}
         run: |
           set -euo pipefail
           ids=(42)
-          if [[ -n "$RAW43_RUN_ID" ]]; then ids+=(43); fi
+          if [[ -n "$RAW43_RUN_ID" ]]; then ids+=(43 49); fi
+          if [[ -n "$RAW46_RUN_ID" ]]; then
+            [[ "$RAW46_RUN_ID" == 47368274713 && -n "$RAW43_RUN_ID" ]] || { echo 'Raw46 continuation requires accepted run 47368274713 and Raw43/49 continuation' >&2; exit 1; }
+            ids+=(46)
+          fi
           python3 tools/preflight_canonical39_raw.py --accepted Canonical37 "${ids[@]}"
       - name: Syntax-check Raw49 integration runner
         if: ${{ inputs.canonical37_run_id != '' && inputs.raw43_run_id != '' }}
         run: |
           python -m py_compile im-results/agent49-raw49-integration/check_after_canonical35.py
           python -m py_compile tools/successor_delta.py
+
+      - name: Install Lean for the four-edge delta regression
+        if: ${{ inputs.raw46_run_id != '' }}
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check four-edge successor fixture and Raw46 source contracts
+        if: ${{ inputs.raw46_run_id != '' }}
+        run: |
+          set -euo pipefail
+          lean --version | grep -F '4.36.0-rc2'
+          python -m py_compile im-results/agent12-raw46/consume_after_raw49.py tools/successor_delta.py
+          python tools/test_successor_delta.py
+      - name: Require direct Canonical37 mode for Raw46
+        if: ${{ inputs.raw46_run_id != '' && inputs.canonical37_run_id == '' }}
+        run: |
+          echo 'Raw46 requires the direct Canonical37 delta path' >&2
+          exit 1
 
       - name: Require Canonical37 mode for preflight-only invocation
         if: ${{ inputs.preflight_only && inputs.canonical37_run_id == '' }}
@@ -78,6 +108,12 @@ jobs:
     needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    outputs:
+      base_pin: ${{ steps.export_canonical36_delta.outputs.base_pin }}
+      delta36_pin: ${{ steps.export_canonical36_delta.outputs.pin }}
+      delta35_pin: ${{ steps.export_canonical35_delta.outputs.pin }}
+      delta34_pin: ${{ steps.export_canonical34_delta.outputs.pin }}
+      delta34_artifact: ${{ steps.upload_canonical34_delta.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
 
@@ -247,6 +283,7 @@ jobs:
             --work /tmp/a10-raw42-canonical36 \
             --parent-artifact /tmp/raw42-parent-artifact \
             --output /tmp/canonical36-kernel-delta
+          echo "base_pin=$base_pin" >> "$GITHUB_OUTPUT"
           echo "pin=$(sha256sum /tmp/canonical36-kernel-delta/delta.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         id: upload_canonical36_delta
@@ -459,6 +496,7 @@ jobs:
             --work /tmp/a49-raw49-canonical34 \
             --parent-artifact /tmp/a49-raw49-canonical34/raw49-parent-union \
             --output /tmp/canonical34-kernel-delta
+          echo "pin=$(sha256sum /tmp/canonical34-kernel-delta/delta.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       
       - uses: actions/upload-artifact@v4
         id: upload_canonical34_delta
@@ -493,3 +531,131 @@ jobs:
             [[ "$C34_SOURCE" == "success" ]] || { echo 'Raw49 parent source gate did not pass' >&2; exit 1; }
             [[ "$C34_EXPORT" == "success" && "$C34_UPLOAD" == "success" ]] || { echo 'Raw49 source gate passed; Canonical34 reusable delta failed' >&2; exit 1; }
           fi
+
+  # A separate job intentionally gives the 34->33 transport a fresh runner
+  # deadline. Earlier deltas are already uploaded; no prior proof is replayed.
+  # Fresh import is from the exact base and the three pinned additive deltas
+  # produced in this invocation, not a merely equal-size roster.
+  raw46:
+    if: ${{ always() && inputs.preflight_only != true && inputs.raw46_run_id != '' && needs.consume.outputs.delta34_artifact != '' }}
+    needs: consume
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reclaim unrelated hosted SDKs
+        run: |
+          set -euo pipefail
+          for folder in /usr/local/lib/android /usr/share/dotnet /usr/local/share/powershell; do
+            if [[ -d "$folder" ]]; then sudo rm -rf "$folder"; fi
+          done
+          echo "RAW46_STARTED_EPOCH=$(date +%s)" >> "$GITHUB_ENV"
+          df -h /
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.canonical37_run_id }}
+          name: canonical37-kernel-closure
+          path: /tmp/canonical37-base
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical36-kernel-delta
+          path: /tmp/canonical36-kernel-delta
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical35-kernel-delta
+          path: /tmp/canonical35-kernel-delta
+      - uses: actions/download-artifact@v4
+        with:
+          name: canonical34-kernel-delta
+          path: /tmp/canonical34-kernel-delta
+      - name: Fresh-import the exact receipt-pinned Canonical34 chain
+        env:
+          BASE_PIN: ${{ needs.consume.outputs.base_pin }}
+          DELTA36_PIN: ${{ needs.consume.outputs.delta36_pin }}
+          DELTA35_PIN: ${{ needs.consume.outputs.delta35_pin }}
+          DELTA34_PIN: ${{ needs.consume.outputs.delta34_pin }}
+        run: |
+          set -euo pipefail
+          for pin in "$BASE_PIN" "$DELTA36_PIN" "$DELTA35_PIN" "$DELTA34_PIN"; do
+            [[ "$pin" =~ ^[0-9a-f]{64}$ ]]
+          done
+          python tools/successor_delta.py reimport --base-pin "$BASE_PIN" \
+            --delta /tmp/canonical36-kernel-delta --delta-pin "$DELTA36_PIN" \
+            --delta /tmp/canonical35-kernel-delta --delta-pin "$DELTA35_PIN" \
+            --delta /tmp/canonical34-kernel-delta --delta-pin "$DELTA34_PIN" \
+            --linked /tmp/canonical37-base --output /tmp/canonical34-linked
+          cp /tmp/canonical37-base/{manifest.json,closure_receipt.json} /tmp/canonical34-linked/
+          test -s /tmp/canonical34-linked/Raw49Canonical34AfterRaw43KernelBridge.olean
+      - name: Consume accepted Raw46 parent on authenticated Canonical34
+        id: raw46_source_gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW46_RUN_ID: ${{ inputs.raw46_run_id }}
+        run: |
+          set -euo pipefail
+          # Reserve 45 minutes for exporting/uploading the accepted delta or a
+          # resumable replay checkpoint, even if the transport hits its limit.
+          budget=$(( 360 * 60 - ($(date +%s) - RAW46_STARTED_EPOCH) - 45 * 60 ))
+          (( budget >= 30 * 60 )) || { echo 'Insufficient replay budget; Canonical34 delta is already preserved' >&2; exit 1; }
+          timeout --kill-after=30s "${budget}s" python im-results/agent12-raw46/consume_after_raw49.py \
+            --raw49-work /tmp/canonical34-kernel-delta \
+            --linked-dir /tmp/canonical34-linked \
+            --raw46-run-id "$RAW46_RUN_ID" \
+            --work /tmp/a12-raw46-canonical33 \
+            --chunk-size 64 --jobs 1 | tee /tmp/a12-raw46-canonical33.log
+          test -s /tmp/a12-raw46-canonical33/evidence/canonical33-raw46-after-raw49.json
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.raw46_source_gate.outcome == 'failure' }}
+        with:
+          name: raw46-kernel-replay-checkpoint
+          path: |
+            /tmp/a12-raw46-canonical33/raw46-kernel-replay/
+            /tmp/a12-raw46-canonical33/evidence/
+            /tmp/a12-raw46-canonical33.log
+          if-no-files-found: warn
+          compression-level: 1
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() && steps.raw46_source_gate.outcome == 'success' }}
+        with:
+          name: canonical33-raw46-after-raw49
+          path: |
+            /tmp/a12-raw46-canonical33/evidence/
+            /tmp/a12-raw46-canonical33/raw46-kernel-replay/report.json
+            /tmp/a12-raw46-canonical33/Raw46KernelBridge.lean
+            /tmp/a12-raw46-canonical33.log
+          if-no-files-found: error
+          retention-days: 30
+      - name: Export and fresh-import Canonical33 delta
+        if: ${{ success() && steps.raw46_source_gate.outcome == 'success' }}
+        env:
+          BASE_PIN: ${{ needs.consume.outputs.base_pin }}
+          DELTA36_PIN: ${{ needs.consume.outputs.delta36_pin }}
+          DELTA35_PIN: ${{ needs.consume.outputs.delta35_pin }}
+          DELTA34_PIN: ${{ needs.consume.outputs.delta34_pin }}
+        run: |
+          set -euo pipefail
+          python tools/successor_delta.py export --raw 46 --base-pin "$BASE_PIN" \
+            --delta /tmp/canonical36-kernel-delta --delta-pin "$DELTA36_PIN" \
+            --delta /tmp/canonical35-kernel-delta --delta-pin "$DELTA35_PIN" \
+            --delta /tmp/canonical34-kernel-delta --delta-pin "$DELTA34_PIN" \
+            --linked /tmp/canonical34-linked \
+            --work /tmp/a12-raw46-canonical33 \
+            --parent-artifact /tmp/a12-raw46-canonical33/parent \
+            --output /tmp/canonical33-kernel-delta
+      - uses: actions/upload-artifact@v4
+        if: ${{ success() && steps.raw46_source_gate.outcome == 'success' }}
+        with:
+          name: canonical33-kernel-delta
+          path: /tmp/canonical33-kernel-delta/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
