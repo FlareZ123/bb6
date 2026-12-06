@@ -29,6 +29,7 @@ ARTIFACTS = {
     "raw124": (45908591612, 15159377345, "raw124-complete-parent-proof"),
     "raw124_frontier": (45883981997, 15148163947, "raw124-0lf-parent-frontier-source-audit"),
     "raw124_rc": (45887306671, 15150950633, "raw124-0lf-1rc-complete"),
+    "raw124_0re": (45884922679, 15149067775, "raw124-0RE-source-accepted-repair-45884922679"),
     "raw108": (45788380944, 15101731441, "raw108-parent-proof"),
     "raw106": (45878084731, 15147725126, "agent10-raw106-canonical64-parent-source-accepted"),
     "raw79": (45878084731, 15148575654, "agent10-raw79-canonical64-parent-source-accepted"),
@@ -86,6 +87,7 @@ PREFIX_PROVIDER = (
 )
 
 EXACT_PROVIDER = {
+    "Raw124B0REData": "raw124_0re",
     "Agent12RCFinal": "raw124_rc",
     "Agent7Raw124ZeroLF0RA": "raw124_frontier",
     "Agent7Raw124ZeroLF1RB": "raw124_frontier",
