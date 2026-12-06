@@ -19,7 +19,7 @@ theorem terminal_has_last_anchor_blockTrace {n D : Nat}
       (c=1 ∨ c=2) ∧
       HFBlockTrace m t R c (D+1) D ∧
       Trace R c t (D+1) D := by
-  obtain ⟨q,R,c,m,hchain,hc,hhf⟩ := terminal_has_last_anchor_HF h
+  obtain ⟨q,R,c,m,hchain,hhf,hc⟩ := terminal_has_last_anchor_HF h
   obtain ⟨t,hblocks⟩ := HFRun.toBlockTrace hhf
   exact ⟨q,R,c,m,t,hchain,hc,hblocks,hblocks.toTrace⟩
 
