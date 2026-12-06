@@ -160,4 +160,70 @@ theorem outerTransport (n : Nat) (R : W) :
 #print axioms call000many
 #print axioms call0110many
 #print axioms outerTransport
+
+-- Exact bad branch: the only hole E1 is queried after the three fixed moves.
+theorem badQuery (k : Nat) (L R : W) :
+    run0 parent (k+3) (B L (ones k++false::true::true::true::R)) =
+      some (raw 4 (true::false::true::(zeros k++true::L)) (true::R)) := by
+  have h1 := scanB k L (false::true::true::true::R)
+  have h2 : run0 parent 3 (raw 1 (zeros k++true::L) (false::true::true::true::R)) =
+      some (raw 4 (true::false::true::(zeros k++true::L)) (true::R)) := by rfl
+  exact join0 h1 h2
+
+theorem badQueryHole (k : Nat) (L R : W) :
+    step0 parent (raw 4 (true::false::true::(zeros k++true::L)) (true::R)) = none := by rfl
+
+#print axioms badQuery
+#print axioms badQueryHole
+
+theorem splitOnesPad (w R : W) :
+    ∃ k v, w ++ false::R = ones k ++ false::(v++R) := by
+  induction w with
+  | nil => exact ⟨0,[],rfl⟩
+  | cons b w ih =>
+    cases b
+    · exact ⟨0,w++[false],by simp [ones,rep,List.append_assoc]⟩
+    · obtain ⟨k,v,h⟩ := ih
+      exact ⟨k+1,v,by simpa [ones,rep] using congrArg (List.cons true) h⟩
+
+-- Every finite call word, with four implicit blank cells materialized,
+-- admits one of the four live prefix classes or the unique bad class.
+theorem classifyCall (w : W) :
+    ∃ k,
+      (∃ R, w++[false,false,false,false] = ones k++false::false::false::R) ∨
+      (∃ j R, w++[false,false,false,false] = ones k++false::false::(ones (j+1)++false::R)) ∨
+      (∃ R, w++[false,false,false,false] = ones k++false::true::false::R) ∨
+      (∃ R, w++[false,false,false,false] = ones k++false::true::true::false::R) ∨
+      (∃ R, w++[false,false,false,false] = ones k++false::true::true::true::R) := by
+  obtain ⟨k,v,h⟩ := splitOnesPad w [false,false,false]
+  refine ⟨k,?_⟩
+  rw [h]
+  cases v with
+  | nil => exact Or.inl ⟨[false],rfl⟩
+  | cons b v =>
+    cases b
+    · obtain ⟨j,u,hu⟩ := splitOnesPad v [false,false]
+      cases j with
+      | zero =>
+        exact Or.inl ⟨u++[false,false],by
+          change ones k++false::false::(v++[false,false,false]) = _
+          rw [hu]
+          rfl⟩
+      | succ j =>
+        exact Or.inr (Or.inl ⟨j,u++[false,false],by
+          change ones k++false::false::(v++[false,false,false]) = _
+          rw [hu]⟩)
+    · cases v with
+      | nil => exact Or.inr (Or.inr (Or.inl ⟨[false,false],rfl⟩))
+      | cons c v =>
+        cases c
+        · exact Or.inr (Or.inr (Or.inl ⟨v++[false,false,false],rfl⟩))
+        · cases v with
+          | nil => exact Or.inr (Or.inr (Or.inr (Or.inl ⟨[false,false],rfl⟩)))
+          | cons d v =>
+            cases d
+            · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨v++[false,false,false],rfl⟩)))
+            · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨v++[false,false,false],rfl⟩)))
+#print axioms classifyCall
+
 end BB6.Agent10F22P110Macro
