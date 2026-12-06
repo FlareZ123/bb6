@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Optional Raw43 successor of a successful in-process Raw42 source gate.
+"""Raw43 successor of an accepted Raw42 source gate.
 
-The caller must have just accepted Raw42 on an authenticated Canonical37
-closure using agent10-raw42-after-raw47/consume.py. Preserve its evidence
-independently before invoking this stage. No new per-theorem workflow.
+Accept either the current in-process source gate or an independently
+authenticated, receipt-pinned Canonical36 delta on the native Canonical37
+base. Both modes check the exact predecessor root; remote mode reconstructs
+and audits the complete additive import environment before Raw43.
 """
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -21,6 +23,9 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 A10 = HERE.parent / 'agent10-raw42-after-raw47'
 A11 = HERE.parent / 'agent11-raw39'
+sys.path.insert(0, str(REPO / 'tools'))
+from immutable_object_views import hardlink_object, merge_objects, require_space, allocated_inventory
+from successor_delta import authenticate_remote_delta, materialize
 from dag_chunked_kernel_replay import relocate_dag_chunked
 
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
@@ -109,20 +114,56 @@ def main():
     p.add_argument('--chunk-size', type=int, default=64)
     p.add_argument('--jobs', type=int, default=1)
     p.add_argument('--resume-from', type=Path)
+    p.add_argument('--canonical36-delta-run-id', type=int)
+    p.add_argument('--canonical36-delta-pin')
+    p.add_argument('--canonical37-base-run-id', type=int)
+    p.add_argument('--canonical37-base-dir', type=Path)
+    p.add_argument('--raw42-parent-run-id', type=int)
     a = p.parse_args()
+    remote = (a.canonical36_delta_run_id, a.canonical36_delta_pin,
+              a.canonical37_base_run_id, a.canonical37_base_dir,
+              a.raw42_parent_run_id)
+    if any(remote) and (not all(remote) or a.linked_dir is None):
+        p.error('remote Canonical36 requires all producer/pin/base arguments and a fresh linked directory')
     raw42 = load_raw42_consumer()
     work = a.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     evidence = work / 'evidence'
     evidence.mkdir()
 
-    # This interface is deliberately in-process: never substitute an unverified
-    # downloaded root for the successful preceding source-check closure.
     predecessor_file = a.raw42_work / 'evidence/canonical36-raw42-after-raw47.json'
     predecessor = json.loads(predecessor_file.read_text())
     revision = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=REPO,
                                        text=True).strip()
-    assert predecessor['source_revision'] == revision
+    resume_receipt = None
+    if all(remote):
+        from canonical37_object_closure import verify_canonical37_object
+        # The independently authenticated base must be the exact same one
+        # named in the older Raw42 receipt, not just another 37-parent roster.
+        base_receipt, _, base = verify_canonical37_object(
+            a.canonical37_base_run_id, a.canonical37_base_dir, work)
+        assert predecessor['canonical37_predecessor'] == base_receipt
+        assert predecessor['raw42_parent']['run_id'] == a.raw42_parent_run_id
+        resume_receipt = authenticate_remote_delta(
+            a.raw42_work, a.canonical36_delta_pin, a.canonical36_delta_run_id, 42,
+            raw42.a29.raw47.c.a68.api_json)
+        assert predecessor['source_revision'] == resume_receipt['head_sha']
+        base_pin = base_receipt['manifest_sha256']
+        linked = a.linked_dir.resolve()
+        chain = materialize(base, base_pin, [a.raw42_work.resolve()],
+                            [a.canonical36_delta_pin], linked)
+        assert len(chain) == 1 and chain[0]['remaining_residual_count'] == 36
+        assert chain[0]['source_receipt_sha256'] == sha(predecessor_file)
+        for name in ('manifest.json', 'closure_receipt.json'):
+            shutil.copy2(base / name, linked / name)
+        (evidence / 'canonical36-remote-resume.json').write_text(
+            json.dumps(resume_receipt, indent=2, sort_keys=True) + '\n')
+        # Expose only authenticated pins after a fresh import audit.
+        if 'GITHUB_OUTPUT' in os.environ:
+            with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+                out.write(f"base_pin={base_pin}\ndelta36_pin={a.canonical36_delta_pin}\ndelta36_run_id={a.canonical36_delta_run_id}\n")
+    else:
+        assert predecessor['source_revision'] == revision
     assert predecessor['previous_residual_count'] == 37
     assert predecessor['remaining_residual_count'] == 36
     assert predecessor['exact_at_champion_score'] == PREDECESSOR + '.exact_at_champion_score'
@@ -140,6 +181,11 @@ def main():
     linked = linked_root.parent
     receipt, producer_objects = authenticate_parent(
         raw42, a.raw43_run_id, a.raw43_artifact_dir.resolve())
+    require_space(linked, 'Raw43 before conditional source check')
+    allocated_inventory(linked, work, a.raw43_artifact_dir)
+    for name in ('Raw43AfterCanonical36Conditional', 'Raw43KernelBridge',
+                 'Raw43Canonical35AfterRaw42'):
+        assert not (linked / (name + '.olean')).exists(), name
     check = raw42.a29.raw39.source_check
     cond_root, cond_profiles = check(HERE / 'Raw43AfterCanonical36Conditional.lean',
                                      linked, evidence, COND_TARGETS)
@@ -150,15 +196,14 @@ def main():
         root_names=[PARENT_THEOREM, PARENT_LITERAL], prefix=PREFIX, tool=tool,
         comparator_batch=A11 / 'CompareKernelImportsBatch.lean',
         allow_compatible=True, chunk_size=a.chunk_size, jobs=a.jobs,
-        resume_from=a.resume_from)
+        resume_from=a.resume_from, object_installer=hardlink_object,
+        space_gate=require_space)
     assert report['complete']
-    for obj in sorted(objects.rglob('*.olean')):
-        dest = linked / obj.relative_to(objects)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.exists():
-            assert sha(dest) == sha(obj), dest
-        else:
-            shutil.copy2(obj, dest)
+    require_space(linked, 'Raw43 before immutable object merge')
+    merged = merge_objects(objects, linked)
+    print(f'Raw43 immutable merge: {merged} object paths', flush=True)
+    allocated_inventory(linked, work, a.raw43_artifact_dir)
+    require_space(linked, 'Raw43 before bridge and final source checks')
 
     bridge = work / 'Raw43KernelBridge.lean'
     parent_name = report['root_names'][PARENT_LITERAL]
@@ -187,6 +232,7 @@ end BB6.Agent25Raw43KernelBridge
         'source_revision': revision,
         'previous_residual_count': 36, 'remaining_residual_count': 35,
         'raw42_predecessor_sha256': sha(predecessor_file),
+        'raw42_remote_resume': resume_receipt,
         'raw43_parent': receipt, 'transport': report,
         'conditional_root_sha256': sha(cond_root),
         'bridge_root_sha256': sha(bridge_root),

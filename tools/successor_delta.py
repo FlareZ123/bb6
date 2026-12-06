@@ -179,6 +179,68 @@ def verify_delta(directory, pin, prev_pin, remaining, objects, prev_receipt=None
     return d, {**objects, **added}
 
 
+REMOTE_WORKFLOW = ".github/workflows/agent10-raw42-after-canonical37.yml"
+REMOTE_STEPS = {
+    42: ("consume", "Authenticate and consume Raw42 on Canonical37",
+         "Export and fresh-import Canonical36 delta"),
+    43: ("consume", "Consume Raw43 on the same source-checked Canonical36",
+         "Export and fresh-import Canonical35 delta"),
+    49: ("consume", "Transport and source-check Raw49 on Canonical35",
+         "Export and fresh-import Canonical34 delta"),
+    46: ("raw46", "Consume accepted Raw46 parent on authenticated Canonical34",
+         "Export and fresh-import Canonical33 delta"),
+}
+
+
+def authenticate_remote_delta(directory, pin, run_id, raw, api_json):
+    """Authenticate a previously exported delta; full inventory/import follows.
+
+    A producer may fail *after* source acceptance and delta upload. Require
+    the exact completed source/export steps and unique live artifact instead
+    of relying on overall workflow success or accepting an arbitrary revision.
+    The pin is obtained independently from the producer's export log.
+    """
+    directory = Path(directory)
+    require(re.fullmatch(r"[a-f0-9]{64}", pin or "") is not None,
+            "independent successor delta pin required")
+    require(sha(directory / "delta.json") == pin, "remote delta pin mismatch")
+    d = read(directory / "delta.json")
+    before, after, _, _, _, _, receipt_name = STAGES[raw]
+    endpoint = f"repos/FlareZ123/bb6/actions/runs/{run_id}"
+    run = api_json(endpoint)
+    require(run["status"] == "completed" and run["event"] == "workflow_dispatch"
+            and run["path"].split("@")[0] == REMOTE_WORKFLOW,
+            "wrong completed successor producer")
+    job_name, source_step, export_step = REMOTE_STEPS[raw]
+    jobs = api_json(endpoint + "/jobs?per_page=100")["jobs"]
+    matches = [j for j in jobs if j["name"] == job_name]
+    require(len(matches) == 1, "missing or ambiguous successor job")
+    for step in (source_step, export_step):
+        ss = [s for s in matches[0]["steps"] if s["name"] == step]
+        require(len(ss) == 1 and ss[0]["conclusion"] == "success",
+                f"producer did not accept {step}")
+    name = f"canonical{after}-kernel-delta"
+    artifacts = api_json(endpoint + "/artifacts")["artifacts"]
+    matches = [a for a in artifacts if a["name"] == name and not a["expired"]]
+    require(len(matches) == 1, "missing or ambiguous successor artifact")
+    artifact = matches[0]
+    require(str(d["workflow_run_id"]) == str(run_id)
+            and d["source_revision"] == run["head_sha"]
+            and d["artifact_name"] == name
+            and d["previous_residual_count"] == before
+            and d["remaining_residual_count"] == after,
+            "remote successor identity mismatch")
+    receipt_path = directory / "evidence" / receipt_name
+    require(sha(receipt_path) == d["source_receipt_sha256"]
+            and read(receipt_path)["source_revision"] == run["head_sha"],
+            "remote successor source receipt mismatch")
+    return {"run_id": int(run_id), "head_sha": run["head_sha"],
+            "artifact_id": artifact["id"], "artifact_name": name,
+            "artifact_digest": artifact.get("digest"), "delta_sha256": pin,
+            "source_receipt_sha256": d["source_receipt_sha256"],
+            "remaining_residual_count": after}
+
+
 def load_chain(base, base_pin, deltas, pins):
     require(len(deltas) == len(pins), "one pin per delta required")
     objects = base_objects(base, base_pin)

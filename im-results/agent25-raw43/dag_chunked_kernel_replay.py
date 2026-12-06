@@ -88,7 +88,8 @@ def plan_chunks(order: list[str], index: dict, affected: set[str],
 
 def replay_dag_plan(*, producer_files, base, work, report, output, names,
                     root_module, prefix, tool, chunk_size=64, jobs=1,
-                    resume_from=None):
+                    resume_from=None, object_installer=shutil.copy2,
+                    space_gate=None):
     if jobs < 1:
         raise ValueError('jobs must be >= 1')
     base, work, output = map(Path, (base, work, output))
@@ -132,7 +133,9 @@ def replay_dag_plan(*, producer_files, base, work, report, output, names,
     for m in order:
         if m not in affected and not (base / (m + '.olean')).is_file():
             dest = output / files[m].name
-            shutil.copy2(files[m], dest)
+            if space_gate:
+                space_gate(output, 'Raw43 before unaffected object install')
+            object_installer(files[m], dest)
             copied.append(dest.name)
     report.update(mode='dag-chunked-lean-replay', chunk_size=chunk_size,
                   chunk_plan=stages, legacy_prefix_count=legacy_count,
@@ -167,7 +170,7 @@ def replay_dag_plan(*, producer_files, base, work, report, output, names,
             obj = resume / 'objects' / (stage + '.olean')
             if sha(obj) != record['olean_sha256']:
                 raise ValueError('resume object hash mismatch at ' + stage)
-            shutil.copy2(obj, output / obj.name)
+            object_installer(obj, output / obj.name)
             resumed_objects.append(obj)
             records[stage] = dict(record, dependencies=s['dependencies'], imports=s['imports'])
         for stage in records:
@@ -198,6 +201,8 @@ def replay_dag_plan(*, producer_files, base, work, report, output, names,
 
     def run(s: dict):
         stage = s['stage']
+        if space_gate:
+            space_gate(output, 'Raw43 before replay ' + stage)
         imports_file = work / (stage + '.imports.txt')
         objects_file = work / (stage + '.objects.txt')
         write_lines(imports_file, s['imports'])
@@ -252,7 +257,8 @@ def replay_dag_plan(*, producer_files, base, work, report, output, names,
 def relocate_dag_chunked(*, producer_files, base, work, root_module, root_names,
                          prefix, tool, comparator=None, comparator_batch=None,
                          allow_compatible=False, chunk_size=64, jobs=1,
-                         resume_from=None):
+                         resume_from=None, object_installer=shutil.copy2,
+                         space_gate=None):
     """Use the original planner, then replay independent dependency chunks."""
     kernel_slice = Path(__file__).resolve().parent.parent / 'agent32-raw59' / 'kernel-slice'
     sys.path.insert(0, str(kernel_slice))
@@ -263,10 +269,12 @@ def relocate_dag_chunked(*, producer_files, base, work, root_module, root_names,
         producer_files=producer_files, base=base, work=work,
         root_module=root_module, root_names=root_names, prefix=prefix, tool=tool,
         comparator=comparator, comparator_batch=comparator_batch,
-        allow_compatible=allow_compatible, plan_only=True)
+        allow_compatible=allow_compatible, plan_only=True,
+        object_installer=object_installer)
     if report.get('mode') == 'authenticated-original-compatible-link':
         return report, output, names
     return replay_dag_plan(producer_files=producer_files, base=base, work=work,
                            report=report, output=output, names=names,
                            root_module=root_module, prefix=prefix, tool=tool,
-                           chunk_size=chunk_size, jobs=jobs, resume_from=resume_from)
+                           chunk_size=chunk_size, jobs=jobs, resume_from=resume_from,
+                           object_installer=object_installer, space_gate=space_gate)
