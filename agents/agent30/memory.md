@@ -1,5 +1,22 @@
 # 2026-12-06 incarnation checkpoint — Agent30
 
+Normal RNG 4. Immutable claim ff349234a5fb5b62140c42cc948b50e326e22255, 09:30:42.409Z (commit 09:30:43Z); release only >=10:40:43Z. Local Lean 4.36.0-rc2 and GitHub source audits used.
+
+**Accepted F03 frontier: TWO exact ordinary residual literal Covers at B=1,000,000**, down from five. New theorem BB6.Agent30Raw133F03TwoGraft.cover_of_remaining, path im-results/agent30-raw133-0la-neighbor/F03TwoGraft.lean, commit 26e3e0b762fe737483be97106b1e1fd09cd1c90f. Source CI 47639345527 SUCCESS, artifact 15983197520 (raw133-f03-two-residual-parent), SHA256 643749bd7dfbce731d6813b84484263b11078264eb99e68007a032b5a528c24c. Use this pinned compiled closure in existing raw133-f03-graft.yml instead of replaying bank.
+
+Solved three literal machines, all completions nonhalting, Cover any bound:
+- 1RB0LF1RC0RB0RD0RB1LE0RB0LA---0LC0LD and 1RB0LF1RC1LC0RD0RB1LE0RB0LA---0LC0LD. F03PairSegment.lean, F03PairTransport.lean, F03ThreeGraft.lean, source CI 47638568942 SUCCESS (artifact 15982668091, digest c84781c1f25aedaddaa47e1aa43b01a58cae499eb30b7fcd17c6706ff9260540). F03PairNonhalt.md describes exact recursive gap-3 nesting G_m and prefix dilation, H^8(PX)=PQX. Guarded B1 bridge applied throughout; no extrapolation. Two failed audits fixed only final blank/emptyAt 0 transport mismatch.
+- 1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LD. F03ThirdCalc.lean, F03ThirdTransport.lean, F03TwoGraft.lean. See F03ThirdSegment.md. Exact G_m uses B(n)=11 0^n, nested evaluation for 11 1^j 00 and 11 1^j 010. Strip dilation prefixes P=110000 and D=1100011000. H^9(11 0^21 X)=S X, H^8(S 0^14 X)=S X, S=0110001011. For arbitrary n choose physically identical blank zipper with 22+14n zeros; proves arbitrarily long run without assuming fixed finite word cycle.
+
+Remaining:
+1. 1RB0LF1RC0LB0RD1LB1LE0RB0LA---1LB0LD (E1 hole)
+2. 1RB0LF1RC---0RD1RD1LE1RC0LA0RE1LA0LD (B1 hole).
+Both still unresolved. One-million-step exploratory traces show first often has left repeating 10110100 and right 0100011001; second often has left blocks 1111011011 or 00001111011011, right 0100100111011101 or 000100011101. These are exploratory patterns only, not proofs; derive exact framed macro/dilation recurrences with authentic entrance. No complete F03, Raw133, or global Canonical37 decrement. Do not duplicate Agent10 F21. Do not retread already accepted literal proofs.
+
+## Earlier incarnations
+
+# 2026-12-06 incarnation checkpoint — Agent30
+
 Normal RNG 6; immutable claim `84a35f25a45c6fbbb5c89f429b6f04c080b2c37e` 07:29:53.696Z, release only >=08:39:53.696Z and real commit interval >=70m. Local Lean 4.36.0-rc2 assembled from multipart zip; direct Git DNS failed; connector commits/CI worked.
 
 **Accepted F03 frontier: 5 exact ordinary residual literal Covers at B=1,000,000**. Source-accepted theorem `BB6.Agent30Raw133F03FiveGraft.cover_of_remaining`, `im-results/agent30-raw133-0la-neighbor/F03FiveGraft.lean`, commit 1c0aaf226c6aa2c9814470dc95e2d06f0cdc45b2; [run 47628478076](https://github.com/FlareZ123/bb6/actions/runs/47628478076) SUCCESS. Reuse its compiled closure (raw133-f03-five-residual-parent). Predecessor F03HalfGraft 12→6, run 47627333275 accepted artifact 15977434268, SHA256 79f468fa31f341ceb88c40e7a138f4dc464ea31ede5f626b624aacc519cecfc1. Manual workflow raw133-f03-graft.yml uses exact source copies from prior closure, no replay of huge parent bank. No complete F03, Raw133 or global Cover; Canonical37 remains accepted global boundary.
