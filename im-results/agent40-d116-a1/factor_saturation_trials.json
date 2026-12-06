@@ -1,0 +1,480 @@
+[
+  {
+    "status": "BAD_ADMITTED",
+    "K": 6,
+    "W": 6,
+    "N": 3000,
+    "initial": 3246,
+    "allowed": 17117,
+    "rounds": [
+      {
+        "round": 0,
+        "states": 1561,
+        "left": 114,
+        "right": 1273,
+        "matches": 794,
+        "expanded": 894,
+        "added": 275
+      },
+      {
+        "round": 1,
+        "states": 1621,
+        "left": 144,
+        "right": 1298,
+        "matches": 964,
+        "expanded": 943,
+        "added": 193
+      },
+      {
+        "round": 2,
+        "states": 1650,
+        "left": 157,
+        "right": 1314,
+        "matches": 1074,
+        "expanded": 970,
+        "added": 210
+      },
+      {
+        "round": 3,
+        "states": 1693,
+        "left": 165,
+        "right": 1346,
+        "matches": 1182,
+        "expanded": 1032,
+        "added": 189
+      },
+      {
+        "round": 4,
+        "states": 1735,
+        "left": 166,
+        "right": 1386,
+        "matches": 1310,
+        "expanded": 1082,
+        "added": 301
+      },
+      {
+        "round": 5,
+        "states": 1825,
+        "left": 205,
+        "right": 1420,
+        "matches": 1373,
+        "expanded": 1157,
+        "added": 248
+      },
+      {
+        "round": 6,
+        "states": 1889,
+        "left": 209,
+        "right": 1475,
+        "matches": 1464,
+        "expanded": 1209,
+        "added": 292
+      },
+      {
+        "round": 7,
+        "states": 1976,
+        "left": 233,
+        "right": 1524,
+        "matches": 1567,
+        "expanded": 1266,
+        "added": 202
+      },
+      {
+        "round": 8,
+        "states": 2029,
+        "left": 236,
+        "right": 1569,
+        "matches": 1732,
+        "expanded": 1337,
+        "added": 240
+      },
+      {
+        "round": 9,
+        "states": 2096,
+        "left": 244,
+        "right": 1622,
+        "matches": 1916,
+        "expanded": 1467,
+        "added": 381
+      },
+      {
+        "round": 10,
+        "states": 2216,
+        "left": 249,
+        "right": 1734,
+        "matches": 1990,
+        "expanded": 1568,
+        "added": 361
+      },
+      {
+        "round": 11,
+        "states": 2322,
+        "left": 249,
+        "right": 1836,
+        "matches": 2191,
+        "expanded": 1680,
+        "added": 319
+      },
+      {
+        "round": 12,
+        "states": 2411,
+        "left": 256,
+        "right": 1910,
+        "matches": 2380,
+        "expanded": 1800,
+        "added": 320
+      },
+      {
+        "round": 13,
+        "states": 2498,
+        "left": 258,
+        "right": 1989,
+        "matches": 2545,
+        "expanded": 1926,
+        "added": 589
+      },
+      {
+        "round": 14,
+        "states": 2690,
+        "left": 311,
+        "right": 2098,
+        "matches": 2665,
+        "expanded": 2052,
+        "added": 581
+      },
+      {
+        "round": 15,
+        "states": 2865,
+        "left": 348,
+        "right": 2213,
+        "matches": 2757,
+        "expanded": 2221,
+        "added": 463
+      },
+      {
+        "round": 16,
+        "states": 2982,
+        "left": 355,
+        "right": 2316,
+        "matches": 2963,
+        "expanded": 2373,
+        "added": 497
+      },
+      {
+        "round": 17,
+        "states": 3115,
+        "left": 361,
+        "right": 2436,
+        "matches": 3198,
+        "expanded": 2467,
+        "added": 336
+      },
+      {
+        "round": 18,
+        "states": 3192,
+        "left": 363,
+        "right": 2504,
+        "matches": 3415,
+        "expanded": 2541,
+        "added": 305
+      },
+      {
+        "round": 19,
+        "states": 3263,
+        "left": 365,
+        "right": 2563,
+        "matches": 3664,
+        "expanded": 2706,
+        "added": 462
+      },
+      {
+        "round": 20,
+        "states": 3386,
+        "left": 369,
+        "right": 2671,
+        "matches": 3887,
+        "expanded": 3030,
+        "added": 880
+      },
+      {
+        "round": 21,
+        "states": 3640,
+        "left": 374,
+        "right": 2909,
+        "matches": 4077,
+        "expanded": 3350,
+        "added": 601
+      },
+      {
+        "round": 22,
+        "states": 3790,
+        "left": 381,
+        "right": 3037,
+        "matches": 4166,
+        "expanded": 3569,
+        "added": 668
+      },
+      {
+        "round": 23,
+        "states": 3945,
+        "left": 387,
+        "right": 3170,
+        "matches": 4579,
+        "expanded": 3760,
+        "added": 562
+      },
+      {
+        "round": 24,
+        "states": 4078,
+        "left": 390,
+        "right": 3285,
+        "matches": 4847,
+        "expanded": 4031,
+        "added": 667
+      },
+      {
+        "round": 25,
+        "states": 4238,
+        "left": 397,
+        "right": 3420,
+        "matches": 4991,
+        "expanded": 4185,
+        "added": 562
+      },
+      {
+        "round": 26,
+        "states": 4346,
+        "left": 403,
+        "right": 3506,
+        "matches": 5078,
+        "expanded": 4471,
+        "added": 601
+      },
+      {
+        "round": 27,
+        "states": 4467,
+        "left": 407,
+        "right": 3610,
+        "matches": 5369,
+        "expanded": 4746,
+        "added": 918
+      },
+      {
+        "round": 28,
+        "states": 4679,
+        "left": 415,
+        "right": 3803,
+        "matches": 5719,
+        "expanded": 5035,
+        "added": 808
+      },
+      {
+        "round": 29,
+        "states": 4857,
+        "left": 431,
+        "right": 3950,
+        "matches": 6102,
+        "expanded": 5298,
+        "added": 840
+      }
+    ],
+    "bad": [
+      -101,
+      1,
+      1,
+      0
+    ],
+    "ms": 3285
+  },
+  {
+    "status": "LIMIT",
+    "K": 8,
+    "W": 8,
+    "N": 2500,
+    "initial": 9427,
+    "allowed": 16666,
+    "rounds": [
+      {
+        "round": 0,
+        "states": 5617,
+        "left": 214,
+        "right": 4850,
+        "matches": 771,
+        "expanded": 2479,
+        "added": 230
+      },
+      {
+        "round": 1,
+        "states": 5664,
+        "left": 248,
+        "right": 4859,
+        "matches": 839,
+        "expanded": 2528,
+        "added": 151
+      },
+      {
+        "round": 2,
+        "states": 5687,
+        "left": 250,
+        "right": 4880,
+        "matches": 897,
+        "expanded": 2556,
+        "added": 220
+      },
+      {
+        "round": 3,
+        "states": 5749,
+        "left": 269,
+        "right": 4916,
+        "matches": 935,
+        "expanded": 2603,
+        "added": 223
+      },
+      {
+        "round": 4,
+        "states": 5819,
+        "left": 270,
+        "right": 4984,
+        "matches": 963,
+        "expanded": 2658,
+        "added": 245
+      },
+      {
+        "round": 5,
+        "states": 5905,
+        "left": 279,
+        "right": 5052,
+        "matches": 1040,
+        "expanded": 2723,
+        "added": 315
+      },
+      {
+        "round": 6,
+        "states": 6014,
+        "left": 295,
+        "right": 5136,
+        "matches": 1149,
+        "expanded": 2786,
+        "added": 352
+      },
+      {
+        "round": 7,
+        "states": 6141,
+        "left": 321,
+        "right": 5214,
+        "matches": 1227,
+        "expanded": 2834,
+        "added": 258
+      },
+      {
+        "round": 8,
+        "states": 6222,
+        "left": 337,
+        "right": 5271,
+        "matches": 1334,
+        "expanded": 2892,
+        "added": 264
+      },
+      {
+        "round": 9,
+        "states": 6300,
+        "left": 348,
+        "right": 5336,
+        "matches": 1423,
+        "expanded": 2972,
+        "added": 316
+      },
+      {
+        "round": 10,
+        "states": 6406,
+        "left": 358,
+        "right": 5421,
+        "matches": 1511,
+        "expanded": 3079,
+        "added": 353
+      },
+      {
+        "round": 11,
+        "states": 6532,
+        "left": 379,
+        "right": 5513,
+        "matches": 1584,
+        "expanded": 3174,
+        "added": 428
+      },
+      {
+        "round": 12,
+        "states": 6700,
+        "left": 406,
+        "right": 5637,
+        "matches": 1692,
+        "expanded": 3257,
+        "added": 385
+      },
+      {
+        "round": 13,
+        "states": 6846,
+        "left": 425,
+        "right": 5752,
+        "matches": 1822,
+        "expanded": 3349,
+        "added": 502
+      },
+      {
+        "round": 14,
+        "states": 7049,
+        "left": 476,
+        "right": 5865,
+        "matches": 1979,
+        "expanded": 3445,
+        "added": 482
+      },
+      {
+        "round": 15,
+        "states": 7245,
+        "left": 503,
+        "right": 6016,
+        "matches": 2111,
+        "expanded": 3537,
+        "added": 432
+      },
+      {
+        "round": 16,
+        "states": 7408,
+        "left": 514,
+        "right": 6160,
+        "matches": 2253,
+        "expanded": 3639,
+        "added": 506
+      },
+      {
+        "round": 17,
+        "states": 7594,
+        "left": 547,
+        "right": 6293,
+        "matches": 2383,
+        "expanded": 3778,
+        "added": 510
+      },
+      {
+        "round": 18,
+        "states": 7773,
+        "left": 580,
+        "right": 6415,
+        "matches": 2487,
+        "expanded": 3905,
+        "added": 541
+      },
+      {
+        "round": 19,
+        "states": 7971,
+        "left": 610,
+        "right": 6562,
+        "matches": 2608,
+        "expanded": 4014,
+        "added": 526
+      }
+    ],
+    "ms": 4132
+  }
+]
