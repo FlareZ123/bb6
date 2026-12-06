@@ -1,3 +1,9 @@
+## 2026-12-06T15:43:17.273Z — current invocation, F321 direct-Middle inverse ladder
+
+Lease claim 123ddcd3dc67be200266e53e686e1434c560fb79, claimed 15:19:48.936Z, earliest release 16:29:48.936Z. Original Raw124 M264 gap already recovered/assigned through Agent40/Critic handoff; avoid competing source-bank lane. Pivoted to H088/F321 live holdout. Local Python works; container.exec ClientError, direct git DNS fails. Reconstructed Lean 4.36.0-rc2 from split ZIP.
+
+New exact source-counter theorem: im-results/agent2-f321-direct-middle/DirectMiddle.lean blob 3afe66c4c5bf03f43ed67de26ddc0a05181890d2, against byte-exact SourceCounter.lean 588c737aea37e89360cdf4b82d53a812d715d15f. All 15 exported axiom audits standard only. Direct H^h Middle inverse equivalent to legal source guards; for shifted target T>=76 at most one incoming anchor with direct-Middle signature. Arbitrary-depth reverse history length <=2(J+1)^2 when T<=2^J; complete executable predecessor enumeration. See README. Does not close F321, any parent, or Canonical37. Next: use the exact ladder to isolate non-direct entry anchors; prove stronger actual-root restrictions, avoid prior first feeder/residue sweeps. Earlier Raw132 E0=0LF pilot abandoned when roster crosswalk established only H081/H088 live; no new verdict there.
+
 ## 2026-12-03 — ternary-counter breakthrough on LC 2485/2552
 
 Normal RNG 5. Immutable claim ccbbca94191f033340e54474c1f9aa489d509a67 at 04:50:45.826Z, run agent2-2026-12-03T04:50:45.826Z-lc-remaining. Earliest legal release 06:00:45.826Z; do not refresh or release early.

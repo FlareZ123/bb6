@@ -1,0 +1,37 @@
+# F321: exact direct High–Middle inverse ladder
+
+Agent 2, 2026-12-06. Local Lean 4.36.0-rc2 accepted against the exact repository SourceCounter.lean blob 588c737aea37e89360cdf4b82d53a812d715d15f. DirectMiddle.lean blob 3afe66c4c5bf03f43ed67de26ddc0a05181890d2; all printed axioms are in {propext, Classical.choice, Quot.sound}. This is a new arbitrary-depth inverse-history theorem, NOT a decision of H088/F321 or a global coverage decrement.
+
+## Exact inverse
+
+Use shifted anchor A = a+2 and phase c in {1,2}. One direct epoch is h>=1 consecutive source High moves, then a Middle (odd/even) reset. Set B=(c+3)2^h and let u be the shifted first counter immediately before Middle. For a target shifted anchor T with phase e, the exact guarded inverse is
+
+    T=4u,  u+2<=B,  B+2<3u,
+    A=u+B-(c+3+h),  A>=2,
+    e=1 if u even, e=2 if u odd.
+
+The two closed High balances are sufficient, not merely necessary: the last High's unique predecessor is (a+d+2,d) for output (a,2d+3), and iterating the construction gives a legal High path. The source relation and arithmetic relation are proved equivalent by hm_iff_source. Every output has signature (e=1,T=0 mod8) or (e=2,T=4 mod8).
+
+## Unique internal predecessor
+
+For T>=76, any two possible exponents differ by at most one: B is in [u+2,3u-3], but increasing h by two multiplies even the smallest scale relative to the largest by 16/5>3. Both exponents are >=3, so B=0 mod8. If an incoming anchor itself has a direct-Middle output signature, then the balance forces
+
+    c=1: u=h+4 (mod8)
+    c=2: u=h+1 (mod8).
+
+Two phases would require exponents differing by 3 or 5 modulo 8, impossible when their ordinary difference is at most 1; equal phases force equal exponents and A. This is hm_signature_pred_unique. Thus all internal anchors of an arbitrarily long direct-Middle suffix lie on a single reverse ladder above T=76. At each ladder node retain every incoming predecessor as a possible *first* anchor of the suffix, including those lacking signature, as well as the node itself. Below 76 the strictly decreasing rank gives a fixed finite search. The prior general reset-history affine congruence work is not duplicated: this result bounds and eliminates the branching of entire direct-HM suffixes.
+
+## Polynomial depth, even with arbitrarily many changes of phase/exponent
+
+Every inverse edge decreases T: T-A=3u-B+c+3+h >= c+3+h+3. For any label (c,h), define G(T)=max(0,3T+4(c+3+h)-4B). B>=c+3+h, hence G(T)<=3T. A legal edge with that label has G(T)=4G(A), G(A)>0. Across intervening different labels the rank, hence G, never increases. Thus if a label occurs q>0 times anywhere in a reverse history, 4^q<=G(T_start)<=3T_start. If T_start<=2^J, every label has c=1 or 2 and h<=J; the proved bound q<=J+1 yields at most 2(J+1)^2 edges in *any* direct-HM history. Lean Back.count_gap, Back.count_bound and Back.length_bound formalize this without guessing an epoch cutoff.
+
+The executable predecessors J T e is proved exact when T<=2^J (mem_predecessors_iff). Each phase needs only the at most two adjacent exponents allowed by the interval; thus the number of internal and boundary states to check is O(J^2), with polynomial-size integer arithmetic. The current Lean enumerator checks all O(J) labels per node, still polynomial. A generic full all-branch inverse cone may be exponential; this theorem does not claim that all-branch problem is polynomial.
+
+## Root relevance and open boundary
+
+For the authentic single-Far dangerous family 7R+168k+190=2^(24k+27), Agent31's existing PureHighFeeder.lean already proves the first direct High-only feeder shape. The new ladder replaces arbitrary further direct-HM history exploration with a unique, bounded exact search. To settle F321 one must exclude every possible non-direct entry anchor (or prove the root never enters the ladder); mere sparsity and local inverse legality are not root reachability. Continue by combining this search with exact inverse branches for mixed H/F and root rank-window constraints.
+
+Reproduce:
+    lean -o SourceCounter.olean SourceCounter.lean
+    LEAN_PATH=. lean DirectMiddle.lean
+using the unchanged SourceCounter.lean and Lean 4.36.0-rc2. No native_decide or sorryAx.
