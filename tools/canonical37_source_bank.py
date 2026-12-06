@@ -401,6 +401,126 @@ def recover_raw124_branch_sources(modules: list[str], tmp: Path, generated: Path
         raise RuntimeError(f"Raw124 source recovery incomplete; unmatched checkpoint objects: {details}")
 
 
+
+# Resume the known, byte-pinned partial bank instead of downloading 26,995
+# previously recovered source files again. This transport is not an accepted
+# proof closure: its prior graph audit never completed.
+PARTIAL_PIN = {
+    "run_id": 47636824426, "artifact_id": 15982064134,
+    "name": "canonical37-source-closure-preflight",
+    "head_sha": "026390b995a74ce303e8a02ef4dbf9c018403eaa",
+    "size_in_bytes": 42030513,
+    "digest": "sha256:8c3db8a06d7d73b9a501d6e1194ac33fea3ec03818bba6b5171c58f7c6d3c12d",
+}
+PARTIAL_MISSING = {
+    "Raw124B0REData", "Agent12RCFinal", "Raw69Data", "Raw73Data", "Raw78Data",
+}
+
+
+def restore_partial_bank(archive_path: Path, generated: Path, records: dict,
+                         artifacts: dict, missing_modules: list[str], checkpoint: dict) -> dict:
+    """Import authenticated partial-bank source bytes, checking recorded hashes.
+
+    The exact archive is a previous output of this same recovery lane. The
+    current invocation still runs the complete graph/overlay audit and must
+    not use this as a theorem-bearing or complete source artifact.
+    """
+    from pathlib import PurePosixPath
+
+    with zipfile.ZipFile(archive_path) as archive:
+        members = [entry for entry in archive.infolist() if not entry.is_dir()]
+        report_hits = [entry for entry in members
+                       if PurePosixPath(entry.filename).name == "source-bank-recovery.json"]
+        if len(report_hits) != 1:
+            raise RuntimeError("partial bank recovery record is not unique")
+        report_bytes = archive.read(report_hits[0])
+        report = json.loads(report_bytes)
+        if set(report["failures"]) != SPECIAL_PROVIDERS:
+            raise RuntimeError("partial bank failure set does not match the five-provider handoff")
+        recovered = report["recovered"]
+        expected = {m for m in missing_modules if provider_for(m) != "generated"} - PARTIAL_MISSING
+        if not expected <= set(recovered):
+            raise RuntimeError(f"partial bank lacks recovery records: {sorted(expected - set(recovered))}")
+        if PARTIAL_MISSING & set(recovered):
+            raise RuntimeError("partial bank unexpectedly claims the five failed source modules")
+        pins = module_object_pins(checkpoint)
+        for entry in members:
+            parts = PurePosixPath(entry.filename).parts
+            if len(parts) != 2 or parts[0] != "generated" or not parts[1].endswith(".lean"):
+                continue
+            name = parts[1]
+            module = Path(name).stem
+            if module in records:
+                raise RuntimeError(f"duplicate partial-bank module: {module}")
+            payload = archive.read(entry)
+            digest = sha_bytes(payload)
+            old = recovered.get(module)
+            if old:
+                if old["source_sha256"] != digest or old["bank_path"] != name:
+                    raise RuntimeError(f"partial bank source record mismatch: {module}")
+                prior_object = old.get("branch_olean_sha256") or old.get("accepted_olean_sha256")
+                if prior_object and pins.get(module, {}).get("olean_sha256") != prior_object:
+                    raise RuntimeError(f"partial bank checkpoint object mismatch: {module}")
+            target = generated / name
+            if target.exists() and sha_file(target) != digest:
+                raise RuntimeError(f"partial bank source collision: {module}")
+            target.write_bytes(payload)
+            records[module] = {
+                "provider": "pinned-partial-source-bank",
+                "source_path": entry.filename,
+                "bank_path": name,
+                "source_sha256": digest,
+                **(old or {}),
+                "partial_transport_artifact_id": PARTIAL_PIN["artifact_id"],
+                "partial_transport_digest": PARTIAL_PIN["digest"],
+            }
+        if not expected <= records.keys():
+            raise RuntimeError(f"partial bank source bytes missing: {sorted(expected - records.keys())}")
+        if PARTIAL_MISSING & records.keys():
+            raise RuntimeError("partial bank unexpectedly contains one of the five failed modules")
+        if len(records) != 26995:
+            raise RuntimeError(f"partial bank file inventory mismatch: {len(records)} != 26995")
+        artifacts.update(report["artifacts"])
+        return {
+            **PARTIAL_PIN, "source_file_count": len(records),
+            "recovered_record_count": len(recovered),
+            "recovery_report_sha256": sha_bytes(report_bytes),
+            "previous_failures": report["failures"],
+        }
+
+
+def download_partial_bank(tmp: Path, generated: Path, records: dict, artifacts: dict,
+                          missing_modules: list[str], checkpoint: dict) -> dict:
+    pin = PARTIAL_PIN
+    artifact = json.loads(run(["gh", "api",
+        f"repos/{REPO_NAME}/actions/artifacts/{pin['artifact_id']}"], capture=True).stdout)
+    producer = json.loads(run(["gh", "api",
+        f"repos/{REPO_NAME}/actions/runs/{pin['run_id']}"], capture=True).stdout)
+    if (artifact["id"] != pin["artifact_id"] or artifact["expired"]
+            or artifact["name"] != pin["name"]
+            or artifact["size_in_bytes"] != pin["size_in_bytes"]
+            or artifact["digest"] != pin["digest"]
+            or artifact["workflow_run"]["id"] != pin["run_id"]
+            or artifact["workflow_run"]["head_sha"] != pin["head_sha"]
+            or producer["head_sha"] != pin["head_sha"]
+            or producer["conclusion"] != "failure"
+            or producer["path"] != ".github/workflows/agent40-canonical37-source-closure.yml"):
+        raise RuntimeError("partial bank transport identity mismatch")
+    tmp.mkdir(parents=True, exist_ok=True)
+    path = tmp / "partial-source-bank.zip"
+    with path.open("wb") as stream:
+        subprocess.run(["gh", "api", f"repos/{REPO_NAME}/actions/artifacts/{pin['artifact_id']}/zip"],
+                       cwd=REPO, stdout=stream, check=True)
+    if path.stat().st_size != pin["size_in_bytes"] or "sha256:" + sha_file(path) != pin["digest"]:
+        raise RuntimeError("partial bank ZIP bytes mismatch")
+    try:
+        summary = restore_partial_bank(path, generated, records, artifacts, missing_modules, checkpoint)
+        artifacts["partial_source_bank"] = pin
+        return summary
+    finally:
+        path.unlink(missing_ok=True)
+
+
 def generate_canonical_sources(work: Path, generated: Path) -> dict:
     export_dir = REPO / "im-results/agent10-raw42-after-raw47"
     sys.path.insert(0, str(export_dir))
@@ -464,6 +584,8 @@ def generate_canonical_sources(work: Path, generated: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=Path("/tmp/canonical37-source-closure"))
+    parser.add_argument("--resume-partial", action="store_true",
+                        help="reuse exact prior partial source bank; recover only failed providers")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=True)
@@ -484,17 +606,22 @@ def main() -> int:
     missing_modules = sorted({item["module"] for item in original_inventory.get("missing", [])})
     ambiguous_modules = original_inventory.get("ambiguous", [])
 
-    flatten_subset_sources(work, generated, source_records)
+    partial_summary = None
+    if args.resume_partial:
+        partial_summary = download_partial_bank(tmp, generated, source_records,
+            artifact_records, missing_modules, checkpoint)
+    else:
+        flatten_subset_sources(work, generated, source_records)
 
-    # Raw57 and Raw112 are support archives rather than missing-module families.
-    for key, prefix, excluded in (
-        ("raw57", "Raw57", {"Raw57ParentCover"}),
-        ("raw112", "Raw112", set()),
-    ):
-        root, meta = download_artifact(key, tmp / key)
-        artifact_records[key] = meta
-        copy_prefix_modules(key, prefix, root, generated, source_records, meta, excluded)
-        shutil.rmtree(root, ignore_errors=True)
+        # Raw57 and Raw112 are support archives rather than missing-module families.
+        for key, prefix, excluded in (
+            ("raw57", "Raw57", {"Raw57ParentCover"}),
+            ("raw112", "Raw112", set()),
+        ):
+            root, meta = download_artifact(key, tmp / key)
+            artifact_records[key] = meta
+            copy_prefix_modules(key, prefix, root, generated, source_records, meta, excluded)
+            shutil.rmtree(root, ignore_errors=True)
 
     groups: dict[str, list[str]] = {}
     generated_modules = []
@@ -502,7 +629,7 @@ def main() -> int:
         provider = provider_for(module)
         if provider == "generated":
             generated_modules.append(module)
-        else:
+        elif not args.resume_partial or module not in source_records:
             groups.setdefault(provider, []).append(module)
 
     failures = {}
@@ -706,6 +833,7 @@ def main() -> int:
         "schema": "bb6.canonical37.source-bank.v1",
         "scope": "source-only preflight; not a compiled proof artifact",
         "source_subset": subset_summary,
+        "prior_partial_source_bank": partial_summary,
         "original_diagnostic": {
             "resolved_module_count": original_inventory.get("resolved_module_count"),
             "import_edge_count": original_inventory.get("import_edge_count"),

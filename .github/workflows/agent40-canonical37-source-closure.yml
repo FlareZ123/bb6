@@ -2,6 +2,11 @@ name: Agent40 Canonical37 source-closure preflight
 
 on:
   workflow_dispatch:
+    inputs:
+      resume_partial:
+        description: Reuse the exact five-gap partial source bank from run 47636824426
+        type: boolean
+        default: true
 
 permissions:
   actions: read
@@ -23,7 +28,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python tools/canonical37_source_bank.py --output /tmp/canonical37-source-closure
+          args=()
+          if [[ '${{ inputs.resume_partial }}' == 'true' ]]; then args+=(--resume-partial); fi
+          python tools/canonical37_source_bank.py --output /tmp/canonical37-source-closure "${args[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
