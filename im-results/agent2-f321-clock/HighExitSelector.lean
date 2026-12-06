@@ -32,8 +32,9 @@ theorem HighTrace.maximal_exit_selector {j R c t A D : Nat}
     (A<D ∧ D<3*A+1 ∧
       4*A+6+4*(D+1-A)+2=2^(j+2)*(c+3)) := by
   by_cases hT : A=D+1
-  · left
-    exact ⟨hT,by simpa [hT] using h.terminal_anchor_exact⟩
+  · subst A
+    left
+    exact ⟨rfl,h.terminal_anchor_exact⟩
   · by_cases hE : A=D
     · right
       left
