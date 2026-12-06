@@ -64,6 +64,43 @@ theorem dormant_first_progress (outer fs : List ExtendedFrame) (x : DormantSpec)
     · simpa [V,W,v,RecoveryShape.state,ExtendedToken.word,List.map_append,List.flatten_append,List.append_assoc]
         using path_append hstart hpath'
 
+theorem Path.zero_eq_of_inv {n s t} (h : Path n s t) (hi : Inv s)
+    (hz : n=0) : s=t := by
+  cases h with
+  | nil => rfl
+  | @cons s b t k m hn hp =>
+    have hpos := (next_sound s b k hi hn).1
+    omega
+
+theorem RecoveryShape.right_length (s : RecoveryShape) (T : List Nat) :
+    (s.state T).u.length≤1 := by
+  cases s with
+  | stable q fs bs => cases q <;> decide
+  | dormant outer x fs bs => decide
+
+theorem ExtendedToken.word_length_ge (t : ExtendedToken) : 2≤t.word.length := by
+  cases t <;> simp [ExtendedToken.word,pairs] <;> omega
+
+/-- A token consumption cannot be a zero-clock transition: at least
+two right symbols have been offered, but the next frontier has at
+most one. This permits induction on the actual remaining halt clock,
+even for recovery which expands its pending stack. -/
+theorem recovery_feed_positive {s v : RecoveryShape} {T : List Nat}
+    (hT : GoodWord T) (t : ExtendedToken) {k : Nat}
+    (h : Feed k (s.state T) t.word (v.state T)) : 0<k := by
+  by_cases hk : k=0
+  · have hp := recovery_feed_path hT h []
+    have hp' : Path k (offer (s.state T) t.word) (v.state T) := by
+      simpa [offer] using hp
+    have hi := offer_inv (s.state T) t.word (s.inv T hT) (s.notA T)
+    have he := hp'.zero_eq_of_inv hi hk
+    have hl := congrArg (fun q : State => q.u.length) he
+    have hv := v.right_length T
+    have ht := t.word_length_ge
+    simp [offer] at hl
+    omega
+  · omega
+
 /-- A nonempty well-budgeted recovery stack always has a finite
 macro-successor of the same stable/dormant type. It may increase
 the pending stack; no termination of recovery is assumed. The
@@ -71,7 +108,7 @@ budget is preserved even in the nested first-child overflow case. -/
 theorem recovery_progress (s : RecoveryShape) (t : ExtendedToken) (ts : List ExtendedToken)
     (T U : List Nat) (hT : GoodWord T) (hvalid : s.valid)
     (hfit : 0<tokenReserve (t::ts) s.budget) :
-    ∃ (v : RecoveryShape) (us : List ExtendedToken) (K : Nat), v.valid ∧
+    ∃ (v : RecoveryShape) (us : List ExtendedToken) (K : Nat), 0<K ∧ v.valid ∧
       tokenReserve (t::ts) s.budget≤tokenReserve us v.budget ∧
       Path K (offer (s.state T) (((t::ts).map ExtendedToken.word).flatten++U))
         (offer (v.state T) ((us.map ExtendedToken.word).flatten++U)) := by
@@ -84,7 +121,7 @@ theorem recovery_progress (s : RecoveryShape) (t : ExtendedToken) (ts : List Ext
   cases s with
   | stable q fs bs =>
     obtain ⟨v,k,hv,hres,hfeed⟩ := stable_recovery_step q fs bs t T hT hvalid.1 hvalid.2 hp
-    refine ⟨v,ts,k,hv,?_,?_⟩
+    refine ⟨v,ts,k,recovery_feed_positive hT t hfeed,hv,?_,?_⟩
     · rw [tokenReserve_cons]
       exact tokenReserve_mono _ hres
     · simpa [List.append_assoc] using recovery_feed_path hT hfeed
@@ -94,10 +131,10 @@ theorem recovery_progress (s : RecoveryShape) (t : ExtendedToken) (ts : List Ext
     · subst t
       obtain ⟨v,us,k,hk,hv,hres,hpath⟩ :=
         dormant_first_progress outer fs x bs ts T U hT hvalid hfit
-      exact ⟨v,us,k,hv,hres,hpath⟩
+      exact ⟨v,us,k,hk,hv,hres,hpath⟩
     · obtain ⟨k,hfeed⟩ := dormant_nonfirst_step t outer fs x bs T hT ht
       let v := RecoveryShape.dormant (t.restoreFrame::outer) x fs bs
-      refine ⟨v,ts,k,hvalid,?_,?_⟩
+      refine ⟨v,ts,k,recovery_feed_positive hT t hfeed,hvalid,?_,?_⟩
       · rw [tokenReserve_cons]
         change tokenReserve ts (t.kind.reserve (x.outerBudget outer fs bs))≤
           tokenReserve ts (x.outerBudget (t.restoreFrame::outer) fs bs)
