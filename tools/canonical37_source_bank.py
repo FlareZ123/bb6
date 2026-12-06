@@ -27,6 +27,8 @@ ARTIFACTS = {
     "raw112": (45751911115, 15086130979, "raw112-generated-sources"),
     "raw122": (45655656030, 15043765926, "raw122-generated"),
     "raw124": (45908591612, 15159377345, "raw124-complete-parent-proof"),
+    "raw124_frontier": (45883981997, 15148163947, "raw124-0lf-parent-frontier-source-audit"),
+    "raw124_rc": (45887306671, 15150950633, "raw124-0lf-1rc-complete"),
     "raw108": (45788380944, 15101731441, "raw108-parent-proof"),
     "raw106": (45878084731, 15147725126, "agent10-raw106-canonical64-parent-source-accepted"),
     "raw79": (45878084731, 15148575654, "agent10-raw79-canonical64-parent-source-accepted"),
@@ -84,9 +86,9 @@ PREFIX_PROVIDER = (
 )
 
 EXACT_PROVIDER = {
-    "Agent12RCFinal": "raw124",
-    "Agent7Raw124ZeroLF0RA": "raw124",
-    "Agent7Raw124ZeroLF1RB": "raw124",
+    "Agent12RCFinal": "raw124_rc",
+    "Agent7Raw124ZeroLF0RA": "raw124_frontier",
+    "Agent7Raw124ZeroLF1RB": "raw124_frontier",
 }
 
 def sha_bytes(data: bytes) -> str:
@@ -291,7 +293,7 @@ def generate_canonical_sources(work: Path, generated: Path) -> dict:
     # Raw59KernelSlice is produced by the accepted KernelStage relocation
     # pipeline, not by an ordinary Lean source module. This descriptor records
     # its source lineage for graph traversal; the object itself remains pinned
-    # to the canonical64-raw59-staged-integrated artifact and checkpoint object hash.
+    # to the canonical64-raw59-kernel-staged artifact and checkpoint object hash.
     raw59_descriptor = generated / "Raw59KernelSlice.lean"
     raw59_descriptor.write_text(
         "-- Source-graph descriptor for the kernel-replayed Raw59KernelSlice object.\n"
