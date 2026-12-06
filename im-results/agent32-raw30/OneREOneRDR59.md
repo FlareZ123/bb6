@@ -1,7 +1,7 @@
 # Raw30 1RE/1RD row 59: four-phase unbounded return
 
 Exact partial table: `1RB---1RC0LE0RD1RE1LB1RA1RD0LF1RE1LE`.
-The hole is A1. The following counted return construction is an all-time paper proof for this literal; the original-semantics Lean bridge and whole-child Cover are not yet checked. The complete phase composition, seed and positive-cost iteration have passed Lean 4.36.0-rc2 with copied exact zipper definitions. See [the source module](Raw30OneREOneRDR59.lean). The source bridge uses the repository's existing never_of_growth theorem; the original-semantics CI run is pending.
+The hole is A1. The following counted return construction is an all-time paper proof for this literal; the original-semantics Lean bridge and whole-child Cover are not yet checked. The complete phase composition, seed and positive-cost iteration have passed Lean 4.36.0-rc2 with copied exact zipper definitions. See [the source module](Raw30OneREOneRDR59.lean). The source bridge uses the repository's existing never_of_growth theorem; the original-semantics CI run [47637835046](https://github.com/FlareZ123/bb6/actions/runs/47637835046) succeeded.
 
 ## Section language
 
@@ -58,3 +58,7 @@ For II put R=S H^c V_m. Apply the right-four identity (8) to obtain A(T(2b+9)T(2
 For IV put R=U_m and use the same odd prefix with b=d. Apply terminal-five with index d+1 (19+2d) to get A(T(2a+6),J^(d+2)0 1^(m+1)). Rotate to 1 H^(d+1)V_(m+1). The even return with index a+2 (12+2a) gives A(T(3),1 H^(a+1)S H^d V_(m+1)); the odd return with index 1 (8) gives the stated I(0,a,d,m+1).
 
 The result addresses precisely row 59 of discovery-onere-47467721478/1RD.json. No other literal, parent Cover, or global Canonical37 decrement is claimed.
+
+## Source acceptance and next integration
+
+The six original-source hard theorems all passed: rows 41 (47525996104), 49 (47590068988), 58 (47525093042), 59 (47637835046), 79 (47589090154), 91 (47590065133). The exact saved 93-row hard frontier has 75 block candidates, including one two-hole literal, and 12 finite single-hole queries, largest 3702. The existing parallel child pipeline now has a OneREOneRD selector at bound 20000, using exact frozen manifest equality before original-source compilation. Full child and parent acceptance are still pending.

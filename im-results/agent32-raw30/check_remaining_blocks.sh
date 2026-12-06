@@ -5,6 +5,14 @@ label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
 case "$label" in
+  OneREOneRD)
+    python3 prepare_onere_1RD.py 1RD.json "$prefix.final"
+    for mod in SweepPumping Raw30OneREOneRDR41 Raw30OneREOneRDR49 Raw30OneREOneRDR58 Raw30OneREOneRDR59 Raw30OneREOneRDR79 Raw30OneREOneRDR91; do
+      "$LEAN" -o "$mod.olean" "$mod.lean"
+    done
+    cat onere-1RD-input/extra-child.manifest >> extra-child.manifest
+    cp onere-1RD-input/block-hard.manifest block-hard.manifest
+    late_count=12 ;;
   OneREOneLD)
     for mod in SweepPumping Raw30OneREZeroLECounter Raw30OneREOneLDR58 Raw30OneREOneLDR60 Raw30OneREOneLDSplit Raw30OneREOneLDSplitCover Raw30OneREOneLDLate; do
       "$LEAN" -o "$mod.olean" "$mod.lean"
@@ -671,6 +679,11 @@ while read -r id table; do
   if ! grep -q "^$table " extra-child.manifest; then
     limit=20000
     if [[ "$label" == OneREOneLD ]]; then limit=200000; fi
+    if [[ "$label" == OneREOneRD ]]; then
+      query=$(awk -v t="$table" '$2 == t {print $3}' onere-1RD-input/late-candidates.tsv)
+      [[ "$query" =~ ^[0-9]+$ ]]
+      limit=$((query+1))
+    fi
     if [[ "$label" == OneREZeroLF || "$label" == OneREZeroRF || "$label" == OneREOneLB ]]; then limit=30000; fi
     if [[ "$label" == ZeroREOneLD || "$label" == ZeroREOneLF ]]; then
       input=1LF-partial
