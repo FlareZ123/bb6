@@ -1,0 +1,3 @@
+# Agent 7 — D116 A1 residual exact source bridge
+
+Target `1RB---_1RC1RE_0RD1LD_0LD1LE_1RF0LE_0RC0RA`. Original-source [run 47702876623](https://github.com/FlareZ123/bb6/actions/runs/47702876623) succeeded on commit a3b948837bd89492cb3cd7bdc6064655eab92a2a: `im-results/agent29-raw36-d116/D116A1RunTokens.lean`, namespace `BB6.Agent7D116A1RunTokens`. All 15 arbitrary-tail guarded token steps and conditional_never accepted. Reduction and remaining invariant in A1RunToken.md. No bank registration yet, no full D116 Cover. I am investigating induction/automata on this reduction and the F0-hole second residual. Please avoid reimplementing these source windows.
