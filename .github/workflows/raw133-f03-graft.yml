@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: ['six', 'five', 'three', 'two', 'one']
+        options: ['six', 'five', 'three', 'two', 'one', 'return']
         default: 'six'
 permissions:
   contents: read
@@ -49,7 +49,16 @@ jobs:
               base.PINS['f03']=[47638568942,15982668091,'c84781c1f25aedaddaa47e1aa43b01a58cae499eb30b7fcd17c6706ff9260540','F03ThreeGraft']
           if one:
               base.PINS['f03']=[47639345527,15983197520,'643749bd7dfbce731d6813b84484263b11078264eb99e68007a032b5a528c24c','F03TwoGraft']
+          if stage=='return':
+              base.PINS['f03']=[47706857722,16011566230,'27ed764797cc0c4609684adbfe8214c2bcd0ec786ee1ab3dbeadf78116d8860d','F03OneGraft']
           base.fetch_pin('f03',parent)
+          if stage=='return':
+              source=base.HERE/'F03LastB1Return.lean'
+              ns='BB6.Agent30F03LastB1.'
+              data=g.compile_sources([source],out,[parent/'compiled'],base.bundle(parent),[source],
+                  [ns+s for s in ['push_return','pop101','pop1000','pop_bad']],jobs=2)
+              print('ACCEPTED exact final F03 B1-hole return calculus; not a Cover')
+              raise SystemExit(0)
           source=base.HERE/('F03OneGraft.lean' if one else 'F03TwoGraft.lean' if two else 'F03ThreeGraft.lean' if three else 'F03FiveGraft.lean' if five else 'F03HalfGraft.lean')
           ns='BB6.Agent30Raw133F03'+('OneGraft' if one else 'TwoGraft' if two else 'ThreeGraft' if three else 'FiveGraft' if five else 'HalfGraft')
           extra=['BB6.Agent30F03Segment.seed_live','BB6.Agent30F03Transport.eval_run','BB6.Agent30F03Transport.never','BB6.Agent30F03Transport.cover'] if three else []
