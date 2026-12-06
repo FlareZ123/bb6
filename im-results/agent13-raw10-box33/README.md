@@ -150,6 +150,10 @@ The two symbolic modules' local stream-model `neverBlank` declarations passed Le
 See [D17V22ZipCycle.md](D17V22ZipCycle.md) for the exact ten-bit insertion recurrence and [verify_d17v22_zip_cycle.py](verify_d17v22_zip_cycle.py) for the independent finite simulator. The formal source is `Box33D17V22Cycle.lean`; isolated audit run 46232627715 and full-cylinder replay 46232804035 remain pending. No parent-Cover acceptance is claimed yet.
 
 
+## D18V3 hard-leaf closure
+
+The exact m2 machine now has an original-source nonhalting proof via an inductive language of right tokens `00` and `1`, with exact left/right sweep identities and the authentic 18-move blank entry. See [the D18V3 proof dossier](D18V3Proof.md). Together with the accepted m0 theorem, this leaves four generated candidate witnesses in the receiving child; they are recovered from the previous pinned artifact, not independently rediscovered. The whole D18V3 sourceBound remains pending.
+
 ## Source-accepted Raw10 rectangle-33 cylinders and parent frontier
 
 ### Complete six-hole child Covers

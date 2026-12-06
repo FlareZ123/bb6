@@ -119,6 +119,8 @@ def run_direct(args):
     if (d,v)==(18,3):
         known[(8,1,11,24,1,13,18,0,3,18,20,23)]='v18v3m0'
         known_specs['v18v3m0']=('Box33D18V3M0','BB6.Agent13.Box33D18V3M0',' .m')
+        known[(8,4,11,22,1,13,18,9,3,0,19,14)]='v18v3m2'
+        known_specs['v18v3m2']=('Box33D18V3M2','BB6.Agent13.Box33D18V3M2','')
     if (d,v)==(18,12):
         # Two exact base-four counter leaves are already source proved.
         for i,(b,t) in enumerate([
@@ -318,11 +320,42 @@ def run_direct(args):
         # Discover proof-carrying candidate leaves; never treat success as a
         # trusted verdict. The generated exact source modules are imported
         # by DirectKnown and the tree audit checks partial-table equality.
-        adir=work/'auto-run-summary'
-        shutil.rmtree(adir,ignore_errors=True);adir.mkdir()
-        inp=adir/'input.json';inp.write_text(json.dumps(unresolved))
-        call('node',HERE/'auto_run_summary.js',inp,adir,family)
-        manifest=json.loads((adir/'auto-run-manifest.json').read_text())
+        saved=os.environ.get('BOX33_SAVED_AUTO_DIR') if (d,v)==(18,3) else None
+        if saved:
+            # Reuse the exact four generated witnesses from 46349142507,
+            # artifact 15344874893. Their semantic checks are still done by Lean.
+            import hashlib
+            adir=Path(saved).resolve()
+            hashes={
+                'auto-run-manifest.json':'96491165dafbd62f6774623b43583d117d681b45550dac5838e32c070ef9241e',
+                'Box33D18V3AutoRun1.lean':'a411d78004708e324bc5887df041638de8624dc2c942717555eedad79431e4d2',
+                'Box33D18V3AutoRun3.lean':'c81d592928ba3d88a8e6971a9f85517dc08bbeb19ea5e605c5e2ab3fb07d0287',
+                'Box33D18V3AutoRun4.lean':'be444842a8aaf648368675832dcb94c67c16f86bb1f680191d514141d9f96776',
+                'Box33D18V3AutoRun5.lean':'da7eb512462499646314fa8822560089e831861978e74bb7ea87ee8c95e9f2d1',
+                'Box33D18V3AutoRun1.json':'8c13202986d69244cf17fef1cee4235e28207e0a0236110285e3e506f13c6976',
+                'Box33D18V3AutoRun3.json':'eab40953dc827f573a9786f1b5e22afee294902749eba9515c978e667572dab0',
+                'Box33D18V3AutoRun4.json':'544f08db753ea370e6dfd2cf7d91febd658aea18661b1f56aaf0f99694ff93b9',
+                'Box33D18V3AutoRun5.json':'1dfcc382af90104a07f11d6f4cb6b04aee69ceea60769b279644c4abdc50f70b',
+            }
+            if {p.name for p in adir.iterdir() if p.is_file()} != set(hashes):
+                raise RuntimeError('saved D18V3 auto-bank file set changed')
+            for name,digest in hashes.items():
+                if hashlib.sha256((adir/name).read_bytes()).hexdigest()!=digest:
+                    raise RuntimeError(f'saved D18V3 auto-bank hash mismatch: {name}')
+            manifest=json.loads((adir/'auto-run-manifest.json').read_text())
+            actual={tuple(x['table']) for x in manifest['found']}
+            if len(actual)!=len(manifest['found']) or actual!=set(unresolved):
+                raise RuntimeError(f'saved D18V3 table roster mismatch: {actual ^ set(unresolved)}')
+            if any(tuple(t) not in known for t in manifest['missing']):
+                raise RuntimeError('saved D18V3 missing entry has no source theorem')
+            manifest={**manifest,'missing':[]}
+            print('reused four exact D18V3 candidate witnesses; all require kernel acceptance',flush=True)
+        else:
+            adir=work/'auto-run-summary'
+            shutil.rmtree(adir,ignore_errors=True);adir.mkdir()
+            inp=adir/'input.json';inp.write_text(json.dumps(unresolved))
+            call('node',HERE/'auto_run_summary.js',inp,adir,family)
+            manifest=json.loads((adir/'auto-run-manifest.json').read_text())
         auto_manifest=manifest
         for i,record in enumerate(manifest['found']):
             t=tuple(record['table']);nm=f'auto{i}';mod=record['module']
