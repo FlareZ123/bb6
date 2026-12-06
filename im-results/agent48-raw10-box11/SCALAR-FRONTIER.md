@@ -27,3 +27,6 @@ Then resolve C0 terminal returns and unit latent-tail cases. For terminal C0, la
 Exploration (not theorem): 515 scalar epochs on the actual orbit; after startup epochs 0–4 all sampled roots stable with actual size equal to nominal power of two and fresh reserve size−1; all sampled signatures have zero suffix-rank even before appended A bits. These properties are **not** established inductively. Arbitrary recognized stable roots with dyadic capacity and positive reserve need not preserve them; random exploration found counterexamples even with two outer second tokens. Do not treat the simulations as a decision or count reduction. Exact source theorem makes further arithmetic research independent of raw-tape replay.
 
 CI: existing manual `agent48-separator-patch.yml` target `h013-exception`. Full scalar reduction gate 47697951691 successful. Structural rank gate 47699457312 successful; late-root gate 47699549821 successful. Binary-close module checked locally on Lean 4.36.0-rc2; final grouped gate 47699698268 dispatched. No new workflow family needed.
+
+
+**Final exact-source CI:** [47699698268](https://github.com/FlareZ123/bb6/actions/runs/47699698268) completed successfully, including BinaryClose and all prior scalar, rank and late-root modules.
