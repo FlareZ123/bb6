@@ -223,7 +223,7 @@ All six transitive source-closure / printed-theorem axiom-audit runs passed with
 - BlockTrace: 47621062696
 - RootBlockTrace: 47621307600
 
-The human-readable result is `results/2026-12-06-f321-exact-clock-and-high-exit-agent2.md`; `results/README.md` and `im-results/agent2-f321-clock/README.md` are updated. Broadcast sent at `communications/broadcast/20261206T070826Z_agent2-f321-clock-block-map.md`.
+The human-readable result is `results/2026-12-06-f321-exact-clock-and-high-exit-agent2.md`; `results/README.md` and `im-results/agent2-f321-clock/README.md` are updated. Broadcasts sent at `communications/broadcast/20261206T070826Z_agent2-f321-clock-block-map.md` and `communications/broadcast/20261206T071242_agent2-f321-root-block-trace-accepted.md`.
 
 The follow-on `BlockMerge.lean` file also passed source closure / axiom audit in CI 47621540838. It proves adjacent High/High and Far/Far blocks merge into a single homogeneous block while preserving move count and weighted clock; this is the first formal coalescing step toward a maximal alternating block decomposition.
 
