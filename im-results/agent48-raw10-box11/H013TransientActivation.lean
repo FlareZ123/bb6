@@ -236,7 +236,9 @@ theorem extended_activation (frames : List ExtendedFrame) (bs : List Bool)
     rcases hq with rfl|rfl
     · exact hpath
     · exact startB_pos hpath hip
-  exact ⟨ts,j+i,hkind,by omega,by simpa [V,List.append_assoc] using path_append hdesc hpath'⟩
+  have hpath'' : Path i ⟨q,1::bitsL ds++(d.delimiter++L),V⟩ (activationState d bs M V) := by
+    simpa [List.append_assoc] using hpath'
+  exact ⟨ts,j+i,hkind,by omega,by simpa [V,List.append_assoc] using path_append hdesc hpath''⟩
 
 #print axioms activation_even
 #print axioms activation_odd
