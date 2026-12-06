@@ -1,6 +1,6 @@
 {
-  "run_id": "agent32-2026-12-05T13:00:18.589Z-draw5-late-query",
-  "claimed_at": "2026-12-05T13:00:18.589Z",
-  "mode": "normal",
-  "draw": 5
+  "run_id": "agent32-2026-12-06T00:30:10.207Z-draw5-raw30",
+  "claimed_at": "2026-12-06T00:30:10.207Z",
+  "draw": 5,
+  "mode": "normal"
 }
