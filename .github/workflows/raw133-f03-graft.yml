@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: ['six', 'five', 'three', 'two']
+        options: ['six', 'five', 'three', 'two', 'one']
         default: 'six'
 permissions:
   contents: read
@@ -40,24 +40,30 @@ jobs:
           five=stage=='five'
           three=stage=='three'
           two=stage=='two'
+          one=stage=='one'
           if five:
               base.PINS['f03']=[47627333275,15977434268,'79f468fa31f341ceb88c40e7a138f4dc464ea31ede5f626b624aacc519cecfc1','F03HalfGraft']
           if three:
               base.PINS['f03']=[47628478076,15978233614,'7a9bfc76e3b7a53b208bb61656aebb17f572f531dfbe30cb49604d9559cc3269','F03FiveGraft']
           if two:
               base.PINS['f03']=[47638568942,15982668091,'c84781c1f25aedaddaa47e1aa43b01a58cae499eb30b7fcd17c6706ff9260540','F03ThreeGraft']
+          if one:
+              base.PINS['f03']=[47639345527,15983197520,'643749bd7dfbce731d6813b84484263b11078264eb99e68007a032b5a528c24c','F03TwoGraft']
           base.fetch_pin('f03',parent)
-          source=base.HERE/('F03TwoGraft.lean' if two else 'F03ThreeGraft.lean' if three else 'F03FiveGraft.lean' if five else 'F03HalfGraft.lean')
-          ns='BB6.Agent30Raw133F03'+('TwoGraft' if two else 'ThreeGraft' if three else 'FiveGraft' if five else 'HalfGraft')
+          source=base.HERE/('F03OneGraft.lean' if one else 'F03TwoGraft.lean' if two else 'F03ThreeGraft.lean' if three else 'F03FiveGraft.lean' if five else 'F03HalfGraft.lean')
+          ns='BB6.Agent30Raw133F03'+('OneGraft' if one else 'TwoGraft' if two else 'ThreeGraft' if three else 'FiveGraft' if five else 'HalfGraft')
           extra=['BB6.Agent30F03Segment.seed_live','BB6.Agent30F03Transport.eval_run','BB6.Agent30F03Transport.never','BB6.Agent30F03Transport.cover'] if three else []
           prov=[source]+[base.HERE/f for f in ['F03PairBridge.lean','F03PairSegment.lean','F03PairTransport.lean']] if three else [source]
           if two:
               extra=['BB6.Agent30F03ThirdCalc.seed_live','BB6.Agent30F03ThirdTransport.eval_run','BB6.Agent30F03ThirdTransport.never','BB6.Agent30F03ThirdTransport.cover']
               prov=[source]+[base.HERE/f for f in ['F03ThirdCalc.lean','F03ThirdTransport.lean']]
+          if one:
+              extra=['BB6.Agent30F03LastE1.growth','BB6.Agent30F03LastE1.first','BB6.Agent30F03LastE1.never','BB6.Agent30F03LastE1.cover']
+              prov=[source,base.HERE/'F03LastE1Sweep.lean']
           data=g.compile_sources([source],out,[parent/'compiled'],base.bundle(parent),prov,
-              extra+[ns+'.remaining_count',ns+'.cover_of_remaining'],jobs=2)
-          assert ('F03ThreeGraft' if two else 'F03FiveGraft' if three else 'F03HalfGraft' if five else 'Agent30Raw133F03') in data['precompiled_core']['reused_modules']
-          print('ACCEPTED F03 exact '+('2' if two else '3' if three else '5' if five else '6')+'-residual conditional Cover')
+              extra+[ns+('.exact_roster' if one else '.remaining_count'),ns+'.cover_of_remaining'],jobs=2)
+          assert ('F03TwoGraft' if one else 'F03ThreeGraft' if two else 'F03FiveGraft' if three else 'F03HalfGraft' if five else 'Agent30Raw133F03') in data['precompiled_core']['reused_modules']
+          print('ACCEPTED F03 exact '+('1' if one else '2' if two else '3' if three else '5' if five else '6')+'-residual conditional Cover')
           PY
       - uses: actions/upload-artifact@v4
         with:
