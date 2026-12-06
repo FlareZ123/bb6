@@ -1,0 +1,3864 @@
+[
+  {
+    "status": "LIMIT",
+    "K": 5,
+    "history": [
+      {
+        "iteration": 0,
+        "states": 3,
+        "trie": 100,
+        "merges": 14,
+        "rejected": 2,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 1,
+        "states": 4,
+        "trie": 102,
+        "merges": 16,
+        "rejected": 5,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 2,
+        "states": 4,
+        "trie": 104,
+        "merges": 18,
+        "rejected": 5,
+        "oracle": 520,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 3,
+        "states": 4,
+        "trie": 110,
+        "merges": 19,
+        "rejected": 5,
+        "oracle": 482,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 4,
+        "states": 4,
+        "trie": 114,
+        "merges": 20,
+        "rejected": 5,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 5,
+        "states": 5,
+        "trie": 118,
+        "merges": 22,
+        "rejected": 11,
+        "oracle": 692,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 6,
+        "states": 5,
+        "trie": 122,
+        "merges": 22,
+        "rejected": 14,
+        "oracle": 692,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 7,
+        "states": 5,
+        "trie": 125,
+        "merges": 22,
+        "rejected": 17,
+        "oracle": 808,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 8,
+        "states": 5,
+        "trie": 133,
+        "merges": 23,
+        "rejected": 17,
+        "oracle": 827,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 9,
+        "states": 5,
+        "trie": 139,
+        "merges": 24,
+        "rejected": 17,
+        "oracle": 845,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 10,
+        "states": 5,
+        "trie": 145,
+        "merges": 25,
+        "rejected": 17,
+        "oracle": 786,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 11,
+        "states": 5,
+        "trie": 151,
+        "merges": 22,
+        "rejected": 12,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 12,
+        "states": 6,
+        "trie": 153,
+        "merges": 25,
+        "rejected": 17,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 13,
+        "states": 6,
+        "trie": 155,
+        "merges": 25,
+        "rejected": 19,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 14,
+        "states": 5,
+        "trie": 157,
+        "merges": 26,
+        "rejected": 20,
+        "oracle": 786,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 15,
+        "states": 6,
+        "trie": 161,
+        "merges": 28,
+        "rejected": 25,
+        "oracle": 570,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 16,
+        "states": 6,
+        "trie": 165,
+        "merges": 33,
+        "rejected": 27,
+        "oracle": 1165,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 17,
+        "states": 6,
+        "trie": 171,
+        "merges": 34,
+        "rejected": 27,
+        "oracle": 1193,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 18,
+        "states": 6,
+        "trie": 177,
+        "merges": 35,
+        "rejected": 27,
+        "oracle": 1130,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 19,
+        "states": 6,
+        "trie": 181,
+        "merges": 36,
+        "rejected": 27,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 20,
+        "states": 6,
+        "trie": 183,
+        "merges": 36,
+        "rejected": 31,
+        "oracle": 1253,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 21,
+        "states": 6,
+        "trie": 187,
+        "merges": 36,
+        "rejected": 34,
+        "oracle": 1255,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 22,
+        "states": 6,
+        "trie": 191,
+        "merges": 37,
+        "rejected": 34,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 23,
+        "states": 6,
+        "trie": 193,
+        "merges": 37,
+        "rejected": 38,
+        "oracle": 1291,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 24,
+        "states": 6,
+        "trie": 197,
+        "merges": 37,
+        "rejected": 41,
+        "oracle": 1384,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 25,
+        "states": 6,
+        "trie": 201,
+        "merges": 37,
+        "rejected": 45,
+        "oracle": 1452,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 26,
+        "states": 6,
+        "trie": 207,
+        "merges": 37,
+        "rejected": 43,
+        "oracle": 1389,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 27,
+        "states": 6,
+        "trie": 209,
+        "merges": 35,
+        "rejected": 38,
+        "oracle": 1384,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 28,
+        "states": 6,
+        "trie": 215,
+        "merges": 35,
+        "rejected": 36,
+        "oracle": 1574,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 29,
+        "states": 6,
+        "trie": 220,
+        "merges": 35,
+        "rejected": 38,
+        "oracle": 1573,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 30,
+        "states": 6,
+        "trie": 225,
+        "merges": 35,
+        "rejected": 40,
+        "oracle": 1497,
+        "kind": "implication",
+        "length": [
+          6,
+          5
+        ]
+      },
+      {
+        "iteration": 31,
+        "states": 6,
+        "trie": 229,
+        "merges": 35,
+        "rejected": 43,
+        "oracle": 1490,
+        "kind": "implication",
+        "length": [
+          5,
+          8
+        ]
+      },
+      {
+        "iteration": 32,
+        "states": 6,
+        "trie": 234,
+        "merges": 35,
+        "rejected": 46,
+        "oracle": 1474,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 33,
+        "states": 5,
+        "trie": 238,
+        "merges": 25,
+        "rejected": 14,
+        "oracle": 619,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 34,
+        "states": 7,
+        "trie": 240,
+        "merges": 32,
+        "rejected": 34,
+        "oracle": 986,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 35,
+        "states": 7,
+        "trie": 246,
+        "merges": 32,
+        "rejected": 36,
+        "oracle": 920,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 36,
+        "states": 7,
+        "trie": 250,
+        "merges": 33,
+        "rejected": 38,
+        "oracle": 942,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 37,
+        "states": 7,
+        "trie": 254,
+        "merges": 33,
+        "rejected": 39,
+        "oracle": 925,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 38,
+        "states": 7,
+        "trie": 256,
+        "merges": 38,
+        "rejected": 42,
+        "oracle": 1239,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 39,
+        "states": 7,
+        "trie": 261,
+        "merges": 40,
+        "rejected": 45,
+        "oracle": 1188,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 40,
+        "states": 7,
+        "trie": 265,
+        "merges": 40,
+        "rejected": 49,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 41,
+        "states": 7,
+        "trie": 273,
+        "merges": 38,
+        "rejected": 49,
+        "oracle": 1341,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 42,
+        "states": 6,
+        "trie": 277,
+        "merges": 34,
+        "rejected": 43,
+        "oracle": 1348,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 43,
+        "states": 6,
+        "trie": 284,
+        "merges": 35,
+        "rejected": 43,
+        "oracle": 1408,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 44,
+        "states": 6,
+        "trie": 292,
+        "merges": 36,
+        "rejected": 43,
+        "oracle": 1848,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 45,
+        "states": 6,
+        "trie": 296,
+        "merges": 36,
+        "rejected": 46,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 46,
+        "states": 6,
+        "trie": 300,
+        "merges": 36,
+        "rejected": 46,
+        "oracle": 1848,
+        "kind": "implication",
+        "length": [
+          7,
+          9
+        ]
+      },
+      {
+        "iteration": 47,
+        "states": 6,
+        "trie": 306,
+        "merges": 36,
+        "rejected": 41,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 48,
+        "states": 7,
+        "trie": 308,
+        "merges": 40,
+        "rejected": 47,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 49,
+        "states": 7,
+        "trie": 310,
+        "merges": 40,
+        "rejected": 52,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 50,
+        "states": 7,
+        "trie": 312,
+        "merges": 40,
+        "rejected": 51,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 51,
+        "states": 7,
+        "trie": 314,
+        "merges": 40,
+        "rejected": 52,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 52,
+        "states": 7,
+        "trie": 316,
+        "merges": 40,
+        "rejected": 53,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 53,
+        "states": 6,
+        "trie": 318,
+        "merges": 39,
+        "rejected": 41,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 54,
+        "states": 6,
+        "trie": 320,
+        "merges": 39,
+        "rejected": 42,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 55,
+        "states": 8,
+        "trie": 322,
+        "merges": 43,
+        "rejected": 55,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 56,
+        "states": 8,
+        "trie": 324,
+        "merges": 43,
+        "rejected": 61,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 57,
+        "states": 9,
+        "trie": 326,
+        "merges": 46,
+        "rejected": 69,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 58,
+        "states": 9,
+        "trie": 328,
+        "merges": 46,
+        "rejected": 70,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 59,
+        "states": 9,
+        "trie": 330,
+        "merges": 46,
+        "rejected": 71,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 60,
+        "states": 9,
+        "trie": 332,
+        "merges": 46,
+        "rejected": 72,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 61,
+        "states": 8,
+        "trie": 334,
+        "merges": 43,
+        "rejected": 62,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 62,
+        "states": 8,
+        "trie": 337,
+        "merges": 46,
+        "rejected": 65,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 63,
+        "states": 8,
+        "trie": 339,
+        "merges": 46,
+        "rejected": 66,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 64,
+        "states": 8,
+        "trie": 341,
+        "merges": 46,
+        "rejected": 51,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 65,
+        "states": 7,
+        "trie": 343,
+        "merges": 42,
+        "rejected": 56,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 66,
+        "states": 7,
+        "trie": 345,
+        "merges": 44,
+        "rejected": 53,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 67,
+        "states": 7,
+        "trie": 347,
+        "merges": 44,
+        "rejected": 54,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 68,
+        "states": 7,
+        "trie": 349,
+        "merges": 44,
+        "rejected": 55,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 69,
+        "states": 7,
+        "trie": 351,
+        "merges": 44,
+        "rejected": 56,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 70,
+        "states": 8,
+        "trie": 353,
+        "merges": 48,
+        "rejected": 66,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 71,
+        "states": 8,
+        "trie": 355,
+        "merges": 48,
+        "rejected": 69,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 72,
+        "states": 8,
+        "trie": 357,
+        "merges": 48,
+        "rejected": 70,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 73,
+        "states": 8,
+        "trie": 359,
+        "merges": 48,
+        "rejected": 71,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 74,
+        "states": 8,
+        "trie": 361,
+        "merges": 48,
+        "rejected": 72,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 75,
+        "states": 10,
+        "trie": 363,
+        "merges": 52,
+        "rejected": 74,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 76,
+        "states": 9,
+        "trie": 365,
+        "merges": 50,
+        "rejected": 72,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 77,
+        "states": 9,
+        "trie": 367,
+        "merges": 50,
+        "rejected": 76,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 78,
+        "states": 9,
+        "trie": 369,
+        "merges": 50,
+        "rejected": 77,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 79,
+        "states": 9,
+        "trie": 371,
+        "merges": 50,
+        "rejected": 78,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 80,
+        "states": 9,
+        "trie": 373,
+        "merges": 50,
+        "rejected": 79,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 81,
+        "states": 8,
+        "trie": 375,
+        "merges": 48,
+        "rejected": 62,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 82,
+        "states": 9,
+        "trie": 377,
+        "merges": 50,
+        "rejected": 69,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 83,
+        "states": 9,
+        "trie": 379,
+        "merges": 51,
+        "rejected": 73,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 84,
+        "states": 9,
+        "trie": 381,
+        "merges": 52,
+        "rejected": 74,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 85,
+        "states": 9,
+        "trie": 383,
+        "merges": 52,
+        "rejected": 81,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 86,
+        "states": 9,
+        "trie": 385,
+        "merges": 55,
+        "rejected": 85,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 87,
+        "states": 9,
+        "trie": 386,
+        "merges": 52,
+        "rejected": 80,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 88,
+        "states": 9,
+        "trie": 388,
+        "merges": 52,
+        "rejected": 81,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 89,
+        "states": 9,
+        "trie": 390,
+        "merges": 52,
+        "rejected": 82,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 90,
+        "states": 9,
+        "trie": 392,
+        "merges": 52,
+        "rejected": 83,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 91,
+        "states": 9,
+        "trie": 394,
+        "merges": 52,
+        "rejected": 80,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 92,
+        "states": 10,
+        "trie": 396,
+        "merges": 54,
+        "rejected": 85,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 93,
+        "states": 10,
+        "trie": 398,
+        "merges": 54,
+        "rejected": 87,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 94,
+        "states": 10,
+        "trie": 400,
+        "merges": 54,
+        "rejected": 95,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 95,
+        "states": 10,
+        "trie": 402,
+        "merges": 54,
+        "rejected": 94,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 96,
+        "states": 10,
+        "trie": 404,
+        "merges": 54,
+        "rejected": 95,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 97,
+        "states": 10,
+        "trie": 406,
+        "merges": 54,
+        "rejected": 96,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 98,
+        "states": 10,
+        "trie": 408,
+        "merges": 54,
+        "rejected": 97,
+        "kind": "negative",
+        "length": 11
+      },
+      {
+        "iteration": 99,
+        "states": 9,
+        "trie": 410,
+        "merges": 54,
+        "rejected": 79,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 100,
+        "states": 9,
+        "trie": 412,
+        "merges": 54,
+        "rejected": 80,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 101,
+        "states": 9,
+        "trie": 414,
+        "merges": 54,
+        "rejected": 81,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 102,
+        "states": 11,
+        "trie": 416,
+        "merges": 59,
+        "rejected": 97,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 103,
+        "states": 11,
+        "trie": 418,
+        "merges": 59,
+        "rejected": 106,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 104,
+        "states": 7,
+        "trie": 424,
+        "merges": 48,
+        "rejected": 52,
+        "oracle": 1156,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 105,
+        "states": 8,
+        "trie": 427,
+        "merges": 52,
+        "rejected": 62,
+        "oracle": 1573,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 106,
+        "states": 8,
+        "trie": 430,
+        "merges": 50,
+        "rejected": 65,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 107,
+        "states": 9,
+        "trie": 435,
+        "merges": 51,
+        "rejected": 70,
+        "oracle": 1877,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 108,
+        "states": 9,
+        "trie": 439,
+        "merges": 51,
+        "rejected": 72,
+        "oracle": 1948,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 109,
+        "states": 9,
+        "trie": 442,
+        "merges": 51,
+        "rejected": 73,
+        "oracle": 2038,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 110,
+        "states": 9,
+        "trie": 449,
+        "merges": 51,
+        "rejected": 75,
+        "oracle": 2279,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 111,
+        "states": 9,
+        "trie": 455,
+        "merges": 52,
+        "rejected": 75,
+        "oracle": 2373,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 112,
+        "states": 9,
+        "trie": 459,
+        "merges": 52,
+        "rejected": 78,
+        "oracle": 2374,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 113,
+        "states": 9,
+        "trie": 463,
+        "merges": 53,
+        "rejected": 83,
+        "oracle": 2486,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 114,
+        "states": 9,
+        "trie": 467,
+        "merges": 53,
+        "rejected": 85,
+        "oracle": 2485,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 115,
+        "states": 9,
+        "trie": 471,
+        "merges": 53,
+        "rejected": 87,
+        "oracle": 2610,
+        "kind": "implication",
+        "length": [
+          7,
+          9
+        ]
+      },
+      {
+        "iteration": 116,
+        "states": 6,
+        "trie": 473,
+        "merges": 43,
+        "rejected": 38,
+        "oracle": 1587,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 117,
+        "states": 8,
+        "trie": 477,
+        "merges": 50,
+        "rejected": 61,
+        "oracle": 1799,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 118,
+        "states": 8,
+        "trie": 480,
+        "merges": 50,
+        "rejected": 62,
+        "oracle": 1846,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 119,
+        "states": 9,
+        "trie": 484,
+        "merges": 53,
+        "rejected": 70,
+        "oracle": 2136,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 120,
+        "states": 9,
+        "trie": 489,
+        "merges": 53,
+        "rejected": 72,
+        "oracle": 2152,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 121,
+        "states": 8,
+        "trie": 493,
+        "merges": 55,
+        "rejected": 68,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 122,
+        "states": 6,
+        "trie": 495,
+        "merges": 47,
+        "rejected": 43,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 123,
+        "states": 7,
+        "trie": 498,
+        "merges": 48,
+        "rejected": 48,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 124,
+        "states": 7,
+        "trie": 500,
+        "merges": 48,
+        "rejected": 50,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 125,
+        "states": 8,
+        "trie": 502,
+        "merges": 50,
+        "rejected": 66,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 126,
+        "states": 8,
+        "trie": 504,
+        "merges": 51,
+        "rejected": 68,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 127,
+        "states": 7,
+        "trie": 506,
+        "merges": 50,
+        "rejected": 55,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 128,
+        "states": 7,
+        "trie": 508,
+        "merges": 50,
+        "rejected": 56,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 129,
+        "states": 8,
+        "trie": 510,
+        "merges": 52,
+        "rejected": 71,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 130,
+        "states": 7,
+        "trie": 512,
+        "merges": 50,
+        "rejected": 59,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 131,
+        "states": 7,
+        "trie": 515,
+        "merges": 50,
+        "rejected": 60,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 132,
+        "states": 8,
+        "trie": 517,
+        "merges": 52,
+        "rejected": 75,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 133,
+        "states": 8,
+        "trie": 519,
+        "merges": 53,
+        "rejected": 68,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 134,
+        "states": 8,
+        "trie": 521,
+        "merges": 53,
+        "rejected": 64,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 135,
+        "states": 8,
+        "trie": 523,
+        "merges": 53,
+        "rejected": 65,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 136,
+        "states": 9,
+        "trie": 525,
+        "merges": 55,
+        "rejected": 82,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 137,
+        "states": 8,
+        "trie": 527,
+        "merges": 53,
+        "rejected": 69,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 138,
+        "states": 8,
+        "trie": 529,
+        "merges": 53,
+        "rejected": 70,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 139,
+        "states": 9,
+        "trie": 531,
+        "merges": 55,
+        "rejected": 87,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 140,
+        "states": 9,
+        "trie": 533,
+        "merges": 56,
+        "rejected": 79,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 141,
+        "states": 9,
+        "trie": 535,
+        "merges": 56,
+        "rejected": 74,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 142,
+        "states": 9,
+        "trie": 537,
+        "merges": 56,
+        "rejected": 75,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 143,
+        "states": 10,
+        "trie": 539,
+        "merges": 58,
+        "rejected": 94,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 144,
+        "states": 9,
+        "trie": 541,
+        "merges": 56,
+        "rejected": 80,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 145,
+        "states": 10,
+        "trie": 543,
+        "merges": 59,
+        "rejected": 85,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 146,
+        "states": 8,
+        "trie": 545,
+        "merges": 53,
+        "rejected": 60,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 147,
+        "states": 8,
+        "trie": 547,
+        "merges": 53,
+        "rejected": 61,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 148,
+        "states": 9,
+        "trie": 549,
+        "merges": 55,
+        "rejected": 78,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 149,
+        "states": 8,
+        "trie": 551,
+        "merges": 53,
+        "rejected": 64,
+        "kind": "negative",
+        "length": 8
+      }
+    ],
+    "positive": 13,
+    "negative": 101,
+    "implications": 53,
+    "ms": 784
+  },
+  {
+    "status": "LIMIT",
+    "K": 8,
+    "history": [
+      {
+        "iteration": 0,
+        "states": 3,
+        "trie": 349,
+        "merges": 15,
+        "rejected": 2,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 1,
+        "states": 4,
+        "trie": 351,
+        "merges": 17,
+        "rejected": 5,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 2,
+        "states": 4,
+        "trie": 353,
+        "merges": 20,
+        "rejected": 5,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 3,
+        "states": 4,
+        "trie": 357,
+        "merges": 22,
+        "rejected": 7,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 4,
+        "states": 5,
+        "trie": 359,
+        "merges": 23,
+        "rejected": 11,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 5,
+        "states": 5,
+        "trie": 361,
+        "merges": 24,
+        "rejected": 14,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 6,
+        "states": 6,
+        "trie": 363,
+        "merges": 25,
+        "rejected": 17,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 7,
+        "states": 4,
+        "trie": 365,
+        "merges": 21,
+        "rejected": 8,
+        "oracle": 730,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 8,
+        "states": 4,
+        "trie": 371,
+        "merges": 22,
+        "rejected": 8,
+        "oracle": 840,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 9,
+        "states": 5,
+        "trie": 375,
+        "merges": 23,
+        "rejected": 12,
+        "oracle": 847,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 10,
+        "states": 5,
+        "trie": 379,
+        "merges": 24,
+        "rejected": 15,
+        "oracle": 1146,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 11,
+        "states": 6,
+        "trie": 386,
+        "merges": 34,
+        "rejected": 29,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 12,
+        "states": 6,
+        "trie": 389,
+        "merges": 34,
+        "rejected": 32,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 13,
+        "states": 7,
+        "trie": 391,
+        "merges": 35,
+        "rejected": 38,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 14,
+        "states": 7,
+        "trie": 393,
+        "merges": 36,
+        "rejected": 40,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 15,
+        "states": 7,
+        "trie": 395,
+        "merges": 36,
+        "rejected": 43,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 16,
+        "states": 8,
+        "trie": 397,
+        "merges": 38,
+        "rejected": 48,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 17,
+        "states": 8,
+        "trie": 399,
+        "merges": 38,
+        "rejected": 51,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 18,
+        "states": 8,
+        "trie": 401,
+        "merges": 38,
+        "rejected": 44,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 19,
+        "states": 8,
+        "trie": 403,
+        "merges": 38,
+        "rejected": 47,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 20,
+        "states": 9,
+        "trie": 405,
+        "merges": 40,
+        "rejected": 53,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 21,
+        "states": 9,
+        "trie": 407,
+        "merges": 40,
+        "rejected": 56,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 22,
+        "states": 9,
+        "trie": 412,
+        "merges": 40,
+        "rejected": 58,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 23,
+        "states": 7,
+        "trie": 414,
+        "merges": 39,
+        "rejected": 42,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 24,
+        "states": 7,
+        "trie": 416,
+        "merges": 39,
+        "rejected": 45,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 25,
+        "states": 8,
+        "trie": 418,
+        "merges": 40,
+        "rejected": 52,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 26,
+        "states": 8,
+        "trie": 421,
+        "merges": 40,
+        "rejected": 55,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 27,
+        "states": 7,
+        "trie": 423,
+        "merges": 39,
+        "rejected": 47,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 28,
+        "states": 7,
+        "trie": 425,
+        "merges": 40,
+        "rejected": 49,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 29,
+        "states": 8,
+        "trie": 427,
+        "merges": 41,
+        "rejected": 55,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 30,
+        "states": 8,
+        "trie": 429,
+        "merges": 42,
+        "rejected": 57,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 31,
+        "states": 8,
+        "trie": 431,
+        "merges": 42,
+        "rejected": 58,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 32,
+        "states": 8,
+        "trie": 433,
+        "merges": 42,
+        "rejected": 61,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 33,
+        "states": 8,
+        "trie": 435,
+        "merges": 43,
+        "rejected": 63,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 34,
+        "states": 9,
+        "trie": 437,
+        "merges": 45,
+        "rejected": 68,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 35,
+        "states": 9,
+        "trie": 439,
+        "merges": 45,
+        "rejected": 71,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 36,
+        "states": 9,
+        "trie": 441,
+        "merges": 46,
+        "rejected": 64,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 37,
+        "states": 9,
+        "trie": 443,
+        "merges": 46,
+        "rejected": 67,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 38,
+        "states": 9,
+        "trie": 445,
+        "merges": 47,
+        "rejected": 69,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 39,
+        "states": 10,
+        "trie": 447,
+        "merges": 49,
+        "rejected": 75,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 40,
+        "states": 10,
+        "trie": 449,
+        "merges": 49,
+        "rejected": 78,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 41,
+        "states": 10,
+        "trie": 454,
+        "merges": 49,
+        "rejected": 80,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 42,
+        "states": 9,
+        "trie": 456,
+        "merges": 44,
+        "rejected": 70,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 43,
+        "states": 8,
+        "trie": 458,
+        "merges": 41,
+        "rejected": 51,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 44,
+        "states": 8,
+        "trie": 460,
+        "merges": 42,
+        "rejected": 53,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 45,
+        "states": 9,
+        "trie": 462,
+        "merges": 44,
+        "rejected": 58,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 46,
+        "states": 9,
+        "trie": 464,
+        "merges": 44,
+        "rejected": 61,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 47,
+        "states": 9,
+        "trie": 466,
+        "merges": 45,
+        "rejected": 63,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 48,
+        "states": 10,
+        "trie": 468,
+        "merges": 47,
+        "rejected": 69,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 49,
+        "states": 10,
+        "trie": 470,
+        "merges": 47,
+        "rejected": 72,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 50,
+        "states": 8,
+        "trie": 472,
+        "merges": 41,
+        "rejected": 53,
+        "oracle": 1163,
+        "kind": "implication",
+        "length": [
+          5,
+          6
+        ]
+      },
+      {
+        "iteration": 51,
+        "states": 6,
+        "trie": 480,
+        "merges": 37,
+        "rejected": 32,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 52,
+        "states": 7,
+        "trie": 482,
+        "merges": 42,
+        "rejected": 44,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 53,
+        "states": 8,
+        "trie": 485,
+        "merges": 40,
+        "rejected": 45,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 54,
+        "states": 8,
+        "trie": 489,
+        "merges": 40,
+        "rejected": 47,
+        "oracle": 1344,
+        "kind": "implication",
+        "length": [
+          5,
+          6
+        ]
+      },
+      {
+        "iteration": 55,
+        "states": 8,
+        "trie": 497,
+        "merges": 41,
+        "rejected": 47,
+        "oracle": 1132,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 56,
+        "states": 8,
+        "trie": 502,
+        "merges": 42,
+        "rejected": 47,
+        "oracle": 1399,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 57,
+        "states": 8,
+        "trie": 508,
+        "merges": 43,
+        "rejected": 47,
+        "oracle": 1347,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 58,
+        "states": 7,
+        "trie": 511,
+        "merges": 42,
+        "rejected": 45,
+        "oracle": 1605,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 59,
+        "states": 7,
+        "trie": 516,
+        "merges": 43,
+        "rejected": 45,
+        "oracle": 1755,
+        "kind": "implication",
+        "length": [
+          5,
+          6
+        ]
+      },
+      {
+        "iteration": 60,
+        "states": 7,
+        "trie": 524,
+        "merges": 44,
+        "rejected": 45,
+        "oracle": 1587,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 61,
+        "states": 7,
+        "trie": 529,
+        "merges": 45,
+        "rejected": 45,
+        "oracle": 1901,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 62,
+        "states": 7,
+        "trie": 535,
+        "merges": 46,
+        "rejected": 45,
+        "oracle": 2065,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 63,
+        "states": 7,
+        "trie": 539,
+        "merges": 47,
+        "rejected": 45,
+        "oracle": 2493,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 64,
+        "states": 7,
+        "trie": 545,
+        "merges": 48,
+        "rejected": 45,
+        "oracle": 2518,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 65,
+        "states": 7,
+        "trie": 551,
+        "merges": 49,
+        "rejected": 45,
+        "oracle": 2543,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 66,
+        "states": 7,
+        "trie": 557,
+        "merges": 50,
+        "rejected": 45,
+        "oracle": 2572,
+        "kind": "implication",
+        "length": [
+          5,
+          6
+        ]
+      },
+      {
+        "iteration": 67,
+        "states": 7,
+        "trie": 565,
+        "merges": 51,
+        "rejected": 45,
+        "oracle": 2038,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 68,
+        "states": 7,
+        "trie": 570,
+        "merges": 52,
+        "rejected": 45,
+        "oracle": 2028,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 69,
+        "states": 7,
+        "trie": 574,
+        "merges": 53,
+        "rejected": 45,
+        "oracle": 2321,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 70,
+        "states": 7,
+        "trie": 577,
+        "merges": 53,
+        "rejected": 48,
+        "oracle": 3193,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 71,
+        "states": 7,
+        "trie": 583,
+        "merges": 54,
+        "rejected": 48,
+        "oracle": 3192,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 72,
+        "states": 5,
+        "trie": 589,
+        "merges": 40,
+        "rejected": 24,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 73,
+        "states": 6,
+        "trie": 591,
+        "merges": 42,
+        "rejected": 29,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 74,
+        "states": 7,
+        "trie": 593,
+        "merges": 44,
+        "rejected": 34,
+        "kind": "negative",
+        "length": 9
+      },
+      {
+        "iteration": 75,
+        "states": 7,
+        "trie": 595,
+        "merges": 54,
+        "rejected": 49,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 76,
+        "states": 8,
+        "trie": 597,
+        "merges": 56,
+        "rejected": 56,
+        "kind": "negative",
+        "length": 10
+      },
+      {
+        "iteration": 77,
+        "states": 9,
+        "trie": 599,
+        "merges": 58,
+        "rejected": 63,
+        "kind": "negative",
+        "length": 11
+      },
+      {
+        "iteration": 78,
+        "states": 7,
+        "trie": 601,
+        "merges": 54,
+        "rejected": 50,
+        "oracle": 3192,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 79,
+        "states": 8,
+        "trie": 607,
+        "merges": 55,
+        "rejected": 57,
+        "oracle": 1477,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 80,
+        "states": 8,
+        "trie": 609,
+        "merges": 57,
+        "rejected": 58,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 81,
+        "states": 8,
+        "trie": 611,
+        "merges": 57,
+        "rejected": 59,
+        "kind": "negative",
+        "length": 5
+      },
+      {
+        "iteration": 82,
+        "states": 8,
+        "trie": 613,
+        "merges": 57,
+        "rejected": 60,
+        "oracle": 3273,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 83,
+        "states": 8,
+        "trie": 617,
+        "merges": 58,
+        "rejected": 60,
+        "oracle": 3274,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 84,
+        "states": 8,
+        "trie": 621,
+        "merges": 59,
+        "rejected": 60,
+        "oracle": 3419,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 85,
+        "states": 8,
+        "trie": 625,
+        "merges": 59,
+        "rejected": 63,
+        "oracle": 3423,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 86,
+        "states": 8,
+        "trie": 629,
+        "merges": 59,
+        "rejected": 66,
+        "oracle": 3427,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 87,
+        "states": 9,
+        "trie": 634,
+        "merges": 60,
+        "rejected": 72,
+        "oracle": 3348,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 88,
+        "states": 9,
+        "trie": 640,
+        "merges": 61,
+        "rejected": 72,
+        "oracle": 4024,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 89,
+        "states": 9,
+        "trie": 646,
+        "merges": 62,
+        "rejected": 72,
+        "oracle": 4052,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 90,
+        "states": 9,
+        "trie": 652,
+        "merges": 63,
+        "rejected": 72,
+        "oracle": 4080,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 91,
+        "states": 9,
+        "trie": 658,
+        "merges": 64,
+        "rejected": 72,
+        "oracle": 3942,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 92,
+        "states": 9,
+        "trie": 662,
+        "merges": 65,
+        "rejected": 72,
+        "oracle": 3943,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 93,
+        "states": 9,
+        "trie": 666,
+        "merges": 66,
+        "rejected": 72,
+        "oracle": 3971,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 94,
+        "states": 9,
+        "trie": 670,
+        "merges": 66,
+        "rejected": 75,
+        "oracle": 3972,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 95,
+        "states": 9,
+        "trie": 674,
+        "merges": 66,
+        "rejected": 78,
+        "oracle": 3972,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 96,
+        "states": 8,
+        "trie": 678,
+        "merges": 59,
+        "rejected": 71,
+        "oracle": 3746,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 97,
+        "states": 8,
+        "trie": 683,
+        "merges": 59,
+        "rejected": 70,
+        "oracle": 3337,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 98,
+        "states": 9,
+        "trie": 687,
+        "merges": 61,
+        "rejected": 80,
+        "oracle": 3340,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 99,
+        "states": 8,
+        "trie": 691,
+        "merges": 59,
+        "rejected": 73,
+        "oracle": 3335,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 100,
+        "states": 8,
+        "trie": 693,
+        "merges": 69,
+        "rejected": 77,
+        "oracle": 4584,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 101,
+        "states": 8,
+        "trie": 697,
+        "merges": 69,
+        "rejected": 80,
+        "oracle": 4585,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 102,
+        "states": 8,
+        "trie": 701,
+        "merges": 69,
+        "rejected": 83,
+        "oracle": 4585,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 103,
+        "states": 8,
+        "trie": 705,
+        "merges": 69,
+        "rejected": 84,
+        "oracle": 4587,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 104,
+        "states": 8,
+        "trie": 709,
+        "merges": 69,
+        "rejected": 87,
+        "oracle": 4667,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 105,
+        "states": 8,
+        "trie": 714,
+        "merges": 69,
+        "rejected": 86,
+        "oracle": 4545,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 106,
+        "states": 9,
+        "trie": 716,
+        "merges": 68,
+        "rejected": 86,
+        "oracle": 3999,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 107,
+        "states": 9,
+        "trie": 722,
+        "merges": 68,
+        "rejected": 87,
+        "oracle": 4228,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 108,
+        "states": 8,
+        "trie": 728,
+        "merges": 63,
+        "rejected": 74,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 109,
+        "states": 8,
+        "trie": 731,
+        "merges": 63,
+        "rejected": 73,
+        "oracle": 5201,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 110,
+        "states": 8,
+        "trie": 737,
+        "merges": 64,
+        "rejected": 73,
+        "oracle": 5180,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 111,
+        "states": 9,
+        "trie": 741,
+        "merges": 66,
+        "rejected": 78,
+        "kind": "negative",
+        "length": 11
+      },
+      {
+        "iteration": 112,
+        "states": 9,
+        "trie": 746,
+        "merges": 69,
+        "rejected": 90,
+        "kind": "negative",
+        "length": 12
+      },
+      {
+        "iteration": 113,
+        "states": 10,
+        "trie": 748,
+        "merges": 72,
+        "rejected": 94,
+        "kind": "negative",
+        "length": 12
+      },
+      {
+        "iteration": 114,
+        "states": 10,
+        "trie": 750,
+        "merges": 72,
+        "rejected": 97,
+        "kind": "negative",
+        "length": 12
+      },
+      {
+        "iteration": 115,
+        "states": 9,
+        "trie": 752,
+        "merges": 70,
+        "rejected": 92,
+        "kind": "negative",
+        "length": 13
+      },
+      {
+        "iteration": 116,
+        "states": 9,
+        "trie": 754,
+        "merges": 69,
+        "rejected": 86,
+        "kind": "negative",
+        "length": 12
+      },
+      {
+        "iteration": 117,
+        "states": 10,
+        "trie": 759,
+        "merges": 72,
+        "rejected": 92,
+        "kind": "negative",
+        "length": 13
+      },
+      {
+        "iteration": 118,
+        "states": 10,
+        "trie": 761,
+        "merges": 70,
+        "rejected": 96,
+        "kind": "negative",
+        "length": 13
+      },
+      {
+        "iteration": 119,
+        "states": 11,
+        "trie": 763,
+        "merges": 73,
+        "rejected": 103,
+        "kind": "negative",
+        "length": 13
+      },
+      {
+        "iteration": 120,
+        "states": 11,
+        "trie": 765,
+        "merges": 73,
+        "rejected": 104,
+        "kind": "negative",
+        "length": 14
+      },
+      {
+        "iteration": 121,
+        "states": 9,
+        "trie": 767,
+        "merges": 71,
+        "rejected": 88,
+        "kind": "negative",
+        "length": 13
+      },
+      {
+        "iteration": 122,
+        "states": 9,
+        "trie": 771,
+        "merges": 71,
+        "rejected": 94,
+        "kind": "negative",
+        "length": 15
+      },
+      {
+        "iteration": 123,
+        "states": 9,
+        "trie": 774,
+        "merges": 71,
+        "rejected": 90,
+        "kind": "negative",
+        "length": 14
+      },
+      {
+        "iteration": 124,
+        "states": 9,
+        "trie": 778,
+        "merges": 71,
+        "rejected": 96,
+        "kind": "negative",
+        "length": 16
+      },
+      {
+        "iteration": 125,
+        "states": 9,
+        "trie": 781,
+        "merges": 69,
+        "rejected": 91,
+        "oracle": 5202,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 126,
+        "states": 9,
+        "trie": 785,
+        "merges": 70,
+        "rejected": 91,
+        "oracle": 6023,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 127,
+        "states": 9,
+        "trie": 789,
+        "merges": 72,
+        "rejected": 98,
+        "oracle": 4382,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 128,
+        "states": 9,
+        "trie": 795,
+        "merges": 72,
+        "rejected": 99,
+        "oracle": 5887,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 129,
+        "states": 9,
+        "trie": 799,
+        "merges": 71,
+        "rejected": 104,
+        "oracle": 4532,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 130,
+        "states": 9,
+        "trie": 804,
+        "merges": 71,
+        "rejected": 103,
+        "oracle": 5511,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 131,
+        "states": 9,
+        "trie": 810,
+        "merges": 71,
+        "rejected": 104,
+        "oracle": 5696,
+        "kind": "implication",
+        "length": [
+          6,
+          5
+        ]
+      },
+      {
+        "iteration": 132,
+        "states": 9,
+        "trie": 813,
+        "merges": 71,
+        "rejected": 111,
+        "oracle": 5610,
+        "kind": "implication",
+        "length": [
+          5,
+          8
+        ]
+      },
+      {
+        "iteration": 133,
+        "states": 9,
+        "trie": 818,
+        "merges": 72,
+        "rejected": 114,
+        "oracle": 2388,
+        "kind": "implication",
+        "length": [
+          4,
+          6
+        ]
+      },
+      {
+        "iteration": 134,
+        "states": 9,
+        "trie": 822,
+        "merges": 72,
+        "rejected": 117,
+        "oracle": 4851,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 135,
+        "states": 9,
+        "trie": 827,
+        "merges": 74,
+        "rejected": 122,
+        "oracle": 4664,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 136,
+        "states": 10,
+        "trie": 830,
+        "merges": 74,
+        "rejected": 124,
+        "oracle": 4634,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 137,
+        "states": 10,
+        "trie": 836,
+        "merges": 75,
+        "rejected": 124,
+        "oracle": 4738,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 138,
+        "states": 10,
+        "trie": 842,
+        "merges": 76,
+        "rejected": 124,
+        "oracle": 4750,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 139,
+        "states": 10,
+        "trie": 847,
+        "merges": 76,
+        "rejected": 126,
+        "oracle": 6307,
+        "kind": "implication",
+        "length": [
+          5,
+          8
+        ]
+      },
+      {
+        "iteration": 140,
+        "states": 10,
+        "trie": 851,
+        "merges": 76,
+        "rejected": 127,
+        "oracle": 6289,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 141,
+        "states": 6,
+        "trie": 855,
+        "merges": 45,
+        "rejected": 45,
+        "oracle": 2445,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 142,
+        "states": 6,
+        "trie": 857,
+        "merges": 56,
+        "rejected": 46,
+        "oracle": 4076,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 143,
+        "states": 6,
+        "trie": 861,
+        "merges": 56,
+        "rejected": 50,
+        "oracle": 4114,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 144,
+        "states": 6,
+        "trie": 865,
+        "merges": 56,
+        "rejected": 52,
+        "oracle": 4204,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 145,
+        "states": 6,
+        "trie": 869,
+        "merges": 56,
+        "rejected": 56,
+        "oracle": 5031,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 146,
+        "states": 6,
+        "trie": 875,
+        "merges": 57,
+        "rejected": 56,
+        "oracle": 5134,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 147,
+        "states": 7,
+        "trie": 880,
+        "merges": 62,
+        "rejected": 64,
+        "oracle": 4678,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 148,
+        "states": 7,
+        "trie": 884,
+        "merges": 63,
+        "rejected": 67,
+        "oracle": 3744,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 149,
+        "states": 7,
+        "trie": 889,
+        "merges": 63,
+        "rejected": 68,
+        "oracle": 4652,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 150,
+        "states": 7,
+        "trie": 892,
+        "merges": 63,
+        "rejected": 71,
+        "oracle": 4653,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 151,
+        "states": 7,
+        "trie": 895,
+        "merges": 63,
+        "rejected": 70,
+        "oracle": 4737,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 152,
+        "states": 7,
+        "trie": 898,
+        "merges": 63,
+        "rejected": 69,
+        "oracle": 5585,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 153,
+        "states": 7,
+        "trie": 903,
+        "merges": 65,
+        "rejected": 72,
+        "oracle": 5075,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 154,
+        "states": 7,
+        "trie": 908,
+        "merges": 65,
+        "rejected": 73,
+        "oracle": 5628,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 155,
+        "states": 7,
+        "trie": 916,
+        "merges": 66,
+        "rejected": 73,
+        "oracle": 4812,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 156,
+        "states": 7,
+        "trie": 919,
+        "merges": 66,
+        "rejected": 76,
+        "oracle": 5611,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 157,
+        "states": 7,
+        "trie": 924,
+        "merges": 66,
+        "rejected": 77,
+        "oracle": 5491,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 158,
+        "states": 7,
+        "trie": 932,
+        "merges": 67,
+        "rejected": 77,
+        "oracle": 4569,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 159,
+        "states": 7,
+        "trie": 935,
+        "merges": 67,
+        "rejected": 80,
+        "oracle": 5569,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 160,
+        "states": 7,
+        "trie": 943,
+        "merges": 67,
+        "rejected": 80,
+        "oracle": 5341,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 161,
+        "states": 6,
+        "trie": 951,
+        "merges": 59,
+        "rejected": 63,
+        "oracle": 4269,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 162,
+        "states": 6,
+        "trie": 956,
+        "merges": 60,
+        "rejected": 69,
+        "kind": "negative",
+        "length": 11
+      },
+      {
+        "iteration": 163,
+        "states": 6,
+        "trie": 961,
+        "merges": 59,
+        "rejected": 64,
+        "oracle": 4474,
+        "kind": "implication",
+        "length": [
+          6,
+          7
+        ]
+      },
+      {
+        "iteration": 164,
+        "states": 6,
+        "trie": 966,
+        "merges": 60,
+        "rejected": 70,
+        "kind": "negative",
+        "length": 11
+      },
+      {
+        "iteration": 165,
+        "states": 6,
+        "trie": 971,
+        "merges": 57,
+        "rejected": 63,
+        "oracle": 4840,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 166,
+        "states": 6,
+        "trie": 973,
+        "merges": 57,
+        "rejected": 75,
+        "oracle": 2713,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 167,
+        "states": 6,
+        "trie": 978,
+        "merges": 57,
+        "rejected": 76,
+        "oracle": 4464,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 168,
+        "states": 6,
+        "trie": 985,
+        "merges": 57,
+        "rejected": 78,
+        "oracle": 4855,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 169,
+        "states": 6,
+        "trie": 993,
+        "merges": 58,
+        "rejected": 78,
+        "oracle": 4227,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 170,
+        "states": 6,
+        "trie": 996,
+        "merges": 58,
+        "rejected": 81,
+        "oracle": 4855,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 171,
+        "states": 6,
+        "trie": 1004,
+        "merges": 59,
+        "rejected": 81,
+        "oracle": 4227,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 172,
+        "states": 6,
+        "trie": 1007,
+        "merges": 59,
+        "rejected": 84,
+        "oracle": 4855,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 173,
+        "states": 6,
+        "trie": 1015,
+        "merges": 60,
+        "rejected": 84,
+        "oracle": 4004,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 174,
+        "states": 6,
+        "trie": 1018,
+        "merges": 60,
+        "rejected": 87,
+        "oracle": 4641,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 175,
+        "states": 7,
+        "trie": 1023,
+        "merges": 64,
+        "rejected": 90,
+        "oracle": 4355,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 176,
+        "states": 7,
+        "trie": 1027,
+        "merges": 64,
+        "rejected": 94,
+        "oracle": 4763,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 177,
+        "states": 7,
+        "trie": 1032,
+        "merges": 64,
+        "rejected": 91,
+        "oracle": 5261,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 178,
+        "states": 6,
+        "trie": 1037,
+        "merges": 60,
+        "rejected": 91,
+        "oracle": 4642,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 179,
+        "states": 6,
+        "trie": 1040,
+        "merges": 60,
+        "rejected": 91,
+        "oracle": 4659,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 180,
+        "states": 8,
+        "trie": 1042,
+        "merges": 70,
+        "rejected": 104,
+        "oracle": 4924,
+        "kind": "implication",
+        "length": [
+          5,
+          7
+        ]
+      },
+      {
+        "iteration": 181,
+        "states": 8,
+        "trie": 1046,
+        "merges": 70,
+        "rejected": 107,
+        "oracle": 4960,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 182,
+        "states": 8,
+        "trie": 1049,
+        "merges": 70,
+        "rejected": 109,
+        "oracle": 4938,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 183,
+        "states": 8,
+        "trie": 1052,
+        "merges": 73,
+        "rejected": 113,
+        "oracle": 6042,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 184,
+        "states": 8,
+        "trie": 1057,
+        "merges": 73,
+        "rejected": 115,
+        "oracle": 6101,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 185,
+        "states": 8,
+        "trie": 1063,
+        "merges": 74,
+        "rejected": 115,
+        "oracle": 6143,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 186,
+        "states": 8,
+        "trie": 1068,
+        "merges": 74,
+        "rejected": 116,
+        "oracle": 6080,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 187,
+        "states": 8,
+        "trie": 1073,
+        "merges": 74,
+        "rejected": 118,
+        "oracle": 6080,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 188,
+        "states": 8,
+        "trie": 1078,
+        "merges": 74,
+        "rejected": 120,
+        "oracle": 6049,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 189,
+        "states": 8,
+        "trie": 1082,
+        "merges": 74,
+        "rejected": 123,
+        "oracle": 6049,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 190,
+        "states": 8,
+        "trie": 1084,
+        "merges": 74,
+        "rejected": 124,
+        "oracle": 6049,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 191,
+        "states": 8,
+        "trie": 1086,
+        "merges": 74,
+        "rejected": 125,
+        "oracle": 6049,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 192,
+        "states": 7,
+        "trie": 1091,
+        "merges": 70,
+        "rejected": 118,
+        "oracle": 5525,
+        "kind": "implication",
+        "length": [
+          6,
+          8
+        ]
+      },
+      {
+        "iteration": 193,
+        "states": 6,
+        "trie": 1095,
+        "merges": 63,
+        "rejected": 97,
+        "oracle": 5357,
+        "kind": "implication",
+        "length": [
+          7,
+          9
+        ]
+      },
+      {
+        "iteration": 194,
+        "states": 9,
+        "trie": 1099,
+        "merges": 86,
+        "rejected": 188,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 195,
+        "states": 8,
+        "trie": 1101,
+        "merges": 82,
+        "rejected": 155,
+        "kind": "negative",
+        "length": 6
+      },
+      {
+        "iteration": 196,
+        "states": 8,
+        "trie": 1103,
+        "merges": 82,
+        "rejected": 159,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 197,
+        "states": 8,
+        "trie": 1105,
+        "merges": 82,
+        "rejected": 159,
+        "kind": "negative",
+        "length": 7
+      },
+      {
+        "iteration": 198,
+        "states": 8,
+        "trie": 1110,
+        "merges": 84,
+        "rejected": 161,
+        "kind": "negative",
+        "length": 8
+      },
+      {
+        "iteration": 199,
+        "states": 9,
+        "trie": 1112,
+        "merges": 94,
+        "rejected": 156,
+        "kind": "negative",
+        "length": 7
+      }
+    ],
+    "positive": 31,
+    "negative": 84,
+    "implications": 120,
+    "ms": 2527
+  }
+]
