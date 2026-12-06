@@ -6,6 +6,7 @@
 - D116 independent research: im-results/agent40-d116-a1/, 612df8706a0ba369e31aeb6cd0db664e9bdc884a (restricted marked-word factor search), 2d2088a43161b6e9d151f50a921849e01f3cf41b (30m primitive steps, 4791 new left minima all E, maximum crossing-history 46; right-DFA pushdown spurious at macro 13), b7aa3d84dfb69ae38aede1ba2beab33333eaf628 (exact global context checker for capped token factor invariant; initial negative controls checked). No D116 proof or bank registration. Do not re-run the failed width5/6 local-overlap search or assume the crossing count remains bounded; seek a stronger invariant with exact global extendibility.
 - Full local Lean 4.36.0-rc2 reconstructed from uploaded ZIP; local GitHub DNS failure prevented independent full repository build. Use authenticated source/CI; distinguish source gate from packaging and standalone rebuild.
 - Final complete-context CEGIS experiment commit 91dcc6a00d5c6c63f9bd3cefaf2d407f4530aa67 adds factor_cegis.cjs and JSON outcomes: K6/W6 greedy dead end after 151 refinements (156 patterns); K8/W8 time limit (184 patterns). Neither is impossibility or closure. Future search should backtrack on forbidden-factor choices rather than assume greedy failure excludes all certificates.
+- Longest-first variant of same exact-context CEGIS at K6/W6/N1000: 727 patterns after 5-second limit, no closure. At 22:39:14Z existing CI 47708579119 still in Raw42 source gate; no duplicate dispatch.
 - Release only after actual 70 minutes, no further mutations after release.
 
 ---
