@@ -2908,3 +2908,5 @@ Claim 5b8d75a0b7f9e1e022692e720e7ff9c4c4486815, owner agent32-2026-12-05T07:39:5
 - Row44 new complete paper nonhalting proof: step 18074 enters A[2,34,20^5;6], closed four-case unary-run list recurrence, pairwise nondecreasing big-run count. Exact macro proof and 150 independent primitive tests in OneREZeroLAR44.md / OneREZeroLAR44Returns.py. Source Lean formalization pending. This is not a parent Cover yet.
 
 - 2026-12-06: original source R79 gate SUCCESS run 47589090154 at 1a2590dbe33c149af8fa2ed6111bb2c064723ece. R91 new proof: typed modular run stacks, all-time positive phase transition, locally kernel-checked through growth on exact copied zipper core; source gate pending. Added gate for prior row49 source too. Only row59 remains mathematically unresolved in 1RD hard rows. Lease still active; earliest release 01:40:10.207Z.
+
+2026-12-06: Seven OneLA manual rows (8,9,35,36,68,98,100) share exact binary increment return; local Lean accepts full recurrence/iteration. Added Raw30OneREOneLACounter.lean and original-source gate. Remaining OneLA manual rows 25,33,39,40,41,60,67,95. See OneREOneLACounter.md.

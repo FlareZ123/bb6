@@ -1,0 +1,9 @@
+# OneREOneLA: shared seven-literal binary counter
+
+Rows 8, 9, 35, 36, 68, 98 and 100 of the frozen OneLA frontier (discovery-onere-47467721478/1LA.json) share one inductive return proof.
+
+Use nearest-first zipper lists, T(m)=0 followed by m ones. At E(T(n+4),R), for arbitrary finite right list R, the machine returns to E(T(n+6),inc R), where inc is least-significant-first binary increment with blank extension. The exact primitive clock is 6*n + bias(v) + 2*lead(R), where lead counts initial ones. Biases in row order: 34,32,38,36,36,34,32. Each seed is reached at 6 steps with n=0 and R=[].
+
+The common subsystem has Cgrow (five steps, consumes one right zero and extends the left ones by one), and Ccarry (13+2*lead(R), with a right D sweep and left B eraser). These combine to process C(T(3),1 0^n 11 R). The variant-specific prefix is isolated from this common core. Five variants enter the B eraser; the two others enter the F eraser. All proofs quantify over arbitrary n and R, not finite sampled orbits.
+
+Raw30OneREOneLACounter.lean contains the seven exact tables, inductive scans, common carry, parameterized return, positive clock, seed, and never_of_growth adapters. Local Lean 4.36.0-rc2 accepted the recurrence and iteration with the copied exact zipper definitions; original-source coverage bridge is gated by CI OneREOneLACounter. No parent cover or global ledger reduction is claimed. Remaining manual OneLA rows: 25,33,39,40,41,60,67,95; 43 block and 46 late candidates still require exact integration.
