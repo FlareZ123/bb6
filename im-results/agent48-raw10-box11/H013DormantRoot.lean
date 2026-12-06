@@ -98,6 +98,46 @@ theorem dormant_close_budget_iff (outer fs : List ExtendedFrame) (x : DormantSpe
   simp only [DormantSpec.outerBudget,List.map_cons,ExtendedFrame.kind,reserveCapacity,FrameKind.reserve]
   omega
 
+/-- Every saturated stable A4 root satisfying the old reserve invariant
+enters the unified recovery grammar. This removes any restrictions on
+the actual token kinds from the entry theorem. -/
+theorem stable_A_enter_recovery (fs : List ExtendedFrame) (bs : List Bool)
+    (h : ReserveInvariant fs bs) (hf : extendedSize fs bs=1) :
+    ∃ (cs : List Bool) (ts : List ExtendedToken) (K : Nat),
+      cs=List.replicate (bs.length+1) false ∧
+      0<cs.length ∧ bval cs%2=0 ∧
+      0<tokenReserve ts (min (extendedSize [] cs) (freshReserve [] cs)) ∧ 0<K ∧
+      Path K ⟨A,4::extendedWord fs (1::bitsL bs),[]⟩
+        (offer (recoveryState .c0 (extendedWord [] (1::bitsL cs)))
+          ((ts.map ExtendedToken.word).flatten++[1,1,2,1])) := by
+  obtain ⟨hw,he,hr⟩ := h
+  have hbad : 2^bs.length≤bval bs+2*extendedDemand fs 1 := by
+    by_cases hsafe : bval bs+2*extendedDemand fs 1<2^bs.length
+    · have H := (extendedSafeLimit_iff fs bs 1).1 hsafe
+      unfold extendedSize at hf
+      omega
+    · omega
+  obtain ⟨ts,k,hkind,hpath⟩ := extended_even_exception fs bs [1,1,2,1] hw he hbad
+  let cs := List.replicate (bs.length+1) false
+  have hlen : 0<cs.length := by simp [cs]
+  have hpar : bval cs%2=0 := by simp [cs,bval_zeros]
+  have hfr : freshReserve [] cs=2^bs.length := by
+    simp [freshReserve,reserveCapacity,cs]
+  have hsize : extendedSize [] cs=2^bs.length := by
+    have H := extendedSize_nil_even cs hlen hpar
+    simp [cs,bval_zeros,Nat.pow_succ] at H
+    omega
+  have hres : 0<tokenReserve ts (min (extendedSize [] cs) (freshReserve [] cs)) := by
+    rw [hsize,hfr,Nat.min_self]
+    unfold tokenReserve
+    rw [hkind]
+    omega
+  let W := extendedWord fs (1::bitsL bs)
+  have hstart := path_append (A4_return W) (A100_sweep 0 W)
+  refine ⟨cs,ts,23+k,rfl,hlen,hpar,hres,by omega,?_⟩
+  simpa [W,cs,offer,recoveryState,extendedWord,bits_zeros] using path_append hstart hpath
+
+#print axioms stable_A_enter_recovery
 #print axioms dormant_A_ordinary
 #print axioms dormant_A_activate
 #print axioms dormant_close_budget_iff
