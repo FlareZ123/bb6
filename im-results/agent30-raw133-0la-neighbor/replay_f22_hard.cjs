@@ -17,7 +17,7 @@ const desc=spec[0]==="modStack"?e.modStack(d,...spec.slice(1)):(d[spec[0]]??e[sp
 if(kind==="macro"){
   const out=macro.solve(t,ns,{descriptor:desc,depth:16,steps:100,leaves:8192,maxConfigs:12000});
   if(out.stats.dfa!==238||out.stats.macros!==82)throw Error("macro replay changed");
-  fs.writeFileSync(dest+"/"+p+".lean",require("./index_macro_certificate.cjs").indexed(out.source));
+  require("./split_macro_certificate.cjs").split(require("./index_macro_certificate.cjs").indexed(out.source),p,ns,dest);
   console.log(JSON.stringify(out.stats));
 }else{
   const cert=d.learn(d.parse(t),desc,40000);
