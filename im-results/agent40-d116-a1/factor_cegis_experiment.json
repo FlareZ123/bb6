@@ -1,0 +1,76 @@
+{
+  "scope": "Exploratory greedy exact-context refinement; no proof unless CLOSED",
+  "outcomes": [
+    {
+      "params": {
+        "K": 6,
+        "W": 6,
+        "N": 1000,
+        "maxIterations": 1000,
+        "maxMs": 4000
+      },
+      "result": {
+        "status": "GREEDY_DEAD_END",
+        "iterations": 151,
+        "patterns": 156,
+        "audit": {
+          "ok": false,
+          "reason": "concrete closure counterexample",
+          "p": [
+            -100,
+            -1,
+            -4,
+            -2
+          ],
+          "l": [
+            -1,
+            -101,
+            1,
+            4
+          ],
+          "r": [
+            -2,
+            -1,
+            -101,
+            3
+          ],
+          "q": [
+            -100,
+            -1,
+            -4,
+            -1,
+            -101,
+            1,
+            4
+          ],
+          "word": [
+            -100,
+            -1,
+            -4,
+            -1,
+            -101,
+            1,
+            4,
+            1,
+            -103
+          ],
+          "checked": 747
+        }
+      }
+    },
+    {
+      "params": {
+        "K": 8,
+        "W": 8,
+        "N": 2000,
+        "maxIterations": 1000,
+        "maxMs": 4000
+      },
+      "result": {
+        "status": "LIMIT",
+        "patterns": 184,
+        "ms": 4004
+      }
+    }
+  ]
+}
