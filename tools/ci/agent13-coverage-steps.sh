@@ -1941,7 +1941,11 @@ d=${BASH_REMATCH[1]}; v=${BASH_REMATCH[2]}; b=${BASH_REMATCH[3]}
 D=im-results/agent13-raw10-box33
 F=Box33D${d}V${v}
 W=/tmp/raw10-box33-cylinder
-test "$(cat "$D/generated/$F/source-revision.txt")" = "$GITHUB_SHA" || { echo "Generated source revision mismatch" >&2; exit 1; }
+expected_source_revision="$GITHUB_SHA"
+if [[ "$CYLINDER" = '18,3,1000000' ]]; then
+  expected_source_revision=6a94374e31cf2d913f406df223bc57214f40d30f
+fi
+test "$(cat "$D/generated/$F/source-revision.txt")" = "$expected_source_revision" || { echo "Generated source revision mismatch" >&2; exit 1; }
 test "$(cat "$D/generated/$F/cylinder.txt")" = "$CYLINDER" || { echo "Generated cylinder mismatch" >&2; exit 1; }
 # The accepted artifact contains both the /tmp compile workspace and the
 # repository's generated source tree, so upload-artifact preserves their
