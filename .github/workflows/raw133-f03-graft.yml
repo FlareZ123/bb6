@@ -1,6 +1,11 @@
 name: Raw133 F03 exact residual graft
 on:
   workflow_dispatch:
+    inputs:
+      stage:
+        type: choice
+        options: ['six', 'five']
+        default: 'six'
 permissions:
   contents: read
   actions: read
@@ -10,6 +15,7 @@ jobs:
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
+      STAGE: ${{ inputs.stage }}
     steps:
       - uses: actions/checkout@v4
       - name: Install pinned Lean
@@ -23,21 +29,26 @@ jobs:
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
           PYTHONPATH="im-results/agent30-raw133-0la-neighbor/" python - <<'PY'
+          import os
           from pathlib import Path
           import join5_ci as base
           import grouped_ci as g
           parent=Path('/tmp/f03-parent')
           out=Path('/tmp/f03-graft')
           base.PINS['f03']=[47487573652,15919981246,'ba9f1b12cd3e80e5a6cd49ecd29e272ff251cb15772143cbf4dfa6d676ca5d1e','Agent30Raw133F03']
+          five=os.environ['STAGE']=='five'
+          if five:
+              base.PINS['f03']=[47627333275,15977434268,'79f468fa31f341ceb88c40e7a138f4dc464ea31ede5f626b624aacc519cecfc1','F03HalfGraft']
           base.fetch_pin('f03',parent)
-          source=base.HERE/'F03HalfGraft.lean'
+          source=base.HERE/('F03FiveGraft.lean' if five else 'F03HalfGraft.lean')
+          ns='BB6.Agent30Raw133F03'+('FiveGraft' if five else 'HalfGraft')
           data=g.compile_sources([source],out,[parent/'compiled'],base.bundle(parent),[source],
-              ['BB6.Agent30Raw133F03HalfGraft.remaining_count','BB6.Agent30Raw133F03HalfGraft.cover_of_remaining'],jobs=2)
-          assert 'Agent30Raw133F03' in data['precompiled_core']['reused_modules']
-          print('ACCEPTED F03 exact 6-residual conditional Cover')
+              [ns+'.remaining_count',ns+'.cover_of_remaining'],jobs=2)
+          assert ('F03HalfGraft' if five else 'Agent30Raw133F03') in data['precompiled_core']['reused_modules']
+          print('ACCEPTED F03 exact '+('5' if five else '6')+'-residual conditional Cover')
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-f03-six-residual-parent
+          name: raw133-f03-${{ inputs.stage }}-residual-parent
           path: /tmp/f03-graft/
           retention-days: 30
