@@ -70,3 +70,5 @@ compatibility, exhaustive branches, and weighted time bounds still require
 kernel acceptance. A whole D18V3 sourceBound (25^6 completions) and the
 Raw10 parent composition are the next mathematical obligations. No global
 Canonical37 decrement is claimed.
+
+**Correction (2026-12-06):** the six tables above were the residual after the first default run-summary search, not the entire RLE-hard roster. The first combined replay (47643996869) correctly refused to proceed: it recovered 29 exact tables, of which 23 had previously been found by the default search. The earlier failed replay's diagnostic artifact 15345203737 (run 46348575915) retains all 23 additional candidate certificates. The next replay consumes both banks (23+4 candidates), checks their aggregate file digests and their exact table partition against the regenerated 29-table roster, and discharges the remaining two using the accepted source proofs. Extended modules receive fresh names to avoid collisions. No cylinder-wide theorem is claimed until the full sourceBound audit passes.

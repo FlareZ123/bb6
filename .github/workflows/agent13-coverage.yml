@@ -201,6 +201,14 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/lean" --version
+      - name: Recover pinned D18V3 first-search proof candidates
+        if: inputs.target == 'weighted-tnf-raw10-box33-cylinder' && startsWith(inputs.raw_id, '18,3,')
+        uses: actions/download-artifact@v4
+        with:
+          name: raw10-box33-cylinder-UNACCEPTED-diagnostics
+          run-id: '46348575915'
+          github-token: ${{ github.token }}
+          path: /tmp/box33-d18v3-saved-default
       - name: Recover pinned D18V3 exact candidate bank
         if: inputs.target == 'weighted-tnf-raw10-box33-cylinder' && startsWith(inputs.raw_id, '18,3,')
         uses: actions/download-artifact@v4
@@ -214,6 +222,7 @@ jobs:
         env:
           CYLINDER: ${{ inputs.raw_id }}
           BOX33_SAVED_AUTO_DIR: /tmp/box33-d18v3-saved-auto
+          BOX33_SAVED_AUTO_DEFAULT_DIR: /tmp/box33-d18v3-saved-default
         run: |
           set -euo pipefail
           [[ "$CYLINDER" =~ ^([0-9]+),([0-9]+),([0-9]+)$ ]] || exit 2

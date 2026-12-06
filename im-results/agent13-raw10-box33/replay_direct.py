@@ -322,47 +322,59 @@ def run_direct(args):
         # by DirectKnown and the tree audit checks partial-table equality.
         saved=os.environ.get('BOX33_SAVED_AUTO_DIR') if (d,v)==(18,3) else None
         if saved:
-            # Reuse the exact four generated witnesses from 46349142507,
-            # artifact 15344874893. Their semantic checks are still done by Lean.
+            # First search (46348575915) covers 23/29 hard tables.
+            # Extended search (46349142507) covers 4/6 remaining tables.
+            # The two other tables have handwritten source proofs.
             import hashlib
-            adir=Path(saved).resolve()
-            hashes={
-                'auto-run-manifest.json':'96491165dafbd62f6774623b43583d117d681b45550dac5838e32c070ef9241e',
-                'Box33D18V3AutoRun1.lean':'a411d78004708e324bc5887df041638de8624dc2c942717555eedad79431e4d2',
-                'Box33D18V3AutoRun3.lean':'c81d592928ba3d88a8e6971a9f85517dc08bbeb19ea5e605c5e2ab3fb07d0287',
-                'Box33D18V3AutoRun4.lean':'be444842a8aaf648368675832dcb94c67c16f86bb1f680191d514141d9f96776',
-                'Box33D18V3AutoRun5.lean':'da7eb512462499646314fa8822560089e831861978e74bb7ea87ee8c95e9f2d1',
-                'Box33D18V3AutoRun1.json':'8c13202986d69244cf17fef1cee4235e28207e0a0236110285e3e506f13c6976',
-                'Box33D18V3AutoRun3.json':'eab40953dc827f573a9786f1b5e22afee294902749eba9515c978e667572dab0',
-                'Box33D18V3AutoRun4.json':'544f08db753ea370e6dfd2cf7d91febd658aea18661b1f56aaf0f99694ff93b9',
-                'Box33D18V3AutoRun5.json':'1dfcc382af90104a07f11d6f4cb6b04aee69ceea60769b279644c4abdc50f70b',
-            }
-            if {p.name for p in adir.iterdir() if p.is_file()} != set(hashes):
-                raise RuntimeError('saved D18V3 auto-bank file set changed')
-            for name,digest in hashes.items():
-                if hashlib.sha256((adir/name).read_bytes()).hexdigest()!=digest:
-                    raise RuntimeError(f'saved D18V3 auto-bank hash mismatch: {name}')
-            manifest=json.loads((adir/'auto-run-manifest.json').read_text())
-            actual={tuple(x['table']) for x in manifest['found']}
-            if len(actual)!=len(manifest['found']) or actual!=set(unresolved):
-                raise RuntimeError(f'saved D18V3 table roster mismatch: {actual ^ set(unresolved)}')
-            if any(tuple(t) not in known for t in manifest['missing']):
-                raise RuntimeError('saved D18V3 missing entry has no source theorem')
-            manifest={**manifest,'missing':[]}
-            print('reused four exact D18V3 candidate witnesses; all require kernel acceptance',flush=True)
+            def load_bank(root,digest):
+                manifests=list(Path(root).resolve().rglob('auto-run-manifest.json'))
+                if len(manifests)!=1:
+                    raise RuntimeError(f'expected unique saved bank manifest: {manifests}')
+                files={p.name:p.read_bytes() for p in manifests[0].parent.iterdir() if p.is_file()}
+                actual=hashlib.sha256(''.join(f'{name}:{hashlib.sha256(data).hexdigest()}\n'
+                    for name,data in sorted(files.items())).encode()).hexdigest()
+                if actual!=digest:
+                    raise RuntimeError(f'saved D18V3 bank digest mismatch: {actual}')
+                return files,json.loads(files['auto-run-manifest.json'])
+            default,dm=load_bank(os.environ['BOX33_SAVED_AUTO_DEFAULT_DIR'],
+                'a089365aff1bc9f3f95c7ca8d8536f74a3ab60f3fe299b086615cc29e1aac7ba')
+            extended,em=load_bank(saved,
+                '47df5495d43bab49445fc998c0327a9b2fb40303e26bdb6835dcbab029800a2a')
+            ds={tuple(x['table']) for x in dm['found']}
+            es={tuple(x['table']) for x in em['found']}
+            ms={tuple(t) for t in em['missing']}
+            if len(ds)!=23 or len(es)!=4 or len(ms)!=2 or ds&es or (ds|es)&ms:
+                raise RuntimeError('invalid saved D18V3 table partition')
+            if {tuple(t) for t in dm['missing']} != es|ms or not ms<=set(known):
+                raise RuntimeError('saved D18V3 residual partition mismatch')
+            if ds|es!=set(unresolved):
+                raise RuntimeError(f'saved D18V3 table roster mismatch: {(ds|es)^set(unresolved)}')
+            found=[]
+            for bank,manifest,rename in [(default,dm,False),(extended,em,True)]:
+                for rec in manifest['found']:
+                    old=rec['module']
+                    new=old.replace('AutoRun','ExtendedRun') if rename else old
+                    for ext in ('.lean','.json'):
+                        body=bank[old+ext].decode()
+                        if ext=='.lean':body=body.replace(old,new)
+                        auto_files[new+ext]=body
+                    found.append({**rec,'module':new,'namespace':rec['namespace'].replace(old,new)})
+            manifest={'found':found,'missing':[]}
+            auto_files['auto-run-manifest.json']=json.dumps(manifest,indent=2)+chr(10)
+            print('reused 27 exact D18V3 candidate witnesses; all require kernel acceptance',flush=True)
         else:
             adir=work/'auto-run-summary'
             shutil.rmtree(adir,ignore_errors=True);adir.mkdir()
             inp=adir/'input.json';inp.write_text(json.dumps(unresolved))
             call('node',HERE/'auto_run_summary.js',inp,adir,family)
             manifest=json.loads((adir/'auto-run-manifest.json').read_text())
+            for f in adir.iterdir():
+                if f.suffix in {'.lean','.json'}:auto_files[f.name]=f.read_text()
         auto_manifest=manifest
         for i,record in enumerate(manifest['found']):
             t=tuple(record['table']);nm=f'auto{i}';mod=record['module']
             known[t]=nm;known_specs[nm]=(mod,record['namespace'],'')
             late[t]=('known',nm)
-        for f in adir.iterdir():
-            if f.suffix in {'.lean','.json'}:auto_files[f.name]=f.read_text()
         unresolved=[tuple(t) for t in manifest['missing']]
 
     if getattr(args,'export_only',False):
