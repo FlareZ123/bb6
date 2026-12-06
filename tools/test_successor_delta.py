@@ -74,7 +74,10 @@ class SuccessorTest(unittest.TestCase):
                 replay = work / f'raw{raw}-kernel-replay'
                 replay.mkdir()
                 if raw == 42:
-                    compile_src(work / (staged + '.lean'), staged, 'import Base\ndef st42 : Nat := base\n')
+                    (replay / "objects").mkdir()
+                    compile_src(work / (staged + '.lean'), staged, 'import Base\ndef st42 : Nat := base\n', replay / "objects")
+                    self.assertEqual(merge_objects(replay / "objects", linked), 1)
+                    self.assertTrue((replay / "objects" / (staged + ".olean")).samefile(linked / (staged + ".olean")))
                     (replay / (staged + '.imports.txt')).write_text('Init\nInit\nBase\n')
                     (replay / (staged + '.objects.txt')).write_text(str(obj) + '\n')
                     stages = [{'stage': staged, 'source_modules': [ordinary], 'olean_sha256': sha(linked / (staged + '.olean'))}]

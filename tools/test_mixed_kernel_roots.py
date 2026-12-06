@@ -20,6 +20,7 @@ SLICE = REPO / "im-results/agent32-raw59/kernel-slice"
 sys.path.insert(0, str(REPO / "im-results/agent11-raw39"))
 from chunked_kernel_replay import relocate_chunked
 from stage_relocate import relocate
+from immutable_object_views import hardlink_object, merge_objects, digest, require_space
 
 
 def run(args, cwd, lean_path=None):
@@ -46,9 +47,10 @@ class MixedRoots(unittest.TestCase):
             base.mkdir()
             compile_lean(producer, "MixStable", "def mixLiteral : Nat := 7\n")
             compile_lean(producer, "MixConflict", "def mixMarker : Nat := 1\n")
+            compile_lean(producer, "MixUnseen", "def mixExtra : Nat := 4\n")
             compile_lean(producer, "MixTop",
-                         "import MixStable\nimport MixConflict\n"
-                         "theorem mixBound : mixLiteral + mixMarker = 8 := rfl\n")
+                         "import MixStable\nimport MixConflict\nimport MixUnseen\n"
+                         "theorem mixBound : mixLiteral + mixMarker + mixExtra = 12 := rfl\n")
             compile_lean(producer, "MixOutside", "def mixOutside : Nat := 9\n")
             shutil.copy2(producer / "MixStable.olean", base / "MixStable.olean")
             compile_lean(base, "MixConflict", "def mixMarker : Nat := 2\n")
@@ -58,12 +60,16 @@ class MixedRoots(unittest.TestCase):
             common = dict(producer_files=sorted(producer.glob("*.olean")),
                           base=base, root_module="MixTop",
                           prefix="A40Mix", tool=root / "kernelstage")
+            original_hashes = {p: digest(p) for d in (producer, base) for p in d.glob("*.olean")}
             requested = ["mixBound", "mixLiteral"]
             for method, suffix in [(relocate, "per-module"),
                                    (relocate_chunked, "chunked")]:
                 with self.subTest(method=suffix):
+                    extra = {"space_gate": require_space} if method is relocate_chunked else {}
                     report, objects, names = method(
-                        **common, work=root / suffix, root_names=requested)
+                        **common, work=root / suffix, root_names=requested,
+                        object_installer=hardlink_object, **extra)
+                    self.assertTrue((producer / "MixUnseen.olean").samefile(objects / "MixUnseen.olean"))
                     self.assertTrue(report["complete"])
                     self.assertEqual(report["root_names"],
                                      {"mixBound": "A40Mix.mixBound",
@@ -75,16 +81,23 @@ class MixedRoots(unittest.TestCase):
                     check = root / "Check.lean"
                     check.write_text(
                         f"import {report['staged_root']}\n"
-                        "example : mixLiteral + A40Mix.mixMarker = 8 := A40Mix.mixBound\n"
+                        "example : mixLiteral + A40Mix.mixMarker + mixExtra = 12 := A40Mix.mixBound\n"
                         "example : mixMarker = 2 := rfl\n"
                         "#print axioms A40Mix.mixBound\n")
                     # The conflicting original base declaration is not
                     # necessarily imported by the replay; import it explicitly.
                     check.write_text(check.read_text().replace(
                         "\nexample :", "\nimport MixConflict\nexample :", 1))
-                    p = run(["lean", str(check)], root,
-                            os.pathsep.join(map(str, [objects, base])))
+                    merged = root / (suffix + "-merged")
+                    merged.mkdir()
+                    merge_objects(base, merged)
+                    merge_objects(objects, merged)
+                    for obj in objects.glob("*.olean"):
+                        self.assertTrue(obj.samefile(merged / obj.name))
+                    p = run(["lean", str(check)], root, merged)
                     self.assertIn("does not depend on any axioms", p.stdout)
+                    shutil.rmtree(merged)
+                    self.assertEqual({p: digest(p) for p in original_hashes}, original_hashes)
             for root_name in ("mixMissing", "mixOutside"):
                 with self.subTest(root=root_name):
                     with self.assertRaisesRegex(ValueError, "0 owners"):
@@ -93,12 +106,12 @@ class MixedRoots(unittest.TestCase):
             # All-compatible link retains its existing public mapping.
             clean = root / "clean"
             clean.mkdir()
-            for f in producer.glob("*.olean"):
-                shutil.copy2(f, clean / f.name)
+            shutil.copy2(producer / "MixStable.olean", clean / "MixStable.olean")
             args = dict(common, base=clean)
-            report, _, names = relocate_chunked(
+            report, objects, names = relocate_chunked(
                 **args, work=root / "compatible", root_names=requested,
-                allow_compatible=True)
+                allow_compatible=True, object_installer=hardlink_object)
+            self.assertTrue((producer / "MixTop.olean").samefile(objects / "MixTop.olean"))
             self.assertEqual(report["mode"], "authenticated-original-compatible-link")
             self.assertEqual(report["root_names"], {n: n for n in requested})
             self.assertEqual(names, set(requested))
