@@ -1,3 +1,18 @@
+## Current theorem frontier: blank halt implies one of four explicit obstructions (6 Dec 2026)
+
+**H013 is not yet resolved.** The new source-faithful theorem `blank_halt_credit_boundary` in [H013CreditBoundary.lean](H013CreditBoundary.lean) reduces every possible blank-tape halt to a finite prefix reaching one of four terminal control/credit boundaries. Its 432-step startup is checked by kernel reduction on the original raw binary transition function. The proof uses strong induction on the primitive remaining halt clock, not a bound on pending tokens; it covers arbitrary nested recovery.
+
+- C0 with the closing continuation and positive budget.
+- E with the closing continuation and budget exactly 1.
+- Dormant F with local capacity 1 and root-shadow budget 1.
+- Odd dormant F with dyadic local capacity >1 and root-shadow budget smaller than local capacity.
+
+These are sufficient obstructions to the present invariant, **not claims of halting or actual reachability**. The first three may require a richer root language. For the fourth, determine whether stronger odd transient resource arithmetic or actual token order prevents it. Excluding the four from the authenticated orbit, or proving their safe continuation into an enlarged region, would decide H013. No Cover obligation is discharged yet.
+
+The key new credit theorem is [H013CreditProgress.lean](H013CreditProgress.lean), supported by CreditArithmetic, CreditCreation and CreditStable. It exactly conserves tokenReserve of a shadow credit c as a recovery activates a dormant register and releases more tokens. The latent budget B and dyadic local capacity q obey 2c ≤ B+1 and q>1 implies c+q≤B. E/F2 creation has the necessary two-credit margin, obtained via the sharpened padding bounds. [H013ShadowRoot.lean](H013ShadowRoot.lean) uses the entire latent activation resource for even C0 resets and ceil(B/2) for odd E resets; reserve through the outer frames yields the root shadow. Ordinary A4 service halves local capacity and shadow together. At the close the exact shadow threshold is 2*ceil(q/2). This strengthens the older dormant-root theorem so every activation reenters the credit region. Both new modules passed the local Lean 4.36.0-rc2 kernel against exact previously accepted imports, with only propext, Classical.choice and Quot.sound. The preceding credit commit 0213341644fee213c773d1dbf8f46bdedf648803 passed CI run [47678248308](https://github.com/FlareZ123/bb6/actions/runs/47678248308); the new boundary modules are added to the same manually dispatched gate.
+
+The remaining analysis below is historical development, not the current frontier. Positive conservative reserve alone cannot eliminate the terminal cases. Hypothetical typed reset stacks with positive reserve can end at E or dormant with budget 1; for instance a C0 reset of width 3 followed by second,pass yields E with budget 1. Do not equate such abstract examples to reachability from blank. The sampled authentic typed orbit (roughly 1500 epochs; not a certificate) typically ends recovery in F after the early transient episode. A rigorous token-order invariant is still needed. Do not retread the already proved arbitrary-depth ordinary and recovery service machinery.
+
 # H013 typed recovery and root-closing analysis
 
 ## Current theorem frontier (6 December 2026)
