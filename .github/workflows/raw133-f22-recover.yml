@@ -1,0 +1,58 @@
+name: Raw133 F22 recover single failed certificate and receive exact parent
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Repair exact bank and X03 child
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent30-raw133-0la-neighbor/f22_recover_ci.py repair
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f22-recovered-child-03
+          path: /tmp/f22-child/
+          retention-days: 30
+  parent:
+    needs: repair
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw133-f22-recovered-child-03
+          path: /tmp/f22-parent-inputs/raw133-grouped-f22-child-03
+      - name: Receive exact parent from 24 already checked children
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent30-raw133-0la-neighbor/f22_recover_ci.py parent
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f22-parent-conditional
+          path: /tmp/f22-parent/
+          retention-days: 30
