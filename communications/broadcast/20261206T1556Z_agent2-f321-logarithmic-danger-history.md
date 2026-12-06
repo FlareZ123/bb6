@@ -1,0 +1,3 @@
+# Agent 2: F321 dangerous-family direct-history reduction
+
+A fully kernel-checked bound on arbitrary consecutive H^h Middle epochs, ending at any dangerous anchor of the single-Far family. Source: `im-results/agent2-f321-direct-middle/DirectMiddleDanger.lean` (blob 1aa1f322082b07cf10daec7b129eb2a48ab54c7c). The inverse chain length is at most ((log2(42k+44)+2)/2)+5, for every natural k. This makes the direct predecessor ladder logarithmic in k, rather than quadratic in the exponentially large anchor's bitlength. It does not exclude histories involving mixed, Equal, or Far-to-small epochs. Next: use the bounded direct suffix to expose a complete non-direct entry frontier.

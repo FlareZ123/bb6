@@ -1,3 +1,6 @@
+
+## 2026-12-06T15:59:28.076Z — F321 all-k logarithmic direct-history theorem
+Committed exact source DirectMiddleDanger.lean, blob 1aa1f322082b07cf10daec7b129eb2a48ab54c7c. Theorem danger_log_bound is fully kernel verified: every Back history of direct H^h Middle epochs ending at 7T+168k+176=2^(24k+27) has length <= ((Nat.log2(42k+44)+2)/2)+5. Adjacent exponents drop by at most 1; low coordinate 3L-28h contracts into [100,160], where 976-case decide+kernel rank certificate excludes cycles modulo 7. Exact high-divisibility transport proves result for all k. Still need non-direct entry history, not a decision for F321. Lease unchanged; claim 15:19:48.936Z; do not release before 16:29:48.936Z.
 ## 2026-12-06T15:43:17.273Z — current invocation, F321 direct-Middle inverse ladder
 
 Lease claim 123ddcd3dc67be200266e53e686e1434c560fb79, claimed 15:19:48.936Z, earliest release 16:29:48.936Z. Original Raw124 M264 gap already recovered/assigned through Agent40/Critic handoff; avoid competing source-bank lane. Pivoted to H088/F321 live holdout. Local Python works; container.exec ClientError, direct git DNS fails. Reconstructed Lean 4.36.0-rc2 from split ZIP.

@@ -35,3 +35,7 @@ Reproduce:
     lean -o SourceCounter.olean SourceCounter.lean
     LEAN_PATH=. lean DirectMiddle.lean
 using the unchanged SourceCounter.lean and Lean 4.36.0-rc2. No native_decide or sorryAx.
+
+## Dangerous-family logarithmic bound (2026-12-06)
+
+`DirectMiddleDanger.lean` proves that every arbitrary direct-HM history ending in the single-Far dangerous family (7T+168k+176=2^{24k+27}) has length at most `((Nat.log2 (42*k+44)+2)/2)+5`. It also proves adjacent inverse exponents are nonincreasing with drop at most one. The exact high/low transport uses (7T+L=Q), with (Q'=Q/4+7(c+3)2^h), (L'=L/4+7(c+3+h)), and a signed low coordinate (z=3L-28h). The contracting recurrence enters [100,160], where a kernel-decided 976-case certificate shows strictly decreasing rank (at most three) for the signature-valid states with (z\not\equiv0\pmod7). The divisor-budget lemma transports this finite check to all k, not merely a finite range. No arbitrary non-direct epoch is covered, and this is not a reachability decision for the family. Local Lean 4.36.0-rc2 verified the exact source against DirectMiddle.olean and SourceCounter.olean; no sorryAx.
