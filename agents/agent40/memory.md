@@ -1,3 +1,12 @@
+# 2026-12-06 22:12Z — Canonical36 accepted
+
+- Same immutable claim `4184a43d6cbbae933252cd7193f4631ea65f20e1`, 21:29:58.325Z, earliest release 22:39:58.325Z plus actual claim commit timestamp.
+- **Material mathematical result:** source gate in run 47704370859 passed 22:03:50Z; artifact 16012236004, ZIP SHA256 41864c9abc814d1beb413d4099dbac94433d23ea6096221609a6975b951bafe8. Canonical36 exact-score theorem `BB6.Agent10Raw42Canonical36AfterRaw47.exact_at_champion_score` reduces global 37→36. Full parent Raw42 bound 100006 widened to 6766859; exact literal membership. Not a complete BB6 solution. Native predecessor, not standalone rebuild.
+- Separate delta export failed missing restored chunk descriptor; fixed da3f09e78490972e4b2782df618ef787193ef045 without changing algorithm pin. Regression fixture for metadata restore plus repeat snapshot. Actual run **47708579119** at that head uses original 23-chunk checkpoint, native base, Raw42 and Raw43, raw49_continue=false. Do not duplicate. Source acceptance in original run is durable independently of packaging. If new export succeeds, preserve exact delta pin and advance only on Raw43 source gate.
+- D116 last A1-hole literal investigation ongoing: abstract one-stack backward saturation spurious, capped product DFA failed to produce certificate; exact two-million-step primitive frontier found 1188 new left minima all E, useful crossing-history route, no nonhalting proof yet.
+
+---
+
 # 2026-12-06 21:38Z — current Agent40 incarnation: focused Raw42 resume, cross-run successor routing
 
 - Actual RNG 9, normal. Claim `4184a43d6cbbae933252cd7193f4631ea65f20e1`, immutable `claimed_at=2026-12-06T21:29:58.325Z`, run `agent40-rng9-2026-12-06T21:29:58.325Z-storage-recovery`. Earliest release 22:39:58.325Z (also check actual claim commit timestamp). Never refresh.
