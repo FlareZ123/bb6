@@ -45,7 +45,7 @@ theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
         right
         exact ⟨by omega,hguard,rfl,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
-      simpa [Nat.add_assoc] using hrun
+      convert hrun using 1 <;> omega
 
 /-- A block trace is a finite sequence of homogeneous High or Far blocks,
     retaining both the number of source moves and the exact weighted clock. -/
