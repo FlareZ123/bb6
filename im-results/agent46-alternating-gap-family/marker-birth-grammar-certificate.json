@@ -1,0 +1,92 @@
+[
+  {
+    "variant": "0RA",
+    "j": 1,
+    "states": 6
+  },
+  {
+    "variant": "0RA",
+    "j": 2,
+    "states": 6
+  },
+  {
+    "variant": "0RA",
+    "j": 3,
+    "states": 6
+  },
+  {
+    "variant": "1RA",
+    "j": 1,
+    "states": 6
+  },
+  {
+    "variant": "1RA",
+    "j": 2,
+    "states": 6
+  },
+  {
+    "variant": "1RA",
+    "j": 3,
+    "states": 6
+  },
+  {
+    "variant": "0RE",
+    "j": 1,
+    "states": 6
+  },
+  {
+    "variant": "0RE",
+    "j": 2,
+    "states": 6
+  },
+  {
+    "variant": "0RE",
+    "j": 3,
+    "states": 6
+  },
+  {
+    "variant": "1LB",
+    "j": 1,
+    "states": 6
+  },
+  {
+    "variant": "1LB",
+    "j": 2,
+    "states": 6
+  },
+  {
+    "variant": "1LB",
+    "j": 3,
+    "states": 6
+  },
+  {
+    "variant": "0RB",
+    "j": 1,
+    "states": 6
+  },
+  {
+    "variant": "0RB",
+    "j": 2,
+    "states": 6
+  },
+  {
+    "variant": "0RB",
+    "j": 3,
+    "states": 6
+  },
+  {
+    "variant": "1LA",
+    "j": 1,
+    "states": 6
+  },
+  {
+    "variant": "1LA",
+    "j": 2,
+    "states": 6
+  },
+  {
+    "variant": "1LA",
+    "j": 3,
+    "states": 6
+  }
+]

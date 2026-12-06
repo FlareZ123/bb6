@@ -44,3 +44,38 @@ Intersect these languages with the exact finite root alphabet where available. I
 ## Computation
 
 Run `node marker-birth.js`. The output gives raw and minimized DFA counts, exact possible final gaps, and 18,000 direct annotated-transducer comparisons of the resulting factor-birth predicate, including deliberately attached candidate suffixes. The product construction proves the result; these comparisons are diagnostics. The per-branch range probe at depths 0,12,24,36 in 0RE,0LC,1LC,0LE retained every seam type on B; no authentic reachability verdict follows. This is a new exact source-seam reduction, not a closed root invariant or a frontier decrement.
+
+## Closed regular expressions for the six standard variants
+
+The three languages are particularly simple for the six standard machines. Let
+
+    A_f = (3 | 2 1* 2 | 2 1* 00)*
+
+except for 1LA, where the additional continuation 11 is included as one alternative inside the star. Here concatenation means concatenation of individual gap symbols, not decimal numbers. For every natural-gap input,
+
+    L1 = A_f (6 | 2 1* 5 | 2 1* 03 | 1 e_f)
+    L2 = A_f (4 | 2 1* 3 | extra2_f)
+    L3 = A_f (2 1* 04 | extra3_f)
+
+with the following exact exceptions/additions:
+
+| F0 | e_f | extra2_f | extra3_f |
+|---|---:|---|---|
+|0RA|2|empty language|empty language|
+|1RA|3|empty language|14|
+|0RE|3|empty language|empty language|
+|1LB|3|empty language|empty language|
+|0RB|1|empty language|empty language|
+|1LA|4|12|empty language|
+
+These formulae have no guessed parity condition: all relevant final parity choices have already been existentially eliminated. The six-state DFA for each expression consists of A, B, B0, F, ACCEPT, DEAD; all eighteen products with the independently constructed minimized marker-birth DFAs have six reachable states and no acceptance discrepancy. This is exact automata equivalence, not a bounded-word test. Reproduce with `node marker-birth-grammar.js`.
+
+For example, the precise 0RE authentic first-birth predecessor language for B=20 3^19 20 3^4 4 3, using the root alphabet 0..4, is the union
+
+    A_0RE (2 1* 03 | 13) 0 3^19 20 3^4 4 3 Sigma*
+    A_0RE (4 | 2 1* 3) 3^19 20 3^4 4 3 Sigma*
+    A_0RE 2 1* 04 3^18 20 3^4 4 3 Sigma*.
+
+It is necessary for the first authentic occurrence anywhere, because the initial even B cylinder is independently excluded and no earlier occurrence can be inherited. It is also sufficient for creating a fresh noninitial occurrence on arbitrary input in the given alphabet; it is not sufficient for root reachability. This gives a small regular target for any future stronger root invariant instead of repeatedly reconstructing the general transducer preimage.
+
+The extended variants have exact minimized L_j sizes 6–9, reproducible by the preceding code. No assertion of the same regular-expression grammar is made for them.

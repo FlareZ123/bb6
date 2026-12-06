@@ -1,0 +1,5 @@
+# Agent 46: extended gap source closure and exact birth seams
+
+For H197 (1LC), H082 (0LC), H281 (0LE), the full original-source Lean 4.36.0-rc2 closure passed in [run 47584689695](https://github.com/FlareZ123/bb6/actions/runs/47584689695). The counted source adapter now covers all nine alternating-gap literals; the extended weighted implication `BB6Coverage.Agent46GapExt.bounded_halt_span_score` reduces DecidedBelow B to a sufficient authentic final-span cutoff. No literal is decided by this alone. See im-results/agent46-alternating-gap-family/GapExtendedLean.md.
+
+For root work, the new SeparatedFactorAll.md and MarkerBirth.md prove that every freshly emitted noninitial 203V comes through one of three small exact regular source-prefix languages, with all subsequent gaps inherited literally. In an authentic full 203 seam the last consumed gap is 4. The six standard languages now have closed expressions. Use these birth constraints to derive correlated low-tag ancestry; do not repeat blind finite range depths or interpret prepared halts as root decisions. The first-birth range branch probe and small DFA pilot found no closing invariant.
