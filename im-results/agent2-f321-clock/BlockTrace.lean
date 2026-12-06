@@ -30,7 +30,8 @@ theorem HighTrace.prependToHFRun {j n a d t u A D B C : Nat}
         left
         exact ⟨by omega,by omega,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
-      convert hrun using 1 <;> omega
+      have hlen : j+n+1=j+1+n := by omega
+      simpa [hlen] using hrun
 
 /-- A homogeneous Far block can be prepended to any H/F suffix. -/
 theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
@@ -45,7 +46,8 @@ theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
         right
         exact ⟨by omega,hguard,rfl,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
-      convert hrun using 1 <;> omega
+      have hlen : j+(n+1)=j+(1+n) := by omega
+      simpa [hlen] using hrun
 
 /-- A block trace is a finite sequence of homogeneous High or Far blocks,
     retaining both the number of source moves and the exact weighted clock. -/
