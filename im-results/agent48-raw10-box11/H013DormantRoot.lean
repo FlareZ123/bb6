@@ -47,7 +47,9 @@ theorem dormant_A_ordinary (outer fs : List ExtendedFrame) (x : DormantSpec)
   have hres : y.outerBudget (.double::us) fs bs=x.outerBudget outer fs bs/2 := by
     simp [DormantSpec.outerBudget,List.map_cons,ExtendedFrame.kind,
       reserveCapacity,FrameKind.reserve,hu.same_kind,hbudget]
-  have H := A_pair_of_FIter 0 k hiter (extended_good outer (x.word_good hg))
+  have hgood : GoodWord (extendedWord outer (1::(bitsL x.bits++(x.d.delimiter++W)))) :=
+    extended_good outer (good_one (good_append (bits_good x.bits) (x.d.good hg)))
+  have H := A_pair_of_FIter 0 k hiter hgood
   refine ⟨.double::us,y,_,⟨hw,he,by simpa [y,hl] using hx,?_⟩,hsize,hres,?_⟩
   · rw [show y.bits=ys by rfl,hsize,hres]
     omega
