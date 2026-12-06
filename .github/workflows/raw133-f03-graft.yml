@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: ['six', 'five']
+        options: ['six', 'five', 'three']
         default: 'six'
 permissions:
   contents: read
@@ -36,16 +36,22 @@ jobs:
           parent=Path('/tmp/f03-parent')
           out=Path('/tmp/f03-graft')
           base.PINS['f03']=[47487573652,15919981246,'ba9f1b12cd3e80e5a6cd49ecd29e272ff251cb15772143cbf4dfa6d676ca5d1e','Agent30Raw133F03']
-          five=os.environ['STAGE']=='five'
+          stage=os.environ['STAGE']
+          five=stage=='five'
+          three=stage=='three'
           if five:
               base.PINS['f03']=[47627333275,15977434268,'79f468fa31f341ceb88c40e7a138f4dc464ea31ede5f626b624aacc519cecfc1','F03HalfGraft']
+          if three:
+              base.PINS['f03']=[47628478076,15978233614,'7a9bfc76e3b7a53b208bb61656aebb17f572f531dfbe30cb49604d9559cc3269','F03FiveGraft']
           base.fetch_pin('f03',parent)
-          source=base.HERE/('F03FiveGraft.lean' if five else 'F03HalfGraft.lean')
-          ns='BB6.Agent30Raw133F03'+('FiveGraft' if five else 'HalfGraft')
-          data=g.compile_sources([source],out,[parent/'compiled'],base.bundle(parent),[source],
-              [ns+'.remaining_count',ns+'.cover_of_remaining'],jobs=2)
-          assert ('F03HalfGraft' if five else 'Agent30Raw133F03') in data['precompiled_core']['reused_modules']
-          print('ACCEPTED F03 exact '+('5' if five else '6')+'-residual conditional Cover')
+          source=base.HERE/('F03ThreeGraft.lean' if three else 'F03FiveGraft.lean' if five else 'F03HalfGraft.lean')
+          ns='BB6.Agent30Raw133F03'+('ThreeGraft' if three else 'FiveGraft' if five else 'HalfGraft')
+          extra=['BB6.Agent30F03Segment.seed_live','BB6.Agent30F03Transport.eval_run','BB6.Agent30F03Transport.never','BB6.Agent30F03Transport.cover'] if three else []
+          prov=[source]+[base.HERE/f for f in ['F03PairBridge.lean','F03PairSegment.lean','F03PairTransport.lean']] if three else [source]
+          data=g.compile_sources([source],out,[parent/'compiled'],base.bundle(parent),prov,
+              extra+[ns+'.remaining_count',ns+'.cover_of_remaining'],jobs=2)
+          assert ('F03FiveGraft' if three else 'F03HalfGraft' if five else 'Agent30Raw133F03') in data['precompiled_core']['reused_modules']
+          print('ACCEPTED F03 exact '+('3' if three else '5' if five else '6')+'-residual conditional Cover')
           PY
       - uses: actions/upload-artifact@v4
         with:
