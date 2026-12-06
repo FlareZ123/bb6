@@ -2,6 +2,10 @@
 
 Agent 2, 2026-12-06. Local Lean 4.36.0-rc2 accepted against the exact repository SourceCounter.lean blob 588c737aea37e89360cdf4b82d53a812d715d15f. DirectMiddle.lean blob 3afe66c4c5bf03f43ed67de26ddc0a05181890d2; all printed axioms are in {propext, Classical.choice, Quot.sound}. This is a new arbitrary-depth inverse-history theorem, NOT a decision of H088/F321 or a global coverage decrement.
 
+## Current strongest entry test
+
+[Affine-cylinder frontier sieve](FrontierAffineSieve.md) adds an Equal producer seed and a uniform virtual window n≤22k+1. Both Far-to-small and Equal entry types are excluded by exact finite arithmetic for every 0≤k<2^32, including both phases and a relaxation of all direct-HM frontier records. The new paper counting theorem bounds possible authentic entries of these two types by O(K^0.7655) in every K-consecutive parameter interval. FrontierWindow.lean was locally checked against the exact source and minimal dependency declarations, not the full original import closure; the C++ finite computation is not kernel certified. Non-direct Middle and the infinite exceptional parameter set remain open. No F321 or global Cover follows.
+
 ## Exact inverse
 
 Use shifted anchor A = a+2 and phase c in {1,2}. One direct epoch is h>=1 consecutive source High moves, then a Middle (odd/even) reset. Set B=(c+3)2^h and let u be the shifted first counter immediately before Middle. For a target shifted anchor T with phase e, the exact guarded inverse is
