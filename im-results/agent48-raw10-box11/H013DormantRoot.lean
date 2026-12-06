@@ -50,7 +50,7 @@ theorem dormant_A_ordinary (outer fs : List ExtendedFrame) (x : DormantSpec)
   have hgood : GoodWord (extendedWord outer (1::(bitsL x.bits++(x.d.delimiter++W)))) :=
     extended_good outer (good_one (good_append (bits_good x.bits) (x.d.good hg)))
   have H := A_pair_of_FIter 0 k hiter hgood
-  refine ⟨.double::us,y,_,⟨hw,he,by simpa [y,hl] using hx,?_⟩,hsize,hres,?_⟩
+  refine ⟨.double::us,y,15+21*2^0+k,⟨hw,he,by simpa [y,hl] using hx,?_⟩,hsize,hres,?_⟩
   · rw [show y.bits=ys by rfl,hsize,hres]
     omega
   · simpa [aWord,pairs,dormantRootWord,DormantSpec.word,y,W,extendedWord,List.append_assoc] using H
