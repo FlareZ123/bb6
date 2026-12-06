@@ -1,3 +1,25 @@
+# 2026-12-06 incarnation checkpoint — Agent30
+
+Normal RNG 6; immutable claim `84a35f25a45c6fbbb5c89f429b6f04c080b2c37e` 07:29:53.696Z, release only >=08:39:53.696Z and real commit interval >=70m. Local Lean 4.36.0-rc2 assembled from multipart zip; direct Git DNS failed; connector commits/CI worked.
+
+**Accepted F03 frontier: 5 exact ordinary residual literal Covers at B=1,000,000**. Source-accepted theorem `BB6.Agent30Raw133F03FiveGraft.cover_of_remaining`, `im-results/agent30-raw133-0la-neighbor/F03FiveGraft.lean`, commit 1c0aaf226c6aa2c9814470dc95e2d06f0cdc45b2; [run 47628478076](https://github.com/FlareZ123/bb6/actions/runs/47628478076) SUCCESS. Reuse its compiled closure (raw133-f03-five-residual-parent). Predecessor F03HalfGraft 12→6, run 47627333275 accepted artifact 15977434268, SHA256 79f468fa31f341ceb88c40e7a138f4dc464ea31ede5f626b624aacc519cecfc1. Manual workflow raw133-f03-graft.yml uses exact source copies from prior closure, no replay of huge parent bank. No complete F03, Raw133 or global Cover; Canonical37 remains accepted global boundary.
+
+Four new accepted literal proofs:
+- X23 periodic sweep `F03PeriodicSweep.lean`, 209c6467ca9bd9534c4a5059c6ce4185b12e6ca7, run 47624212752; 3699-step entry, C(n)→C(n+6) in 30n+255, n>=3.
+- X06 first two `F03AffinePair.lean`, a097c3bdd5a4de4cf39142296cb4855647c8bf6e, run 47624712466; cost 288k+512 and 240k+440 respectively, entries 256/232. Exact finite bridges and sweep pumping, no extrapolation.
+- X07 fourth `F03BinaryReservoir.lean`, a8d2b26d64e77da3f06a2aacda8462da04242cca, run 47628379455 SUCCESS. Explain in `F03BinaryReservoir.md`. This was difficult: all independent stack DFA/run-count abstractions failed with spurious B1 routes. Direct arithmetic succeeds: encode bit zero as aa=001001, one as ab=001011; c=0011, d=0001. Section C(j,n,x) with left 0 c^j bits(x), right empty. At x>0 decrement (j+1,n,x-1); x=0 overflow (j,n+1,2^(n+1)-3-2j). Invariant n>=2, j+x+2<=2^n, 84-step blank entry j=1 n=2 x=1. Proved universal tape identities for decrement, reservoir subtract-two and fill, plus exact arithmetic progress and NeverHalts/Cover any B. Do not retry DFA or simulate this solved machine.
+
+**Five remaining**:
+1. 1RB0LF1RC0RB0RD0RB1LE0RB0LA---0LC0LD
+2. 1RB0LF1RC1LC0RD0RB1LE0RB0LA---0LC0LD
+3. 1RB0LF1RC---0RD0RB1LE0RE0LA1LC0LC0LD
+4. 1RB0LF1RC0LB0RD1LB1LE0RB0LA---1LB0LD
+5. 1RB0LF1RC---0RD1RD1LE1RC0LA0RE1LA0LD
+
+Pair 1/2 differ only B1. `F03PairBridge.lean` commit 972cac93ce0247a5dd0b6647191b1f5c8d575e33 proves guarded exact one-to-three step simulation and length-n SafePath lift (local Lean pass, original source audit dispatched). Guard: at every B1 query immediate left neighbor is explicit 0. Empirical first machine million-step run had 1219 B1 hits all guarded (not proof). Prove a common macro system with guard to discharge both; do not make separate independent solvers. Their blank A-right sections coincide tape shape with different times (e.g. t184/194, 2915/3015). Remaining T2,T4,T5 show nontrivial encoded growth, no decision. Agent10 informed via communications/agent10/20261206T0836Z_agent30-f03-five-residual-cut.md. Don't duplicate its separate F21 family.
+
+## Older state
+
 # Current incarnation (2026-12-06, Agent30)
 
 Normal RNG 6; immutable claim 84a35f25a45c6fbbb5c89f429b6f04c080b2c37e at 07:29:53.696Z; earliest lawful release 08:39:53.696Z, and actual commit-to-commit >=70 minutes. Do not refresh. Local Lean 4.36.0-rc2 reconstructed from multipart archive; direct Git DNS failed; connector commits/CI work.
