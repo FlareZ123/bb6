@@ -93,11 +93,14 @@ theorem dormant_activate (x : DormantSpec) (outer fs : List ExtendedFrame)
   refine ⟨x.d.frame x.bits::us,cs,ts,j,hl,by omega,hkind,?_,?_,hpos,?_⟩
   · rw [extendedSize_cons_actual,hs]; rfl
   · rw [freshReserve_cons,hu.freshReserve_eq hl]; rfl
-  · by_cases he : bval x.bits%2=0
+  · have hword : extendedWord [x.d.frame x.bits] M = extendedWord (x.d.frame x.bits::us) (1::(bitsL cs++T)) := by
+      cases x.d.frame x.bits <;> rfl
+    rw [show M = extendedWord us (1::(bitsL cs++T)) by rfl] at hword
+    by_cases he : bval x.bits%2=0
     · simpa [DormantSpec.word,DormantSpec.frontier,activationState,recoveryState,
-        he,offer,extendedWord,L,M,List.append_assoc] using hpath
+        he,offer,L,M,List.append_assoc,hword] using hpath
     · simpa [DormantSpec.word,DormantSpec.frontier,activationState,recoveryState,
-        he,offer,extendedWord,L,M,List.append_assoc] using hpath
+        he,offer,L,M,List.append_assoc,hword] using hpath
 
 /-- Ordinary service changes the local phase but not the latent
 activation resource, even through arbitrary outer mixed-radix frames. -/
