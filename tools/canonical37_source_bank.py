@@ -1,0 +1,589 @@
+#!/usr/bin/env python3
+"""Build a receipt-pinned source bank for the Canonical37 import graph.
+
+This is a source-only preflight. It does not claim that the resulting source
+bank is a compiled proof artifact or that BB(6) has been solved.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+REPO_NAME = "FlareZ123/bb6"
+REPO = Path(__file__).resolve().parents[1]
+ROOT_MODULE = "im-results/agent29-raw47-after-raw112/Raw47Canonical37AfterRaw112.lean"
+
+# Immutable Actions artifact IDs, their producer runs, and exact artifact names.
+ARTIFACTS = {
+    "subset": (47328981013, 15841445449, "canonical37-accepted-source-receipt-subset"),
+    "diagnostics": (46661967556, 15498815675, "canonical37-resume-diagnostics"),
+    "raw57": (46035478679, 15215304829, "raw57-rc2-sources"),
+    "raw112": (45751911115, 15086130979, "raw112-after-raw39-source-archive"),
+    "raw122": (45655656030, 15043765926, "raw122-generated"),
+    "raw124": (45908591612, 15159377345, "raw124-parent-proof"),
+    "raw108": (45788380944, 15101731441, "raw108-parent-proof"),
+    "raw106": (45878084731, 15147725126, "agent10-raw106-canonical64-parent-source-accepted"),
+    "raw79": (45878084731, 15148575654, "agent10-raw79-canonical64-parent-source-accepted"),
+    "raw83": (45755362807, 15087730774, "raw83-parent-proof"),
+    "raw85": (45585065939, 15008641615, "raw85-bound-certified"),
+    "raw113": (45802897709, 15108067526, "raw113-parent-proof"),
+    "raw95": (45919568346, 15164121806, "raw95-sharp-certified"),
+    "raw99": (45926296755, 15166288975, "raw99-sharp-certified"),
+    "raw103": (45919568346, 15163277898, "raw103-sharp-certified"),
+    "raw105": (45919568346, 15164195888, "raw105-sharp-certified"),
+    "raw61": (46032302566, 15214449431, "raw61-prefix-parent-certified"),
+    "raw63": (45948590270, 15176425936, "raw63-prefix-parent-certified"),
+    "raw67": (46034483043, 15215133983, "raw67-prefix-parent-certified"),
+    "raw69": (45585422842, 15007309346, "raw69-bound-certified"),
+    "raw73": (45584889944, 15008541852, "raw73-bound-certified"),
+    "raw78": (45585432166, 15007424155, "raw78-bound-certified"),
+    # Metadata-only: this accepted kernel-replay artifact backs the Raw59
+    # generated-module descriptor. Its 4.3 GB payload is not downloaded here.
+    "raw59_stage": (45897242410, 15159864837, "canonical64-raw59-kernel-staged"),
+    # Metadata-only: final selected-parent source is regenerated from the
+    # committed generator, rather than downloading the 5.7 GB object closure.
+    "canonical_selected": (45880290680, 15147189928, "canonical64-selected-parent-integrated"),
+}
+
+PINNED_OUTER = {
+    "subset": {
+        "size": 59075241,
+        "digest": "sha256:33c5f6a8037cc67ddb6bcbe589c492933e221d9f645eea6d35e8f70d69f8fa5f",
+    },
+    "diagnostics": {
+        "size": 52566581,
+        "digest": "sha256:9751a474446124b983f011db1e5e5b6d4d91c7cdb6070c98d68dddeacda6c7a9",
+    },
+}
+
+PREFIX_PROVIDER = (
+    ("Raw122", "raw122"),
+    ("Raw124", "raw124"),
+    ("Raw108", "raw108"),
+    ("Raw106", "raw106"),
+    ("Raw79", "raw79"),
+    ("A10Raw83", "raw83"),
+    ("Raw85", "raw85"),
+    ("Raw113", "raw113"),
+    ("SharpRaw95", "raw95"),
+    ("Raw99", "raw99"),
+    ("Raw103", "raw103"),
+    ("SharpRaw105", "raw105"),
+    ("Raw61", "raw61"),
+    ("Raw63", "raw63"),
+    ("Raw67", "raw67"),
+    ("Raw69", "raw69"),
+    ("Raw73", "raw73"),
+    ("Raw78", "raw78"),
+)
+
+EXACT_PROVIDER = {
+    "Agent12RCFinal": "raw124",
+    "Agent7Raw124ZeroLF0RA": "raw124",
+    "Agent7Raw124ZeroLF1RB": "raw124",
+}
+
+def sha_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+def sha_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def run(args: list[str], *, cwd: Path = REPO, capture: bool = False) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        args, cwd=cwd, check=True, text=True,
+        stdout=subprocess.PIPE if capture else None,
+        stderr=subprocess.PIPE if capture else None,
+    )
+
+def artifact_metadata(key: str) -> dict:
+    run_id, artifact_id, name = ARTIFACTS[key]
+    raw = run(["gh", "api", f"repos/{REPO_NAME}/actions/artifacts/{artifact_id}"], capture=True)
+    meta = json.loads(raw.stdout)
+    assert int(meta["id"]) == artifact_id, (key, meta.get("id"))
+    assert meta["name"] == name, (key, meta.get("name"), name)
+    assert int(meta["workflow_run"]["id"]) == run_id, (key, meta["workflow_run"]["id"])
+    assert not meta["expired"], f"pinned source artifact expired: {key}/{artifact_id}"
+    pinned = PINNED_OUTER.get(key)
+    if pinned:
+        assert int(meta["size_in_bytes"]) == pinned["size"], (key, meta["size_in_bytes"])
+        assert meta.get("digest") == pinned["digest"], (key, meta.get("digest"))
+    return {
+        "key": key, "run_id": run_id, "artifact_id": artifact_id,
+        "name": name, "size_in_bytes": int(meta["size_in_bytes"]),
+        "digest": meta.get("digest"), "expired": bool(meta["expired"]),
+        "head_sha": meta.get("workflow_run", {}).get("head_sha"),
+    }
+
+def download_artifact(key: str, dest: Path) -> tuple[Path, dict]:
+    meta = artifact_metadata(key)
+    dest.mkdir(parents=True, exist_ok=True)
+    run([
+        "gh", "run", "download", str(meta["run_id"]),
+        "--repo", REPO_NAME, "--name", meta["name"], "--dir", str(dest),
+    ])
+    return dest, meta
+
+def find_one(root: Path, filename: str) -> Path:
+    hits = list(root.rglob(filename))
+    if len(hits) != 1:
+        raise RuntimeError(f"expected exactly one {filename} under {root}, found {len(hits)}")
+    return hits[0]
+
+def copy_unique(source: Path, destination: Path, records: dict, provider: dict) -> None:
+    name = source.stem
+    digest = sha_file(source)
+    target = destination / source.name
+    if target.exists():
+        existing = sha_file(target)
+        if existing != digest:
+            raise RuntimeError(f"source collision for {name}: {target} ({existing}) vs {source} ({digest})")
+    else:
+        shutil.copy2(source, target)
+    records[name] = {
+        "source_path": provider.get("artifact_member_path") or provider.get("subset_member_path") or source.name,
+        "bank_path": target.name,
+        "source_sha256": digest,
+        **provider,
+    }
+
+def copy_exact_modules(key: str, modules: list[str], root: Path, generated: Path,
+                       records: dict, metadata: dict) -> None:
+    files = list(root.rglob("*.lean"))
+    for module in modules:
+        candidates = [p for p in files if p.stem == module]
+        if not candidates:
+            raise RuntimeError(f"{key} artifact {metadata['artifact_id']} lacks {module}.lean")
+        hashes = {sha_file(p) for p in candidates}
+        if len(hashes) != 1:
+            raise RuntimeError(f"{key} artifact has conflicting copies of {module}: {candidates}")
+        source = sorted(candidates)[0]
+        copy_unique(source, generated, records, {
+            "provider": key,
+            "producer_run_id": metadata["run_id"],
+            "artifact_id": metadata["artifact_id"],
+            "artifact_name": metadata["name"],
+            "artifact_digest": metadata["digest"],
+            "artifact_member_path": str(source.relative_to(root)),
+        })
+
+def copy_prefix_modules(key: str, prefix: str, root: Path, generated: Path,
+                        records: dict, metadata: dict, exclude: set[str] | None = None) -> None:
+    exclude = exclude or set()
+    files = [p for p in root.rglob("*.lean") if p.stem.startswith(prefix) and p.stem not in exclude]
+    if not files:
+        raise RuntimeError(f"{key} artifact contains no {prefix} Lean sources")
+    for source in sorted(files):
+        copy_unique(source, generated, records, {
+            "provider": key,
+            "producer_run_id": metadata["run_id"],
+            "artifact_id": metadata["artifact_id"],
+            "artifact_name": metadata["name"],
+            "artifact_digest": metadata["digest"],
+            "artifact_member_path": str(source.relative_to(root)),
+        })
+
+def flatten_subset_sources(work: Path, generated: Path, records: dict) -> None:
+    for source in sorted(work.rglob("*.lean")):
+        # Raw57 and Raw112 sources are restored from their exact producer archives below.
+        if source.stem.startswith(("Raw57", "Raw112")):
+            continue
+        copy_unique(source, generated, records, {
+            "provider": "preserved-source-receipt-subset",
+            "producer_run_id": 47328981013,
+            "artifact_id": 15841445449,
+            "artifact_name": ARTIFACTS["subset"][2],
+            "subset_member_path": str(source.relative_to(work)),
+        })
+
+def verify_and_extract_subset(subset_dir: Path, work: Path) -> tuple[dict, dict]:
+    outer = find_one(subset_dir, "source-receipt-subset.zip")
+    inv_path = find_one(subset_dir, "subset-inventory.json")
+    checkpoint_path = find_one(subset_dir, "checkpoint.json")
+    preservation_path = find_one(subset_dir, "preservation.json")
+    inventory = json.loads(inv_path.read_text())
+    checkpoint = json.loads(checkpoint_path.read_text())
+    preservation = json.loads(preservation_path.read_text())
+    with zipfile.ZipFile(outer) as archive:
+        archive.extractall(work)
+    return {
+        "checkpoint_run_id": checkpoint.get("run_id"),
+        "proof_source_revision": checkpoint.get("proof_source_revision"),
+        "checkpoint_file_count": len(checkpoint["files"]),
+        "subset_file_count": len(inventory.get("files", [])),
+        "preservation": preservation,
+        "subset_inventory_sha256": sha_file(inv_path),
+        "nested_archive_sha256": sha_file(outer),
+    }, checkpoint
+
+def module_object_pins(checkpoint: dict) -> dict:
+    by_module: dict[str, list[dict]] = {}
+    for item in checkpoint["files"]:
+        path = Path(item["path"])
+        if path.name.endswith(".olean"):
+            by_module.setdefault(path.stem, []).append(item)
+    result = {}
+    for module, entries in by_module.items():
+        hashes = {entry["sha256"] for entry in entries}
+        if len(hashes) == 1:
+            result[module] = {
+                "olean_sha256": next(iter(hashes)),
+                "olean_paths": [entry["path"] for entry in entries],
+            }
+    return result
+
+def provider_for(module: str) -> str:
+    if module in EXACT_PROVIDER:
+        return EXACT_PROVIDER[module]
+    if module in ("Raw59KernelSlice", "CanonicalSelectedParentIntegrated"):
+        return "generated"
+    for prefix, provider in PREFIX_PROVIDER:
+        if module.startswith(prefix):
+            return provider
+    raise RuntimeError(f"no pinned producer source artifact for missing module {module}")
+
+def generate_canonical_sources(work: Path, generated: Path) -> dict:
+    export_dir = REPO / "im-results/agent10-raw42-after-raw47"
+    sys.path.insert(0, str(export_dir))
+    import export_canonical37
+
+    evidence = work / "evidence"
+    raw39_parent = json.loads((evidence / "raw39-parent-accepted.json").read_text())
+    raw39_manifest = json.loads((evidence / "raw39-la-source-manifest.json").read_text())
+    producer = raw39_parent["producers"]["0LA"]
+    export_canonical37.run_raw39la_generator(
+        work, generated, str(producer["source_revision"])
+    )
+    raw39_entries = [
+        item for item in raw39_manifest.get("modules", [])
+        if item.get("module") == "Raw39LAComplete"
+    ]
+    if len(raw39_entries) != 1:
+        raise RuntimeError("Raw39LAComplete source manifest is not unique")
+    raw39_source = generated / "Raw39LAComplete.lean"
+    if sha_file(raw39_source) != raw39_entries[0]["source_sha256"]:
+        raise RuntimeError("regenerated Raw39LAComplete does not match accepted source pin")
+
+    # This committed generator deterministically reconstructs the accepted
+    # Canonical46 ready source and the Canonical41 five-parent graft.
+    canonical41 = export_canonical37.reconstruct_canonical41_extra(generated)
+
+    selected_dir = REPO / "im-results/agent31-shared-core"
+    sys.path.insert(0, str(selected_dir))
+    import assemble_canonical_selected
+    accepted = [{"label": f"raw{raw}"} for raw in ("119", "115", "58", "108", "118", "113")]
+    body, selected_names = assemble_canonical_selected.final_source(accepted)
+    selected_source = generated / "CanonicalSelectedParentIntegrated.lean"
+    selected_source.write_text(body + ("" if body.endswith("\n") else "\n"))
+    if not selected_names or not body.strip():
+        raise RuntimeError("selected-parent source generator returned an incomplete source")
+
+    # Raw59KernelSlice is produced by the accepted KernelStage relocation
+    # pipeline, not by an ordinary Lean source module. This descriptor records
+    # its source lineage for graph traversal; the object itself remains pinned
+    # to the canonical64-raw59-kernel-staged artifact and checkpoint object hash.
+    raw59_descriptor = generated / "Raw59KernelSlice.lean"
+    raw59_descriptor.write_text(
+        "-- Source-graph descriptor for the kernel-replayed Raw59KernelSlice object.\n"
+        "-- Its theorem-bearing object is pinned to artifact 15159864837.\n"
+        "-- The relocation roots are BB6.Agent32Raw59Exact.cover and BB6.Agent32Raw59.p59.\n"
+        "import Raw59Exact\n"
+        "import Raw59ParentCover\n"
+    )
+    return {
+        "raw39_source_sha256": sha_file(raw39_source),
+        "canonical41_extra_source": str(canonical41),
+        "canonical41_extra_sha256": sha_file(canonical41),
+        "canonical46_ready_source_sha256": sha_file(generated / "Canonical46Ready106R79R83R85R69R73R78.lean"),
+        "canonical_selected_source_sha256": sha_file(selected_source),
+        "canonical_selected_generator": "im-results/agent31-shared-core/assemble_canonical_selected.py",
+        "canonical_selected_parent_labels": [item["label"] for item in accepted],
+        "raw59_descriptor_sha256": sha_file(raw59_descriptor),
+        "raw59_descriptor_kind": "kernel-replay-import-lineage-descriptor",
+    }
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=Path("/tmp/canonical37-source-closure"))
+    args = parser.parse_args()
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    tmp = output / "tmp"
+    work = output / "work"
+    generated = output / "generated"
+    generated.mkdir(parents=True, exist_ok=True)
+    source_records: dict[str, dict] = {}
+    artifact_records = {}
+
+    subset_dir, subset_meta = download_artifact("subset", tmp / "subset")
+    diagnostics_dir, diagnostics_meta = download_artifact("diagnostics", tmp / "diagnostics")
+    artifact_records["subset"] = subset_meta
+    artifact_records["diagnostics"] = diagnostics_meta
+    subset_summary, checkpoint = verify_and_extract_subset(subset_dir, work)
+    inventory_path = find_one(diagnostics_dir, "canonical37-source-inventory.json")
+    original_inventory = json.loads(inventory_path.read_text())
+    missing_modules = sorted({item["module"] for item in original_inventory.get("missing", [])})
+    ambiguous_modules = original_inventory.get("ambiguous", [])
+
+    flatten_subset_sources(work, generated, source_records)
+
+    # Raw57 and Raw112 are support archives rather than missing-module families.
+    for key, prefix, excluded in (
+        ("raw57", "Raw57", {"Raw57ParentCover"}),
+        ("raw112", "Raw112", set()),
+    ):
+        root, meta = download_artifact(key, tmp / key)
+        artifact_records[key] = meta
+        copy_prefix_modules(key, prefix, root, generated, source_records, meta, excluded)
+        shutil.rmtree(root, ignore_errors=True)
+
+    groups: dict[str, list[str]] = {}
+    generated_modules = []
+    for module in missing_modules:
+        provider = provider_for(module)
+        if provider == "generated":
+            generated_modules.append(module)
+        else:
+            groups.setdefault(provider, []).append(module)
+
+    for key, modules in sorted(groups.items()):
+        root, meta = download_artifact(key, tmp / key)
+        artifact_records[key] = meta
+        copy_exact_modules(key, modules, root, generated, source_records, meta)
+        shutil.rmtree(root, ignore_errors=True)
+
+    # Verify the two large generated-module producer artifacts without
+    # downloading their multi-gigabyte object closures.
+    artifact_records["raw59_stage"] = artifact_metadata("raw59_stage")
+    artifact_records["canonical_selected"] = artifact_metadata("canonical_selected")
+
+    generated_metadata = generate_canonical_sources(work, generated)
+    raw112_receipt = json.loads((work / "evidence" / "raw112-after-raw39-canonical38.json").read_text())
+    raw57_pin = raw112_receipt["accepted_predecessor"]["canonical40_source_pin"]
+    raw57_source = REPO / raw57_pin["raw57_parent_source_path"]
+    expected_raw57_sha = raw57_pin["raw57_parent_source_sha256"]
+    if sha_file(raw57_source) != expected_raw57_sha:
+        raise RuntimeError("tracked Raw57ParentCover source does not match accepted predecessor receipt")
+    bridge_source = generated / "Raw39Canonical40Bridge.lean"
+    if not bridge_source.is_file():
+        raise RuntimeError("Raw39Canonical40Bridge source is absent from the preserved source subset")
+
+    object_pins = module_object_pins(checkpoint)
+    module_map = {}
+    for module in missing_modules:
+        if module == "Raw59KernelSlice":
+            provider = {
+                "provider": "raw59_stage",
+                "producer_run_id": artifact_records["raw59_stage"]["run_id"],
+                "artifact_id": artifact_records["raw59_stage"]["artifact_id"],
+                "artifact_name": artifact_records["raw59_stage"]["name"],
+                "artifact_digest": artifact_records["raw59_stage"]["digest"],
+                "kind": "kernel-replay-import-lineage-descriptor",
+                "source_path": "generated/Raw59KernelSlice.lean",
+                "source_sha256": sha_file(generated / "Raw59KernelSlice.lean"),
+            }
+        elif module == "CanonicalSelectedParentIntegrated":
+            provider = {
+                "provider": "canonical_selected",
+                "producer_run_id": artifact_records["canonical_selected"]["run_id"],
+                "artifact_id": artifact_records["canonical_selected"]["artifact_id"],
+                "artifact_name": artifact_records["canonical_selected"]["name"],
+                "artifact_digest": artifact_records["canonical_selected"]["digest"],
+                "kind": "regenerated-from-pinned-accepted-parent-list",
+                "source_path": "generated/CanonicalSelectedParentIntegrated.lean",
+                "source_sha256": sha_file(generated / "CanonicalSelectedParentIntegrated.lean"),
+            }
+        else:
+            provider = source_records.get(module)
+            if provider is None:
+                raise RuntimeError(f"source bank did not record module {module}")
+            provider = dict(provider)
+            provider["kind"] = "accepted-producer-lean-source"
+        pin = object_pins.get(module)
+        if pin is None:
+            raise RuntimeError(f"checkpoint has no unique object hash for {module}")
+        module_map[module] = {**provider, **pin}
+
+    module_map["Raw57ParentCover"] = {
+        "kind": "receipt-selected-tracked-source",
+        "source_path": str(raw57_source.relative_to(REPO)),
+        "source_sha256": sha_file(raw57_source),
+        "accepted_predecessor_source_sha256": expected_raw57_sha,
+        **object_pins.get("Raw57ParentCover", {}),
+    }
+    module_map["Raw39LAComplete"] = {
+        "kind": "regenerated-from-pinned-0LA-source-revision",
+        "source_path": "generated/Raw39LAComplete.lean",
+        "source_sha256": generated_metadata["raw39_source_sha256"],
+        **object_pins.get("Raw39LAComplete", {}),
+    }
+    module_map["Canonical41Extra63R61R67R59R122"] = {
+        "kind": "regenerated-from-accepted-parent-generators",
+        "source_path": "generated/Canonical41Extra63R61R67R59R122.lean",
+        "source_sha256": generated_metadata["canonical41_extra_sha256"],
+        **object_pins.get("Canonical41Extra63R61R67R59R122", {}),
+    }
+    module_map["Canonical46Ready106R79R83R85R69R73R78"] = {
+        "kind": "regenerated-from-accepted-parent-generators",
+        "source_path": "generated/Canonical46Ready106R79R83R85R69R73R78.lean",
+        "source_sha256": generated_metadata["canonical46_ready_source_sha256"],
+        **object_pins.get("Canonical46Ready106R79R83R85R69R73R78", {}),
+    }
+    module_map["Raw39Canonical40Bridge"] = {
+        "kind": "preserved-source-receipt-subset",
+        "source_path": "generated/Raw39Canonical40Bridge.lean",
+        "source_sha256": sha_file(bridge_source),
+        **object_pins.get("Raw39Canonical40Bridge", {}),
+    }
+    module_map["CanonicalSelectedParentIntegrated"] = {
+        **module_map.get("CanonicalSelectedParentIntegrated", {}),
+        "kind": "regenerated-from-pinned-accepted-parent-list",
+        "source_path": "generated/CanonicalSelectedParentIntegrated.lean",
+        "source_sha256": generated_metadata["canonical_selected_source_sha256"],
+    }
+    module_map["Raw59KernelSlice"] = {
+        **module_map.get("Raw59KernelSlice", {}),
+        "kind": "kernel-replay-import-lineage-descriptor",
+        "source_path": "generated/Raw59KernelSlice.lean",
+        "source_sha256": generated_metadata["raw59_descriptor_sha256"],
+        "replay_generator": "im-results/agent32-raw59/kernel-slice/stage_relocate.py",
+        "replay_tool": "im-results/agent32-raw59/kernel-slice/KernelStage.lean",
+    }
+
+    out_inventory = output / "canonical37-source-inventory.json"
+    audit_cmd = [
+        sys.executable, "tools/audit_lean_source_graph.py",
+        "--root", ROOT_MODULE,
+        "--source-root", str(generated),
+        "--override", f"Raw39Canonical40Bridge={generated / 'Raw39Canonical40Bridge.lean'}",
+        "--override", f"FastBiDFA={REPO / 'im-results/agent32-raw59/FastBiDFA.lean'}",
+        "--override", f"Raw57ParentCover={raw57_source}",
+        "--override", f"Raw59KernelSlice={generated / 'Raw59KernelSlice.lean'}",
+        "--selected-producer-report", str(work / "evidence" / "raw47-kernel-replay-report.json"),
+        "--output", str(out_inventory),
+    ]
+    audit_log = run(audit_cmd, capture=True)
+    (output / "canonical37-source-inventory.log").write_text(audit_log.stdout + audit_log.stderr)
+    final_inventory = json.loads(out_inventory.read_text())
+
+    # Apply precisely the same source-root and module overrides to the manifest
+    # traversal. --allow-missing-objects makes this a source-only manifest pass.
+    manifest_path = output / "canonical37-source-only-manifest.json"
+    overlay_cmd = [
+        sys.executable, "im-results/agent25-raw43/overlay_manifest.py",
+        ROOT_MODULE, str(generated),
+        "--source-root", str(generated),
+        "--override", f"Raw39Canonical40Bridge={generated / 'Raw39Canonical40Bridge.lean'}",
+        "--override", f"FastBiDFA={REPO / 'im-results/agent32-raw59/FastBiDFA.lean'}",
+        "--override", f"Raw57ParentCover={raw57_source}",
+        "--override", f"Raw59KernelSlice={generated / 'Raw59KernelSlice.lean'}",
+        "--workdir", str(output / "manifest-work"),
+        "--manifest-only", "--allow-missing-objects",
+        "--artifact-dir", str(work / "canonical"),
+        "--manifest", str(manifest_path),
+        "--label", "Accepted Raw39+Raw112+Raw47 Canonical37 source-only preflight",
+        "--theorem", "BB6.Agent29Raw47AfterRaw112.exact_at_champion_score",
+        "--parent-table", "1RB---_1RC---_0RD---_1LD0RC_------_------",
+        "--weighted-bound", "6766859",
+        "--artifact-name", "canonical37-source-only-preflight",
+        "--provenance-input", str(work / "evidence" / "raw112-after-raw39-canonical38.json"),
+        "--provenance-input", str(work / "evidence" / "raw47-conditional-after-raw112-canonical37.json"),
+        "--provenance-input", str(work / "evidence" / "raw47-after-raw112-canonical37.json"),
+        "--provenance-input", str(work / "evidence" / "raw39-replay-report.json"),
+        "--provenance-input", str(work / "evidence" / "raw47-kernel-replay-report.json"),
+        "--provenance-input", str(work / "evidence" / "replay-stage-index.json"),
+        "--provenance-input", str(work / "evidence" / "raw39-parent-accepted.json"),
+        "--provenance-input", str(work / "evidence" / "raw39-la-source-manifest.json"),
+        "--provenance-input", str(work / "evidence" / "raw39-object-merge.json"),
+        "--provenance-input", str(work / "evidence" / "canonical40-raw57-delta.json"),
+    ]
+    overlay = subprocess.run(
+        overlay_cmd, cwd=REPO, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+    )
+    (output / "canonical37-source-only-manifest.log").write_text(overlay.stdout)
+    if overlay.returncode != 0:
+        raise RuntimeError("source-only manifest traversal failed; see canonical37-source-only-manifest.log")
+
+    manifest = {
+        "schema": "bb6.canonical37.source-bank.v1",
+        "scope": "source-only preflight; not a compiled proof artifact",
+        "source_subset": subset_summary,
+        "original_diagnostic": {
+            "resolved_module_count": original_inventory.get("resolved_module_count"),
+            "import_edge_count": original_inventory.get("import_edge_count"),
+            "missing_module_count": len(missing_modules),
+            "ambiguous_count": len(ambiguous_modules),
+            "missing_modules": missing_modules,
+            "ambiguous": ambiguous_modules,
+        },
+        "artifacts": artifact_records,
+        "generated_sources": generated_metadata,
+        "modules": module_map,
+        "final_source_graph": {
+            "resolved_module_count": final_inventory.get("resolved_module_count"),
+            "import_edge_count": final_inventory.get("import_edge_count"),
+            "missing": final_inventory.get("missing", []),
+            "ambiguous": final_inventory.get("ambiguous", []),
+            "cycles": final_inventory.get("cycles", []),
+        },
+        "raw57_source_selection": {
+            "path": str(raw57_source),
+            "source_sha256": sha_file(raw57_source),
+            "accepted_predecessor_source_sha256": expected_raw57_sha,
+        },
+    }
+    (output / "source-bank-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    summary = [
+        "# Canonical37 source-only closure preflight",
+        "",
+        "This artifact is a source/dependency-graph preflight, not a compiled proof artifact and not a BB(6) solution.",
+        "",
+        f"- Original distinct missing modules: {len(missing_modules)}",
+        f"- Original ambiguous modules: {len(ambiguous_modules)}",
+        f"- Final resolved modules: {final_inventory.get('resolved_module_count')}",
+        f"- Final import edges: {final_inventory.get('import_edge_count')}",
+        f"- Final missing imports: {len(final_inventory.get('missing', []))}",
+        f"- Final ambiguous modules: {len(final_inventory.get('ambiguous', []))}",
+        f"- Final cycles: {len(final_inventory.get('cycles', []))}",
+        "",
+        "Raw57ParentCover is selected by the accepted predecessor receipt, not search-path precedence.",
+        "Raw59KernelSlice is represented by a clearly labelled graph descriptor for its accepted KernelStage replay; the object hash remains pinned to the original checkpoint and staged artifact.",
+        "All ordinary missing modules are recovered from their exact accepted producer artifacts and recorded with source SHA-256 and checkpoint .olean SHA-256.",
+        "",
+        "The full export must still authenticate/compile the dependency-closed object package and preserve the original theorem/parent roster.",
+    ]
+    (output / "README.md").write_text("\n".join(summary) + "\n")
+    shutil.rmtree(tmp, ignore_errors=True)
+    shutil.rmtree(work, ignore_errors=True)
+
+    if final_inventory.get("missing") or final_inventory.get("ambiguous") or final_inventory.get("cycles"):
+        print(json.dumps({
+            "missing": final_inventory.get("missing", []),
+            "ambiguous": final_inventory.get("ambiguous", []),
+            "cycles": final_inventory.get("cycles", []),
+        }, indent=2))
+        return 2
+    print(json.dumps({
+        "resolved_module_count": final_inventory.get("resolved_module_count"),
+        "import_edge_count": final_inventory.get("import_edge_count"),
+        "source_modules": len(module_map),
+        "manifest": str(manifest_path),
+    }, indent=2))
+    return 0
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"canonical37 source-bank preflight failed: {exc}", file=sys.stderr)
+        raise
