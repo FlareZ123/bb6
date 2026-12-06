@@ -24,6 +24,18 @@
 - [H013EpochMap.lean](H013EpochMap.lean), commit 00010030: well-founded `finishRecovery` is an exact Option evaluator; success implies a finite scalar path. `scalarEpoch` composes reset, recovery and closure. `epoch_invariant_no_halt` reduces original blank-tape H013 nonhalting to an invariant on complete root epochs only, with each root having a successful successor. Both new modules compiled locally on Lean 4.36.0-rc2 against the accepted source-gate artifact 16009020360, with standard axioms only. They are not yet independently CI-checked.
 - This proves finite recovery-or-obstruction, not absence of obstructions. Root-epoch induction is now justified without a guessed fuel bound or an invariant of every intermediate state.
 
+## Guard-free control and mixed-prefix theorem
+
+The exact control projection now separates terminal mode from numerical capacity guards. The following modules are locally kernel-checked on Lean 4.36.0-rc2 using accepted artifact 16009020360; new independent CI still pending.
+
+- [H013ControlProjection.lean](H013ControlProjection.lean): `controlFinish` is total by the recovery ranking. Every successful exact recovery has the same projected terminal control.
+- [H013ControlBinary.lean](H013ControlBinary.lean): pure binary D-tail processing from E acts by a carry recurrence s → floor(s/2)+1, preserving E on even s and entering C0 on odd s. For s>2 and 4(s−2)<2^n, terminal control is F or F2. The exceptional fixed value 2 yields an odd dormant unit, for arbitrarily large n.
+- [H013ControlAppend.lean](H013ControlAppend.lean): prefix composition and arbitrary dormant carry as exact addition of local size to the remaining binary word, including replay of stored mixed tokens.
+- [H013ControlMeasure.lean](H013ControlMeasure.lean): if a stable-start prefix of length m and total radix width W ends dormant, stored prefix length is strictly smaller, width is no larger, and local size is at most 2^(W+1).
+- [H013ControlMixedTail.lean](H013ControlMixedTail.lean): for ANY mixed prefix ts of length m and width W followed by n binary D tokens of value s, if s>2 and 4(s+m·2^(W+1)−2)<2^n, projected terminal control is stable F/F2. Repeated dormant replays shorten the mixed prefix and add at most 2^(W+1) per replay. Every successful exact recovery in this infinite class therefore closes to a stable root. This is not yet a numerical guard-success theorem.
+
+Exploration of 2,403 further exact scalar epochs after the late initial exceptions satisfies this sufficient criterion throughout the sample; no induction of the criterion has been established. Prove a propagated bound on the mixed-prefix width/length and tail value, plus numerical guard success, rather than doing more finite replays. The new control theorem isolates one of the key mathematical obstructions.
+
 ## Specific open mathematical task (not more source verification)
 
 Construct an invariant for the small executable scalar state starting at `lateScalarRoot`, disjoint from `ScalarObstruction`, with total successor. Suggested starting point: prove that for reachable stable roots 2^tokenRank(tokens) <= size. This is enough for zero-rank resets, hence all odd dormant terminal registers are unit capacity. It is already proved for dormant roots, and rank bound survives all guarded F restorations and closing doubler pushes. But do not assume rank bound survives arbitrary C0 steps: a concrete valid net with outer zero-phase width-one counter and bottom width one has rank=1,size=2; C0 consuming counter0 produces rank=1,size=1. Need a protected pending-resource or root-to-root argument rather than that false per-step invariant.
