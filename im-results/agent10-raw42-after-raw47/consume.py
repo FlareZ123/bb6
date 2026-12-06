@@ -36,6 +36,7 @@ from chunked_kernel_replay import relocate_chunked
 
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 PARENT_THEOREM = "BB6.Agent17Raw42AcceptedParent.cover_100006"
+FINAL_PARENT_THEOREM = "BB6.Agent17Raw42AcceptedParent.cover_global"
 PARENT_LITERAL = "BB6.Agent17Raw42GlobalBridge.literal"
 PARENT_TABLE = "1RB---_1RC---_0RD---_1LD0LB_------_------"
 PARENT_BOUND = 100006
@@ -552,16 +553,8 @@ def main() -> int:
         else:
             shutil.copy2(obj, dest)
 
-    compatible = (
-        report.get("mode") == "authenticated-original-compatible-link"
-    )
-    parent_name = PARENT_LITERAL
-    cover_name = PARENT_THEOREM
-    if not compatible:
-        if PARENT_LITERAL in names:
-            parent_name = "A10Raw42Slice." + PARENT_LITERAL
-        if PARENT_THEOREM in names:
-            cover_name = "A10Raw42Slice." + PARENT_THEOREM
+    parent_name = report["root_names"][PARENT_LITERAL]
+    cover_name = report["root_names"][PARENT_THEOREM]
 
     bridge_source = work / "Raw42KernelBridge.lean"
     bridge_source.write_text(
@@ -595,7 +588,9 @@ end BB6.Agent10Raw42KernelBridge
     )
     assert "import Raw42AcceptedParent" in text
     assert PARENT_LITERAL in text
-    assert PARENT_THEOREM in text
+    # The final source invokes the already lifted global Cover, whereas the
+    # producer transport roots at cover_100006. The bridge performs that lift.
+    assert FINAL_PARENT_THEOREM in text
     text = text.replace(
         "import Raw42AcceptedParent", "import Raw42KernelBridge"
     )
@@ -603,8 +598,9 @@ end BB6.Agent10Raw42KernelBridge
         PARENT_LITERAL, "BB6.Agent10Raw42KernelBridge.parent"
     )
     text = text.replace(
-        PARENT_THEOREM, "BB6.Agent10Raw42KernelBridge.cover"
+        FINAL_PARENT_THEOREM, "BB6.Agent10Raw42KernelBridge.cover"
     )
+    assert PARENT_LITERAL not in text and FINAL_PARENT_THEOREM not in text
     final_source.write_text(text, encoding="utf-8")
     final_root, final_profiles = a29.raw39.source_check(
         final_source,

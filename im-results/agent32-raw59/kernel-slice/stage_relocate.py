@@ -53,7 +53,14 @@ def relocate(*, producer_files, base, work, root_module, root_names, prefix,
     assert root_module in files
     index_path = work / 'producer-objects.txt'
     write_lines(index_path, [files[m] for m in sorted(files)])
-    raw_index = subprocess.check_output([str(tool), 'index', str(index_path)], env=env, text=True)
+    root_names = list(root_names)
+    if not root_names or len(set(root_names)) != len(root_names):
+        raise ValueError('empty or duplicate requested roots')
+    requested_roots = work / 'requested-roots.txt'
+    write_lines(requested_roots, root_names)
+    raw_index = subprocess.check_output(
+        [str(tool), 'index-roots', str(index_path), str(requested_roots)],
+        env=env, text=True)
     (work / 'module-index.jsonl').write_text(raw_index)
     index = {Path(x['path']).stem: x for x in map(json.loads, raw_index.splitlines())}
     assert set(index) == set(files)
@@ -75,6 +82,18 @@ def relocate(*, producer_files, base, work, root_module, root_names, prefix,
         reachable.add(m)
         order.append(m)
     visit(root_module)
+    # Identify roots from actual producer declarations, not naming conventions.
+    # A companion literal can live in an unchanged sibling of the changed
+    # proof branch. It must remain available under its original name.
+    root_owners = {n: [] for n in root_names}
+    for m in order:
+        for n in index[m]['root_matches']:
+            if n not in root_owners:
+                raise ValueError('unexpected root index entry ' + n)
+            root_owners[n].append(m)
+    for n, owners in root_owners.items():
+        if len(owners) != 1:
+            raise ValueError(f'root {n} has {len(owners)} owners in producer import cone: {owners}')
     # Optionally compare ALL differing-byte duplicate modules in one Lean
     # process rather than starting Lean once per object. The batch checker
     # must implement the SAME exact kernel-data equality predicate; malformed
@@ -167,15 +186,20 @@ def relocate(*, producer_files, base, work, root_module, root_names, prefix,
     affected_files = work / 'affected-objects.txt'
     write_lines(affected_files, [files[m] for m in order if m in affected])
     roots = work / 'roots.txt'
-    write_lines(roots, root_names)
+    # Only roots owned by affected modules belong in the relocation plan.
+    # Unaffected modules and their import cones are byte/kernel-equal in the
+    # base or are copied unchanged. Their declarations are NOT renamed.
+    affected_roots = [n for n in root_names if root_owners[n][0] in affected]
+    write_lines(roots, affected_roots)
     relocation = work / 'relocation.txt'
     plan_log = subprocess.check_output([str(tool), 'plan', str(affected_files), str(roots), str(relocation)], env=env, text=True)
     (logs / 'plan.log').write_text(plan_log)
-    names = set(relocation.read_text().splitlines())
-    assert set(root_names) <= names
+    names = {n for n in relocation.read_text().splitlines() if n}
+    assert set(affected_roots) <= names
+    assert not (set(root_names) - set(affected_roots)) & names
     mapping = {m: f'{prefix}Module{i:04d}' for i, m in enumerate(order) if m in affected}
     report = {'root_module': root_module, 'staged_root': mapping[root_module], 'prefix': prefix,
-              'root_names': {n: prefix + '.' + n for n in root_names},
+              'root_names': {n: prefix + '.' + n if n in names else n for n in root_names},
               'source_modules': len(order), 'affected_modules': len(affected),
               'selected_declarations': len(names), 'collisions': collisions,
               'kernel_comparison': batch_audit,

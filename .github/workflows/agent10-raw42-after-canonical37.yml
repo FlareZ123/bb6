@@ -97,6 +97,7 @@ jobs:
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile im-results/agent12-raw46/consume_after_raw49.py tools/successor_delta.py
           python tools/test_successor_delta.py
+          python tools/test_mixed_kernel_roots.py
       - name: Require explicit Canonical37 producer for object mode
         if: ${{ inputs.canonical37_object_base && inputs.canonical37_run_id == '' }}
         run: |

@@ -98,13 +98,15 @@ unsafe def replayStage (args : List String) : IO Unit := do
   IO.println s!"PASS: saved {constants.size} kernel-checked declarations to {out}"
 
 /-- Index direct imports and declaration names from actual producer objects. -/
-unsafe def moduleIndex (objects : String) : IO Unit := do
+unsafe def moduleIndex (objects : String) (requestedRoots : NameSet := {}) : IO Unit := do
   for path in ← lines objects do
     let (data, _) ← readModuleData path
     if data.isModule then fail s!"split/module-system object not supported: {path}"
     IO.println <| Json.compress <| Json.mkObj [
       ("path", toJson path), ("imports", toJson (data.imports.map fun i => i.module.toString)),
-      ("declarations", toJson data.constants.size)]
+      ("declarations", toJson data.constants.size),
+      ("root_matches", toJson (data.constants.filterMap fun c =>
+        if requestedRoots.contains c.name then some c.name.toString else none))]
 
 /-- The affected modules form an upward-closed import cone. Dependencies outside
     that cone are imported unchanged from accepted compatible producer objects.
@@ -149,5 +151,8 @@ unsafe def affectedPlan (objects roots out : String) : IO Unit := do
 unsafe def main (args : List String) : IO Unit := do
   match args with
   | ["index", objects] => moduleIndex objects
+  | ["index-roots", objects, roots] =>
+    let wanted : NameSet := (← lines roots).foldl (fun a s => a.insert s.toName) {}
+    moduleIndex objects wanted
   | ["plan", objects, roots, out] => affectedPlan objects roots out
   | _ => replayStage args
