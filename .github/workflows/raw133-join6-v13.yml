@@ -1,6 +1,14 @@
-name: Raw133 six-hole V13 mixed-depth receiver
+name: Raw133 mixed-depth receiver
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: Receiver version
+        type: choice
+        options:
+          - v14
+          - v13
+        default: v14
 permissions:
   contents: read
   actions: read
@@ -19,11 +27,12 @@ jobs:
       - name: Receive exact proof roots
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
         run: |
           python im-results/agent13-coverage/unpack.py
-          python3 im-results/agent30-raw133-0la-neighbor/join6_v13_ci.py /tmp/v13-inputs /tmp/v13-merged /tmp/v13-out
+          python3 "im-results/agent30-raw133-0la-neighbor/join6_${VERSION}_ci.py" /tmp/receiver-inputs /tmp/receiver-merged /tmp/receiver-out
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-join6-v13
-          path: /tmp/v13-out
+          name: raw133-join6-${{ inputs.version }}
+          path: /tmp/receiver-out
           retention-days: 30
