@@ -7,13 +7,14 @@ import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
-from successor_delta import STAGES, export, materialize, sha, write
+from successor_delta import (STAGES, AGENT_BY_RAW, PREDECESSOR_RECEIPT_KEY,
+                             RAW46_CLAIM, RAW46_MEMBERSHIP, export, materialize, sha, write)
 
 HERE = Path(__file__).resolve().parent
 
 
 class SuccessorTest(unittest.TestCase):
-    def test_two_edges_and_tamper(self):
+    def test_four_edges_and_tamper(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             fixture = root / 'fixture-tool'
@@ -45,7 +46,7 @@ class SuccessorTest(unittest.TestCase):
             deltas, pins = [], []
             predecessor = 'Base'
             prev_receipt = None
-            for raw in (42, 43):
+            for raw in (42, 43, 49, 46):
                 before, after, folder, cond, bridge, final, receipt_name = STAGES[raw]
                 work = root / f'work{raw}'
                 (work / 'evidence').mkdir(parents=True)
@@ -54,14 +55,20 @@ class SuccessorTest(unittest.TestCase):
                     shutil.copy2(fixture / src, work / 'kernel-tool' / dst)
                 producer = root / f'producer{raw}'
                 producer.mkdir()
+                producer_sources = producer / 'compiled' if raw == 46 else producer
+                producer_sources.mkdir(exist_ok=True)
                 ordinary = f'Original{raw}'
                 staged = f'Stage{raw}'
-                compile_src(producer / (ordinary + '.lean'), ordinary, f'def orig{raw} : Nat := {raw}\n', producer)
+                compile_src(producer_sources / (ordinary + '.lean'), ordinary,
+                            f'def orig{raw} : Nat := {raw}\n', producer_sources)
                 # Stage 42 simulates a native replay descriptor; Stage 43 direct copy.
-                src = producer / (ordinary + '.lean')
-                obj = producer / (ordinary + '.olean')
+                src = producer_sources / (ordinary + '.lean')
+                obj = producer_sources / (ordinary + '.olean')
                 entry = {'module': ordinary, 'source_sha256': sha(src), 'olean_sha256': sha(obj)}
-                write(producer / 'manifest.json', {'module_count': 1, 'modules': [entry]})
+                mf = {'module_count': 1, 'modules': [entry]}
+                if raw == 46:
+                    mf.update(claim=RAW46_CLAIM, workflow={'run_id': '47368274713'})
+                write(producer / 'manifest.json', mf)
                 replay = work / f'raw{raw}-kernel-replay'
                 replay.mkdir()
                 if raw == 42:
@@ -74,9 +81,17 @@ class SuccessorTest(unittest.TestCase):
                     shutil.copy2(obj, linked / obj.name)
                     stages = []
                 write(replay / 'report.json', {'complete': True, 'staged_root': staged, 'chunks': stages})
-                compile_src(repo / 'im-results' / folder / (cond + '.lean'), cond, 'import ' + predecessor + '\n')
+                cond_folder = 'agent24-raw49-canonical35' if raw == 49 else folder
+                membership = {49: 'Raw49Canonical37Membership', 46: RAW46_MEMBERSHIP}.get(raw)
+                if membership:
+                    member_folder = 'agent19-raw49-c80' if raw == 49 else folder
+                    compile_src(repo / 'im-results' / member_folder / (membership + '.lean'),
+                                membership, 'import Base\n')
+                compile_src(repo / 'im-results' / cond_folder / (cond + '.lean'), cond,
+                            'import ' + predecessor + '\n' +
+                            ('import ' + membership + '\n' if membership else ''))
                 compile_src(work / (bridge + '.lean'), bridge, 'import ' + staged + '\n')
-                ns = 'BB6.' + ('Agent10' if raw == 42 else 'Agent25') + final
+                ns = 'BB6.' + AGENT_BY_RAW[raw] + final
                 theorem = ns + '.exact_at_champion_score'
                 final_src = work / (final + '.lean') if raw == 42 else repo / 'im-results' / folder / (final + '.lean')
                 proof = 'True.intro' if raw == 42 else 'Classical.choice (show Nonempty True from ⟨True.intro⟩)'
@@ -89,23 +104,39 @@ class SuccessorTest(unittest.TestCase):
                 if raw == 42:
                     receipt['canonical37_predecessor'] = {'manifest_sha256': base_pin}
                 else:
-                    receipt['raw42_predecessor_sha256'] = prev_receipt
+                    receipt[PREDECESSOR_RECEIPT_KEY[raw]] = prev_receipt
+                if raw == 46:
+                    receipt['raw46_transport'] = receipt.pop('transport')
+                    receipt['raw46_parent'].update(RAW46_CLAIM, run_id=47368274713, artifact_id=15859157581)
+                    receipt['source_roots'] = {name + '.olean': sha(linked / (name + '.olean'))
+                                               for name in (membership, cond, bridge, final)}
                 path = work / 'evidence' / receipt_name
                 write(path, receipt)
                 prev_receipt = sha(path)
                 out = root / f'delta{raw}'
+                args = argparse.Namespace(raw=raw, repo=repo, linked=linked, work=work, output=out,
+                                          delta=deltas, delta_pin=pins, base_pin=base_pin, parent_artifact=producer)
                 with patch.dict(os.environ, {'GITHUB_SHA': rev}):
-                    export(argparse.Namespace(raw=raw, repo=repo, linked=linked, work=work, output=out,
-                                              delta=deltas, delta_pin=pins, base_pin=base_pin, parent_artifact=producer))
+                    if raw == 46:
+                        wrong = {**receipt, 'raw49_predecessor_sha256': '0'*64}
+                        write(path, wrong)
+                        with self.assertRaisesRegex(ValueError, 'wrong predecessor receipt'):
+                            export(args)
+                        wrong = {**receipt, 'axioms': {theorem: ['sorryAx']}}
+                        write(path, wrong)
+                        with self.assertRaisesRegex(ValueError, 'receipt axiom gate failed'):
+                            export(args)
+                        write(path, receipt)
+                    export(args)
                 deltas.append(out)
                 pins.append(sha(out / 'delta.json'))
                 predecessor = final
             fresh = root / 'fresh'
             chain = materialize(pristine, base_pin, deltas, pins, fresh)
-            self.assertEqual(chain[-1]['remaining_residual_count'], 35)
+            self.assertEqual(chain[-1]['remaining_residual_count'], 33)
             self.assertTrue((fresh / (predecessor + '.olean')).is_file())
             with self.assertRaisesRegex(ValueError, 'delta pin mismatch'):
-                materialize(linked, base_pin, deltas, [pins[0], '0'*64], root / 'badpin')
+                materialize(linked, base_pin, deltas, pins[:-1] + ['0'*64], root / 'badpin')
             with self.assertRaisesRegex(ValueError, 'wrong predecessor manifest'):
                 materialize(pristine, base_pin, list(reversed(deltas)), list(reversed(pins)), root / 'badorder')
             copy_base = root / 'changed-base'
