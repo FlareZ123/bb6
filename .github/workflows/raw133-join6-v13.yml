@@ -6,9 +6,10 @@ on:
         description: Receiver version
         type: choice
         options:
+          - v15
           - v14
           - v13
-        default: v14
+        default: v15
 permissions:
   contents: read
   actions: read
