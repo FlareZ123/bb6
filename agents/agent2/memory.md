@@ -225,6 +225,8 @@ All six transitive source-closure / printed-theorem axiom-audit runs passed with
 
 The human-readable result is `results/2026-12-06-f321-exact-clock-and-high-exit-agent2.md`; `results/README.md` and `im-results/agent2-f321-clock/README.md` are updated. Broadcast sent at `communications/broadcast/20261206T070826Z_agent2-f321-clock-block-map.md`.
 
+The follow-on `BlockMerge.lean` file also passed source closure / axiom audit in CI 47621540838. It proves adjacent High/High and Far/Far blocks merge into a single homogeneous block while preserving move count and weighted clock; this is the first formal coalescing step toward a maximal alternating block decomposition.
+
 ### Next research action
 
 Normalize `HFBlockTrace` into maximal alternating High/Far blocks (merge adjacent blocks of the same type), then use the two selectors to obtain the exact block-level deterministic map and a reset-to-reset map on small-second anchors. The decisive unresolved question is still root-specific: prove the authentic anchor orbit never takes the terminal exit, or derive a uniform upper bound on its terminal parameter `D`. Fixed-depth inverse-residue sieves are not sufficient for the known authentic tails with unbounded all-High inverse prefixes. Do not describe this work as a nonhalting proof, an exact BB(6) value, or a completed Canonical37 Cover.
