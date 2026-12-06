@@ -1,10 +1,10 @@
-name: Raw133 F11/F23 targeted residual discovery
+name: Raw133 targeted sibling residual discovery
 on:
   workflow_dispatch:
     inputs:
       family:
         type: choice
-        options: [f11, f23]
+        options: [f11, f23, f09]
         default: f11
 permissions:
   contents: read
@@ -12,12 +12,12 @@ permissions:
 jobs:
   residual:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       max-parallel: 12
       matrix:
-        group: [0,1,2,3,4,5,6,7,8,9,10,11]
+        group: ${{ fromJSON(inputs.family == 'f09' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23]' || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Authenticate frozen F23 exact roster
@@ -31,19 +31,43 @@ jobs:
           echo "fd3056a04c57846ee39b7fd508678e6096a5ccc8933738be69d454c2988f7d27  /tmp/f23.zip" | sha256sum -c
           unzip -q /tmp/f23.zip -d /tmp/f23
           python -c 'import json; d=json.load(open("/tmp/f23/summary.json")); assert d["branches"]==24 and len(d["residual"])==30'
+      - name: Authenticate frozen F09 exact roster
+        if: inputs.family == 'f09'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47699892581" --jq .conclusion)" = success
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16008482923/zip" > /tmp/f09.zip
+          echo "85e1c13e4d67e50274dddd4649ad78562cba2841269b0fc3931352a925436f07  /tmp/f09.zip" | sha256sum -c
+          unzip -q /tmp/f09.zip -d /tmp/f09
+          python -c 'import json; d=json.load(open("/tmp/f09/summary.json")); assert d["branches"]==24 and len(d["residual"])==271'
       - name: Search only assigned residuals
         run: |
           set -euo pipefail
           mkdir -p /tmp/f11-extra
-          if [[ "${{ inputs.family }}" == f23 ]]; then
+          stride=12
+          if [[ "${{ inputs.family }}" == f09 ]]; then
+            roster=/tmp/f09/summary.json
+            count=271
+            stride=24
+          elif [[ "${{ inputs.family }}" == f23 ]]; then
             roster=/tmp/f23/summary.json
             count=30
           else
             roster=im-results/agent30-raw133-0la-neighbor/ancestor6-recipes/f11/discovery-summary.json
             count=41
           fi
-          for i in $(seq ${{ matrix.group }} 12 $((count-1))); do
-            node im-results/agent30-raw133-0la-neighbor/ancestor6_f11_residual.cjs "$i" "/tmp/f11-extra/$i.json" "$roster"
+          for i in $(seq ${{ matrix.group }} "$stride" $((count-1))); do
+            if [[ "${{ inputs.family }}" == f09 ]]; then
+              if timeout 90s node im-results/agent30-raw133-0la-neighbor/ancestor6_f11_residual.cjs "$i" "/tmp/f11-extra/$i.json" "$roster"; then
+                :
+              else
+                python -c 'import json,sys; i=int(sys.argv[1]); t=json.load(open(sys.argv[2]))["residual"][i]; json.dump(dict(i=i,t=t,result=["unknown"],reason="bounded-search-interruption"),open(sys.argv[3],"w"))' "$i" "$roster" "/tmp/f11-extra/$i.json"
+              fi
+            else
+              node im-results/agent30-raw133-0la-neighbor/ancestor6_f11_residual.cjs "$i" "/tmp/f11-extra/$i.json" "$roster"
+            fi
           done
       - uses: actions/upload-artifact@v4
         if: always()
@@ -66,7 +90,7 @@ jobs:
           FAMILY='${{ inputs.family }}' python - <<'PY'
           import json,glob,os
           rows=sorted([json.load(open(p)) for p in glob.glob('/tmp/f11-extra/*.json')],key=lambda r:r['i'])
-          count=30 if os.environ['FAMILY']=='f23' else 41
+          count={'f09':271,'f23':30,'f11':41}[os.environ['FAMILY']]
           assert [r['i'] for r in rows]==list(range(count)), 'incomplete residual partition'
           print('EXACT SIBLING EXTRA SUMMARY',json.dumps(rows))
           json.dump(rows,open('/tmp/f11-extra/summary.json','w'),indent=2)
