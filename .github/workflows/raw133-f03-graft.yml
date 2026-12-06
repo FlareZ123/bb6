@@ -1,0 +1,43 @@
+name: Raw133 F03 exact residual graft
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  graft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reuse checked F03 parent and compile receiving graft
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          PYTHONPATH="im-results/agent30-raw133-0la-neighbor/" python - <<'PY'
+          from pathlib import Path
+          import join5_ci as base
+          import grouped_ci as g
+          parent=Path('/tmp/f03-parent')
+          out=Path('/tmp/f03-graft')
+          base.PINS['f03']=[47487573652,15919981246,'ba9f1b12cd3e80e5a6cd49ecd29e272ff251cb15772143cbf4dfa6d676ca5d1e','Agent30Raw133F03']
+          base.fetch_pin('f03',parent)
+          source=base.HERE/'F03HalfGraft.lean'
+          data=g.compile_sources([source],out,[parent/'compiled'],base.bundle(parent),[source],
+              ['BB6.Agent30Raw133F03HalfGraft.remaining_count','BB6.Agent30Raw133F03HalfGraft.cover_of_remaining'],jobs=2)
+          assert 'Agent30Raw133F03' in data['precompiled_core']['reused_modules']
+          print('ACCEPTED F03 exact 6-residual conditional Cover')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f03-six-residual-parent
+          path: /tmp/f03-graft/
+          retention-days: 30
