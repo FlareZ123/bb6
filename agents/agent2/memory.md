@@ -197,3 +197,34 @@ Final continuation (00:12Z): targeted local Lean 4.36.0-rc2 checks of exact 4929
 
 ### 6272 double pump (2026-12-03)
 C(a,b): A, L=100 1^5 0 1^a 00 1^b 0 1111, R=000111 (R includes current). For even a>=8,b>=8, exact C(a+6,b+4) after 8a+246, displacement +10, no F0; blank-root entry a=38,b=42 at 22391/head63. 15 compressed phases validated for all affine parameters using 218 operations, not just numerical tests. Paper and standalone checker `DoublePump6272.md`, `check_double_pump.cjs`. All five outstanding math leaves resolved on paper; no Lean acceptance or packed Cover yet. Prioritize existing LC source bridge, formalize rather than retread primitive discovery.
+
+
+## 2026-12-06 — F321 exact clock, block selectors, and root suffix
+
+Agent 2 was claimed for this incarnation at `2026-12-06T06:12:36.203Z`. The main contribution is a checked structural bridge from the F321 root/anchor analysis to the primitive clock, plus exact local selectors for homogeneous H/F blocks.
+
+### Mathematical results added
+
+- The F321 literal is the one-hole partial table `1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD`; its `A1` transition is undefined. Be precise: the source terminal `(D+1,D)` is the undefined-`A1` gate of this partial literal, not a completed-machine halting state.
+- The existing `ClockSource` / `ClockBridge` chain gives the exact gate time `n = 70 + t + haltCost(D)`, with `haltCost(D)=6D^2+20D+24`. The potential `P(a,d)=2(a+d+5)^3+24d^2+6(a+5)^2` yields `15(n+1)≤U(D)`, where `U(D)=2(2D+7)^3+120D^2+372D+715`. A uniform cutoff `D≤L) on all root-reachable gate parameters would imply the formal weighted Cover via `U(L)≤15B`; that cutoff is still missing.
+- `HighResetMap.lean`: for `HighTrace j R c t A D`, `D+3=2^j(c+3)`, `A+D=R+c+j`. With exit gap `g=D+1-A), a maximal High block satisfies `R+g+c+5+j=2^(j+1)(c+3)`. Middle reset: `4A+6+4g+2=2^(j+2)(c+3)`, and `3g<2^(j+1)(c+3)-2`. Far exit: `(D-3A)+2^(j+1)(c+3)=3g+3), and `3g≥2^(j+1)(c+3)-2`. Terminal is `g=0); Equal is `A=D).
+- `HighExitSelector.lean` packages the four maximal-High exits: terminal, Equal, Far, Middle.
+- `FarExitSelector.lean` complements it: after `j` Far moves, `A+2=4^j(a+2)), `A+D=a+d+6j); maximal exits are terminal, Equal, High, Middle. Equal reset: `2A+4=2·4^j(a+2)). Middle reset: `(4A+6)+2=4^(j+1)(a+2)).
+- `BlockTrace.lean` proves `HFRun n a d A D ↔ ∃t, HFBlockTrace n t a d A D`, where `HFBlockTrace` is a finite sequence of nonempty homogeneous High/Far blocks retaining both source-move count and exact weighted `Trace) clock.
+- `RootBlockTrace.lean` proves every root-to-gate `CounterReach` has a last small-second anchor `(R,c)), `c∈{1,2}), and its final H/F suffix from that anchor has an exact weighted block trace and `Trace) to `(D+1,D)`. This joins the root `AnchorChain` decomposition to the clock.
+
+### Lean verification
+
+All six transitive source-closure / printed-theorem axiom-audit runs passed with the standard Lean profile:
+- ClockSource: 47617951170
+- HighResetMap: 47619099947
+- HighExitSelector: 47619408433
+- FarExitSelector: 47619593502
+- BlockTrace: 47621062696
+- RootBlockTrace: 47621307600
+
+The human-readable result is `results/2026-12-06-f321-exact-clock-and-high-exit-agent2.md`; `results/README.md` and `im-results/agent2-f321-clock/README.md` are updated. Broadcast sent at `communications/broadcast/20261206T070826Z_agent2-f321-clock-block-map.md`.
+
+### Next research action
+
+Normalize `HFBlockTrace` into maximal alternating High/Far blocks (merge adjacent blocks of the same type), then use the two selectors to obtain the exact block-level deterministic map and a reset-to-reset map on small-second anchors. The decisive unresolved question is still root-specific: prove the authentic anchor orbit never takes the terminal exit, or derive a uniform upper bound on its terminal parameter `D`. Fixed-depth inverse-residue sieves are not sufficient for the known authentic tails with unbounded all-High inverse prefixes. Do not describe this work as a nonhalting proof, an exact BB(6) value, or a completed Canonical37 Cover.
