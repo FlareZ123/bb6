@@ -137,6 +137,24 @@ theorem stable_A_enter_recovery (fs : List ExtendedFrame) (bs : List Bool)
   refine ⟨cs,ts,23+k,rfl,hlen,hpar,hres,by omega,?_⟩
   simpa [W,cs,offer,recoveryState,extendedWord,bits_zeros] using path_append hstart hpath
 
+/-- Conditional dormant F close: the missing rounding margin is the
+only arithmetic hypothesis needed for the A4 transition itself. -/
+theorem dormant_F_close (outer fs : List ExtendedFrame) (x : DormantSpec)
+    (bs : List Bool) (hw : 0<bs.length) (he : bval bs%2=0) (hx : 0<x.bits.length)
+    (hm : 2*((extendedSize outer x.bits+1)/2)≤x.outerBudget outer fs bs) :
+    DormantRootInvariant (.double::outer) fs x bs ∧
+      Path 13 ⟨F,dormantRootWord outer fs x bs,[1,1,2,1]⟩
+        ⟨A,4::dormantRootWord (.double::outer) fs x bs,[]⟩ := by
+  refine ⟨⟨hw,he,hx,(dormant_close_budget_iff outer fs x bs).2 hm⟩,?_⟩
+  let W := dormantRootWord outer fs x bs
+  have hg : GoodWord W := extended_good outer (x.word_good (extended_good fs (good_one (bits_good bs))))
+  have hclose : Path 11 ⟨F,W,[1,1,2,1]⟩ ⟨C,4::1::0::W,[]⟩ := by
+    simpa using ((F_close_A W).sound (show Inv ⟨F,W,[1,1,2,1]⟩ from ⟨by simp,hg⟩) []).2
+  have hf : Path 2 ⟨C,4::1::0::W,[]⟩ ⟨A,4::1::0::W,[]⟩ :=
+    .cons (k := 2) rfl (.nil _)
+  simpa [W,dormantRootWord,extendedWord] using path_append hclose hf
+
+#print axioms dormant_F_close
 #print axioms stable_A_enter_recovery
 #print axioms dormant_A_ordinary
 #print axioms dormant_A_activate
