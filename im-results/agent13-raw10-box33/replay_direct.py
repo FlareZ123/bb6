@@ -301,6 +301,14 @@ def run_direct(args):
             (8,2,11,12,1,13,17,0,21,17,24,3):('side',2482,103,0,-17),
             (8,14,11,0,1,13,17,22,21,11,24,2):('side',2092,1630,1,26),
         }
+    if (d,v)==(18,6):
+        for i,t in [(0,(8,0,11,24,1,13,18,13,6,21,17,4)),(2,(8,0,11,24,1,13,18,19,6,12,15,4))]:
+            mod=f'Box33D18V6M{i}';nm=f'v18v6m{i}'
+            known[t]=nm
+            known_specs[nm]=(mod,f'BB6.Agent13.{mod}','')
+    if (d,v)==(18,20):
+        known[(8,0,11,23,1,13,18,2,20,4,9,21)]='v18v20m5'
+        known_specs['v18v20m5']=('Box33D18V20M5','BB6.Agent13.Box33D18V20M5','')
     if known and not known_specs and source:
         for nm in set(known.values()):known_specs[nm]=(source,f'BB6.Agent13.{source}',f' .{nm}')
     unresolved=[]

@@ -30,10 +30,26 @@ for(let w=2;w<=(extended?9:7);w++)
   for(let c of (extended?[1,2,3,4]:[1,2,3]))
    for(let p of (extended?[1,2]:[1]))blocks.push([w,k,c,p]);
 fs.mkdirSync(output,{recursive:true});
+// Replay locally discovered exact block parameters, not the failed search space.
+const bankPath=path.join(__dirname,"d18-candidate-parameters.json");
+const match=family.match(/^Box33D18V(\d+)$/);
+const bank=match&&fs.existsSync(bankPath)?JSON.parse(fs.readFileSync(bankPath,"utf8"))[match[1]]:null;
+const saved=new Map(bank?bank.found.map(([t,n,p])=>[t.join(","),{n,p}]):[]);
+const failed=new Set(bank?bank.missing.map(t=>t.join(",")):[]);
 const found=[],missing=[];
 for(let i=0;i<machines.length;i++){
  const m=machines[i];let cert=null,used=null;
- for(const [l,r] of params){let raw=discover(m,l,r,cap);if(raw){cert=compress(m,raw.L,raw.R);used=[l,r];break}}
+ const key=m.join(",");
+ if(saved.has(key)){
+  const {n,p}=saved.get(key);
+  const raw=discoverBlock(m,p,p,50000);
+  if(!raw)throw Error("saved block witness did not reproduce: "+key);
+  cert=compress(m,raw.L,raw.R);used={block:[p,p]};
+  if(cert.count!==n)throw Error("saved witness size mismatch: "+key);
+ }else if(failed.has(key)&&process.env.BOX33_RETRY_UNRESOLVED!=="1"){
+  missing.push(m);continue;
+ }
+ if(!cert)for(const [l,r] of params){let raw=discover(m,l,r,cap);if(raw){cert=compress(m,raw.L,raw.R);used=[l,r];break}}
  if(!cert){for(const p of blocks){let raw=discoverBlock(m,p,p,cap);if(raw){cert=compress(m,raw.L,raw.R);used={block:[p,p]};break}}}
  if(!cert){missing.push(m);continue}
  const mod=family+"AutoRun"+i, entry={machine:m,L:cert.L,R:cert.R,count:cert.count,params:used,history:cert.history};
