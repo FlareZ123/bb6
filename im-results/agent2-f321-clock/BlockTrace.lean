@@ -114,9 +114,9 @@ theorem HFBlockTrace.toHFRun {n t a d A D : Nat}
   · intro a d
     exact HFRun.nil a d
   · intro j m t u a d A D B C hj hb hr ih
-    exact hb.prependToHFRun ih
+    exact HighTrace.prependToHFRun hb ih
   · intro j m t u a d A D B C hj hb hr ih
-    exact hb.prependToHFRun ih
+    exact FarTrace.prependToHFRun hb ih
 
 /-- The block decomposition preserves the exact weighted source Trace. -/
 theorem HFBlockTrace.toTrace {n t a d A D : Nat}
