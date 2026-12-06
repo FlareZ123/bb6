@@ -78,13 +78,13 @@ theorem stable_recovery_step_strict (q : RecoveryMode) (fs : List ExtendedFrame)
       obtain ⟨gs,k,hs,hfeed⟩ := strict_F2_bridge .first fs bs T hT
       exact ⟨.stable .f gs bs,k,⟨hw,hb⟩,trivial,⟨⟨Nat.le_trans hcr hs,by simp⟩,trivial⟩,hfeed⟩
     | sealed n =>
-      exact ⟨.dormant [] (f2SealDormant n) fs bs,13+6*n,⟨hw,hb,by simp [f2SealDormant]⟩,f2Seal_dyadic n,
+      refine ⟨.dormant [] (f2SealDormant n) fs bs,13+6*n,⟨hw,hb,by simp [f2SealDormant]⟩,f2Seal_dyadic n,
         ⟨F2_seal_credit n fs bs c (frame_reserve_pos_ge_two _ hfit) hc2,?_⟩,F2_seal_dormant n L hg⟩
       intro _
       simpa [DormantSpec.outerBudget,reserveCapacity] using
         F2_seal_even_margin n fs bs c (frame_reserve_pos_ge_two _ hfit) hc2
     | pass =>
-      exact ⟨.dormant [] f2PassDormant fs bs,23,⟨hw,hb,by decide⟩,f2Pass_dyadic,
+      refine ⟨.dormant [] f2PassDormant fs bs,23,⟨hw,hb,by decide⟩,f2Pass_dyadic,
         ⟨F2_pass_credit fs bs c (frame_reserve_pos_ge_two _ hfit) hc2,?_⟩,F2_pass_dormant L hg⟩
       intro he
       simp [f2PassDormant,bval] at he
