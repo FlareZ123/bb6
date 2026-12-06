@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from raw42_replay_checkpoint import snapshot, authenticate, verify_files, write, PREFIX, ROOT, WORKFLOW, NAME
+from raw42_replay_checkpoint import snapshot, authenticate, verify_files, restore_stage_metadata, write, PREFIX, ROOT, WORKFLOW, NAME
 from immutable_object_views import digest
 
 
@@ -38,6 +38,23 @@ class Raw42Checkpoint(unittest.TestCase):
                 rel = "objects/" + chunk["stage"] + ".olean"
                 self.assertTrue((out / rel).samefile(source / rel))
             self.assertFalse((out / "objects" / (PREFIX + "Chunk0002.olean")).exists())
+            # Simulate the resume path: checked objects and reconstructed report
+            # exist, but chunk-level descriptor files have not been copied.
+            for chunk in chunks:
+                for suffix in (".imports.txt", ".objects.txt"):
+                    (source / (chunk["stage"] + suffix)).unlink()
+            self.assertEqual(restore_stage_metadata(out, source, pin), 2)
+            for chunk in chunks:
+                for suffix in (".imports.txt", ".objects.txt"):
+                    name = chunk["stage"] + suffix
+                    self.assertEqual(digest(source / name), manifest["files"][name])
+            # Both export and another snapshot now see the saved metadata.
+            again = root / "archive-again"
+            pin2 = snapshot(work, again, 124, "efgh")
+            self.assertEqual(verify_files(again, pin2, pins)["chunk_count"], 2)
+            (source / (PREFIX + "Chunk0000.imports.txt")).write_text("wrong")
+            with self.assertRaisesRegex(ValueError, "metadata collision"):
+                restore_stage_metadata(out, source, pin)
             def api(path):
                 if path.endswith("/artifacts"):
                     return {"artifacts": [{"name": NAME, "expired": False, "id": 789, "digest": "artifact"}]}

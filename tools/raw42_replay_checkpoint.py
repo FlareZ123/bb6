@@ -165,6 +165,39 @@ def authenticate(downloaded, run_id, expected_pin, expected_inputs, api_json):
             "manifest_sha256": expected_pin, "chunk_count": m["chunk_count"]}
 
 
+def restore_stage_metadata(checkpoint, replay, expected_pin):
+    """Restore the authenticated metadata for the installed prefix.
+
+    Keep the replay algorithm byte-identical to the producer's pinned plan.
+    A resumed object alone is insufficient to export its replay descriptor.
+    The saved input paths are provenance, not paths to reopen.
+    """
+    checkpoint, replay = Path(checkpoint), Path(replay)
+    manifest_path = checkpoint / "manifest.json"
+    require(digest(manifest_path) == expected_pin, "resume metadata manifest pin mismatch")
+    manifest = read(manifest_path)
+    saved, current = read(checkpoint / "report.json"), read(replay / "report.json")
+    require(digest(checkpoint / "report.json") == manifest["files"]["report.json"],
+            "resume metadata report hash mismatch")
+    names = stages(saved)
+    require(current["chunks"][:len(names)] == saved["chunks"],
+            "installed replay prefix differs from saved prefix")
+    for name, chunk in zip(names, saved["chunks"]):
+        require(digest(replay / "objects" / (name + ".olean")) == chunk["olean_sha256"],
+                "installed resumed object changed")
+        for suffix in (".imports.txt", ".objects.txt"):
+            rel = name + suffix
+            src, dst = checkpoint / rel, replay / rel
+            require(digest(src) == manifest["files"][rel],
+                    f"resume metadata hash mismatch: {rel}")
+            if dst.exists():
+                require(digest(dst) == manifest["files"][rel],
+                        f"resume metadata collision: {rel}")
+            else:
+                shutil.copy2(src, dst)
+    return len(names)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work", type=Path, required=True)

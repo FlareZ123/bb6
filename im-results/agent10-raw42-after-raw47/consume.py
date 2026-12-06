@@ -583,6 +583,12 @@ def main() -> int:
         resume_from=args.raw42_resume_from,
     )
     assert report["complete"]
+    if resume_receipt is not None:
+        restored = raw42_checkpoint.restore_stage_metadata(
+            args.raw42_resume_from, work / "raw42-kernel-replay",
+            args.raw42_resume_manifest_sha256)
+        assert restored == resume_receipt["chunk_count"]
+        print(f"Restored metadata for {restored} authenticated resumed chunks", flush=True)
     require_space(linked, "Raw42 before immutable object merge")
     merged = merge_objects(staged_objects, linked)
     print(f"Raw42 immutable merge: {merged} object paths", flush=True)
