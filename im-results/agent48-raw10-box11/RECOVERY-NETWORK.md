@@ -1,4 +1,16 @@
-# H013 arbitrary recovery-chain theorem (2026-12-05)
+# H013 typed recovery and root-closing analysis
+
+## Current theorem frontier (6 December 2026)
+
+The source gate [47673918501](https://github.com/FlareZ123/bb6/actions/runs/47673918501), commit c8e1010a68fcf54f5c9d8856eb9e2c98fd55dc7a, accepted the complete existing typed recovery, including `recovery_progress`. Artifact 15997578541 (SHA-256 641bd6d6ccb09e627f9ff9568b0fddc09445687ca00070c31ae1dc3aeb1a3481) was recovered and used as exact imports for the following local Lean 4.36.0-rc2 checks. This is not a blank-orbit certificate and no Cover hypothesis is discharged.
+
+- `H013DyadicBudget.lean`: for arbitrary positive local size q and latent budget B, after log2(q) ordinary halvings the remaining local size is one and reserve is positive iff B >= 2^floor(log2 q). Closing a dormant F frontier without ordinary service gives the exact threshold 2*dyadicFloor(ceil(q/2)), which doubles the ordinary threshold only when q is one below the next power of two.
+- `H013RecoveryPower.lean`: strengthens the actual positive-clock recovery step, not just an isolated arithmetic model. Every E/F2-created dormant register begins with a dyadic local capacity, and nonfirst restoration and safe first-child service preserve this; a first-child activation returns to a stable shape. `recovery_progress_powered` supplies the exact source path, valid powered shape and nondecreasing total conservative token reserve. Hence on these dormant shapes the closing threshold is q if q>1, and 2 if q=1. The proof does not give the requisite latent domination at all terminal recovery frontiers.
+- `H013RootClose.lean`: exact clock 13/16/13 for F/F2/E closing by [1,1,2,1]. Stable F and F2 both reenter ReserveInvariant for positive recovery budget. E creates a width-one bare dormant root and reenters DormantRootInvariant if its stable budget is at least two. The actual C0 closing continuation and the missing dormant/E resource margins remain to be handled.
+
+The new modules passed the local Lean kernel against the source-gated imports, with only propext, Classical.choice and Quot.sound. Repository gate is included in the existing manual h013-exception target; new CI acceptance is pending. The historical derivations below are retained for reproducibility; their dated pending statuses are superseded by the full successful source gate above.
+
+## Earlier derivations and evidence
 
 ## Structural reserve (current verified progress)
 
