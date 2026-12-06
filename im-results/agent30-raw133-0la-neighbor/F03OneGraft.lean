@@ -12,7 +12,7 @@ def remainingTable : PartialMachine :=
 
 theorem exact_roster :
     BB6.Agent30Raw133F03TwoGraft.remainingTables =
-      [BB6.Agent30F03LastE1.parent, remainingTable] := by decide +kernel
+      [BB6.Agent30F03LastE1.parent, remainingTable] := by rfl
 
 theorem cover_of_remaining (hs : Cover (WeightedBound 1000000) remainingTable) :
     Cover (WeightedBound 1000000) BB6.Agent30Raw133F03.parent := by
