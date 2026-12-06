@@ -45,3 +45,27 @@ A certificate is two deterministic bottom-up stack automata with finite state se
 Local Lean 4.36.0-rc2: all core definitions, `accepted_guard`, `accepted_step`, `summary_lift`, decidability instances, and `check_sound` compiled against the exact standalone source token declarations and checked cap bridge. Printed axioms [propext, Classical.choice, Quot.sound]; no sorry. A one-state all-accepting candidate was rejected by the kernel's `by decide`. The final original-machine composition needs the shared source-closure gate (connector has no dispatch action). No actual passing D116 automaton is claimed.
 
 This interface is useful for independent synthesis: for any two fixed automata, compute the least seed-containing relation satisfying the implication constraints; either it avoids Safe-forbidden pairs and is a certificate, or the bad pair yields a refinement witness. The universal constraints also apply to unreachable summary states, so they are sufficient rather than necessary. This is a genuine finite target, not a bounded trajectory check. The next search should focus on a passing relation, not recreate the proof interface.
+
+## Proven obstruction to coarse caps: 4, 5, 6
+
+**Do not spend further synthesis effort at K=4,5,6.** An exact BFS on the nondeterministic capped relation (persistent interned stack words, no automaton approximation) found these paths from the clipped blank seed to A with right prefix [1,1,0], which has no CStep successor:
+
+| K | macrosteps | non-default branch choices | discovered states at detection |
+|---|---:|---:|---:|
+| 4 | 138 | 9 | 2,250,955 |
+| 5 | 727 | 11 | 1,274,428 |
+| 6 | 6,752 | 14 | 6,893,779 |
+
+These are counterexamples to the **abstract cap model**, not to original-machine nonhalting. An arbitrary seed-containing universally CStep-closed invariant with an outgoing step at every member is impossible at these caps, irrespective of representation or automaton state count.
+
+D116A1CapObstruction.lean defines a proof-carrying successor selector, and proves `cap4_impossible`, `cap5_impossible`, `cap6_impossible` using ordinary kernel `by decide` on compressed choice paths (no native evaluation axioms). Local Lean 4.36.0-rc2 with exact standalone token declarations and checked cap bridge: all three theorems compiled, printed axioms [propext, Quot.sound]. Original full import closure still needs the shared source gate. The source paths use only 9,11,14 non-default choices, respectively.
+
+Reproduce independently:
+```sh
+python3 capwitness.py capwitness.json
+g++ -O3 -std=c++17 capreach.cpp -o /tmp/capreach
+/tmp/capreach 4 8000000
+/tmp/capreach 5 8000000
+/tmp/capreach 6 8000000
+```
+For K=7 and 8, ten million expanded states each did not find a dead node (respectively 10,000,184 and 10,000,015 discovered); that is a search limit, not a proof of safety. Future exact-capped synthesis should start at K>=7 or use a richer abstraction retaining correlations between repeated boundary choices. The exponential growth of spurious choices suggests precise handling of large runs, not merely larger automata.
