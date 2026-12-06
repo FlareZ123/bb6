@@ -38,8 +38,13 @@ on:
         required: false
         type: string
         default: ''
+      raw42_resume_checkpoint:
+        description: 'Optional completed Raw42 replay checkpoint as run_id:manifest_sha256 (object-base mode only)'
+        required: false
+        type: string
+        default: ''
       preflight_only:
-        description: 'Run only exact parent preflight, syntax checks and the four-edge regression when Raw46 is selected'
+        description: 'Run exact parent preflight and immutable merge/export/reimport/resume fixtures only'
         required: false
         type: boolean
         default: false
@@ -83,21 +88,32 @@ jobs:
           python -m py_compile im-results/agent49-raw49-integration/check_after_canonical35.py
           python -m py_compile tools/successor_delta.py
 
-      - name: Install Lean for the four-edge delta regression
-        if: ${{ inputs.raw46_run_id != '' }}
+      - name: Install Lean for the immutable successor regression
+        if: ${{ inputs.canonical37_run_id != '' }}
         run: |
           set -euo pipefail
           curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Check four-edge successor fixture and Raw46 source contracts
-        if: ${{ inputs.raw46_run_id != '' }}
+      - name: Check immutable merge, successor export, fresh import and resume fixtures
+        if: ${{ inputs.canonical37_run_id != '' }}
         run: |
           set -euo pipefail
           lean --version | grep -F '4.36.0-rc2'
           python -m py_compile im-results/agent12-raw46/consume_after_raw49.py tools/successor_delta.py
+          python -m py_compile tools/raw42_replay_checkpoint.py tools/artifact_download_headroom.py im-results/agent10-raw42-after-raw47/consume.py
+          python tools/test_immutable_object_views.py
+          python tools/test_raw42_replay_checkpoint.py
           python tools/test_successor_delta.py
           python tools/test_mixed_kernel_roots.py
+      - name: Require exact object-mode Raw42 checkpoint pin
+        if: ${{ inputs.raw42_resume_checkpoint != '' }}
+        env:
+          RESUME: ${{ inputs.raw42_resume_checkpoint }}
+          OBJECT_BASE: ${{ inputs.canonical37_object_base }}
+          BASE_RUN: ${{ inputs.canonical37_run_id }}
+        run: |
+          [[ "$RESUME" =~ ^[0-9]+:[a-f0-9]{64}$ && "$OBJECT_BASE" == true && -n "$BASE_RUN" ]] || { echo 'Raw42 resume requires run_id:manifest_sha256 and explicit Canonical37 object mode' >&2; exit 1; }
       - name: Require explicit Canonical37 producer for object mode
         if: ${{ inputs.canonical37_object_base && inputs.canonical37_run_id == '' }}
         run: |
@@ -146,6 +162,15 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
 
+      - name: Gate disk headroom before Raw42 parent download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.raw42_run_id }}
+        run: |
+          df -h /tmp
+          df -i /tmp
+          python tools/artifact_download_headroom.py --run-id "$RUN_ID" --artifact raw42-parent-compose
+
       - name: Download source-accepted Raw42 parent closure
         uses: actions/download-artifact@v4
         with:
@@ -163,6 +188,17 @@ jobs:
           name: raw47-after-raw112-checkpoint
           path: /tmp/raw47-resume
 
+      - name: Gate disk headroom before Canonical37 download
+        if: ${{ inputs.canonical37_run_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.canonical37_run_id }}
+          ARTIFACT: ${{ inputs.canonical37_object_base && 'canonical37-authenticated-object-closure' || 'canonical37-kernel-closure' }}
+        run: |
+          df -h /tmp
+          df -i /tmp
+          python tools/artifact_download_headroom.py --run-id "$RUN_ID" --artifact "$ARTIFACT"
+
       - name: Download accepted Canonical37 kernel closure
         if: ${{ inputs.canonical37_run_id != '' }}
         uses: actions/download-artifact@v4
@@ -171,6 +207,29 @@ jobs:
           run-id: ${{ inputs.canonical37_run_id }}
           name: ${{ inputs.canonical37_object_base && 'canonical37-authenticated-object-closure' || 'canonical37-kernel-closure' }}
           path: /tmp/canonical37-predecessor
+
+      - name: Resolve and gate optional Raw42 replay checkpoint download
+        id: raw42_resume_pin
+        if: ${{ inputs.raw42_resume_checkpoint != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESUME: ${{ inputs.raw42_resume_checkpoint }}
+        run: |
+          set -euo pipefail
+          [[ "$RESUME" =~ ^([0-9]+):([a-f0-9]{64})$ ]]
+          run_id="${BASH_REMATCH[1]}"
+          pin="${BASH_REMATCH[2]}"
+          echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
+          echo "pin=$pin" >> "$GITHUB_OUTPUT"
+          python tools/artifact_download_headroom.py --run-id "$run_id" --artifact raw42-kernel-replay-checkpoint
+      - name: Download pinned Raw42 replay checkpoint
+        if: ${{ inputs.raw42_resume_checkpoint != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.raw42_resume_pin.outputs.run_id }}
+          name: raw42-kernel-replay-checkpoint
+          path: /tmp/raw42-resume
 
       - name: Authenticate and consume Raw42 on Canonical37
         id: raw42_source_gate
@@ -181,6 +240,8 @@ jobs:
           RAW47_CHECKPOINT_RUN_ID: ${{ inputs.raw47_checkpoint_run_id }}
           CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
           CANONICAL37_OBJECT_BASE: ${{ inputs.canonical37_object_base }}
+          RAW42_RESUME_RUN_ID: ${{ steps.raw42_resume_pin.outputs.run_id }}
+          RAW42_RESUME_PIN: ${{ steps.raw42_resume_pin.outputs.pin }}
           RAW112_RUN_ID: ${{ inputs.raw112_run_id }}
           ONELE_RUN: ${{ inputs.onele_run }}
           RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
@@ -198,12 +259,17 @@ jobs:
             [[ "$CANONICAL37_RUN_ID" =~ ^[0-9]+$ ]]
             base_args=()
             if [[ "$CANONICAL37_OBJECT_BASE" == true ]]; then base_args+=(--canonical37-object-base); fi
-            python im-results/agent10-raw42-after-raw47/consume.py \
+            resume_args=()
+            if [[ -n "$RAW42_RESUME_RUN_ID" ]]; then
+              resume_args+=(--raw42-resume-from /tmp/raw42-resume --raw42-resume-run-id "$RAW42_RESUME_RUN_ID" --raw42-resume-manifest-sha256 "$RAW42_RESUME_PIN")
+            fi
+            # Leave job time for delta export or a resumable replay upload.
+            timeout --kill-after=30s 240m python im-results/agent10-raw42-after-raw47/consume.py \
               --work /tmp/a10-raw42-canonical36 \
               --raw42-run-id "$RAW42_RUN_ID" \
               --raw42-artifact-dir /tmp/raw42-parent-artifact \
               --canonical37-run-id "$CANONICAL37_RUN_ID" \
-              --canonical37-artifact-dir /tmp/canonical37-predecessor "${base_args[@]}" \
+              --canonical37-artifact-dir /tmp/canonical37-predecessor "${base_args[@]}" "${resume_args[@]}" \
               | tee /tmp/a10-raw42-canonical36.log
           else
             for x in "$RAW47_RUN_ID" "$RAW47_CHECKPOINT_RUN_ID" "$RAW112_RUN_ID" "$ONELE_RUN"; do
@@ -286,7 +352,7 @@ jobs:
           retention-days: 30
 
       # Export the accepted predecessor before optional Raw43 work. A package
-      # failure must not erase source acceptance or block the Raw43 source gate.
+      # failure must not erase source acceptance, but must stop downstream replay.
       - name: Export and fresh-import Canonical36 delta
         id: export_canonical36_delta
         if: ${{ always() && inputs.canonical37_run_id != '' && steps.raw42_source_gate.outcome == 'success' }}
@@ -312,15 +378,43 @@ jobs:
           compression-level: 1
           retention-days: 30
 
-      # The Canonical36 receipt and successful delta are independent of Raw43.
+      # On failure preserve actual completed stages, not just their report.
+      - name: Prepare resumable Raw42 kernel replay prefix
+        id: raw42_checkpoint
+        if: ${{ always() && inputs.canonical37_object_base && steps.upload_canonical36_delta.outcome != 'success' }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          work=/tmp/a10-raw42-canonical36
+          if [[ -s "$work/evidence/raw42-transport-inputs.json" && -s "$work/raw42-kernel-replay/report.json" ]]; then
+            # Remote authenticated parent and old checkpoint remain available.
+            # Unlink only local download views; completed replay aliases survive.
+            rm -rf /tmp/raw42-parent-artifact /tmp/raw42-resume
+            if (( $(df -B1 --output=avail /tmp | tail -1) < 128*1024*1024 )); then
+              rm -rf /tmp/canonical37-predecessor
+            fi
+          fi
+          python tools/raw42_replay_checkpoint.py --work "$work" --output /tmp/raw42-replay-checkpoint
+      - name: Upload resumable Raw42 kernel replay prefix
+        if: ${{ always() && steps.raw42_checkpoint.outputs.ready == 'true' }}
+        uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: raw42-kernel-replay-checkpoint
+          path: /tmp/raw42-replay-checkpoint/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+
+      # Do not continue to Raw43 without a preserved, independently reusable delta.
       - name: Release Raw42 parent archive after Canonical36 delta export
-        if: ${{ always() && inputs.raw43_run_id != '' }}
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.upload_canonical36_delta.outcome == 'success' }}
         run: |
           set -euo pipefail
           rm -rf /tmp/raw42-parent-artifact
 
       - name: Download source-accepted Raw43 parent closure
-        if: ${{ success() && inputs.raw43_run_id != '' }}
+        if: ${{ success() && inputs.raw43_run_id != '' && steps.upload_canonical36_delta.outcome == 'success' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -330,7 +424,7 @@ jobs:
 
       - name: Consume Raw43 on the same source-checked Canonical36
         id: raw43_source_gate
-        if: ${{ success() && inputs.raw43_run_id != '' }}
+        if: ${{ success() && inputs.raw43_run_id != '' && steps.upload_canonical36_delta.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
@@ -394,7 +488,7 @@ jobs:
       
       - name: Download Raw49 Progress97 base
         id: raw49_download_base
-        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -404,7 +498,7 @@ jobs:
       
       - name: Download Raw49 Progress95 delta
         id: raw49_download_delta
-        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -414,7 +508,7 @@ jobs:
       
       - name: Download Raw49 transfer witness bank
         id: raw49_download_witness
-        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -424,7 +518,7 @@ jobs:
       
       - name: Download Raw49 transfer child shards
         id: raw49_download_shards
-        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -435,7 +529,7 @@ jobs:
       
       - name: Download Raw49 accepted aggregate
         id: raw49_download_aggregate
-        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' }}
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -445,7 +539,7 @@ jobs:
       
       - name: Transport and source-check Raw49 on Canonical35
         id: raw49_source_gate
-        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.raw49_download_base.outcome == 'success' && steps.raw49_download_delta.outcome == 'success' && steps.raw49_download_witness.outcome == 'success' && steps.raw49_download_shards.outcome == 'success' && steps.raw49_download_aggregate.outcome == 'success' }}
+        if: ${{ always() && inputs.raw43_run_id != '' && steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' && steps.raw49_download_base.outcome == 'success' && steps.raw49_download_delta.outcome == 'success' && steps.raw49_download_witness.outcome == 'success' && steps.raw49_download_shards.outcome == 'success' && steps.raw49_download_aggregate.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
