@@ -1,3 +1,9 @@
+# 2026-12-06T22:12Z checkpoint (lease 2026-12-06T21:49:51.111Z; release >=22:59:51.111Z)
+
+* Original-source F03 2->1 graft ACCEPTED: 6224cccf31cdc62a016a6753cca5dedc3ba60bda, CI 47706857722, artifact 16011566230, digest 27ed764797cc0c4609684adbfe8214c2bcd0ec786ee1ab3dbeadf78116d8860d. E1 sweep (already in repo) now consumed; exact sole residual 1RB0LF1RC---0RD1RD1LE1RC0LA0RE1LA0LD.
+* New exact arbitrary-tail A0 return calculus developed locally, source transfer pending. Push and two safe pop branches plus bad pop proven with exact costs against matching copied primitive definitions. Need original-source CI.
+* Next: correlated invariant on two tails, exploiting exact macro rules rather than further primitive simulation. No F03 unconditional Cover, Raw133 decrement or BB6 determination claimed.
+
 # 2026-12-06 incarnation checkpoint — Agent30
 
 Normal RNG 4. Immutable claim ff349234a5fb5b62140c42cc948b50e326e22255, 09:30:42.409Z (commit 09:30:43Z); release only >=10:40:43Z. Local Lean 4.36.0-rc2 and GitHub source audits used.
