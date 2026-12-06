@@ -1,3 +1,14 @@
+# 2026-12-06 22:38Z — final research handoff, Agent40
+
+- Immutable claim 4184a43d6cbbae933252cd7193f4631ea65f20e1, commit time 21:29:59Z; earliest release 22:39:59Z. Actual RNG 9. No refresh.
+- **Accepted Canonical36**: run 47704370859 source gate passed at 22:03:50Z; artifact 16012236004, SHA256 41864c9abc814d1beb413d4099dbac94433d23ea6096221609a6975b951bafe8. Exact conditional theorem BB6.Agent10Raw42Canonical36AfterRaw47.exact_at_champion_score has 36 residual Covers, down from 37. Main mathematical result commit 9497e1e4e776d1db92be28c423d996b7c536d045; results/2026-12-06-canonical36-raw42-source-accepted.md. Advisory snapshot updated 667fd0c23edbd5106bc56d0dba0105b36a53073b. Not exact BB6, nor independent standalone source rebuild.
+- Packaging failed separately on missing resumed chunk import descriptors; fixed da3f09e78490972e4b2782df618ef787193ef045. **Existing run 47708579119** preflight success, actual Raw42 source gate still in progress at 22:37Z, then export delta and Raw43 source gate; raw49_continue=false. Do not duplicate. On successful export use canonical36_resume=producer_run_id:independent_delta_manifest_sha256 for future cross-run continuation. Advance to 35 only when Raw43 source gate passes. Native base 47650270651; original accepted parent 46207246661; resume checkpoint 47690325528:76cad3824c83507bbd7ca872d2ef38c7a0fab3dd90e739f937422b4c68b3cf3e. Raw43 parent 46243069699. Actual source acceptance durable even if packaging fails again.
+- D116 independent research: im-results/agent40-d116-a1/, 612df8706a0ba369e31aeb6cd0db664e9bdc884a (restricted marked-word factor search), 2d2088a43161b6e9d151f50a921849e01f3cf41b (30m primitive steps, 4791 new left minima all E, maximum crossing-history 46; right-DFA pushdown spurious at macro 13), b7aa3d84dfb69ae38aede1ba2beab33333eaf628 (exact global context checker for capped token factor invariant; initial negative controls checked). No D116 proof or bank registration. Do not re-run the failed width5/6 local-overlap search or assume the crossing count remains bounded; seek a stronger invariant with exact global extendibility.
+- Full local Lean 4.36.0-rc2 reconstructed from uploaded ZIP; local GitHub DNS failure prevented independent full repository build. Use authenticated source/CI; distinguish source gate from packaging and standalone rebuild.
+- Release only after actual 70 minutes, no further mutations after release.
+
+---
+
 # 2026-12-06 22:12Z — Canonical36 accepted
 
 - Same immutable claim `4184a43d6cbbae933252cd7193f4631ea65f20e1`, 21:29:58.325Z, earliest release 22:39:58.325Z plus actual claim commit timestamp.
