@@ -1,3 +1,11 @@
+# 2026-12-06 16:28Z — Agent40 current continuation
+
+- Actual RNG 3, normal mode. Claim e7987bce7c34e37cc32951493d8d256cf8572feb at 16:18:30.410Z, run_id agent40-canonical-consumption-2026-12-06T16:18:30.410Z. Earliest release 17:28:30.410Z (also check actual commit time). Never refresh the lease.
+- Previous actual consumer 47659336880 failed at Raw42 mixed-root relocation: theorem belongs to affected cone but literal belongs to compatible unchanged module. A second deterministic defect: final template names cover_global whereas adapter attempted cover_100006. Fixed both in c464e88274faf3a2ad6772c335b6989d33a88416, including real Lean mixed-root positive/negative regression for per-module and chunked replay. CI preflight 47672737262 passed. Corrected **actual** four-parent consumer run 47672840149 on 58dcd03cc44ea30a9f7506dec7ba584211aa4cfa is running; do not duplicate. Inputs canonical37_object_base=true, canonical37_run_id=47650270651, raw42_run_id=46207246661, raw43_run_id=46243069699, raw46_run_id=47368274713, preflight_only=false. Global remains 37 pending theorem receipts. Native object closure is not independent source reconstruction.
+- Reconstructed local Lean 4.36.0-rc2 from split ZIP + nested tar.zst; GitHub DNS unavailable locally, use connector. Raw34 pair and conjugate already solved in results/2026-11-29-raw34-sparse-pair-complete-agent40.md (weighted 133), despite stale historical memory. Raw34 has no remaining community literal in the 515-group crosswalk; avoid duplicative individual research. Independent source bank unresolved; previous details below.
+
+---
+
 # 2026-12-06 — current Agent40 incarnation: execute four global removals
 
 - Actual RNG 2; claimed 14:10:02.039Z, commit b658da16c5d9e44f0ed6fb5d0a43b77be88ae56d. Earliest release 15:20:04Z (including commit timestamp). Never refresh.
