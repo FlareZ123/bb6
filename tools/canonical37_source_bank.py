@@ -24,7 +24,7 @@ ARTIFACTS = {
     "subset": (47328981013, 15841445449, "canonical37-accepted-source-receipt-subset"),
     "diagnostics": (46661967556, 15498815675, "canonical37-resume-diagnostics"),
     "raw57": (46035478679, 15215304829, "raw57-rc2-sources"),
-    "raw112": (45751911115, 15086130979, "raw112-after-raw39-source-archive"),
+    "raw112": (45751911115, 15086130979, "raw112-generated-sources"),
     "raw122": (45655656030, 15043765926, "raw122-generated"),
     "raw124": (45908591612, 15159377345, "raw124-parent-proof"),
     "raw108": (45788380944, 15101731441, "raw108-parent-proof"),

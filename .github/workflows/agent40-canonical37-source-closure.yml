@@ -28,7 +28,11 @@ jobs:
         if: always()
         with:
           name: canonical37-source-closure-preflight
-          path: /tmp/canonical37-source-closure/
+          path: |
+            /tmp/canonical37-source-closure/generated/
+            /tmp/canonical37-source-closure/*.json
+            /tmp/canonical37-source-closure/*.log
+            /tmp/canonical37-source-closure/README.md
           if-no-files-found: warn
           compression-level: 1
           retention-days: 30
