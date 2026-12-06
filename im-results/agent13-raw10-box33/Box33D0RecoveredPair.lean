@@ -1,6 +1,7 @@
 import Box33D0Cut
 import Box33D18V12Closure
 import Box33D18V21Closure
+import Box33D18V23Closure
 
 namespace BB6.Agent13.Box33D0RecoveredPair
 open BB6Coverage BB6.Agent13BlankDelay BB6.Agent49Box
@@ -8,12 +9,12 @@ open BB6.Agent49BoxBridge (raw10Remainder)
 open BB6.Agent13.Box33D0
 
 def recovered (d v : Fin 25) : Prop :=
-  d.val = 18 ∧ (v.val = 12 ∨ v.val = 21)
+  d.val = 18 ∧ (v.val = 12 ∨ v.val = 21 ∨ v.val = 23)
 
 def remainingRecovered (d : Fin 25) : List (Fin 25) :=
-  (remaining d).filter (fun v => !(d.val == 18 && (v.val == 12 || v.val == 21)))
+  (remaining d).filter (fun v => !(d.val == 18 && (v.val == 12 || v.val == 21 || v.val == 23)))
 
-theorem remaining_count : (retained.map fun d => (remainingRecovered d).length).sum = 159 := by decide
+theorem remaining_count : (retained.map fun d => (remainingRecovered d).length).sum = 158 := by decide
 
 theorem recovered_bound (d v : Fin 25) (h : recovered d v)
     (m : Machine) (hm : compatible (child d v) m) :
@@ -21,13 +22,16 @@ theorem recovered_bound (d v : Fin 25) (h : recovered d v)
   rcases h with ⟨hd,hv⟩
   have hd' : d = (18 : Fin 25) := Fin.ext hd
   subst d
-  rcases hv with hv|hv
+  rcases hv with hv|hv|hv
   · have hv' : v = (12 : Fin 25) := Fin.ext hv
     subst v
     exact BB6.Agent13.Box33D18V12.sourceBound m hm
   · have hv' : v = (21 : Fin 25) := Fin.ext hv
     subst v
     exact BB6.Agent13.Box33D18V21.sourceBound m hm
+  · have hv' : v = (23 : Fin 25) := Fin.ext hv
+    subst v
+    exact BB6.Agent13.Box33D18V23.sourceBound m hm
 
 -- Can be used with any existing set of discharged cylinders; no monolithic
 -- recompilation of those cylinders is required to certify this transfer.
