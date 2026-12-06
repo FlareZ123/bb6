@@ -18,7 +18,7 @@ theorem hfRun_prepend {n a d A D B C : Nat}
       simpa [Nat.add_assoc] using HFRun.step (ih hm) hlast
 
 /-- A homogeneous High block can be prepended to any H/F suffix. -/
-theorem HighTrace.prependToHFRun {j n a d t u A D B C : Nat}
+theorem HighTrace.prependToHFRun {j n a d t A D B C : Nat}
     (h : HighTrace j a d t A D) (g : HFRun n A D B C) :
     HFRun (j+n) a d B C := by
   induction h generalizing n B C with
@@ -34,7 +34,7 @@ theorem HighTrace.prependToHFRun {j n a d t u A D B C : Nat}
       simpa [hlen] using hrun
 
 /-- A homogeneous Far block can be prepended to any H/F suffix. -/
-theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
+theorem FarTrace.prependToHFRun {j n a d t A D B C : Nat}
     (h : FarTrace j a d t A D) (g : HFRun n A D B C) :
     HFRun (j+n) a d B C := by
   induction h generalizing n B C with
@@ -46,18 +46,18 @@ theorem FarTrace.prependToHFRun {j n a d t u A D B C : Nat}
         right
         exact ⟨by omega,hguard,rfl,rfl⟩
       have hrun := hfRun_prepend hm (ih g)
-      have hlen : j+(n+1)=j+1+n := by omega
+      have hlen : j+(n+1)=j+(1+n) := by omega
       exact hlen ▸ hrun
 
-/-- A block trace is a finite sequence of homogeneous High or Far blocks,
-    retaining both the number of source moves and the exact weighted clock. -/
+/-- A block trace is a finite sequence of nonempty homogeneous High or Far
+    blocks, retaining both the number of source moves and the exact clock. -/
 inductive HFBlockTrace : Nat → Nat → Nat → Nat → Nat → Nat → Prop
   | nil (a d : Nat) : HFBlockTrace 0 0 a d a d
-  | high {j n t u a d A D B C : Nat} :
+  | high {j n t u a d A D B C : Nat} (hj : 0<j) :
       HighTrace j a d t A D →
       HFBlockTrace n u A D B C →
       HFBlockTrace (j+n) (t+u) a d B C
-  | far {j n t u a d A D B C : Nat} :
+  | far {j n t u a d A D B C : Nat} (hj : 0<j) :
       FarTrace j a d t A D →
       HFBlockTrace n u A D B C →
       HFBlockTrace (j+n) (t+u) a d B C
@@ -70,10 +70,10 @@ theorem HFBlockTrace.append {n t m u a d A D B C : Nat}
   induction h generalizing m u B C with
   | nil =>
       simpa using g
-  | high hb hr ih =>
-      simpa [Nat.add_assoc] using HFBlockTrace.high hb (ih g)
-  | far hb hr ih =>
-      simpa [Nat.add_assoc] using HFBlockTrace.far hb (ih g)
+  | high hj hb hr ih =>
+      simpa [Nat.add_assoc] using HFBlockTrace.high hj hb (ih g)
+  | far hj hb hr ih =>
+      simpa [Nat.add_assoc] using HFBlockTrace.far hj hb (ih g)
 
 /-- Every H/F suffix has an exact weighted block-trace decomposition. -/
 theorem HFRun.toBlockTrace {n a d A D : Nat}
@@ -94,38 +94,50 @@ theorem HFRun.toBlockTrace {n a d A D : Nat}
         have hsingle : HighTrace 1 A D (highCost D) (A-D-2) (2*D+3) := by
           simpa [hstart] using hbase
         have hone : HFBlockTrace 1 (highCost D) A D (A-D-2) (2*D+3) :=
-          HFBlockTrace.high hsingle (HFBlockTrace.nil _ _)
+          HFBlockTrace.high (by omega) hsingle (HFBlockTrace.nil _ _)
         have hnew := hblocks.append hone
         exact ⟨t+highCost D,by simpa [Nat.add_assoc] using hnew⟩
       · rcases hF with ⟨hlo,hhi,rfl,rfl⟩
         have hsingle : FarTrace 1 A D (farCost A D) (4*A+6) (D-3*A) := by
           simpa using FarTrace.cons hhi (FarTrace.nil (4*A+6) (D-3*A))
         have hone : HFBlockTrace 1 (farCost A D) A D (4*A+6) (D-3*A) :=
-          HFBlockTrace.far hsingle (HFBlockTrace.nil _ _)
+          HFBlockTrace.far (by omega) hsingle (HFBlockTrace.nil _ _)
         have hnew := hblocks.append hone
         exact ⟨t+farCost A D,by simpa [Nat.add_assoc] using hnew⟩
 
 /-- Conversely, each weighted block trace expands to the original H/F run. -/
 theorem HFBlockTrace.toHFRun {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : HFRun n a d A D := by
-  induction h generalizing A D with
-  | nil a d =>
-      exact HFRun.nil a d
-  | high hb hr ih =>
-      exact hb.prependToHFRun (ih hr)
-  | far hb hr ih =>
-      exact hb.prependToHFRun (ih hr)
+  revert h
+  induction n using Nat.strong_induction_on generalizing t a d A D with
+  | h n ih =>
+      intro h
+      cases h with
+      | nil a d =>
+          exact HFRun.nil a d
+      | @high j m t u a d A D B C hj hb hr =>
+          have hm : m<j+m := by omega
+          exact hb.prependToHFRun (ih m hm hr)
+      | @far j m t u a d A D B C hj hb hr =>
+          have hm : m<j+m := by omega
+          exact hb.prependToHFRun (ih m hm hr)
 
 /-- The block decomposition preserves the exact weighted source Trace. -/
 theorem HFBlockTrace.toTrace {n t a d A D : Nat}
     (h : HFBlockTrace n t a d A D) : Trace a d t A D := by
-  induction h generalizing A D with
-  | nil a d =>
-      exact Trace.nil a d
-  | high hb hr ih =>
-      exact Trace.append hb.trace (ih hr)
-  | far hb hr ih =>
-      exact Trace.append hb.trace (ih hr)
+  revert h
+  induction n using Nat.strong_induction_on generalizing t a d A D with
+  | h n ih =>
+      intro h
+      cases h with
+      | nil a d =>
+          exact Trace.nil a d
+      | @high j m t u a d A D B C hj hb hr =>
+          have hm : m<j+m := by omega
+          exact Trace.append hb.trace (ih m hm hr)
+      | @far j m t u a d A D B C hj hb hr =>
+          have hm : m<j+m := by omega
+          exact Trace.append hb.trace (ih m hm hr)
 
 /-- Equivalence between the original H/F suffix relation and its weighted
     homogeneous-block representation. -/
