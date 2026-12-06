@@ -16,6 +16,8 @@ import sys
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 SIBLINGS = HERE.parent
+sys.path.insert(0, str(REPO / "tools"))
+from immutable_object_views import hardlink_object, merge_objects, require_space, allocated_inventory
 sys.path.insert(0, str(HERE))
 import export_canonical37 as canonical37_export
 
@@ -523,6 +525,16 @@ def main() -> int:
         assert len(raw47_roots) == 1, [str(path) for path in raw47_roots]
         linked = raw47_roots[0].parent
 
+    # Object aliases are immutable. These source checks must create fresh names.
+    for module in ("Raw42AfterCanonical37Conditional", "Raw42KernelBridge",
+                   "Raw42Canonical36AfterRaw47"):
+        assert not (linked / (module + ".olean")).exists(), module
+    if linked.stat().st_dev != work.stat().st_dev:
+        raise OSError("Raw42 replay and predecessor must share a filesystem")
+    if linked.stat().st_dev != producer_objects[0].stat().st_dev:
+        raise OSError("Raw42 producer and predecessor must share a filesystem")
+    require_space(work, "Raw42 before conditional source check")
+    allocated_inventory(linked, args.raw42_artifact_dir, work)
     cond_root, cond_profiles = a29.raw39.source_check(
         HERE / "Raw42AfterCanonical37Conditional.lean",
         linked,
@@ -543,15 +555,15 @@ def main() -> int:
         comparator_batch=A11 / "CompareKernelImportsBatch.lean",
         allow_compatible=True,
         chunk_size=args.chunk_size,
+        object_installer=hardlink_object,
+        space_gate=require_space,
     )
     assert report["complete"]
-    for obj in sorted(staged_objects.rglob("*.olean")):
-        dest = linked / obj.relative_to(staged_objects)
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.exists():
-            assert sha(dest) == sha(obj), dest
-        else:
-            shutil.copy2(obj, dest)
+    require_space(linked, "Raw42 before immutable object merge")
+    merged = merge_objects(staged_objects, linked)
+    print(f"Raw42 immutable merge: {merged} object paths", flush=True)
+    allocated_inventory(linked, args.raw42_artifact_dir, work)
+    require_space(linked, "Raw42 before bridge and final source checks")
 
     parent_name = report["root_names"][PARENT_LITERAL]
     cover_name = report["root_names"][PARENT_THEOREM]

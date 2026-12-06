@@ -26,7 +26,8 @@ def write_lines(path, lines):
 
 def relocate(*, producer_files, base, work, root_module, root_names, prefix,
              tool, comparator=None, comparator_batch=None, allow_compatible=False,
-             plan_only=False, jobs=1, checkpoint_every=1):
+             plan_only=False, jobs=1, checkpoint_every=1,
+             object_installer=shutil.copy2):
     """Return the root module and staged closure, leaving base untouched."""
     if jobs < 1:
         raise ValueError('jobs must be >= 1')
@@ -168,7 +169,7 @@ def relocate(*, producer_files, base, work, root_module, root_names, prefix,
                 assert sha(p) == sha(q) or equals.get(m) is True, (m, p, q)
                 continue
             dest = output / p.name
-            shutil.copy2(p, dest)
+            object_installer(p, dest)
             copied.append({'module': m, 'sha256': sha(dest)})
         report = {
             'root_module': root_module,
@@ -218,7 +219,7 @@ def relocate(*, producer_files, base, work, root_module, root_names, prefix,
             continue
         p = files[m]
         if not (base / p.name).is_file():
-            shutil.copy2(p, output / p.name)
+            object_installer(p, output / p.name)
 
     affected_order = [m for m in order if m in affected]
     rank = {m: i for i, m in enumerate(order)}

@@ -35,7 +35,8 @@ def write_report(work, report):
 
 def relocate_chunked(*, producer_files, base, work, root_module, root_names,
                      prefix, tool, comparator=None, comparator_batch=None,
-                     allow_compatible=False, chunk_size=64, resume_from=None):
+                     allow_compatible=False, chunk_size=64, resume_from=None,
+                     object_installer=shutil.copy2, space_gate=None):
     if chunk_size < 1:
         raise ValueError("chunk_size must be >= 1")
     producer_files = [Path(x).resolve() for x in producer_files]
@@ -48,7 +49,7 @@ def relocate_chunked(*, producer_files, base, work, root_module, root_names,
         root_module=root_module, root_names=root_names,
         prefix=prefix, tool=tool, comparator=comparator,
         comparator_batch=comparator_batch, allow_compatible=allow_compatible,
-        plan_only=True)
+        plan_only=True, object_installer=object_installer)
 
     if report.get('mode') == 'authenticated-original-compatible-link':
         return report, output, names
@@ -102,7 +103,7 @@ def relocate_chunked(*, producer_files, base, work, root_module, root_names,
         source, original = files[module], base / (module + ".olean")
         if not original.is_file():
             dest = output / source.name
-            shutil.copy2(source, dest)
+            object_installer(source, dest)
             copied.append(dest.name)
 
     sysroot = Path(subprocess.check_output(
@@ -150,7 +151,7 @@ def relocate_chunked(*, producer_files, base, work, root_module, root_names,
             if digest != prior_group.get("olean_sha256"):
                 raise ValueError("resume object hash mismatch at " + stage)
             dest = output / source.name
-            shutil.copy2(source, dest)
+            object_installer(source, dest)
             groups.append(prior_group)
             old_stage = stage
         start_offset = len(groups) * chunk_size
@@ -166,6 +167,11 @@ def relocate_chunked(*, producer_files, base, work, root_module, root_names,
 
     for offset in range(start_offset, len(affected_order), chunk_size):
         group = affected_order[offset:offset + chunk_size]
+        if space_gate is not None:
+            # Input allocation is an estimate, not a proof of output size.
+            estimated = sum(files[m].stat().st_blocks * 512 for m in group)
+            space_gate(output, f"before {prefix} replay chunk {offset // chunk_size}",
+                       reserve_bytes=estimated + 512 * 1024**2)
         chunk_no = offset // chunk_size
         stage = prefix + "Chunk" + format(chunk_no, "04d")
         # One previously checked stage suffices for ALL earlier relocated
