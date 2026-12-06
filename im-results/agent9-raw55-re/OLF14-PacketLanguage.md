@@ -1,4 +1,6 @@
-# OLF1LB/14: packet-language invariant (partial proof)
+# OLF1LB/14: accepted packet-language and physical orbit
+
+**Resolved:** [Raw55OLF14Bridge.lean](Raw55OLF14Bridge.lean) connects this language to the genuine blank orbit and proves all completions nonhalting. Original-source gate [47587159684](https://github.com/FlareZ123/bb6/actions/runs/47587159684). [Mathematical result](../../results/2026-12-06-raw55-olf14-packet-carry-agent9.md). The original discovery details below are retained as a derivation.
 
 The exact 19-state DFA and 39-state input/output product certificate in
 [Raw55OLF14Language.lean](Raw55OLF14Language.lean) prove that the packet transducer
