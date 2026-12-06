@@ -11,4 +11,10 @@ theorem Trace.sound {a b k} (h : Trace a k b) : Reach table k (phys a) (phys b) 
   induction h with
   | edge h => exact BB6.Agent9OLF990Gap.sound h
   | join _ _ h g => exact joinR h g
+theorem Trace.joinCast {a b c d x y : Cfg} {j k n : Nat}
+    (h : Trace a j b) (g : Trace c k d)
+    (hm : b = c) (hx : a = x) (hy : d = y) (hn : j+k = n) :
+    Trace x n y := by
+  subst c; subst x; subst y; subst n
+  exact Trace.join h g
 end BB6.Agent9OLF990Gap

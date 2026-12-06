@@ -85,7 +85,7 @@ def word(w):
     if len(w)<=12:return wl(w)
     if w not in wordnames:
         nm=f'w{len(wordnames)}';wordnames[w]=nm
-        worddefs.append(f'def {nm} : List Nat := {wl(w)}')
+        worddefs.append(f'abbrev {nm} : List Nat := {wl(w)}')
     return wordnames[w]
 def ctx(w,tail):
     if not w:return tail
@@ -106,7 +106,7 @@ def genline(i):
         q=macs[j];args=[ctx(l,L)] if not q.le else []
         if not q.re:args.append(ctx(r,R))
         return f'(m{j}'+(' '+' '.join(args) if args else '')+')'
-    return decl+f'Trace.join {app(a,al,ar)} {app(b,bl,br)}'
+    return decl+f'by\n  refine Trace.joinCast {app(a,al,ar)} {app(b,bl,br)} ?_ ?_ ?_ ?_ <;> rfl'
 lines=[genline(i) for i in range(len(macs))]
 last=word(macs[root].lo)
 header='import Raw55OLF990ReplayCore\nset_option maxHeartbeats 0\nset_option maxRecDepth 100000\nnamespace BB6.Agent9OLF990Gap\n'
