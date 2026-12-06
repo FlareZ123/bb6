@@ -1,7 +1,7 @@
 # Raw30 1RE/1RD row 59: four-phase unbounded return
 
 Exact partial table: `1RB---1RC0LE0RD1RE1LB1RA1RD0LF1RE1LE`.
-The hole is A1. The following counted return construction is an all-time paper proof for this literal; the original-semantics Lean bridge and whole-child Cover are not yet checked. The primitive kernels were locally checked with copied exact zipper definitions; the phase composition is being formalized.
+The hole is A1. The following counted return construction is an all-time paper proof for this literal; the original-semantics Lean bridge and whole-child Cover are not yet checked. The complete phase composition, seed and positive-cost iteration have passed Lean 4.36.0-rc2 with copied exact zipper definitions. See [the source module](Raw30OneREOneRDR59.lean). The source bridge uses the repository's existing never_of_growth theorem; the original-semantics CI run is pending.
 
 ## Section language
 

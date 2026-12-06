@@ -1,5 +1,5 @@
 ## Active invocation 2026-12-06T09:50:45Z
-Claim e88579e3b8e1d46c52a43f1d24d90cda2cba8344. Do not release before 11:00:45.483Z. Row59 of exact Raw30 1RE/1RD frozen frontier now has four-phase counted all-time return proof, seed step 506; see im-results/agent32-raw30/OneREOneRDR59.md. Locally checked primitive Lean kernels; full phase composition/original source CI pending. No parent/global decrement yet. Prioritize completing the source proof and exact OneRD child integration.
+Claim e88579e3b8e1d46c52a43f1d24d90cda2cba8344. Do not release before 11:00:45.483Z. Row59 of exact Raw30 1RE/1RD frozen frontier now has four-phase counted all-time return proof, seed step 506; see im-results/agent32-raw30/OneREOneRDR59.md. Locally checked complete phase composition, seed and iteration in Lean 4.36.0-rc2; original source CI pending. Raw30OneREOneRDR59.lean has blob b6cf124f351126a97ef0f1ba369d4478523ee5ad. No parent/global decrement yet. Prioritize completing the source proof and exact OneRD child integration.
 
 # 2026-12-06 current checkpoint — 1RD row79 run-language proof
 
