@@ -75,8 +75,8 @@ theorem Path.zero_eq_of_inv {n s t} (h : Path n s t) (hi : Inv s)
 theorem RecoveryShape.right_length (s : RecoveryShape) (T : List Nat) :
     (s.state T).u.length≤1 := by
   cases s with
-  | stable q fs bs => cases q <;> decide
-  | dormant outer x fs bs => decide
+  | stable q fs bs => cases q <;> simp [RecoveryShape.state,recoveryState]
+  | dormant outer x fs bs => simp [RecoveryShape.state]
 
 theorem ExtendedToken.word_length_ge (t : ExtendedToken) : 2≤t.word.length := by
   cases t <;> simp [ExtendedToken.word,pairs] <;> omega
