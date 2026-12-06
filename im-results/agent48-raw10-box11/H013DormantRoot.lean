@@ -126,6 +126,7 @@ theorem stable_A_enter_recovery (fs : List ExtendedFrame) (bs : List Bool)
   have hsize : extendedSize [] cs=2^bs.length := by
     have H := extendedSize_nil_even cs hlen hpar
     simp [cs,bval_zeros,Nat.pow_succ] at H
+    change extendedSize [] (List.replicate (bs.length+1) false)=2^bs.length
     omega
   have hres : 0<tokenReserve ts (min (extendedSize [] cs) (freshReserve [] cs)) := by
     rw [hsize,hfr,Nat.min_self]
