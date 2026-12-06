@@ -1,6 +1,6 @@
 # Paired F03 nonhalting by a self-dilating segment map
 
-**Result (paper-level, exact):** both literal partial tables below have an infinite defined blank-tape orbit. All completions of their E1 holes are therefore nonhalting. A 16-step framed growth cycle in a quotient of an exact recursive segment map supplies the all-time argument; no inference from a bounded trajectory is needed. Original-source Lean acceptance and grafting into the receiving F03 five-leaf theorem are still outstanding.
+**Result (paper-level, exact):** both literal partial tables below have an infinite defined blank-tape orbit. All completions of their E1 holes are therefore nonhalting. An 8-step framed growth cycle (and hence a 16-step double cycle) in a quotient of an exact recursive segment map supplies the all-time argument; no inference from a bounded trajectory is needed. The standalone segment calculus and all-time seed theorem compile locally under Lean 4.36.0-rc2; original-source transport and three-leaf graft are committed and await the pinned CI audit.
 
 ```
 p0 = 1RB0LF1RC0RB0RD0RB1LE0RB0LA---0LC0LD
@@ -34,7 +34,7 @@ The shape invariant used here is that an A0 boundary has first right run 1; ever
 
 ### Authentic blank-accessible section
 
-Let C(k,W) mean A with left word 00 W and right list of k>=1 singleton runs, all gaps 2. A direct blank prefix reaches C(2,01011) at p0 step 53. (See checker for exact retimed p1 entry.) For any finite F(W)=V,
+Let C(k,W) mean A with left word 00 W and right list of k>=1 singleton runs, all gaps 2. A direct blank prefix reaches C(2,01011) at p0 step 53 and p1 step 59. In the formal finite-list implementation, an equivalent blank zipper with 18 explicit zero cells on the left reaches the section with W=01011 followed by 12 explicit zeros, enough for every seed derivation. No implicit extension is used in the inductive calculus. For any finite F(W)=V,
 ```
 C(k,W) -> C(k+1,V).
 ```
@@ -90,4 +90,4 @@ after 34 exact H evaluations, checked by the companion script. Induction using t
 
 ## Acceptance boundary
 
-This is an all-time paper proof, with exact finite derivation checks, not a sampled growth conjecture. Source acceptance requires formalizing segment evaluation as an inductive relation, the C return, prefix dilation, the 34-step seed and framed 16-step cycle, and weighted Cover transport. Consume both exact literals in F03FiveGraft only after that. No accepted global decrement yet; Canonical37 remains the global theorem.
+This is an all-time paper proof, with exact finite derivation checks, not a sampled growth conjecture. Source acceptance requires formalizing segment evaluation as an inductive relation, the C return, prefix dilation, the 34-step seed and framed 16-step cycle, and weighted Cover transport. The complete proposed chain is F03PairSegment.lean (seed_live), F03PairTransport.lean (eval_run, C_return, padded_live, never, cover), and F03ThreeGraft.lean (remaining_count and cover_of_remaining). The pinned raw133-f03-graft.yml stage three consumes the accepted five-leaf artifact; do not treat it as accepted until the workflow succeeds. No accepted global decrement yet; Canonical37 remains the global theorem.
