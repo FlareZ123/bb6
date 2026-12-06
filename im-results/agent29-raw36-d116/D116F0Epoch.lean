@@ -455,6 +455,9 @@ theorem never (m : Machine) (hm : compatible table2 m) : NeverHalts m := by
     | none => simp [he] at H
     | some c => rfl
 
+/-- Exact literal alias consumed by the D116 manual certificate bank. -/
+abbrev table : PartialMachine := table2
+
 #print axioms live
 #print axioms never
 end BB6.Agent7D116F0Epoch
