@@ -13,6 +13,7 @@ open BB6.Agent31F321Density
 private theorem target_floor {k T : Nat} (hd : Danger k T) :
     2^(24*k+23)≤T := by
   have hl : 168*k+176≤2^(24*k+23) := by
+    clear hd
     induction k with
     | zero => decide
     | succ k ih =>
