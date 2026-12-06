@@ -226,4 +226,24 @@ theorem classifyCall (w : W) :
             · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨v++[false,false,false],rfl⟩)))
 #print axioms classifyCall
 
+
+-- Every A-return has an exact positive-time successor in A or B.
+-- The singleton zero case uses the implicit left blank.
+theorem returnProgress (L R : W) :
+    ∃ t c, 0<t ∧ run0 parent t (A L R)=some c ∧
+      ((∃ L' R', c=A L' R') ∨ (∃ L' R', c=B L' R')) := by
+  cases L with
+  | nil => exact ⟨3,_,by decide,retEnd R,Or.inr ⟨[],_,rfl⟩⟩
+  | cons b L =>
+    cases b
+    · cases L with
+      | nil =>
+        exact ⟨3,B [] (true::false::R),by decide,by rfl,Or.inr ⟨[],_,rfl⟩⟩
+      | cons c L =>
+        cases c
+        · exact ⟨3,_,by decide,ret00 L R,Or.inr ⟨L,_,rfl⟩⟩
+        · exact ⟨2,_,by decide,ret01 L R,Or.inl ⟨L,_,rfl⟩⟩
+    · exact ⟨3,_,by decide,ret1 L R,Or.inl ⟨L,_,rfl⟩⟩
+#print axioms returnProgress
+
 end BB6.Agent10F22P110Macro
