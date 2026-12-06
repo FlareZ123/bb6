@@ -81,7 +81,7 @@ theorem stable_recovery_step_strict (q : RecoveryMode) (fs : List ExtendedFrame)
       refine ⟨.dormant [] (f2SealDormant n) fs bs,13+6*n,⟨hw,hb,by simp [f2SealDormant]⟩,f2Seal_dyadic n,
         ⟨F2_seal_credit n fs bs c (frame_reserve_pos_ge_two _ hfit) hc2,?_⟩,F2_seal_dormant n L hg⟩
       intro _
-      simpa [DormantSpec.outerBudget,reserveCapacity] using
+      simpa [DormantSpec.outerBudget,reserveCapacity,ExtendedToken.kind] using
         F2_seal_even_margin n fs bs c (frame_reserve_pos_ge_two _ hfit) hc2
     | pass =>
       refine ⟨.dormant [] f2PassDormant fs bs,23,⟨hw,hb,by decide⟩,f2Pass_dyadic,
