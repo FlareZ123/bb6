@@ -64,6 +64,7 @@ jobs:
               lean -o "Raw30OneREOneLA$mod.olean" "Raw30OneREOneLA$mod.lean"
             done
           else
+            lean -o Raw30OneREOneLAR33.olean Raw30OneREOneLAR33.lean
             lean -o Raw30OneREOneLALateCore.olean Raw30OneREOneLALateCore.lean
           fi
           python3 emit_onere_1LA_leaves.py 1LA.json "$GROUP"
