@@ -351,6 +351,63 @@ end BB6.Agent49Raw49KernelBridge
     return bridge
 
 
+def resume_canonical35(args, work, linked, raw42_receipt, raw43_receipt,
+                       raw42_receipt_path, raw43_receipt_path, api_json):
+    """Authenticate and import two accepted deltas, without replaying Raw43.
+
+    The remote run must have passed its actual source and export gates. The
+    supplied C35 artifact ID/digest independently select its exact archive.
+    Full predecessor/object inventories, receipt links and the final imported
+    axiom profile are then checked by the existing successor materializer.
+    """
+    from successor_delta import authenticate_remote_delta, materialize
+    from canonical37_object_closure import verify_canonical37_object
+
+    pin35 = sha(args.raw43_work / "delta.json")
+    remote35 = authenticate_remote_delta(
+        args.raw43_work, pin35, args.canonical35_delta_run_id, 43, api_json)
+    expected_digest = "sha256:" + args.canonical35_artifact_digest
+    assert int(remote35["artifact_id"]) == args.canonical35_artifact_id, remote35
+    assert remote35["artifact_digest"] == expected_digest, remote35
+    assert remote35["head_sha"] == raw43_receipt["source_revision"]
+    assert remote35["source_receipt_sha256"] == sha(raw43_receipt_path)
+
+    remote36 = authenticate_remote_delta(
+        args.raw42_work, args.canonical36_delta_pin,
+        args.canonical36_delta_run_id, 42, api_json)
+    assert remote36["head_sha"] == raw42_receipt["source_revision"]
+    assert remote36["source_receipt_sha256"] == sha(raw42_receipt_path)
+    # When C35 was built from an older remote C36, insist on that exact
+    # producer. In-process C36/C35 exports are bound by the delta chain and
+    # source receipt SHA below instead of a nonexistent remote-resume field.
+    prior_resume = raw43_receipt.get("raw42_remote_resume")
+    if prior_resume is not None:
+        assert prior_resume == remote36, (prior_resume, remote36)
+
+    base_receipt, _, base = verify_canonical37_object(
+        args.canonical37_run_id, args.canonical37_base_dir, work)
+    assert base_receipt == raw42_receipt["canonical37_predecessor"]
+    base_pin = base_receipt["manifest_sha256"]
+    chain = materialize(base, base_pin,
+                        [args.raw42_work.resolve(), args.raw43_work.resolve()],
+                        [args.canonical36_delta_pin, pin35], linked)
+    assert len(chain) == 2 and chain[-1]["remaining_residual_count"] == 35
+    assert chain[0]["source_receipt_sha256"] == sha(raw42_receipt_path)
+    assert chain[1]["source_receipt_sha256"] == sha(raw43_receipt_path)
+    for name in ("manifest.json", "closure_receipt.json"):
+        shutil.copy2(base / name, linked / name)
+    write(work / "evidence/canonical35-remote-resume.json", {
+        "canonical37": base_receipt, "canonical36": remote36, "canonical35": remote35})
+    if "GITHUB_OUTPUT" in os.environ:
+        with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+            out.write(f"base_pin={base_pin}\n"
+                      f"delta36_pin={args.canonical36_delta_pin}\n"
+                      f"delta36_run_id={args.canonical36_delta_run_id}\n"
+                      f"delta35_pin={pin35}\n"
+                      f"delta35_run_id={args.canonical35_delta_run_id}\n")
+    return remote35
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--raw42-work", type=Path, required=True)
@@ -370,16 +427,27 @@ def main():
     parser.add_argument("--resume-from", type=Path)
     parser.add_argument("--canonical36-delta-run-id", type=int)
     parser.add_argument("--canonical36-delta-pin")
+    parser.add_argument("--canonical35-delta-run-id", type=int)
+    parser.add_argument("--canonical35-artifact-id", type=int)
+    parser.add_argument("--canonical35-artifact-digest")
+    parser.add_argument("--canonical37-base-dir", type=Path)
     args = parser.parse_args()
     if bool(args.canonical36_delta_run_id) != bool(args.canonical36_delta_pin):
         parser.error("both Canonical36 remote producer and pin are required")
+    c35_args = (args.canonical35_delta_run_id, args.canonical35_artifact_id,
+                args.canonical35_artifact_digest, args.canonical37_base_dir)
+    direct_resume = any(c35_args)
+    if direct_resume and (not all(c35_args) or not args.canonical36_delta_run_id
+                          or not re.fullmatch(r"[a-f0-9]{64}", args.canonical35_artifact_digest or "")):
+        parser.error("Canonical35 resume requires its producer, artifact ID/digest, native base, and pinned Canonical36 delta")
 
     work = args.work.resolve()
     work.mkdir(parents=True, exist_ok=False)
     evidence = work / "evidence"
     evidence.mkdir()
     linked = args.linked_dir.resolve()
-    assert linked.is_dir()
+    if not direct_resume:
+        assert linked.is_dir()
 
     raw42_receipt_path = args.raw42_work.resolve() / "evidence/canonical36-raw42-after-raw47.json"
     raw43_receipt_path = args.raw43_work.resolve() / "evidence/canonical35-raw43-after-raw42.json"
@@ -391,12 +459,13 @@ def main():
     # Current Raw43 is always source-checked at this revision. An older Raw42
     # is allowed only when Raw43 carries the independently authenticated delta
     # receipt and the same exact remote producer/pin is supplied again.
-    assert raw43_receipt["source_revision"] == revision
-    if args.canonical36_delta_run_id is None:
-        assert raw42_receipt["source_revision"] == revision
-        assert raw43_receipt.get("raw42_remote_resume") is None
-    else:
-        assert raw43_receipt["raw42_remote_resume"] is not None
+    if not direct_resume:
+        assert raw43_receipt["source_revision"] == revision
+        if args.canonical36_delta_run_id is None:
+            assert raw42_receipt["source_revision"] == revision
+            assert raw43_receipt.get("raw42_remote_resume") is None
+        else:
+            assert raw43_receipt["raw42_remote_resume"] is not None
     assert raw42_receipt["previous_residual_count"] == 37
     assert raw42_receipt["remaining_residual_count"] == 36
     assert raw43_receipt["previous_residual_count"] == 36
@@ -406,6 +475,14 @@ def main():
     assert raw42_receipt["raw42_parent"]["run_id"] == args.raw42_run_id
     assert raw43_receipt["raw43_parent"]["run_id"] == args.raw43_run_id
 
+    raw42 = load_raw42_consumer()
+    raw43 = load_raw43_consumer()
+    api_json = raw42.a29.raw47.c.a68.api_json
+    remote35 = None
+    if direct_resume:
+        remote35 = resume_canonical35(args, work, linked, raw42_receipt, raw43_receipt,
+                                      raw42_receipt_path, raw43_receipt_path, api_json)
+
     raw42_root = one_file(linked, "Raw42Canonical36AfterRaw47.olean")
     raw43_root = one_file(linked, "Raw43Canonical35AfterRaw42.olean")
     assert sha(raw42_root) == raw42_receipt["root_sha256"]
@@ -414,10 +491,7 @@ def main():
     assert not (linked / "Raw49Canonical37Membership.olean").exists()
     assert not (linked / "Raw49AfterCanonical35Conditional.olean").exists()
 
-    raw42 = load_raw42_consumer()
-    raw43 = load_raw43_consumer()
-    api_json = raw42.a29.raw47.c.a68.api_json
-    if args.canonical36_delta_run_id is not None:
+    if args.canonical36_delta_run_id is not None and not direct_resume:
         from successor_delta import authenticate_remote_delta
         receipt = authenticate_remote_delta(
             args.raw42_work, args.canonical36_delta_pin,
@@ -537,6 +611,7 @@ def main():
         "canonical37_run_id": args.canonical37_run_id,
         "raw42_predecessor_sha256": sha(raw42_receipt_path),
         "raw43_predecessor_sha256": sha(raw43_receipt_path),
+        "raw43_remote_resume": remote35,
         "raw49_artifacts": artifact_meta,
         "raw49_parent": parent_meta,
         "raw49_parent_source_union_manifest_sha256": union_pin,
