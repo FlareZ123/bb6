@@ -1,0 +1,8 @@
+# F17: three exact B1-hole growth certificates
+
+This source file proves all-completion nonhalting for rows 2, 3 and 4 (zero-based) of the six-literal `Agent10Raw133F17AfterFourDigit.remaining` list. All other slots are fixed. The original source semantics enter the invariant from the actual blank tape, and every positive section transition avoids the B1 hole.
+
+* `1RB0LF1RC---0RD0RE1LE0LA0LA1LB0LE1LF`: after 61 primitive steps the A-state, blank left stack has right stack `00 1^10 001` (exclusive of the scanned zero). For any n≥0, the right stack `00 1^(n+3) 001` returns to `00 1^(n+8) 001`: entry 7 steps, n iterations of the 3-step E/B/C loop, bridge 14, left sweep n+8, and finish 2. Positive section length is 4n+31. This gives an all-time invariant, not a sampled growth pattern.
+* `1RB0LF1RC---0RD0RE1LE0LA0LA1LE0LE1LF` and `1RB0LF1RC---0RD0RE1LE0LA0LA1RC0LE1LF`: after 24 steps the blank-left A section has exclusive right prefix `00111001`. For arbitrary tail R the 15- or 23-step exact local return inserts respectively `001` or `011` after that prefix, preserving R. The prefix invariant is closed without requiring any tail restriction.
+
+`F17ThreeGrowth.lean` was compiled locally on Lean 4.36.0-rc2 with exact imported original-source modules from accepted F17FourDigit compiled artifact 16041205487. The local transitive axiom profiles of cover2/3/4 are [propext, Classical.choice, Quot.sound]. Independent source-closure gate and receiving exact-literal membership checks remain required before counting the parent reduction. No global decrement. Remaining three fine tables are indices 0,1,5; F15 parent integration is separate.
