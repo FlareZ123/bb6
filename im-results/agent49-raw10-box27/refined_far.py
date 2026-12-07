@@ -5,6 +5,14 @@ certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
 HINTS = {
+    # D16/5 final two: exact wide suffix closures (1541 and 18946 joint states).
+    (8,8,11,18,13,13,16,5,22,-1,4,6): ("g",28),
+    (8,8,11,18,13,13,16,5,22,-1,4,8): ("g",38),
+    # Four additional 10-bit certificates; avoid the broad rescue pool.
+    (8,6,11,20,13,13,16,5,22,-1,4,9): ("g",10),
+    (8,8,11,20,13,13,16,5,22,-1,4,1): ("g",10),
+    (8,8,11,20,13,13,16,5,22,-1,4,9): ("g",10),
+    (8,8,11,20,13,13,16,5,22,-1,4,11): ("g",10),
     # Modular factor occurrence counts distinguish stacks with identical
     # factor sets. The original FAR checker validates every closure.
     (8,19,11,20,13,13,16,8,22,1,-1,6): ("count",3,4,0,0),
