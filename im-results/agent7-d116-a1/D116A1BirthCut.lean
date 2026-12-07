@@ -195,13 +195,18 @@ theorem excludes_old : ∀ (l : Fin 7) (r : Fin 55),
     accepts2 .A l r = true → BB6.Agent7D116A1Gate.cut (old r) = false := by decide
 
 def P2 (t : Tokens) : Prop := S2.Accept (clipT 5 t)
-theorem initial : P2 seed := by decide
+theorem initial : P2 seed := by
+  change accepts2 .A 6 0 = true
+  decide
 
 theorem impliesP {t : Tokens} (h : P2 t) : BB6.Agent7D116A1Gate.P t := by
   rcases t with ⟨m,L,G⟩
   have hh : (BB6.Agent7D116A1Gate.accepts m (BB6.Agent7D116A1Gate.S.left (clipW 5 L)) (old (sr2 G)) && good (sr2 G)) = true := h
   rw [old_sr] at hh
-  exact (Bool.and_eq_true.mp hh).1
+  change BB6.Agent7D116A1Gate.accepts m (BB6.Agent7D116A1Gate.S.left (clipW 5 L)) (BB6.Agent7D116A1Gate.sr G) = true
+  cases h1 : BB6.Agent7D116A1Gate.accepts m (BB6.Agent7D116A1Gate.S.left (clipW 5 L)) (BB6.Agent7D116A1Gate.sr G) with
+  | false => simp [h1] at hh
+  | true => rfl
 
 theorem noOldGate {t : Tokens} (h : P2 t) : ¬ BB6.Agent7D116A1Gate.Gate t := by
   rcases t with ⟨m,L,G⟩
