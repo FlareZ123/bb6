@@ -70,6 +70,12 @@ def auto_batch(ids):
             assert spec["bound"]==55000
             seen.add(tag)
             missing=spec.pop("missing",[])
+            if batch=="Raw55XBatchI":
+                assert tag=="X0LE_8_1LF" and rid==47760521124
+                literal="1RB1LA1RC1RF0RD---1LD0RE1LF0LE0RA0LE"
+                assert missing==[[331,literal]] and "331" not in spec["counters"]
+                spec["counters"]["331"]=[literal,"M331"]
+                missing=[]
             if batch=="Raw55XBatchE":
                 assert tag=="X1RA_1_1RF" and rid==47758910101
                 literal="1RB1RF1RC0LC0RD1LF1LD0RE---1RA1LC1RB"
