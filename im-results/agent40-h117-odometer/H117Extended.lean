@@ -207,4 +207,171 @@ theorem scan_sound (ts : List Token) (p : Phase) (l : List OdomTok)
 #print axioms H117Extended.e1000
 #print axioms H117Extended.stackStep_sound
 #print axioms H117Extended.scan_sound
+
+-- Exact arithmetic quotient: c is capacity, not capacity+1.
+def down (c : Nat) : Token := if c % 2 = 0 then .Z else .B
+
+theorem drain_push2 (l : List OdomTok) :
+    drain (.L2 :: l) = drain l ++ block (down (cap l)) := by
+  simp only [drain,down]
+  split <;> rfl
+
+def aStep (p : Phase) (c : Nat) (t : Token) : Option (Phase × Nat × Token) :=
+  match p,t with
+  | .H,.A => some (.H,2*c+1,.A)
+  | .H,.B => some (.P,2*c+1,.A)
+  | .H,.Z => if 2 ≤ c then some (.H,c/2-1,down c) else none
+  | .P,.A => if 1 ≤ c then some (.Y,(c-1)/2,down (c-1)) else none
+  | .P,.B => if 1 ≤ c then some (.X,(c-1)/2,down (c-1)) else none
+  | .P,.Z => if 1 ≤ c then some (.P,(c-1)/2,down (c-1)) else none
+  | .Y,.A => some (.Y,2*c,.A)
+  | .Y,.B => some (.X,2*c,.A)
+  | .Y,.Z => some (.P,2*c,.A)
+  | .X,.A => some (.H,c/2,down c)
+  | .X,.B => some (.P,c/2,down c)
+  | .X,.Z => if 1 ≤ c then some (.N,2*(c-1)+1,.A) else none
+  | .N,.A => some (.N,2*c+1,.A)
+  | .N,.B => some (.N,c/2,down c)
+  | .N,.Z => if 1 ≤ c then some (.N,(c-1)/2,down (c-1)) else none
+
+theorem aStep_refine (p : Phase) (l : List OdomTok) (t : Token) :
+    match stackStep p l t with
+    | none => aStep p (cap l) t = none
+    | some (q,k) => ∃ o, aStep p (cap l) t = some (q,cap k,o) ∧
+        drain k = drain l ++ block o := by
+  cases p <;> cases t
+  case H.Z =>
+    by_cases hc : 2 ≤ cap l
+    · have h2 : 1 ≤ cap (.L2 :: l) := by simp; omega
+      simp only [stackStep, aStep, if_pos hc]
+      refine ⟨down (cap l), ?_, ?_⟩
+      · rw [cap_dec _ h2]
+        rfl
+      · rw [drain_dec _ h2, drain_push2]
+    · simp [stackStep,aStep,hc]
+  case P.A =>
+    by_cases hc : 1 ≤ cap l
+    · simp only [stackStep, aStep, if_pos hc]
+      refine ⟨down (cap l-1), ?_, ?_⟩
+      · simp only [cap, cap_dec _ hc]
+      · rw [drain_push2, drain_dec _ hc, cap_dec _ hc]
+    · simp [stackStep,aStep,hc]
+  case P.B =>
+    by_cases hc : 1 ≤ cap l
+    · simp only [stackStep, aStep, if_pos hc]
+      refine ⟨down (cap l-1), ?_, ?_⟩
+      · simp only [cap, cap_dec _ hc]
+      · rw [drain_push2, drain_dec _ hc, cap_dec _ hc]
+    · simp [stackStep,aStep,hc]
+  case P.Z =>
+    by_cases hc : 1 ≤ cap l
+    · simp only [stackStep, aStep, if_pos hc]
+      refine ⟨down (cap l-1), ?_, ?_⟩
+      · simp only [cap, cap_dec _ hc]
+      · rw [drain_push2, drain_dec _ hc, cap_dec _ hc]
+    · simp [stackStep,aStep,hc]
+  case N.Z =>
+    by_cases hc : 1 ≤ cap l
+    · simp only [stackStep, aStep, if_pos hc]
+      refine ⟨down (cap l-1), ?_, ?_⟩
+      · simp only [cap, cap_dec _ hc]
+      · rw [drain_push2, drain_dec _ hc, cap_dec _ hc]
+    · simp [stackStep,aStep,hc]
+  case X.Z =>
+    by_cases hc : 1 ≤ cap l
+    · simp only [stackStep, aStep, if_pos hc]
+      refine ⟨.A, ?_, ?_⟩
+      · simp only [cap, cap_dec _ hc]
+      · simp only [drain, block, drain_dec _ hc]
+    · simp [stackStep,aStep,hc]
+  case H.A =>
+    exact ⟨.A, rfl, rfl⟩
+  case H.B =>
+    exact ⟨.A, rfl, rfl⟩
+  case Y.A =>
+    exact ⟨.A, rfl, rfl⟩
+  case Y.B =>
+    exact ⟨.A, rfl, rfl⟩
+  case Y.Z =>
+    exact ⟨.A, rfl, rfl⟩
+  case N.A =>
+    exact ⟨.A, rfl, rfl⟩
+  case X.A =>
+    exact ⟨down (cap l), rfl, drain_push2 l⟩
+  case X.B =>
+    exact ⟨down (cap l), rfl, drain_push2 l⟩
+  case N.B =>
+    exact ⟨down (cap l), rfl, drain_push2 l⟩
+
+def aScan (p : Phase) (c : Nat) : List Token → Option (Phase × Nat × List Token)
+  | [] => some (p,c,[])
+  | t :: ts => do
+    let (q,k,o) ← aStep p c t
+    let (q',k',os) ← aScan q k ts
+    pure (q',k',o::os)
+
+theorem aScan_refine (ts : List Token) (p : Phase) (l : List OdomTok)
+    (q : Phase) (c : Nat) (os : List Token)
+    (h : aScan p (cap l) ts = some (q,c,os)) :
+    ∃ k, scan p l ts = some (q,k) ∧ cap k = c ∧ drain k = drain l ++ word os := by
+  induction ts generalizing p l c os q with
+  | nil =>
+    simp [aScan] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    exact ⟨l,rfl,rfl,by simp [word]⟩
+  | cons t ts ih =>
+    have hspec := aStep_refine p l t
+    cases hs : stackStep p l t with
+    | none =>
+      rw [hs] at hspec
+      simp [aScan,hspec] at h
+    | some v =>
+      obtain ⟨p',l'⟩ := v
+      rw [hs] at hspec
+      obtain ⟨o,ho,hd⟩ := hspec
+      cases ha : aScan p' (cap l') ts with
+      | none => simp [aScan,ho,ha] at h
+      | some v =>
+        obtain ⟨q',c',os'⟩ := v
+        simp [aScan,ho,ha] at h
+        obtain ⟨rfl,rfl,rfl⟩ := h
+        obtain ⟨k,hk,hc,hd'⟩ := ih p' l' q' c' os' ha
+        refine ⟨k,?_,hc,?_⟩
+        · simp [scan,hs,hk]
+        · rw [hd',hd,word,List.append_assoc]
+
+theorem word_append (a b : List Token) : word (a++b) = word a ++ word b := by
+  induction a with
+  | nil => rfl
+  | cons t ts ih => simp [word,ih,List.append_assoc]
+
+theorem cycle_sound (ts os : List Token) (n : Nat)
+    (h : aScan .H 0 (ts ++ List.replicate n .Z) = some (.N,0,os)) :
+    (conf .H [] (word ts +> default)) [target_tm]⊢⁺
+      conf .H [] (word (os ++ [.B]) +> default) := by
+  obtain ⟨k,hk,hc,hd⟩ := aScan_refine (ts ++ List.replicate n .Z) .H [] .N 0 os h
+  have hz : word (List.replicate n .Z) +> (default : zB) = default := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [List.replicate_succ,word,append_list_assoc,ih]
+      simp [block,ListBlank.append,z00]
+  have hscan := scan_sound (ts ++ List.replicate n .Z) .H [] .N k (default : zB) hk
+  rw [word_append,append_list_assoc,hz] at hscan
+  have hstep : (cfg_R k (default : zB)) [target_tm]⊢⁺
+      cfg_R [] (drain k +> ((1 : Fin 2) >> default)) := by
+    have h0 := step_R_0 k (default : zB)
+    rw [z00] at h0
+    exact zPpp h0 (run_drain k _ hc)
+  have htotal := zSpp hscan hstep
+  rw [hd] at htotal
+  simp only [drain,append_list_assoc,ListBlank.append] at htotal
+  rw [word_append]
+  simp only [word,block,List.append_nil,append_list_assoc,ListBlank.append,z00]
+  exact htotal
+
+#print axioms H117Extended.aStep_refine
+#print axioms H117Extended.aScan_refine
+#print axioms H117Extended.cycle_sound
+
 end H117Extended
