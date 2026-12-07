@@ -113,6 +113,7 @@ theorem word_total_no_halt (h : ∀ n, (wordRun n wordSeed).isSome) :
 
 #print axioms wordStep_sound
 #print axioms wordSeed_reached
+#print axioms wordSeed_saturated
 #print axioms word_invariant_no_halt
 #print axioms word_total_no_halt
 end H013Separator
