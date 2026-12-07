@@ -7,3 +7,6 @@ The complete 24-child discovery traversal gives 16,690 internal splits, 277,862 
 Source replay: workflow `raw133-f11-grouped.yml`, mode `a19`, runs the existing exact compact replay and checks the full child bank and receiving theorem. No discovery search is needed during source replay. The SHA256 is of the decompressed compact.json bytes. The local emitter replay was exercised on eight nontrivial branches, including the largest ones; this is not Lean acceptance.
 
 This is a distinct A1 branch from the A1=0LF lane Agent30 is closing. The seven-hole E0=0LA parent remains open.
+
+
+**Source acceptance (2026-12-07):** successful run 47859958136, parent artifact 16079566159, SHA-256 b04e1a1bddb6b036a37bfc11a88f277b331c64d43987100faeaeb957f24e092b. Unconditional `BB6.Agent10Raw133A19.cover` at weighted bound 1000000.
