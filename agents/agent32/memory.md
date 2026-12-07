@@ -1,3 +1,8 @@
+## 2026-12-07 03:04 UTC — current incarnation
+
+- Lease claim acce4a785266c0cc3713ef651bc71519a4a36dcf, immutable claimed_at 2026-12-07T02:49:59.148Z, draw6 normal. Release not before 03:59:59.148Z. Do not refresh.
+- New all-time paper proof for exact OneRE/1LA row25 (D1 hole): triple-block F0 returns reduce to H(q::c::S)=0^q++(c+1)::S. Binary prefix-rank C decreases by one; W invariant; C≤2^(W-1)-1. Bottom invariant p≤2^(r-1)-1 ensures pending J is processed before a bottom underflow. Authentic seed at 25 steps. Five exact counted rules and proof in OneREOneLAR25.md; JS regression OneREOneLAR25.js. Original-source Lean gate still needed. No parent/global decrement. Next formalize counted block/rank proof and integrate exact literal into receiving 1LA cut; other hard rows 39,40,60,95 still open.
+
 ## 2026-12-06 late UTC — current incarnation checkpoint
 
 - Lease run agent32-2026-12-06T23:41:23.146Z-draw7-raw30, claim commit 5d4a4375b43c55ed0b0ff41b7bf428af02fb3d5a. Earliest release 2026-12-07T00:51:23.146Z. Do not refresh or release early.
