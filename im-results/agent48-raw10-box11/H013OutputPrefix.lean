@@ -138,4 +138,62 @@ decreasing_by
   simpa using H.1
 
 #print axioms prefixOutput_exact
+
+/-- The arithmetic and output summaries agree even without a
+fitting suffix or any actual execution hypothesis. -/
+theorem prefixOutput_error (q : RecoveryMode) (ts : List ExtendedToken)
+    (a : OutputShadow) :
+    (prefixOutput q ts a).error=(prefixSummary q ts).stair.maxInput a.error := by
+  have H := congrArg Prod.snd (outputFinish_shadow (.stable q) ts a)
+  change (outputFinish (.stable q) ts a).2.error=(shadowFinish (.stable q) ts a.error).2 at H
+  rw [shadowFinish_value] at H
+  cases he : (shadowFinish (.stable q) ts 0).1 with
+  | stable r => rw [prefixOutput_stable a he,prefixSummary_stable he]; exact H
+  | dormant v d odd =>
+    rw [prefixOutput_dormant a he,prefixSummary_dormant he,prefixOutput_error]
+    dsimp [activateShadow]
+    rw [H,Stair.maxInput_comp,Stair.maxInput_comp]
+termination_by ts.length
+decreasing_by
+  have H := shadowFinish_dormant_measure q ts v d odd 0 he
+  simpa using H.1
+
+theorem outputFinish_e_carry (s n : Nat) (h : s/2+1<2^n) (a : OutputShadow) :
+    outputFinish (.stable .e) (aExceptionBits s (n+1)) a =
+      outputFinish (.stable (if s%2=0 then .e else .c0))
+        (aExceptionBits (s/2+1) n)
+        (activateShadow ⟨[],1,1⟩ .bare (s%2=0) a) := by
+  simp only [aExceptionBits]
+  by_cases he : s%2=0
+  · simp only [if_pos he,decide_true]
+    rw [outputFinish_step]
+    simp only [exactStep,outputStep,ExactControl.mainOp,MainOp.output,needStairOne,Stair.maxInput_identity]
+    change outputFinish (.dormant ⟨[],1,1⟩ .bare true)
+      (aExceptionBits (s/2) n) a=_
+    rw [outputFinish_dormant_add _ _ _ _ _ (by decide) (by simpa [Nat.add_comm] using h)]
+    simp [Nat.add_comm,he]
+  · simp only [if_neg he,decide_false]
+    rw [outputFinish_step]
+    simp only [exactStep,outputStep,ExactControl.mainOp,MainOp.output,needStairOne,Stair.maxInput_identity]
+    change outputFinish (.dormant ⟨[],1,1⟩ .bare false)
+      (aExceptionBits (s/2) n) a=_
+    rw [outputFinish_dormant_add _ _ _ _ _ (by decide) (by simpa [Nat.add_comm] using h)]
+    simp [Nat.add_comm,he]
+
+/-- Every mixed prefix normalizing to F gives an explicit quotient
+and emitted binary word, with no iteration through the suffix. -/
+theorem prefixOutput_close_f (q : RecoveryMode) (ts : List ExtendedToken)
+    (s n : Nat) (a : OutputShadow) (hf : s+(prefixSummary q ts).carry<2^n)
+    (hm : (prefixSummary q ts).mode=.f) :
+    let p:=outputFinish (.stable q) (ts++aExceptionBits s n) a
+    let b:=prefixOutput q ts a
+    let Z:=b.signedSize+(s+(prefixSummary q ts).carry:Nat)+2^n
+    outputClose p.1 p.2=some ⟨(signedBits Z (n+1)).reverse++b.tokens,b.growth,Z/2^(n+1)⟩ := by
+  rw [prefixOutput_exact q ts s n a hf,hm]
+  exact outputFinish_close_f_binary _ _ _ hf
+
+#print axioms prefixOutput_error
+#print axioms outputFinish_e_carry
+#print axioms prefixOutput_close_f
+
 end H013Separator
