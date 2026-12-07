@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [repair, full, f01, f03, f21, f23, f08, f10, f14, f19, f20, f22]
+        options: [repair, full, f01, f03, f21, f23, f08, f09, f10, f14, f19, f20, f22]
         default: repair
 permissions:
   contents: read
@@ -67,6 +67,8 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           if [[ "$FAMILY" == f22 ]]; then
             python "$NEIGHBOR/grouped_f22_ci.py" plan /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
+          elif [[ "$FAMILY" == f09 ]]; then
+            python "$NEIGHBOR/grouped_f09_ci.py" plan /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
           elif [[ "$FAMILY" == f23 ]]; then
             python "$NEIGHBOR/grouped_f23_ci.py" plan /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
           elif [[ "$FAMILY" == f08 || "$FAMILY" == f10 || "$FAMILY" == f14 || "$FAMILY" == f19 || "$FAMILY" == f20 ]]; then
@@ -126,7 +128,7 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [[ "$FAMILY" == f22 ]]; then script=grouped_f22_ci.py; elif [[ "$FAMILY" == f23 ]]; then script=grouped_f23_ci.py; elif [[ "$FAMILY" == f01 || "$FAMILY" == f03 || "$FAMILY" == f21 ]]; then script=grouped_ci.py; elif [[ "$FAMILY" == f11 ]]; then script=grouped_f11_ci.py; else script=grouped_compact_ci.py; fi
+          if [[ "$FAMILY" == f22 ]]; then script=grouped_f22_ci.py; elif [[ "$FAMILY" == f09 ]]; then script=grouped_f09_ci.py; elif [[ "$FAMILY" == f23 ]]; then script=grouped_f23_ci.py; elif [[ "$FAMILY" == f01 || "$FAMILY" == f03 || "$FAMILY" == f21 ]]; then script=grouped_ci.py; elif [[ "$FAMILY" == f11 ]]; then script=grouped_f11_ci.py; else script=grouped_compact_ci.py; fi
           python "$NEIGHBOR/$script" shard /tmp/grouped-src /tmp/grouped-core "$MOVE" "$PART" /tmp/grouped-shard
       - uses: actions/upload-artifact@v4
         if: success()
@@ -183,7 +185,7 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [[ "$FAMILY" == f22 ]]; then script=grouped_f22_ci.py; elif [[ "$FAMILY" == f23 ]]; then script=grouped_f23_ci.py; elif [[ "$FAMILY" == f01 || "$FAMILY" == f03 || "$FAMILY" == f21 ]]; then script=grouped_ci.py; elif [[ "$FAMILY" == f11 ]]; then script=grouped_f11_ci.py; else script=grouped_compact_ci.py; fi
+          if [[ "$FAMILY" == f22 ]]; then script=grouped_f22_ci.py; elif [[ "$FAMILY" == f09 ]]; then script=grouped_f09_ci.py; elif [[ "$FAMILY" == f23 ]]; then script=grouped_f23_ci.py; elif [[ "$FAMILY" == f01 || "$FAMILY" == f03 || "$FAMILY" == f21 ]]; then script=grouped_ci.py; elif [[ "$FAMILY" == f11 ]]; then script=grouped_f11_ci.py; else script=grouped_compact_ci.py; fi
           python "$NEIGHBOR/$script" child /tmp/grouped-src /tmp/grouped-core "$MOVE" /tmp/grouped-inputs /tmp/grouped-merged /tmp/grouped-child
       - uses: actions/upload-artifact@v4
         if: success()
@@ -220,7 +222,7 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
-          if [[ "$FAMILY" == f22 ]]; then script=grouped_f22_ci.py; elif [[ "$FAMILY" == f23 ]]; then script=grouped_f23_ci.py; elif [[ "$FAMILY" == f01 || "$FAMILY" == f03 || "$FAMILY" == f21 ]]; then script=grouped_ci.py; elif [[ "$FAMILY" == f11 ]]; then script=grouped_f11_ci.py; else script=grouped_compact_ci.py; fi
+          if [[ "$FAMILY" == f22 ]]; then script=grouped_f22_ci.py; elif [[ "$FAMILY" == f09 ]]; then script=grouped_f09_ci.py; elif [[ "$FAMILY" == f23 ]]; then script=grouped_f23_ci.py; elif [[ "$FAMILY" == f01 || "$FAMILY" == f03 || "$FAMILY" == f21 ]]; then script=grouped_ci.py; elif [[ "$FAMILY" == f11 ]]; then script=grouped_f11_ci.py; else script=grouped_compact_ci.py; fi
           python "$NEIGHBOR/$script" parent /tmp/grouped-src /tmp/grouped-children /tmp/grouped-merged /tmp/grouped-parent
       - uses: actions/upload-artifact@v4
         with:
