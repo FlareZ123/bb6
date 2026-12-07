@@ -26,6 +26,12 @@ The new theorem source_interior_grid_roster gives membership in gridAnchorRoster
 - phase one, X=2^v+2 mod2^(v+1), v odd>=3 (n=v+1);
 - phase two, X=2^v mod2^(v+1), v even>=2 (n=v+1).
 
-The final rank cap gives v<=m+3=24k+24. Thus all valuation classes are finitely indexed, and high-valuation branches have correspondingly smaller prefix trees. These are necessary root conditions, not sufficient conditions for reachability. GridRoot was typechecked locally against the exact declaration interfaces; the full source gate is pending.
+The final rank cap gives v<=m+3=24k+24. Thus all valuation classes are finitely indexed, and high-valuation branches have correspondingly smaller prefix trees. These are necessary root conditions, not sufficient conditions for reachability. GridRoot passed its full original-source closure and axiom audit in [run 47799613761](https://github.com/FlareZ123/bb6/actions/runs/47799613761), head c92009ed3138bf82d0f476734710f7cb5c11422d.
 
-Next: exploit exact guard intervals and scale-local rank bounds to reject whole prefixes. This is not a new global Cover or decision of BB(6).
+## Exact guard-pruned search
+
+For each prefix coefficient c=(p,q,s,f), W fixed and B=x+y initially, K=(p+q)W−f. At the prefix endpoint x=pB−K and y=B+s−x. The next H guard is equivalent to (2p−1)B≥2K+s+1; the next interior F guard is equivalent to (4p−1)B≤4K+s. Thus each additional letter intersects a closed integer interval with one half-line, via exact Euclidean division.
+
+[GuardIntervals.lean](GuardIntervals.lean) proves that the interval obtained by folding these bounds is **equivalent** to every guard of the word being legal. [GuardIntervalSearch.lean](GuardIntervalSearch.lean) adds arbitrary residue classes and noLong: the Boolean returns true iff no guarded prefix of the specified length exists in the interval/cylinder. A successful result bounds every finite word, via its prefix. [GuardIntervalSource.lean](GuardIntervalSource.lean) proves exact correspondence with the unchanged source Guarded relation in both directions. All three are locally kernel-checked (the seam uses the exact Guarded inductive definition); original-source closure pending.
+
+This is an executable guard-pruning alternative to constructing the Fibonacci roster. It does not imply a uniform word-length bound without certificates or a further theorem. This is not a new global Cover or decision of BB(6).
