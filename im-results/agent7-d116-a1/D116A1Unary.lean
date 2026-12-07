@@ -92,7 +92,7 @@ theorem transfer (k : Nat) (L R : List Char) :
         ⟨'X',rep 'l' k ++ ['b'] ++ L,'r'::R⟩ := by
       simpa [rep,List.append_assoc] using one (⟨'X','X',['l'],[],[],['r']⟩) (by decide) (rep 'l' k ++ ['b'] ++ L) (R)
     have h2 := ih ('r'::R)
-    rw [rep_snoc,List.append_assoc]
+    rw [rep_snoc 'r' k,List.append_assoc]
     exact join h h2
 
 theorem step_pos {t u : Tokens} (h : Step t u) (hp : Pos t.l) : Pos u.l := by
@@ -187,7 +187,10 @@ theorem step_sim {t u : Tokens} (h : Step t u) (hp : Pos t.l) :
       simpa [encode,encL,encR,rep,List.append_assoc] using one (⟨'E','X',['l','l','l'],[],[],['r','r','r','c']⟩) (by decide) (rep 'l' k ++ ['b'] ++ encL L) (encR G)
     have h2 := transfer k (encL L) (['r','r','r','c'] ++ encR G)
     apply join h1
-    simpa [encode,encR,rep_add 'r' k 3,rep,List.append_assoc] using h2
+    change Star ⟨'X',rep 'l' k ++ ['b'] ++ encL L,['r','r','r','c'] ++ encR G⟩
+      ⟨'E',encL L,rep 'r' (k+3) ++ ['c'] ++ encR G⟩
+    rw [rep_add 'r' k 3]
+    simpa [rep,List.append_assoc] using h2
   | eEnd G =>
     simpa [encode,encL,encR,rep,bump,List.append_assoc] using one (⟨'E','A',['#'],[],['l','b','#'],[]⟩) (by decide) ([]) (encR G)
 
