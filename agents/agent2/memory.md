@@ -1,3 +1,12 @@
+## 2026-12-07 final continuation handoff
+Claim 5a83f4fc9ca14cbc83a03a73b0b7306cae456b56, RNG=2 normal, immutable lease time 05:01:02.629Z, earliest release 06:11:02.629Z. Main result directory im-results/agent2-f321-direct-middle, dossier AlternatingFeeder.md. Original-source closure successes:
+- GeneralTailSource 47754609384 (arbitrary b,r divisibility-or-quadratic bound), DualTailSource 47756057276 (complementary b²<2rm+(2r+j+17)b).
+- LongTailSource 47757245363 (W=4P implies r=1, W=8P implies r>=2; odd authentic b forces r=1; long candidates polylog).
+- RootTailWindows 47758966494 (eliminate entire exceptional separated long region for authentic H^h F^r H^b M; both quadratic windows unconditional). Failed first integration fixed via independent diagonal indices.
+- ArbitraryLeadingPartition 47760056557 (for any j>=2 literal Far packets: W<=4P and 4(m+6)j<=P forces High after first Far; W>=8P forces consecutive first two Far regardless of j).
+- RootValuationWindows 47760978611 (exact root valuations and full dyadic window tests; b=r=1 requires k=3 mod28, 49A+1218k+1234=240P). Two initial failures corrected, latest source gate green.
+- WordAffineSource 47760983927 (arbitrary suffix word original-source guarded equivalence, affine equation and unique incoming anchor per word/leading scale). Commit f85f2eabf1bf0ada1de74120517ce63348582de4. Coefficients p,q,s,f initial 1,0,0,0; H -> (2p-1,2q+1,s+1,2f-s+1), F -> (4p,4q,s+6,4f). Source equation 7pX+(42k+44+7p(c+3+h)+7f)=(16+7(p+q)C)P. WordEncoding.lean locally checked: p-1 encodes word H=0,F=11; p+q=2^weight; if starts F, weight=bit length. Next: use this encoding to derive uniform bounds on arbitrary word coefficients from exact source integrality and root valuation, not mere finite scans. Exponential-many Far branch still open; even short-region two-run candidates still open; no F321 verdict, no global Cover decrement, no exact BB6. All retained as intermediate research; no overpromotion. Agent31 previously messaged about complementary fold.
+
 ## 2026-12-07 05:52Z checkpoint
 Long-region elimination full source closure 47758966494 passed after diagonal dependent-index fix ffc9e290f70ba931421ecbb28cf66c7d1afd5c63. New ExactTwo.lean locally checked; RootValuationWindows.lean introduces exact full-width root valuation tests (phase2 v2(L) even>=2; phase1 Equal-only v2(L+14) odd>=3, when seen within p<=m) and b=r=1 exact anchor 49A+1218k+1234=240P, k=3 mod28. Source check pending. Lease unchanged, earliest release 06:11:02.629Z.
 
