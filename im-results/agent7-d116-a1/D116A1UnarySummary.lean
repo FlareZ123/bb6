@@ -13,14 +13,12 @@ structure Summary (m n : Nat) where
   R : Char → Fin n → Fin n
   ok : Char → Fin m → Fin n → Bool
 
-def scan {n : Nat} (f : Char → Fin n → Fin n) (w : List Char) (q : Fin n) :=
-  w.foldr f q
+def scan {n : Nat} (f : Char → Fin n → Fin n) (word : List Char) (q : Fin n) :=
+  word.foldr f q
 
 theorem scan_append {n : Nat} (f : Char → Fin n → Fin n) (a b : List Char) (q : Fin n) :
     scan f (a++b) q = scan f a (scan f b q) := by
-  induction a with
-  | nil => rfl
-  | cons a as ih => simp [scan,List.foldr,ih]
+  simp [scan,List.foldr_append]
 
 def accept (S : Summary m n) (t : UConfig) : Prop :=
   S.ok t.m (scan S.L t.l S.l0) (scan S.R t.r S.r0) = true
