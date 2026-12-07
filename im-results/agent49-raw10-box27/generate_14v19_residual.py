@@ -26,6 +26,17 @@ NS = "BB6.Agent49." + PREFIX
 RB = NS + "ResidualBank"
 RES = "BB6.Agent49.Box27Residual"
 LIMIT = 100_000
+COUNTER_MODULE = "Box27D14V19Counter"
+# Exact literal identity, not merely the position in an artifact roster.
+COUNTER_ROWS = {
+    (8,22,11,4,13,13,14,19,8,9,3,-1): "r05",
+    (8,22,11,4,13,13,14,19,8,9,15,-1): "r06",
+    (8,22,11,4,13,13,14,19,8,9,19,-1): "r07",
+    (8,24,11,1,13,13,14,19,8,9,4,-1): "r10",
+    (8,24,11,1,13,13,14,19,21,9,4,-1): "r11",
+    (8,24,11,4,13,13,14,19,8,9,4,-1): "r14",
+    (8,24,11,4,13,13,14,19,21,9,4,-1): "r16",
+}
 
 
 def modword(k, m, base):
@@ -95,7 +106,11 @@ def tablesOf (B : Nat) (h : OpenHypotheses B) : Array PartialMachine :=
 def plainTables : Array PartialMachine :=
   {NS}Bank.known 0 ++ openRows.toArray
 theorem tables_eq (B : Nat) (h : OpenHypotheses B) :
-    tablesOf B h = plainTables := by rfl
+    tablesOf B h = plainTables := by
+  apply Array.toList_inj.mp
+  simp [tablesOf,proofBank,plainTables,{NS}Bank.known,tables,
+    {NS}Bank.bank,{NS}Bank.fixedBank,{NS}Bank.synthBank,
+    BB6.Agent49.Box27ReturnBank.bank,assumedBank,openRows,fromNever,conjugate]
 theorem tablesGood (B : Nat) (h : OpenHypotheses B) (i : Nat) (q : PartialMachine)
     (hq : (tablesOf B h)[i]? = some q) :
     BB6.Agent49.Box27Slice.Good B q :=
@@ -209,11 +224,26 @@ def main():
         if "unexpected certificate dimensions" in a.get("detail",""):
             retry.setdefault(tuple(a["row"]),[]).append(a["width"])
     known=set(base+dyn)
-    extra=[];entries=[];modules=[];success=[];openrows=[]
+    extra=[];entries=[];modules=[COUNTER_MODULE];success=[];openrows=[]
+    assert set(COUNTER_ROWS) <= set(rows)
+    counter_ns="BB6.Agent49."+COUNTER_MODULE
     # No duplicated search for widths already known to hit a cap or the hole.
     for i,row in enumerate(rows):
         if row in known:
             continue
+        if row in COUNTER_ROWS:
+            v=COUNTER_ROWS[row]
+            entry=f"fromNever B ({counter_ns}.table .{v}) ({counter_ns}.never .{v})"
+            for r,e in ((row,entry),(orbit.ef_conjugate(row),f"conjugate B ({entry})")):
+                if r not in known:
+                    known.add(r);extra.append(r);entries.append(e)
+            success.append(dict(row=row,descriptor="alternating-counter",module=COUNTER_MODULE,variant=v))
+            continue
+        # Run 46320803838 exhausted these exact descriptor tests on the
+        # remaining literal rows. Preserve the explicit hypotheses instead
+        # of repeating a known unsuccessful search.
+        print("OPEN",row,flush=True)
+        continue
         tests=[(f"recover-g{k}",orbit.gram(k)) for k in retry.get(row,[])]
         tests += [(f"mod-{k}-{m}-{b}",modword(k,m,b))
                   for k in (8,12,16) for m in (3,5,7,9,11,17)
@@ -253,7 +283,8 @@ def main():
     (out/"theorems.txt").write_text("\n".join([
         NS+".source_iff", NS+".source_bound", NS+".bound",
         RB+".openLiterals_child",RB+".openCount",RES+".audit_mono",RES+".oneHole_iff",
-        *(f"BB6.Agent49.{mod}.{th}" for mod in modules for th in ("checked","never"))
+        *(counter_ns+"."+th for th in ("carry","next","arbitrary","never")),
+        *(f"BB6.Agent49.{mod}.{th}" for mod in modules if mod != COUNTER_MODULE for th in ("checked","never"))
     ])+"\n")
     print(json.dumps(report,indent=2),flush=True)
 
