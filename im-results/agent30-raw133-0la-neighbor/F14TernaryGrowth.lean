@@ -2,7 +2,9 @@ import BinaryGrowthCore
 import F02CorrelatedProof
 
 namespace BB6.Agent30F14Ternary
-open BB6Coverage BB6Coverage.Agent31Pump BB6.Agent13BlankDelay BB6.CorrelatedMacro BB6.TernaryCounter BB6.BinaryGrowthCore
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent19HardRoot
+open BB6Coverage.Agent31Pump BB6.CorrelatedMacro BB6.TernaryCounter BB6.BinaryGrowth
+set_option maxHeartbeats 0
 
 def parent : PartialMachine := forgetHaltRows (literal [
   some ⟨true,true,1⟩, some ⟨false,false,5⟩,
@@ -102,16 +104,18 @@ theorem advance (n : Nat) (ds : List Digit) :
 
 def Inv (z : Z0) : Prop := ∃ n ds, ZEq z (cfg n ds)
 
-theorem never (m : Machine) (hm : Compatible parent m) : NeverHalts m := by
-  apply BB6.Agent10F02Correlated.never_of_section parent Inv m hm
+theorem never (m : Machine) (hm : compatible parent m) : NeverHalts m := by
+  apply BB6.Agent10F02Correlated.never_of_section parent Inv 0 ⟨0,[],[]⟩ rfl _ _ m hm
   · exact ⟨0,[],rfl,stack_blank 2,stack_blank 3⟩
   · intro z hz
     obtain ⟨n,ds,he⟩ := hz
     obtain ⟨k,w,hk,hw,he'⟩ := live_source parent (advance n ds) (z_symm he)
     exact ⟨k,w,hk,hw,n+1,inc ds,he'⟩
 
-theorem cover (b : Nat) : Cover (WeightedBound b) parent :=
-  Cover.leaf (weighted_never parent b never)
+theorem cover (b : Nat) : Cover (WeightedBound b) parent := by
+  apply Cover.leaf
+  intro m hm
+  exact weighted_never b m (never m hm)
 
 #print axioms carry
 #print axioms advance
