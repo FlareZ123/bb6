@@ -40,7 +40,6 @@ theorem zero_prefix {R V c} (h : Pending R V c) (bs : List Bool) :
   have he : pairWeight (0::bs.map tileCount) = 8+16*bs.length := by
     change 0+8+0+pairWeight (bs.map tileCount) = _
     rw [normal_weight]
-    simp
   rw [he] at H
   change Macro ([false,true,false] ++ (pairWord (bs.map tileCount) ++ R))
     (List.replicate 3 true ++ (pairOut (bs.map tileCount) ++ S)) _ at H
@@ -67,8 +66,7 @@ theorem powA_add (m n : Nat) : powA (m+n) = powA m ++ powA n := by
   | succ m ih =>
     rw [show (m+1)+n = (m+n)+1 by omega,powA_succ,ih,powA_succ,List.append_assoc]
 theorem powA_two_right (m : Nat) : powA (m+2) = powA m ++ aw ++ aw := by
-  rw [powA_add]
-  rfl
+  rw [powA_add, show powA 2 = aw ++ aw by rfl, List.append_assoc]
 
 theorem pendingA {R V c} (h : Pending R V c) (m : Nat) :
     Pending (powA m ++ R) (powA m ++ V) (16*m+c) := by
@@ -124,8 +122,10 @@ theorem outer_four {R V c} (h : Pending R V c) (m l : Nat) :
   have h1 : Macro (zw ++ powA m ++ w 3 ++ powA (l+2) ++ R)
       (powA (m+2) ++ w 1 ++ powA (l+1) ++ R) (16*m+27) := by
     rw [powA_two_right m,powA_succ (l+1)]
-    simpa [aw,List.append_assoc,Nat.add_comm,Nat.add_left_comm,Nat.add_assoc] using
-      zeroA (pending33 (w 1 ++ powA (l+1) ++ R)) m
+    have q := zeroA (pending33 (w 1 ++ powA (l+1) ++ R)) m
+    have he : 8+16*m+19 = 16*m+27 := by omega
+    rw [he] at q
+    simpa [aw,List.append_assoc] using q
   have h2 : Macro (powA (m+2) ++ w 1 ++ powA (l+1) ++ R)
       (zw ++ powA (m+1) ++ w 3 ++ aw ++ w 1 ++ powA l ++ R) (16*m+47) := by
     rw [powA_succ l]
@@ -140,7 +140,11 @@ theorem outer_four {R V c} (h : Pending R V c) (m l : Nat) :
     have he : 8+16*(m+1)+19 = 16*m+43 := by omega
     rw [he] at q
     simpa [aw,List.append_assoc] using q
-  have h4 := headA (pending11 (pendingA h l)) (m+2)
+  have h4 : Macro (powA (m+3) ++ w 1 ++ w 1 ++ powA l ++ R)
+      (zw ++ powA (m+2) ++ w 3 ++ powA l ++ V)
+      (16*(m+2+1)+(12+(16*l+c))) := by
+    have q := headA (pending11 (pendingA h l)) (m+2)
+    simpa [List.append_assoc,show m+2+1=m+3 by omega] using q
   have hh := MacroChain.cons h1 (MacroChain.cons h2
     (MacroChain.cons h3 (MacroChain.cons h4 (MacroChain.nil _))))
   have he : (16*m+27)+((16*m+47)+((16*m+43)+
@@ -173,7 +177,10 @@ theorem inner_four {R V c} (h : Pending R V c) (m l : Nat) :
     have he : 16*(m+2)+19 = 16*m+51 := by omega
     rw [he] at q
     simpa [aw,List.append_assoc] using q
-  have h4 := pendingA (pending11 (pendingA h l)) (m+4)
+  have h4 : Pending (powA (m+4) ++ w 1 ++ w 1 ++ powA l ++ R)
+      (powA (m+4) ++ w 3 ++ powA l ++ V)
+      (16*(m+4)+(12+(16*l+c))) := by
+    simpa [List.append_assoc] using pendingA (pending11 (pendingA h l)) (m+4)
   have hh := PendingChain.cons h1 (PendingChain.cons h2
     (PendingChain.cons h3 (PendingChain.cons h4 (PendingChain.nil _))))
   have he : (16*m+19)+((16*m+47)+((16*m+51)+
