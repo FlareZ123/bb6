@@ -188,6 +188,7 @@ def discover(d,s,v,dynamic_out=None):
     known_index_by_row={row:i for i,row in enumerate(known)}
     stats=Counter();maxhalt=0
     dynamic_proofs=[]
+    unresolved=[]
     def visit(row,weight):
         nonlocal maxhalt
         stats['nodes']+=1;mass=weight*25**row.count(-1)
@@ -224,7 +225,13 @@ def discover(d,s,v,dynamic_out=None):
                             # Full children are checked independently by audit_sound.
                             w=['split',key.index(-1),0]
                         elif res is None:
-                            raise RuntimeError(('unresolved sweep',key))
+                            from refined_far import expanded_literal
+                            h,c=expanded_literal(key,learn,rle)
+                            if c is not None:w=['far',c]
+                            else:
+                                unresolved.append(key)
+                                print('unresolved full literal',key,flush=True)
+                                w=['unresolved']
                         else:
                             idx=len(known)+len(dynamic_proofs)
                             dynamic_proofs.append((key,res))
@@ -241,7 +248,11 @@ def discover(d,s,v,dynamic_out=None):
             return ['orbit' if orbit else 'branch',i,[visit(row[:i]+[j]+row[i+1:],weight*(2 if orbit and j>=17 else 1)) for j in range(21 if orbit else 25)]]
         if tag in ('halt','last'):maxhalt=max(maxhalt,w[-1])
         stats[tag]+=1;stats[tag+'_mass']+=mass;return list(w)
-    t=visit(root,1);assert sum(stats[k] for k in ('halt_mass','cycle_mass','last_mass','far_mass','known_mass'))==25**6
+    t=visit(root,1)
+    assert sum(stats[k] for k in ('halt_mass','cycle_mass','last_mass','far_mass','known_mass','unresolved_mass'))==25**6
+    if unresolved:
+        (Path(dynamic_out)/'unresolved.json').write_text(json.dumps(unresolved,indent=2)+'\n')
+        raise RuntimeError(("unresolved complete literals",len(unresolved),unresolved))
     if dynamic_out is not None:
         from dynamic_sweep_bank import write_bank
         prefix=f'Box27Orbit{d:02d}V{v:02d}'

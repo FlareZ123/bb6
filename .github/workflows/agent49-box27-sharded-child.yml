@@ -53,6 +53,15 @@ jobs:
             python "$D/generate_orbit_child.py" "$d" "$s" "$v" "$W/generated" --synthesize 2>&1 | tee "$W/generation.log"
             python "$D/compact_join.py" "$W/generated/Box27Orbit${TARGET:0:2}V${TARGET:3:2}Source.lean"
           fi
+      - name: Preserve incomplete discovery roster
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: box27-unresolved-roster
+          path: |
+            /tmp/sharded-box27/generated/unresolved.json
+            /tmp/sharded-box27/generation.log
+          if-no-files-found: warn
       - name: Partition independent Part source modules by size
         id: plan
         env:

@@ -7,6 +7,9 @@ Keeping the successful descriptor per residual avoids repeating broad searches.
 from return_monoid import return_monoid
 
 HINTS = {
+    # Expanded descendants (not seen by the first-query census).
+    (8,0,11,20,13,13,2,21,11,16,19,10): ("g",26),
+    (8,1,11,18,13,13,2,23,22,0,4,24): ("af",3,12,False),
     # D2/20 fully instantiated obstruction: 26-bit suffix, 297/2456 states, 14287 joint states.
     (8,0,11,20,13,13,2,21,11,16,19,2): ("g",26),
     # D2/20 partial-cylinder generator obstruction: 106/4010 stack states, 8219 joint states.
@@ -288,4 +291,25 @@ def d2_aligned(row,learn):
             for skipzero in (False,True):
                 c=learn(row,aligned_factors(k,m,skipzero),10000)
                 if c is not None:return ("far",f"d2-af{k},{m},{skipzero}"),c
+    return None,None
+
+def expanded_literal(row,learn,rle):
+    """Expensive rescue only for new complete descendants of an unresolved
+    partial cylinder. Do not silently drop any branch if it fails."""
+    if -1 in row or row[6]!=2:return None,None
+    pools=[
+      ("g",lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1)),[(k,) for k in range(12,65,2)]),
+      ("gm",grams_mod,[(k,m) for k in range(1,7) for m in range(2,9)]),
+      ("f",factors,[(k,m) for k in range(1,7) for m in range(1,9)]),
+      ("af",aligned_factors,[(k,m,s) for k in range(1,6) for m in range(8,17) for s in (False,True)]),
+      ("r",rle,[(k,c,m) for k in range(2,9) for c in range(1,9) for m in range(2,7)]),
+      ("count",factor_count,[(k,m,c,s) for k in range(1,4) for m in range(2,9) for c in range(1,4) for s in (0,1)]),
+      ("rf",run_factors,[(k,c,m,True) for k in range(1,5) for c in range(1,4) for m in range(2,7)])]
+    for name,fun,params in pools:
+        for par in params:
+            cert=learn(row,fun(*par),120000)
+            if cert is not None:
+                hint=(name,*par)
+                print("expanded literal solved",tuple(row),hint,flush=True)
+                return ("far","expanded:"+str(hint)),cert
     return None,None
