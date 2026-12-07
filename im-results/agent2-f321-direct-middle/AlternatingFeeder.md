@@ -45,6 +45,20 @@ AlternatingInverse.lean proves candidate_source_iff, without assuming the target
 
 The decidable candidate predicate checks every guard and exact balance, including divisions and phase. Full source closure: [47748187548](https://github.com/FlareZ123/bb6/actions/runs/47748187548). With the uniform bounds, this gives O(k^2) length choices and one reconstructed predecessor per choice (three leading labels). This is an exact structural reduction, not a proof that those predecessors are unreachable.
 
+## Authentic-root cuts
+
+AlternatingLow.lean proves the denominator-free balance 7A+L=16P+7Tz, where L=42k+44+7(c+3+h+6r+b). Thus A>=P and 2^b divides 7A+L. AlternatingResidue.lean recovers a window of any width p<=m by using the odd inverse denominator D: set K=7D(c+3+h)+42k+44+7b+42r. If (D*l+42r*2^b) mod 2^p = K mod 2^p, then 2^p divides 7A+l. This allows inexpensive virtual windows even when b is small. AlternatingRoot.lean proves alternating_root_cut and alternating_root_excluded using authentic Root, existing Far/Equal virtual rejection, and the impossibility of Middle when l is not divisible by four. Accepted [47750430438](https://github.com/FlareZ123/bb6/actions/runs/47750430438).
+
+### One trailing High: logarithmic search
+
+OneTailRoot.lean proves c=1, h=m, A mod 8=0, r mod 4=(k+2) mod 4 for every authentic H^h F^r H M. No bounded experiment or unproved density assertion. Accepted [47750700351](https://github.com/FlareZ123/bb6/actions/runs/47750700351).
+
+For this label D=2^(2r+1)-1. Set q=2r+1 and s=m mod q. The exact inverse implies (44*2^s+42r) mod D = (42k+51) mod D. If B=2^(q-6)>42k+42r+80, write 44*2^s+42r=42k+51+D*v, with 1<=v<=22. If s<q-6, the left side is less than D, impossible. Otherwise B divides both dyadic terms, so comparison of low parts forces 42r+v=42k+51, hence v=9 and 44*2^s=9*2^q, impossible mod 3. Therefore 2^(2r+1)<=64*(42k+42r+80), and the previous linear bound yields 2r+1<=16+j whenever k+1<=2^j. MersenneTail.lean and MersenneRoot.lean: [47751376721](https://github.com/FlareZ123/bb6/actions/runs/47751376721) accepted. This replaces the linear Far-length search by logarithmically many lengths in one residue class, for all k and r.
+
+### Other tail lengths
+
+AlternatingPhase.lean (local Lean accepted) gives the all-length even-anchor phase classification. AlternatingPhaseRoot.lean and TwoTailRoot.lean apply it to the authentic root; source checks submitted. These are necessary cuts, not an assertion that the surviving classes are empty.
+
 ## Remaining work
 
-Root-specific exclusion of these reconstructed anchors; extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
+Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; generalize the Mersenne logarithmic argument to b>1 (denominator 2^(b+2r)-2^b+1), extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
