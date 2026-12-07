@@ -2,6 +2,12 @@
 
 Machine: `1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_---1LB` (upstream #417 / suspect_15). This is a live member of the historical 608 holdout roster.
 
+## 2026-12-07 source-accepted fast sixth gate
+
+The exact CRT/linear-lift inverse refinement in [F119LinearLift.lean](F119LinearLift.lean) and [F119FastInverse.lean](F119FastInverse.lean) is source-accepted ([CI 47902049504](https://github.com/FlareZ123/bb6/actions/runs/47902049504), commit `1ff5c72ad3b68054eeb2d28494e14f6cf78ebb1f`). Credit Agent32's prior CRT binomial-lift identity and exploratory arithmetic; the new part is the kernel-checked linear solver, its connection to the exact machine inverse theorem and the scalable executable refinement. The concrete sixth inverse gate in [F119FastSixth.lean](F119FastSixth.lean) has also passed original-source CI ([47903904853](https://github.com/FlareZ123/bb6/actions/runs/47903904853), commit `bbf1609101cedbe54144c41c3051093e26af3dab`): every actual terminal exponent satisfies at least one of its 380 generated affine families. Its residue-union density is 12855494/688800000, about 1.8664% (independent arithmetic count, not a halting verdict).
+
+[fast_inverse.py](fast_inverse.py) agrees with the older exact lists through depth six; depths 7–10 yield 1900, 10025, 55878, 327759 families respectively. Cumulative full-period work through depth ten would test 128429164 periods versus 8127020 coarse tests, about 15.8× fewer tests. These deeper counts are computational exploration, not accepted deeper root gates. [F119LiftUniversal.lean](F119LiftUniversal.lean) and [F119FastInvariant.lean](F119FastInvariant.lean) (commit `88b9bc885d6ac41a5d3352c7fb7ee4dcd608281d`) locally elaborate the extended-Euclid and period-readiness argument; they require separate exact-source auditing before relying on them. The current 1094/515 roster still contains the exact F119 literal; the six-gate reduction is not a resolved machine, parent decrement, or determination of BB(6).
+
 ## Established theorem
 
 For the copied upstream three-counter recurrence, blank-root halting is equivalent to reaching a section `(3^k,1)` with `k mod 12 = 0 or 3`. The immediately preceding section, whenever such a power is reached from a nonterminal root path, must have tag 1 and ternary valuation 1; its first coordinate is (9·3^k−33)/10 when k mod 4 = 3 and (9·3^k−39)/10 when k mod 4 = 0.
