@@ -20,7 +20,7 @@ abbrev removedParents : List PartialMachine := [p46]
 theorem parent_count34 :
     (baseRoster.filter (fun e => sameTable e.2 p46)).length = 1 := by decide
 theorem parent_id34 :
-    (baseRoster.filter (fun e => sameTable e.2 p46)).map Prod.fst = [46] := by decide
+    (baseRoster.filter (fun e => sameTable e.2 p46)).map Prod.fst = [BB6.Agent12Raw46Canonical37Conditional.raw46Path] := by decide
 theorem parent_root :
     p46 initialSlot = some (some ⟨true,true,1⟩) :=
   BB6.Agent12Raw46Canonical37Conditional.p46_root

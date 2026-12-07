@@ -32,9 +32,9 @@ theorem parent_count35 :
     (baseRoster.filter (fun e => sameTable e.2 p49)).length = 1 := by
   decide
 
-/-- The surviving Canonical35 occurrence must retain the raw identifier 49. -/
+/-- The surviving Canonical35 occurrence must retain the exact Raw49 source path. -/
 theorem parent_id35 :
-    (baseRoster.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by
+    (baseRoster.filter (fun e => sameTable e.2 p49)).map Prod.fst = [BB6.Agent19Raw49Canonical37Membership.raw49Path] := by
   decide
 
 theorem parent_root :

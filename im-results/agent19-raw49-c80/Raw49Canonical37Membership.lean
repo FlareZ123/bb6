@@ -35,9 +35,14 @@ theorem p49_root :
 theorem p49_count38 :
     (BB6.Agent29Raw47AfterRaw112Conditional.baseRoster.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
 
-/-- The unique source-roster occurrence carries the exact raw index 49. -/
+/-- Canonical source keys are paths of Move, not the external JSON row
+    indices. This is the exact Raw49 path, not a numeric label. -/
+def raw49Path : List Move :=
+  path.take 3 ++ [⟨true,true,2⟩]
+
+/-- The unique source-roster occurrence carries the exact Raw49 path. -/
 theorem p49_id38 :
-    (BB6.Agent29Raw47AfterRaw112Conditional.baseRoster.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
+    (BB6.Agent29Raw47AfterRaw112Conditional.baseRoster.filter (fun e => sameTable e.2 p49)).map Prod.fst = [raw49Path] := by decide
 
 /-- Raw49 is distinct from the only parent removed at the Raw47 step. -/
 theorem p49_distinct_p47 : ¬ sameTable p49 p47 := by decide
@@ -47,9 +52,9 @@ theorem p49_distinct_p47 : ¬ sameTable p49 p47 := by decide
 theorem p49_count37 :
     (BB6.Agent29Raw47AfterRaw112Conditional.roster37.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
 
-/-- The surviving Canonical37 occurrence is still raw index 49. -/
+/-- The surviving Canonical37 occurrence retains the exact Raw49 path. -/
 theorem p49_id37 :
-    (BB6.Agent29Raw47AfterRaw112Conditional.roster37.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
+    (BB6.Agent29Raw47AfterRaw112Conditional.roster37.filter (fun e => sameTable e.2 p49)).map Prod.fst = [raw49Path] := by decide
 
 #print axioms p49_literal
 #print axioms p49_root

@@ -33,8 +33,12 @@ theorem p46_count37 :
     (baseRoster.filter (fun e => sameTable e.2 p46)).length = 1 := by
   decide
 
+/-- Exact source path: B0=1RC, C0=0RD, D0=1LD, D1=0LC. -/
+def raw46Path : List Move :=
+  [⟨true,true,2⟩,⟨false,true,3⟩,⟨true,false,3⟩,⟨false,false,2⟩]
+
 theorem p46_id37 :
-    (baseRoster.filter (fun e => sameTable e.2 p46)).map Prod.fst = [46] := by
+    (baseRoster.filter (fun e => sameTable e.2 p46)).map Prod.fst = [raw46Path] := by
   decide
 
 theorem p46_root :
