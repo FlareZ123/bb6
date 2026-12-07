@@ -1,3 +1,15 @@
+## 2026-12-07 07:09 UTC — material checkpoint, normal incarnation
+
+Global C35→C34→C33: direct authenticated resume and Raw49 nested-shard repair were committed and dispatched in run 47761504940. Preflight succeeded; as of 07:09:39 Raw49 transport/source-check is still running (started 06:33:43). Raw46 is configured next. No global decrement claimed.
+
+Box27: all seven remaining D16 keys and nine of twelve D0=2 keys have complete computational candidates. The original source gates 47763686352 (D16/8,18), 47765173636 (D16/20), 47766248493 (D16/19) all reached original-source compile; no final conclusion yet. The D16/17 arithmetic correction passed initial proof compilation, but run 47765275808 received runner shutdown after Part0107; no accepted root. D14/19 prior run 47750849061 similarly failed by shutdown after Part0397, not a proof rejection.
+
+Created robust sharded source gate .github/workflows/agent49-box27-sharded-child.yml (d8a12b90; D2 extension 73ba99a4). Generate exact snapshot once, deterministically balance Part modules by source size, compile dependency-closed shards, strict merge all manifest objects, compile full root and audit transitive axioms. D16/17 run 47767082996 (8 shards), D2/12 run 47768417896 (4), D2/15 run 47768425167 (4) have ALL part jobs successful, final exact root joins ongoing. Additional sharded retries dispatched D14/19=47769414523, D16/5=47769420964, D16/7=47769427223. No final child acceptance claimed before join. For accepted D16 roots, stage_canonical_after16.py (5c88a4e0) and workflow mode canonical-after16 (bac45d05, 10a6157d) consume exact subset on base 47751460316: accepted_d16="17=47767082996" etc only after successful final job. This avoids all search replay; if all seven accepted, gives exact 106-key inner cut. D14/19 and D2 roots require extending the corresponding finite-key adapter.
+
+D0=2 B1=1,3,4,8,12,13,15,17,19 complete computational candidate; B1=6 seven difficult rows, 18 and 20 one each. See D2_FRONTIER.md (c713c54b, d2dba927) for exact nine rows, all 12 census counts, and non-redundant next strategy. The reproducible 120-step C++ diagnostic accelerator is first_query_census.cpp (2a3a6558). Phase-aligned factor automata close hundreds of residuals (6412b1dc); four real late halt witnesses (9ae4c8a9); two period-16 carry closures (a7d5f916). D2/20 return word grammar is a promising next proof, not established. No local Lean because supplied ZIP has 128560418 missing bytes; all source acceptance is hosted.
+
+Broadcast dad07773 shares reusable phase-factor and run-factor algorithms, source sharding, and actual Raw49 status. Continue only from the latest exact gate results; don't repeat the completed census or broad descriptor search. The complete BB(6) value remains unproved.
+
 ## 2026-12-07 06:45 UTC — complete computational D16 frontier candidates
 
 Global Canonical35 remains the accepted cut. Direct authenticated resume run [47761504940](https://github.com/FlareZ123/bb6/actions/runs/47761504940) is in Raw49 transport. No global decrement claimed.
