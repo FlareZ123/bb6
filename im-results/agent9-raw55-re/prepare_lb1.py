@@ -177,7 +177,7 @@ def auto_batch(ids):
     (root/(batch+"Generated.lean")).write_text("\n".join(lines).replace("WeightedBound 55000",f"WeightedBound {branch_bound}")+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
-if batch.startswith(("Raw55RE1Batch","Raw55OLFBatch")) or batch in ("Raw55LB1BatchB","Raw55OLFBatchNew","Raw55OLF1RAFinal","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
+if batch.startswith(("Raw55RE1Batch","Raw55OLFBatch")) or batch in ("Raw55LB1BatchB","Raw55LB1BatchC","Raw55OLFBatchNew","Raw55OLF1RAFinal","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
     auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
     sys.exit(0)
 
