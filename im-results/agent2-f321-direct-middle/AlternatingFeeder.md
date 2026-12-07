@@ -142,7 +142,39 @@ Thus for each arbitrary suffix word and leading label the candidate anchor is un
     7 p_v X + K = (16+7 B(p_v+q_v)C)2^(m-2t),
     K=L/B+7 p_v H0+7 f_v.
 
-For every n<=m-2t, the unique low residue ell in [0,2^n) solving p_v ell = K mod 2^n satisfies 2^n | 7X+ell. Unlike the two-run odd-denominator calculation, this is valid for arbitrarily many alternations and for a final Far block as well as a final High block. The loss of precision depends only logarithmically on k, not on the total word length. The executable lowInverse uses bit lifting and its existence, bounds and uniqueness are proved, not sampled. All nine exported arithmetic declarations are locally kernel-checked with Lean 4.36.0-rc2 against the byte-identical WordAffine blob d22546aaf5f94f971fe15237d082a207f1b3ce3d (standard axioms only). The original-source and authentic-root producer wrapper is the next proof obligation. No actual all-word or root exclusion is asserted.
+For every n<=m-2t, the unique low residue ell in [0,2^n) solving p_v ell = K mod 2^n satisfies 2^n | 7X+ell. Unlike the two-run odd-denominator calculation, this is valid for arbitrarily many alternations and for a final Far block as well as a final High block. The loss of precision depends only logarithmically on k, not on the total word length. The executable lowInverse uses bit lifting and its existence, bounds and uniqueness are proved, not sampled. All nine exported arithmetic declarations are locally kernel-checked with Lean 4.36.0-rc2 against the byte-identical WordAffine blob d22546aaf5f94f971fe15237d082a207f1b3ce3d (standard axioms only). The original-source and authentic-root producer wrappers are now linked below. No actual all-word or root exclusion is asserted.
+
+
+### All-word inverse windows and source cuts (2026-12-07)
+
+[WordDyadicSource.lean](WordDyadicSource.lean) connects the full inverse window and trailing Far bound to literal HighBlock/Guarded; accepted [47765402163](https://github.com/FlareZ123/bb6/actions/runs/47765402163). [WordRootCut.lean](WordRootCut.lean) extends the authentic FE rejection and non-multiple-of-four exclusion to *every* suffix word after stripping its last Far block; corrected source closure [47766511056](https://github.com/FlareZ123/bb6/actions/runs/47766511056). This remains a conditional root cut, not an all-anchor exclusion.
+
+[WordCompose.lean](WordCompose.lean) proves exact composition: for consecutive words u,v, D_v=2^weight(v), p_uv=D_v(p_u-1)+p_v, f_uv=D_v(f_u-s_u)+p_v*s_u+f_v. Once v ends High and weight(v)>=n, the canonical inverse low residue of uv is the canonical residue of v plus 7*s_u modulo 2^n. No earlier prefix information other than its cost survives in that window. This supports a suffix-state rather than whole-history search.
+
+[ScaledVirtual.lean](ScaledVirtual.lean) proves signed inverse windows with arbitrary multiplier mu. For a representation mu*(a+2)+x=2^p X, mu*(d+3)+y=2^p Y, inverse H needs y even and uses (x+y/2+mu,y/2); inverse F needs x divisible by 4 and uses (x/4,y+3x/4+6mu). Actual large-root paths imply weighted acceptance. The sum of absolute low offsets increases by at most |mu| or 6|mu| respectively. This is a finite polynomial-coordinate memoization bound for fixed mu, and avoids making the odd modular inverse astronomical. The explicit source-root producer seeding with mu=7*p_core is still a follow-up.
+
+### Terminal-only legality of short arbitrary words
+
+[WordShortGuard.lean](WordShortGuard.lean), [WordShortSource.lean](WordShortSource.lean), source closure [47769510648](https://github.com/FlareZ123/bb6/actions/runs/47769510648). If both final shifted coordinates are >= B*2^weight(w), B>=8, every preceding H/F guard is forced and the initial shifted coordinates are >=B. Reverse H gives (x'+y'/2-1,y'/2), reverse F gives (x'/4,y'+3x'/4-6). Thus if final Middle coordinates satisfy U,V>=2P, weight(w)+2<=m suffices for exact guarded legality, regardless of alternations. At the dangerous target U=(16P-L)/7, L=42k+44<P, this lower bound follows from Middle. The explicit source proof converts integer maps back to Nat Guarded without unchecked truncation.
+
+For W=C*P, the two Middle conditions are precisely the signs of two affine expressions:
+    lower = (16+7(p+q)C-32p)P+(2p-1)L-7f+7ps-14p >= 0
+    upper = (64p-16-7(p+q)C)P-(4p-1)L+7f-7ps-14p > 0.
+These are respectively 7p(V-U-2) and 7p(3U-V-2). Therefore once the exact integral candidate is reconstructed, in the short-weight region one need not test any individual intermediate guards. This is an exact equivalence for the stated terminal conditions; not a claim that the leading block or root reachability follows automatically.
+
+### Bounded-prefix roster for *all* feeder lengths, including the exponential branch
+
+New stable potential [WordOffset.lean](WordOffset.lean): for every Far-leading word, s>=6, f<=0, s+2<=f+2p. It is preserved by both H and F, starting at (p,q,s,f)=(4,0,6,0). In particular -2<f/p<=0 irrespective of word length, a significant improvement over an offset bound growing with length. For post-leading first coordinate x and second coordinate W, let B=x+W=X+c+3+h (X=r+2 incoming shifted anchor). The exact target gives
+    7pB=16P+7D W-L-7f, D=p+q=2^weight(w).
+Also 4(p-1)>=3D for Far-leading words.
+
+[WordPrefixRoster.lean](WordPrefixRoster.lean), [WordFiniteRoster.lean](WordFiniteRoster.lean), [WordGeneralRoster.lean](WordGeneralRoster.lean) exploit these facts and exact composition. For any Far-leading prefix u with weight(u)>=m+5, let D0=2^weight(u), p0=p_u. For *any* continuation v, even of astronomical length, if 0<=W<=8P and 0<L<P then
+    D0 W <= p0 B, p0(B-3) < D0 W.
+Equivalently B belongs to the three consecutive integers starting at ceil(D0 W/p0). Proof: write E=2^weight(v), E(p0-1)<=p<=E*p0, 4p>=3ED0. From the target and offset bound, B-2<11P. The missing prefix coefficient delta=E*p0-p lies in [0,E]; the residual 16P+7delta(B-2) is <93EP, while 7Ep0>=168EP. This proves the interval of width three by integer multiplication and cancellation, not numerical approximation.
+
+Every longer word has a first prefix crossing m+5 with weight <=m+6. Enumerate all words of weight <=m+6: for short words retain the integer quotient (even nonintegral quotients are harmless overapproximation); for prefixes of weight m+5 or m+6 retain the three candidates. The executable generalFeederSums covers all arbitrary-length suffixes. [WordRosterSource.lean](WordRosterSource.lean) lifts this to the actual SourceInterior and terminal CounterMove phase one, non-Equal target 7R+168k+190=2^(24k+27). It strips the maximal leading H block, includes the empty remainder, and proves h<=m+1 and W=2^h(c+3)<=8P directly from the final rank cap. **No assumption h>=m or bound on Far count is required.** In particular it covers the previous exceptional exponentially many-Far branch. For fixed k and c in {1,2}, every actual feeder's incoming r+2 belongs to sourceAnchorRoster k c. [WordRosterCount.lean](WordRosterCount.lean) proves the list has at most 4(m+2)(Fib(m+9)-1) entries, where Fib(0)=0,Fib(1)=1. This is O(m*phi^m), not O(2^m) or an enumeration of arbitrarily long words; for large k it is still infeasibly large. The source roster is an overapproximation, not a proof of any anchor's actual reachability or the absence of all feeders. General arithmetic and guarded roster compiled in [47771558431](https://github.com/FlareZ123/bb6/actions/runs/47771558431); final literal boundary proof needed independent output indices, corrected at 2239250273e9fc8eee9e5c36363e27ccc90719c5 and combined source/count closure dispatched. Do not mark the literal wrapper source-accepted until the corrected run succeeds.
+
+The next research task is to intersect the bounded-prefix intervals with authentic small-anchor predecessor languages, using saturated suffix cost and signed virtual cuts instead of constructing the exponential roster. Seek symbolic exclusions of whole prefix classes and all-k bounds; do not interpret a finite roster at fixed k as an all-k decision.
 
 ## Remaining work
 
