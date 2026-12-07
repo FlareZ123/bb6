@@ -1,6 +1,6 @@
 # Row 60: unbounded nonhalting via a modular one-stack transformer
 
-Exact literal `1RB1LE1RC0RB0RD1RE1LB0RF1LA0LE---1RA` (F0 hole), frozen OneRE/1LA row 60. **Complete mathematical nonhalting argument, original-source Lean acceptance pending.** All 25 completions are covered by the argument because no F0 query occurs. This is not yet a checked receiving Cover or global decrement. Row 39 remains separate.
+Exact literal `1RB1LE1RC0RB0RD1RE1LB0RF1LA0LE---1RA` (F0 hole), frozen OneRE/1LA row 60. **Original-source Lean theorem and exact weighted receiving leaf accepted.** All 25 completions are covered by the argument because no F0 query occurs. The isolated receiving Cover is accepted; no parent Cover or global decrement is claimed. Row 39 remains separate.
 
 ## 1. Physical section and exact kernels
 
@@ -16,7 +16,7 @@ For an A input with even m require L begins T. For m>=2 define F(m,L)=0^(m-2)1 L
 
 The derivation is direct from A0/B1^m/B0 (m+2 steps), then C1/E1 sweep for g=1, C0/D1/F1 for g=2, or C0/D0/B0/C1/E0 for g>=4. Each rule uses only defined entries and preserves the physical tape, including arbitrary uninspected tails. g=3, even m without a leading T, and m=0 with g<=2 are excluded by the proof below, not declared to halt.
 
-## 2. A five-state right-word language
+## 2. A four-phase right-word language with five block types
 
 For phase s modulo 9, D_s accepts the empty list. A nonempty list (g,n)::W, g>0, is in D_s exactly when (r,n)=((g-s) mod 9,n) appears in the following table and W belongs to the indicated next phase:
 
@@ -92,4 +92,4 @@ The exact blank seed has k=2, L empty, W=a a in D_0. After the above positive re
 
 ## 6. Evidence and proof status
 
-Discovery used one million packet steps, 16 empty-left sections up to m=35, and 272 matching primitive A0 sections. The P/J identities and grammar were checked on 131070 distinct exact encountered P inputs. Those finite checks motivated the proof but are not its logical basis. The finite grammar, structural J definition, and strong induction above supply the unbounded argument. Original-source Lean translation and receiving adapter are the remaining certification tasks. 
+Discovery used one million packet steps, 16 empty-left sections up to m=35, and 272 matching primitive A0 sections. The P/J identities and grammar were checked on 131070 distinct exact encountered P inputs. Those finite checks motivated the proof but are not its logical basis. The finite grammar, structural J definition, and strong induction above supply the unbounded argument. Original-source Lean translation `Raw30OneREOneLAR60.lean`, theorem `BB6.Agent32Raw30OneREOneLAR60.never`, accepted in [run 47850976677](https://github.com/FlareZ123/bb6/actions/runs/47850976677), source `a706ba68d6534f205b023e06638efcfbbb54602c`, artifact `16071679376`, ZIP SHA256 `226ab4fc1cf7ad2745ba289c6317bb406aa23c0f03122e061a31dab19ad6f2df`. The exact weighted leaf adapter imports that pinned proof, checks the table and proves the row-60 Cover in [run 47851461560](https://github.com/FlareZ123/bb6/actions/runs/47851461560), source `d3799d526ad42503821245d044b0ca7dd4dd5e10`, group 11 artifact `16073639772`, ZIP SHA256 `db9f478ea0823fb5598d1725a2571a3d54ba43ea840cf138c5f19b8d0744f9c8`. No parent join is claimed. 
