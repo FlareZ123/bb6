@@ -256,6 +256,7 @@ jobs:
             case "$MOVE:$BOUND" in
               0RA:14413) test "$RESUME_SYMBOLIC" = true; run=47018960411; id=15682230484; sha=4487b7e80020e341b536a0582afc7119830ae5ab2ba9da0ca6c64f12912e29ee ;;
               1RA:14413) run=47528591609; id=15935903818; sha=95f1e0cf732d56a8b8a3ef1f823d477b1d48f1c2ab3ea2ee2210de6e7d6d17ce ;;
+              1RC:14413) run=47879892591; id=16088500743; sha=7ec75f3c647e38d5f2e969660657fb27a1447ce6eb1c98d4cc64ef1742fb4d49 ;;
               1RB:14413) run=47879892591; id=16088150538; sha=5e79ba0dd5592c47cbcd2df4a14f7422882bda2299bbac278d8dfadffa7d6a20 ;;
               1RE:14413) run=47879892591; id=16087980144; sha=bd018460a207c1df669a1361e4344a0fe03c03d6a6c774007a8e8e6a28e3a406 ;;
               1LF:14413) run=47528591609; id=15935693790; sha=40cf82b85dca2d5cef6e069becd57b5f794ce06384bb6432741c90cef8a0b9fe ;;
@@ -362,7 +363,8 @@ jobs:
             if [[ "$SYMBOLIC" == true ]]; then generator=("$d/finish_symbolic.py" "$d/ZeroRB1446.lean" "$d/ZeroRB1624.lean" "$d/ZeroRC19496.lean" "$d/ZeroRD2273.lean" "$d/ZeroRF33200.lean" "$d/OneLAPair.lean" "$d/OneLA17176.lean" "$d/OneLA17181.lean" "$d/OneLA26093.lean" "$d/ZeroLF944.lean" "$d/ZeroLF5240.lean" "$d/ZeroLF5271.lean" "$d/ZeroLF13914.lean" "$d/ZeroLFPair.lean" "$d/ZeroLFRecursion.lean" "$d/ZeroLF5522.lean" "${d}/ZeroLF5598.lean" "$d/OneLF3882.lean" "$d/OneLF3885.lean" "$d/OneLF8080.lean" "$d/OneLF10427.lean" "$d/OneLF11529.lean" "$d/OneLF27883.lean" "$d/OneLF34119.lean" "$d/OneRAAliases.lean" "$d/OneRASweepPair.lean" "$d/OneRAPair.lean" "$d/OneRAFrontierPair.lean" "$d/OneRA23450.lean" "$d/OneRA257Pair.lean" "$d/OneRA264Pair.lean" "$d/OneRA34324.lean" im-results/agent34-f344-f1rd/emit_late.py); fi
             if [[ "$SYMBOLIC" == true && "$MOVE" == 1LF ]]; then generator+=("$d/OneLF8228PDS.json" "$d/emit_8228_pds.py" im-results/agent11-raw56-radix/emit_radix.py im-results/agent32-raw59/emit_rungram.py); fi
             if [[ "$SYMBOLIC" == true && "$MOVE" == 1RE ]]; then generator+=("$d/OneRE5218PDS.zlib.b64" "$d/emit_5218_pds.py" im-results/agent11-raw56-radix/emit_radix.py im-results/agent32-raw59/emit_rungram.py); fi
-            if [[ "$SYMBOLIC" == true && "$MOVE" == 1RB ]]; then generator+=("$d/phase_pds_specs.json" "$d/emit_phase_pds.py" im-results/agent30-raw133-0la-neighbor/pds_descriptor.py im-results/agent30-raw133-0la-neighbor/f17_pushdown.py im-results/agent11-raw56-radix/emit_radix.py im-results/agent32-raw59/emit_rungram.py); fi
+            if [[ "$SYMBOLIC" == true && ( "$MOVE" == 1RB || "$MOVE" == 1RC ) ]]; then generator+=("$d/phase_pds_specs.json" "$d/emit_phase_pds.py" im-results/agent30-raw133-0la-neighbor/pds_descriptor.py im-results/agent30-raw133-0la-neighbor/f17_pushdown.py im-results/agent11-raw56-radix/emit_radix.py im-results/agent32-raw59/emit_rungram.py); fi
+            if [[ "$SYMBOLIC" == true && "$MOVE" == 1RC ]]; then generator+=("$d/OneRC31342.lean"); fi
             provenance=()
             for f in "${generator[@]}"; do provenance+=(--provenance-input "$f"); done
             reuse_manifest="$root/prior/manifest.json"
@@ -405,7 +407,9 @@ jobs:
             else
               python - "$root/data/$MOVE.json" "$root/audit.log" <<'PY'
           import json,subprocess,sys
-          for _,th,_ in json.load(open(sys.argv[1]))['direct'].values():
+          c=json.load(open(sys.argv[1]))
+          for row in list(c['direct'].values())+list(c.get('bounded_direct',{}).values()):
+              th=row[1]
               subprocess.run([sys.executable,'im-results/agent4-raw109/audit_axioms.py',sys.argv[2],th],check=True)
           PY
             fi

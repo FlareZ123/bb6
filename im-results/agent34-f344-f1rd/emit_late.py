@@ -19,10 +19,12 @@ open BB6Coverage BB6.Agent13BlankDelay BB6.Agent46CanonicalCut BB6.Agent1Raw133 
 '''
 order=[]; certmodule={};levels=defaultdict(list)
 direct={int(i):v for i,v in config.get('direct',{}).items()}
+bounded_direct={int(i):v for i,v in config.get('bounded_direct',{}).items()}
 asym={int(i):v for i,v in config.get('asym',{}).items()}
 late={int(i):v for i,v in config.get('late',{}).items()}
 def write(module,body,imports=(),level=0):
-    imports=set(imports)|{'F1OneLEBase'}|{v[0] for v in direct.values()}
+    imports=set(imports)|{'F1OneLEBase'}
+    if not config.get('local_direct_imports'): imports |= {v[0] for v in direct.values()}
     if bound!=7014:imports.add('F1BoundBase')
     (out/(module+'.lean')).write_text(''.join(f'import {m}\n' for m in sorted(imports))+header+body+f'\nend {ns}\n')
     order.append(module);levels[level].append(module)
@@ -34,8 +36,10 @@ for kind,file in [('ngram','ngram.tsv'),('run','run.tsv')]:
 for i,v in asym.items():
     assert i not in certs;certs[i]=('asym',v)
 assert set(certs).isdisjoint(direct) and set(certs).isdisjoint(late) and set(direct).isdisjoint(late)
-assert set(certs)|set(direct)|set(late)==set(range(len(ids))) and len(ids)==config['hard']
+assert set(bounded_direct).isdisjoint(set(certs)|set(direct)|set(late))
+assert set(certs)|set(direct)|set(late)|set(bounded_direct)==set(range(len(ids))) and len(ids)==config['hard']
 for i,v in direct.items():assert tabs[i]==v[2]
+for i,v in bounded_direct.items():assert tabs[i]==v[2] and v[3]<=bound
 for i,(n,q,a,t) in late.items():assert tabs[i]==t and t.count('---')==1 and t[3*(2*q+a):3*(2*q+a)+3]=='---' and n+1<=bound
 
 def cert_asym(i,t,row):
@@ -85,8 +89,11 @@ def render(n,imports,threshold):
         if i in late:
             steps,q,a,_=late[i]
             return f'.closed (.last {steps} ({q}, {str(bool(a)).lower()}))',0
+        if i in bounded_direct:
+            module,theorem,_,cap=bounded_direct[i];imports.add(module);table=theorem.rsplit('.',1)[0]+'.table'
+            return f'.bounded {table} {cap} {theorem}',0
         if i in direct:
-            _,theorem,_=direct[i];table=theorem.rsplit('.',1)[0]+'.table'
+            module,theorem,_=direct[i];imports.add(module);table=theorem.rsplit('.',1)[0]+'.table'
             return f'.bounded {table} 0 (fun m hm => weighted_never 0 m ({theorem} m hm))',0
         imports.add(certmodule[i]);return f'.bounded M{i}.table 0 M{i}.safe',0
     if n.typ==1:return f'.closed (.last {n.n} {ep.slot(n.slot)})',0

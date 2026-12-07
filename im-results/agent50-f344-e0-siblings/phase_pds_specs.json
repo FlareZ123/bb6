@@ -32,5 +32,617 @@
       4255,
       582
     ]
+  },
+  "OneRC3666": {
+    "table": "1RB0RC0LA0RB1LD1RA1LE---1RC0LF1LC1LE",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": true,
+    "counts": [
+      134,
+      88,
+      2326,
+      281
+    ]
+  },
+  "OneRC5808": {
+    "table": "1RB0RC0LA0RD1LD0RB1LE0RD1RC0LF0LC---",
+    "abstract": [
+      "phaseBlocks",
+      6,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      1475,
+      179,
+      18899,
+      1858
+    ]
+  },
+  "OneRC5940": {
+    "table": "1RB0RC0LA0LE1LD0RB1LE0RD1RC0LF0LC---",
+    "abstract": [
+      "phaseBlocks",
+      6,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      1637,
+      202,
+      23430,
+      2072
+    ]
+  },
+  "OneRC8967": {
+    "table": "1RB0RC0LA1LD1LD1RB1LE0RD1RC0LF0LC---",
+    "abstract": [
+      "phaseBlocks",
+      6,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      1637,
+      179,
+      18858,
+      2038
+    ]
+  },
+  "OneRC16249": {
+    "table": "1RB0RC0LA0RF1LD1RD1LE1RA1RC0LE---0LD",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      311,
+      310,
+      8824,
+      749
+    ]
+  },
+  "OneRC16252": {
+    "table": "1RB0RC0LA0RF1LD1RD1LE1RA1RC0LE---1LE",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      308,
+      274,
+      7025,
+      701
+    ]
+  },
+  "OneRC16267": {
+    "table": "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---0LC",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      273,
+      271,
+      6108,
+      643
+    ]
+  },
+  "OneRC16272": {
+    "table": "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---0RD",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      263,
+      312,
+      6670,
+      680
+    ]
+  },
+  "OneRC16274": {
+    "table": "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---1RD",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      308,
+      274,
+      7023,
+      701
+    ]
+  },
+  "OneRC16276": {
+    "table": "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---1LE",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      273,
+      271,
+      6106,
+      643
+    ]
+  },
+  "OneRC16277": {
+    "table": "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---1RE",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      262,
+      312,
+      6681,
+      680
+    ]
+  },
+  "OneRC31007": {
+    "table": "1RB0RC0LA---1LD1RF1LE1RA1RC0LF1LD1LA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      413,
+      70,
+      3842,
+      552
+    ]
+  },
+  "OneRC31308": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LC1RC0LE1LE1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      226,
+      523,
+      11941,
+      856
+    ]
+  },
+  "OneRC35139": {
+    "table": "1RB0RC0LA0RB1LD1RF1LE1RB1RC0LE---1RE",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      867,
+      55,
+      17040,
+      1287
+    ]
+  },
+  "OneRC313420LA": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0LA1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      62,
+      12,
+      1118,
+      80
+    ]
+  },
+  "OneRC313420LC": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0LC1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1090,
+      76
+    ]
+  },
+  "OneRC313420LD": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0LD1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      14,
+      1099,
+      78
+    ]
+  },
+  "OneRC313420LE": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0LE1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1180,
+      76
+    ]
+  },
+  "OneRC313420LF": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0LF1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      61,
+      12,
+      1150,
+      79
+    ]
+  },
+  "OneRC313420RA": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0RA1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      66,
+      12,
+      1165,
+      84
+    ]
+  },
+  "OneRC313420RB": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0RB1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      61,
+      12,
+      1150,
+      79
+    ]
+  },
+  "OneRC313420RC": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0RC1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      60,
+      12,
+      1137,
+      78
+    ]
+  },
+  "OneRC313420RD": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0RD1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      72,
+      12,
+      1140,
+      90
+    ]
+  },
+  "OneRC313420RE": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0RE1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      62,
+      12,
+      1098,
+      80
+    ]
+  },
+  "OneRC313420RF": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE0RF1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      84,
+      12,
+      1114,
+      104
+    ]
+  },
+  "OneRC313421LA": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1LA1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      106,
+      12,
+      1162,
+      126
+    ]
+  },
+  "OneRC313421LC": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1LC1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1088,
+      76
+    ]
+  },
+  "OneRC313421LD": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1LD1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1144,
+      76
+    ]
+  },
+  "OneRC313421LE": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1LE1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1129,
+      76
+    ]
+  },
+  "OneRC313421LF": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1LF1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      60,
+      12,
+      1141,
+      78
+    ]
+  },
+  "OneRC313421RA": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1RA1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1088,
+      76
+    ]
+  },
+  "OneRC313421RB": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1RB1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      61,
+      12,
+      1146,
+      79
+    ]
+  },
+  "OneRC313421RC": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1RC1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1176,
+      76
+    ]
+  },
+  "OneRC313421RD": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1RD1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1134,
+      76
+    ]
+  },
+  "OneRC313421RE": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1RE1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1125,
+      76
+    ]
+  },
+  "OneRC313421RF": {
+    "table": "1RB0RC0LA---1LD1RF1LE1LD1RC1RE1RF1RA",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      58,
+      12,
+      1112,
+      76
+    ]
   }
 }

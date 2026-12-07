@@ -28,6 +28,21 @@ spec = {
         "26414": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD1LE"),
         "26415": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD0LF"),
         "34324": ("OneRAAliases", "1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA")}),
+    "1RC": ("remaining_fresh.json", 14413, {
+        "3666": ("OneRC3666", "1RB0RC0LA0RB1LD1RA1LE---1RC0LF1LC1LE"),
+        "5808": ("OneRC5808", "1RB0RC0LA0RD1LD0RB1LE0RD1RC0LF0LC---"),
+        "5940": ("OneRC5940", "1RB0RC0LA0LE1LD0RB1LE0RD1RC0LF0LC---"),
+        "8967": ("OneRC8967", "1RB0RC0LA1LD1LD1RB1LE0RD1RC0LF0LC---"),
+        "16249": ("OneRC16249", "1RB0RC0LA0RF1LD1RD1LE1RA1RC0LE---0LD"),
+        "16252": ("OneRC16252", "1RB0RC0LA0RF1LD1RD1LE1RA1RC0LE---1LE"),
+        "16267": ("OneRC16267", "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---0LC"),
+        "16272": ("OneRC16272", "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---0RD"),
+        "16274": ("OneRC16274", "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---1RD"),
+        "16276": ("OneRC16276", "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---1LE"),
+        "16277": ("OneRC16277", "1RB0RC0LA1RF1LD1RD1LE1RA1RC0LE---1RE"),
+        "31007": ("OneRC31007", "1RB0RC0LA---1LD1RF1LE1RA1RC0LF1LD1LA"),
+        "31308": ("OneRC31308", "1RB0RC0LA---1LD1RF1LE1LC1RC0LE1LE1RA"),
+        "35139": ("OneRC35139", "1RB0RC0LA0RB1LD1RF1LE1RB1RC0LE---1RE")}),
     "1RB": ("remaining_fresh.json", 14413, {
         "2477": ("OneRB2477", "1RB0RC0LA1RA1LD0RC1LE---1RB0LF0LD1LB"),
         "12230": ("OneRB12230", "1RB0RC0LA1RC1LD1LF1LE1RF1RB0LC---0RB")}),
@@ -87,9 +102,21 @@ late_specs = {
 late = late_specs.get(move, {})
 expected = {i: table for i, (module, table) in proofs.items()}
 expected.update({i: row[3] for i, row in late.items()})
-still_open = {}
+still_open = {
+    "31101": "1RB0RC0LA---1LD1RF1LE0LD1RC0LA1RE1RA",
+    "31337": "1RB0RC0LA---1LD1RF1LE0LD1RC1LE1RE1RA",
+} if move == "1RC" else {}
+bounded_specs = {
+    "31342": ("OneRC31342", "BB6.Agent50OneRC31342.closed", "1RB0RC0LA---1LD1RF1LE1LD1RC1RE---1RA", 14413)
+} if move == "1RC" else {}
+expected_bounded = {i: row[2] for i,row in bounded_specs.items()}
+assert set(expected_bounded).isdisjoint(still_open)
+
 assert set(expected).isdisjoint(still_open)
-assert remaining == {**expected, **still_open}, remaining
+assert remaining == {**expected, **expected_bounded, **still_open}, remaining
+if bounded_specs:
+    c.setdefault('bounded_direct', {}).update(bounded_specs)
+    c['local_direct_imports'] = True
 for i, (module, table) in proofs.items():
     assert i not in c["direct"]
     theorem = f"BB6.Agent50OneRAAliases.Leaf{i}.never" if move == "1RA" else "BB6.Agent50"+module+".never"
@@ -120,10 +147,14 @@ if move == "1RE":
 if move == "1RB":
     from emit_phase_pds import build
     build(out, ["OneRB2477", "OneRB12230"])
+if move == "1RC":
+    from emit_phase_pds import build
+    build(out, [m for m,_ in proofs.values()] + ["OneRC313420LA","OneRC313420LC","OneRC313420LD","OneRC313420LE","OneRC313420LF","OneRC313420RA","OneRC313420RB","OneRC313420RC","OneRC313420RD","OneRC313420RE","OneRC313420RF","OneRC313421LA","OneRC313421LC","OneRC313421LD","OneRC313421LE","OneRC313421LF","OneRC313421RA","OneRC313421RB","OneRC313421RC","OneRC313421RD","OneRC313421RE","OneRC313421RF"])
+    for witness in out.glob("*.witness.json"): shutil.copyfile(witness,data/witness.name)
 if still_open:
     # Preserve the exact accepted leaf bank, adding only literal-table proofs.
     root=c["prefix"]+"SymbolicLeafBank"
-    (out/(root+".lean")).write_text("".join("import "+v[0]+"\n" for v in c["direct"].values())+"\n"+"\n".join("#print axioms "+v[1] for v in c["direct"].values())+"\n")
+    (out/(root+".lean")).write_text("".join("import "+v[0]+"\n" for v in list(c["direct"].values())+list(c.get("bounded_direct",{}).values()))+"\n"+"\n".join("#print axioms "+v[1] for v in list(c["direct"].values())+list(c.get("bounded_direct",{}).values()))+"\n")
     (out/"root.txt").write_text(root+"\n")
     (data/"remaining_symbolic.json").write_text(json.dumps(still_open,indent=2)+"\n")
     print("SYMBOLIC_PARTIAL",move,"new",sorted(proofs),"remaining",still_open,flush=True)
