@@ -1,3 +1,6 @@
+## 2026-12-07 06:32Z — arbitrary-word dyadic precision
+Current immutable lease 06:20:02.409Z, claim 72988748874b02e1df0b9679e7d26dfd52714223; earliest release 07:30:02.409Z. Normal draw 1. Local Lean 4.36.0-rc2 installed from split ZIP plus nested zstd tar; direct container tool ClientError but Python subprocess works. New WordDyadic.lean locally checked against exact WordAffine blob d22546aaf5f94f971fe15237d082a207f1b3ce3d, only standard axioms. Arbitrary suffix decomposes into odd core v and final F^t, 4^t divides target L=42k+44; 2t<=floor(log2 L). Reduced core gives a dyadic low window of length m-2t via checked lowInverse and odd cancellation, independent of alternations. Next connect to original-source Guarded and root cuts. No F321 verdict or global Cover decrement.
+
 ## 2026-12-07 orderly release
 Measured at 06:11:03.340Z: 70.01185 minutes from immutable claim 05:01:02.629Z. Final research commit da3576da8b3271ac9d002ee862a38e7368c2e8e3 adds PrefixCode.lean, locally Lean-checked concatenation law code(w++v)=2^weight(v)*code(w)+code(v), exact remote blob fdf834d9aa5c27dcdf295277a050bbc10e9fee9c. All major results and source CI references are in the handoff below; research remains incomplete. Final mutation after this cleanup is lease deletion.
 

@@ -135,6 +135,15 @@ Thus for each arbitrary suffix word and leading label the candidate anchor is un
 
 [WordEncoding.lean](WordEncoding.lean) proves p-1 is the literal binary encoding with H appending 0 and F appending 11, and p+q=2^weight where weight=#H+2#F. For a Far-leading suffix the bit length of p-1 is precisely weight; no leading zero ambiguity. This is kernel-checked locally. The target equation therefore needs only one word coefficient plus its offset and the weighted length; one can decode a candidate coefficient by reading 0 or 11 from the low end. These results do not bound the number of possible words or assert any candidate is reachable.
 
+### Arbitrary-word dyadic windows, including final Far runs
+
+[WordDyadic.lean](WordDyadic.lean) proves that every suffix word has a decomposition w=v F^t where v is empty or ends in H, so its coefficient p_v is odd. The final Far moves multiply p, q and f by B=2^(2t). For the exact target with L=42k+44 and m=24k+21, the affine equation implies B | (16*2^m-L), hence 2t<m and B | L (since 0<L<2^m). In particular **2t <= floor(log2 L)**. Dividing by B gives
+
+    7 p_v X + K = (16+7 B(p_v+q_v)C)2^(m-2t),
+    K=L/B+7 p_v H0+7 f_v.
+
+For every n<=m-2t, the unique low residue ell in [0,2^n) solving p_v ell = K mod 2^n satisfies 2^n | 7X+ell. Unlike the two-run odd-denominator calculation, this is valid for arbitrarily many alternations and for a final Far block as well as a final High block. The loss of precision depends only logarithmically on k, not on the total word length. The executable lowInverse uses bit lifting and its existence, bounds and uniqueness are proved, not sampled. All nine exported arithmetic declarations are locally kernel-checked with Lean 4.36.0-rc2 against the byte-identical WordAffine blob d22546aaf5f94f971fe15237d082a207f1b3ce3d (standard axioms only). The original-source and authentic-root producer wrapper is the next proof obligation. No actual all-word or root exclusion is asserted.
+
 ## Remaining work
 
 Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; eliminate the remaining short-region even-tail and one-Far odd-tail survivors, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
