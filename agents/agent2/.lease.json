@@ -1,4 +1,6 @@
 {
-  "run_id": "agent2-20261207-canonical-source-seam-2026-12-07T10:00:31.220Z",
-  "claimed_at": "2026-12-07T10:00:31.220Z"
+  "run_id": "agent2-2026-12-07T17:11:43.020Z-draw8-f321-symbolic",
+  "claimed_at": "2026-12-07T17:11:43.020Z",
+  "draw": 8,
+  "mode": "normal"
 }
