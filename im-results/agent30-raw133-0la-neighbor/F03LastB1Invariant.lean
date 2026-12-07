@@ -93,7 +93,7 @@ theorem push_good (w L : List Bool) (m : Nat) (h1 : good 1 L = true)
   have hz := zeros_good (m+1) (rp w.reverse ++ true::true::L)
     hp.1 (hp.2.2.2 h') hp.2.2.1
   rw [pairs_reverse]
-  exact ⟨hz.1,hz.2.1⟩
+  exact ⟨by simpa only [List.append_assoc] using hz.1,by simpa only [List.append_assoc] using hz.2.1⟩
 
 /-- Parsing an eventual-zero word into pairs a1 until the second bit
     of a pair is zero. Blank extension is explicit in the equality. -/
@@ -148,9 +148,9 @@ theorem left_parse (W : List Bool) (h : good 0 W = true) :
   match W with
   | [] => simp [good] at h
   | [false] => simp [good] at h
-  | [true] => exact ⟨[],.s,[],stack_pad [true] 3,by decide⟩
-  | [true,false] => exact ⟨[],.s,[],stack_pad [true,false] 2,by decide⟩
-  | [true,false,false] => exact ⟨[],.s,[],stack_pad [true,false,false] 1,by decide⟩
+  | [true] => exact ⟨[],.s,[],stack_pad [true] 3,⟨rfl,rfl⟩⟩
+  | [true,false] => exact ⟨[],.s,[],stack_pad [true,false] 2,⟨rfl,rfl⟩⟩
+  | [true,false,false] => exact ⟨[],.s,[],stack_pad [true,false,false] 1,⟨rfl,rfl⟩⟩
   | false::false::X => simp [good] at h
   | false::true::X =>
     obtain ⟨ts,e,Y,he,hg⟩ := left_parse X h
@@ -196,6 +196,7 @@ theorem pop_progress (L w Y : List Bool) (h1 : good 1 L = true) :
   | q =>
     have h2 := tokens_run ts (true::false::true::X) V
     have h3 := finish_101 X (tokOutputs ts.reverse ++ V)
+    simp only [termBits,List.cons_append,List.nil_append] at heA
     obtain ⟨d,hd,heD⟩ := run_congr parent _ heA (join0 h2 h3)
     refine ⟨_,d,by omega,join0 hp hd,?_⟩
     apply inv_congr (z_symm heD)
@@ -203,6 +204,7 @@ theorem pop_progress (L w Y : List Bool) (h1 : good 1 L = true) :
   | s =>
     have h2 := tokens_run ts (true::false::false::false::X) V
     have h3 := finish_1000 X (tokOutputs ts.reverse ++ V)
+    simp only [termBits,List.cons_append,List.nil_append] at heA
     obtain ⟨d,hd,heD⟩ := run_congr parent _ heA (join0 h2 h3)
     refine ⟨_,d,by omega,join0 hp hd,?_⟩
     apply inv_congr (z_symm heD)
