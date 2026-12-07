@@ -350,10 +350,11 @@ jobs:
               precompiled+=(--override "$module=$f")
             done < <(find "$root/prior/compiled" -maxdepth 1 -name '*.lean' -print0)
             bank="$(cat "$root/generated/root.txt")"
+            # Pin shared checker modules even when a partial symbolic bank imports F1BoundBase.
+            precompiled+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean)
             if [[ "$bank" == *LeafBank ]]; then
               theorem_args=(--label "raw0-e0-$MOVE-deep-leaf-bank")
             else
-              precompiled+=(--override FastBiDFA=im-results/agent32-raw59/FastBiDFA.lean --override NGramCertificate=im-results/agent1-ngram/NGramCertificate.lean)
               theorem_args=(--label "raw0-e0-$MOVE-closed" --theorem "BB6.Agent50Raw0E0.$NAME.Raw0E0$NAME.closed" --parent-table "1RB0RC_0LA---_1LD---_1LE---_${MOVE}---_------" --weighted-bound "$BOUND")
             fi
             generator=("$d/far_deep.py")
