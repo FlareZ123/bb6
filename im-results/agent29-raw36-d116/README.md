@@ -2,7 +2,11 @@
 
 D1=1LE: `1RB---_1RC---_0RD---_0LD1LE_------_------`. The exact census run 46122807180 artifact 15254289930 (ZIP SHA256 e0ae293da66400f84a3ab41f30a94db16a94ab9d4075f7fcda8ea1d635b34da1) contains 11,864 OPEN keys. Recent transfer 46330162662 succeeded with 7,960 FAR and 3,729 structured candidates; 175 residual. Artifact 15336888829 SHA256 595be5c5121116f98c84e3464b7f01d4a96ed9c1db2768c109b6c000dd6e98c9. Residual run 46330531363 artifact 15338120809 SHA256 5b17bf7dd6364f65c90951c3f7e63c09a58f794198623e2f60a64b6eca650753 found 145 further candidates (including 25 late holes); 30 remained.
 
-**29 of those 30 exact residual keys now have registered checked universal nonhalting theorems; one remains in the bank subtraction.** The [exact bank](manual-extra-d116.json) maps each covered literal to its theorem. [Remaining key](residual-1.txt) is the subtraction from the authenticated residual artifact, not a new census. The [19-key list](residual-19.txt) is the historical pre-pair-growth snapshot. Neither a full D116 Cover nor a Canonical37 decrement is claimed.
+**29 of those 30 exact residual keys now have registered checked universal nonhalting theorems; one remains in the bank subtraction.** The [exact bank](manual-extra-d116.json) maps each covered literal to its theorem. [Remaining key](residual-1.txt) is the subtraction from the authenticated residual artifact, not a new census. The [19-key list](residual-19.txt) is the historical pre-pair-growth snapshot. Neither a full D116 Cover nor a global Canonical decrement is claimed.
+
+## Exact one-premise receiving cut (generated, not source-accepted)
+
+[Preparation run 47810628909](https://github.com/FlareZ123/bb6/actions/runs/47810628909) generated `BB6.Agent7Raw36D116Exact.conditional_exact` at weighted bound 5921 from the authenticated 11,864-leaf census. The only explicit premise is the weighted bound for `1RB---_1RC1RE_0RD1LD_0LD1LE_1RF0LE_0RC0RA`; the remaining 11,863 leaves have supplied certificate sources. The hypothesis passes only through child index 4 (E1=0LE), rather than leaving that entire cylinder open. The leaf uses `externalBound` with exact table equality, and the parent uses `splitBound24`. Artifact 16056171258 (SHA256 `0b7ca32ae07375d68e7dbdf85d21caab3526236c0770ced084a14a2026b8f875`) contains the generated sources and exact missing-key report. The generated source is not itself a Lean acceptance receipt.
 
 ## Arbitrary-tail counter proofs
 
@@ -39,4 +43,4 @@ D1=1LE: `1RB---_1RC---_0RD---_0LD1LE_------_------`. The exact census run 461228
 
 ## Next missing proof
 
-Close the one unregistered exact residual key with a total token invariant, then consume the complete exact bank in the D116 original-source Cover. The original 145 recovered candidate certificates still require their source parent-tree acceptance; the 29 registered checked manual leaves do not establish that acceptance. D116 is the Raw36 D1=1LE direct premise.
+Close the one unregistered exact residual key with a total token invariant, and source-accept the generated one-premise receiving cut. The two tasks can proceed independently; acceptance of the conditional cut would leave only the final literal's weighted bound to discharge. The 29 registered checked manual leaves do not establish acceptance of the remaining generated parent tree. D116 is the Raw36 D1=1LE direct premise.
