@@ -1,0 +1,37 @@
+import F22P110Cycle
+namespace BB6.Agent10F22P110Cycle
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+private theorem entry0 : iterate 10 0 (seed) = some (7,bits "1010000001001001100001001") := by decide +kernel
+private theorem entry10 : iterate 10 7 (bits "1010000001001001100001001") = some (15,bits "00100000100110010000100001001") := by decide +kernel
+private theorem entry20 : iterate 10 15 (bits "00100000100110010000100001001") = some (22,bits "101000000100100001000010001000010001") := by decide +kernel
+private theorem entry30 : iterate 10 22 (bits "101000000100100001000010001000010001") = some (30,bits "00100001000101000100001000010001000110001") := by decide +kernel
+private theorem entry40 : iterate 10 30 (bits "00100001000101000100001000010001000110001") = some (38,bits "0101000100101000001000010001000110001") := by decide +kernel
+private theorem entry50 : iterate 10 38 (bits "0101000100101000001000010001000110001") = some (46,bits "001000001000001001100100010100001") := by decide +kernel
+private theorem entry60 : iterate 10 46 (bits "001000001000001001100100010100001") = some (53,bits "10100000010000010010001010001001001") := by decide +kernel
+private theorem entry70 : iterate 10 53 (bits "10100000010000010010001010001001001") = some (61,bits "0010000010010010010010011001001") := by decide +kernel
+private theorem entry80 : iterate 10 61 (bits "0010000010010010010010011001001") = some (68,bits "10100000010010010010010010001000010001") := by decide +kernel
+private theorem entry90 : iterate 10 68 (bits "10100000010010010010010010001000010001") = some (76,bits "0010000010010010010100010001000100100110001") := by decide +kernel
+private theorem entry100 : iterate 10 76 (bits "0010000010010010010100010001000100100110001") = some (83,bits "101000000100101001000100000100000100110001100101001") := by decide +kernel
+private theorem entry110 : iterate 10 83 (bits "101000000100101001000100000100000100110001100101001") = some (91,bits "00100110010100000100110100010100101001001101001") := by decide +kernel
+private theorem entry120 : iterate 10 91 (bits "00100110010100000100110100010100101001001101001") = some (100,bits "0010011010001001010100010001001010100000100101001") := by decide +kernel
+private theorem entry130 : iterate 10 100 (bits "0010011010001001010100010001001010100000100101001") = some (108,bits "1010000001000100010001001000100000100001001000100101001") := by decide +kernel
+private theorem entry140 : iterate 10 108 (bits "1010000001000100010001001000100000100001001000100101001") = some (116,bits "001000001000100010001000010001000010001000100101001") := by decide +kernel
+private theorem entry150 : iterate 10 116 (bits "001000001000100010001000010001000010001000100101001") = some (123,bits "10100000010001000100110000100100110001000100101001") := by decide +kernel
+private theorem entry160 : iterate 10 123 (bits "10100000010001000100110000100100110001000100101001") = some (131,bits "001000001000100000100110010101010001001000100101001") := by decide +kernel
+private theorem entry170 : iterate 10 131 (bits "001000001000100000100110010101010001001000100101001") = some (138,bits "10100000010001001000110010101010001001000100101001") := by decide +kernel
+private theorem entry180 : iterate 10 138 (bits "10100000010001001000110010101010001001000100101001") = some (146,bits "0010000010000101001010010010010011010000100000100101001") := by decide +kernel
+private theorem entry190 : iterate 10 146 (bits "0010000010000101001010010010010011010000100000100101001") = some (153,bits "101000000100100100010001001001010010000100000100101001") := by decide +kernel
+private theorem entry200 : iterate 10 153 (bits "101000000100100100010001001001010010000100000100101001") = some (161,bits "00100000100100100010001001001010000101001001100000100101001") := by decide +kernel
+private theorem entry210 : iterate 10 161 (bits "00100000100100100010001001001010000101001001100000100101001") = some (168,bits "1010000001001001000100010010000100100100101000000100101001") := by decide +kernel
+private theorem entry220 : iterate 10 168 (bits "1010000001001001000100010010000100100100101000000100101001") = some (176,bits "001000001001001000100010001010000100110000000100101001") := by decide +kernel
+private theorem entry230 : iterate 10 176 (bits "001000001001001000100010001010000100110000000100101001") = some (183,bits "10100000010010010001000100001001100110000000100101001") := by decide +kernel
+private theorem entry240 : iterate 10 183 (bits "10100000010010010001000100001001100110000000100101001") = some (191,bits "0010000010010010001000010010011010000100000100000100101001") := by decide +kernel
+private theorem entry250 : iterate 10 191 (bits "0010000010010010001000010010011010000100000100000100101001") = some (198,bits "101000000100100100010001010010010010100000100000100101001") := by decide +kernel
+private theorem entry260 : iterate 10 198 (bits "101000000100100100010001010010010010100000100000100101001") = some (206,bits "00100000100100100010001010010101000010010010100101001") := by decide +kernel
+private theorem entry270 : iterate 10 206 (bits "00100000100100100010001010010101000010010010100101001") = some (213,bits "1010000001001001000100000101001010000010011000101001") := by decide +kernel
+private theorem entry280 : iterate 10 213 (bits "1010000001001001000100000101001010000010011000101001") = some (221,cyclic) := by decide +kernel
+theorem entry_checked : iterate 290 0 seed = some (221,cyclic) :=
+  (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ (iterate_join _ _ _ _ _ _ _ _ entry0 entry10) entry20) entry30) entry40) entry50) entry60) entry70) entry80) entry90) entry100) entry110) entry120) entry130) entry140) entry150) entry160) entry170) entry180) entry190) entry200) entry210) entry220) entry230) entry240) entry250) entry260) entry270) entry280)
+#print axioms entry_checked
+end BB6.Agent10F22P110Cycle
