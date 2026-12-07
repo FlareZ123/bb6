@@ -43,6 +43,22 @@ elif tag.startswith("RD0E"):
     assert parent in roster,(tag,parent)
     move="0RD"
     key={"e0":e}
+elif tag.startswith("X"):
+    # Exact remaining five-hole cylinder, not an independently normalized TM.
+    # X<e1>_<slot>_<move>, where slots are A0,A1,...,F1 numbered 0..11.
+    e, i, mv = tag[1:].split("_")
+    i = int(i)
+    assert e in ("0LE", "1LE", "1RA", "1RF")
+    assert i == {"0LE":8,"1LE":8,"1RA":1,"1RF":11}[e]
+    assert len(mv)==3 and mv[0] in "01" and mv[1] in "LR" and mv[2] in "ABCDEF"
+    cells = ["1RB","---","1RC","---","0RD","---","1LD","0RE","---",e,"---","---"]
+    assert cells[i]=="---"
+    cells[i]=mv
+    parent="_".join(cells[j]+cells[j+1] for j in range(0,12,2))
+    roster=(IM/"agent25-raw55/Raw55-open.txt").read_text().splitlines()
+    assert roster.count(parent)==1,(tag,parent)
+    move=e
+    key={"extra_slot":i,"extra_move":mv}
 elif tag.startswith("LB1C"):
     # Exact C1 canonical residuals of E1=1LB, distinct from E1=0LB.
     c=tag[4:]
