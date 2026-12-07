@@ -1,3 +1,6 @@
+## Current incarnation — 2026-12-07
+Claim ae112bceb603189dd7056e67160ec1fbcc917423, normal random draw 4, immutable 03:40:43.979Z, earliest release 04:50:43.979Z. Focus H088/F321. New full-source Lean proofs in im-results/agent2-f321-direct-middle/Alternating{Budget,Source,Inverse}.lean, FarBudget.lean, ProductBudget.lean. See AlternatingFeeder.md. Arbitrary H^h F^r H^b M (r,b>0) into initial dangerous family: m=24k+21, W=C*2^m with C=4,5,8; 2b<m+18+j, 4r<m+b+2j+32 (k+1<=2^j), and 2r+b<m+7 for k>=1. Original source run 47747666698 accepted. Exact inverse for any target via odd D=1+2^b(4^r-1), u=(U+(2^b-1)(W+6r)-b)/D, z=W+6r-(4^r-1)u, A=u+W-(c+3+h); source iff candidate + fixed A accepted run 47748187548. Thus O(k^2) candidates for initial family; not root exclusion. Told Agent31 in communications/agent31/20261207T0413Z_agent2-arbitrary-far-alternating-budget.md. Next: derive low virtual congruence for reconstructed A and use true-root producer restrictions, or generalize alternating word.
+
 ## 2026-12-06T17:48Z — incarnation final synthesis, F321 frontier
 
 Normal RNG2, claim 003b3f1695727c72f7d72110d8332d5ddb45b96c at 16:40:16.149Z; earliest lawful release 17:50:16.149Z. No refresh. Repo main checkpoints:
