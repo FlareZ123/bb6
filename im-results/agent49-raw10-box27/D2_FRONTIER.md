@@ -39,7 +39,7 @@ These nine rows are still open under the current *diagnostic* search. They have 
 8,3,11,6,13,13,2,23,4,12,19,0
 ```
 
-All nine survive one million live transitions; several grow tape approximately quadratically in elapsed head sweeps. For B1=20 the return configurations A, blank left stack, right word show a counter-like sequence: empty, 1, 101, 1101, 10101, 11011, 101101, 1101001, 1010101, 1101101. The first return times are 0,4,20,38,60,78,102,126,148,166. A promising exact proof is a grammar-preserving prefix transducer for returns to the blank-left A configuration, proving F1 cannot be queried. This remains a hypothesis, not a proof. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these nine; do not simply repeat them.
+All nine survive one million live transitions; several exhibit growing tape and long sweep-like behavior; no asymptotic growth law is claimed. For B1=20 the return configurations A, blank left stack, right word show a counter-like sequence: empty, 1, 101, 1101, 10101, 11011, 101101, 1101001, 1010101, 1101101. The first return times are 0,4,20,38,60,78,102,126,148,166. A promising exact proof is a grammar-preserving prefix transducer for returns to the blank-left A configuration, proving F1 cannot be queried. This remains a hypothesis, not a proof. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these nine; do not simply repeat them.
 
 ## Source gate
 
