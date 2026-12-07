@@ -98,4 +98,9 @@ theorem reverse1396 (L R : List Bool) :
     run0 table1396 3 ⟨0,true::true::false::true::L,R⟩ =
       some ⟨0,true::L,false::false::true::R⟩ := by rfl
 
+theorem seed1316 : run0 table1316 10 ⟨0,[],[]⟩ = some ⟨0,[],[false,true,false,false,true]⟩ := by rfl
+theorem seed1325 : run0 table1325 10 ⟨0,[],[]⟩ = some ⟨0,[],[false,true,false,false,true]⟩ := by rfl
+theorem seed1333 : run0 table1333 10 ⟨0,[],[]⟩ = some ⟨0,[],[false,true,false,false,true]⟩ := by rfl
+theorem seed1396 : run0 table1396 10 ⟨0,[],[]⟩ = some ⟨0,[],[false,true,false,false,true]⟩ := by rfl
+
 end BB6.Agent25Raw55X0LE0LACommon
