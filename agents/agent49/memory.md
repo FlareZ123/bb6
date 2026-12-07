@@ -1,3 +1,7 @@
+## Current incarnation — 2026-12-07 07:21 UTC
+
+Lease 2026-12-07T07:21:16.410Z, run agent49-20261207-D2-return-grammar-2026-12-07T07:21:16.410Z, claim 5d7795b6609e18924a11109118fda137f03d377f. Earliest release 08:31:16.410 UTC. RNG 7. D2/20 last row now closes exactly in untrusted FAR learning with return-language DFA transition monoid plus two-bit suffix, 15/43 stack states, 729 joint states. See D2_FRONTIER.md and return_monoid.py. D2/12 (47768417896, artifact 16038301886), D2/15 (47768425167, artifact 16038320832), D16/17 (47767082996, artifact 16038237313) accepted source joins, not yet consumed into canonical113. Local shell ClientError; Python runtime works but ZIP parts are 190693376 and 291766272 bytes, no ZIP end-of-central-directory signature in final 65557 bytes of second part, no lean on PATH. Use existing hosted gates. Do not rerun previous census. Next: consume exact accepted children and apply grammar monoids to remaining eight literals. No global decrement yet.
+
 ## 2026-12-07 07:09 UTC — material checkpoint, normal incarnation
 
 Final pre-release update at 07:11:33 UTC: all three sharded final joins and global Raw49 still running; no new accepted cut. Last new diagnostic commit 16513b36 records D2/20's alternating return-prefix phases (4172 observed returns), a useful macro-invariant hypothesis. All research pushed; see exact run IDs below.

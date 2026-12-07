@@ -1,6 +1,6 @@
 # D0=2 exact first-query frontier (2026-12-07)
 
-This is untrusted computational discovery for nine complete candidate children of Box27's accepted canonical113 residual roster. It is not a new accepted source theorem or a global BB(6) decrement. For D0=2 the queried next slot is B1 (index 3); each representative child fixes six of twelve table entries and represents 25^6 physical completions prior to E/F transport.
+This is untrusted computational discovery for ten complete candidate children of Box27's accepted canonical113 residual roster. It is not a new accepted source theorem or a global BB(6) decrement. For D0=2 the queried next slot is B1 (index 3); each representative child fixes six of twelve table entries and represents 25^6 physical completions prior to E/F transport.
 
 ## Reproducible census
 
@@ -19,17 +19,16 @@ Build `first_query_census.cpp` with g++ -O3 -std=c++17. Run `./census 2 3 1 3 4 
 | 17 | 79001 | 15085 | 58748 | 2008 | Complete candidate |
 | 18 | 167176 | 33962 | 118107 | 8420 | One difficult row left |
 | 19 | 99326 | 21143 | 71179 | 3031 | Complete candidate |
-| 20 | 167301 | 46146 | 106075 | 8388 | One difficult row left |
+| 20 | 167301 | 46146 | 106075 | 8388 | Complete candidate |
 
 All 38,522 initial timeout rows were tested with the baseline two-stack FAR pool, then the remaining rows with extended simulation. Phase-aligned factor automata close hundreds of the remaining rows, often with small automata; the descriptor records a bitset of (depth residue, suffix factor) pairs. The exact exceptional hints are saved in refined_far.py; d2_aligned tries the cheap aligned pool only for D0=2. The two late query branches B1=6 and 18 were expanded (25 children each), with all descendants classified. Four B1=6 rows halt at 6537, 5591, 6537, 5758 live steps; the generator's LATE_HALTS table demands exact replay, not an assumed upper bound.
 
 ## Residual rows
 
-These nine rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
+These eight rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
 
 ```
 8,3,11,18,13,13,2,23,4,18,1,0
-8,6,11,20,13,13,2,17,15,22,4,0
 8,24,11,6,13,13,2,17,15,2,4,0
 8,24,11,6,13,13,2,17,15,10,4,0
 8,21,11,6,13,13,2,19,3,7,17,0
@@ -39,10 +38,29 @@ These nine rows are still open under the current *diagnostic* search. They have 
 8,3,11,6,13,13,2,23,4,12,19,0
 ```
 
-All nine survive one million live transitions; several exhibit growing tape and long sweep-like behavior; no asymptotic growth law is claimed. For B1=20 the return configurations A, blank left stack, right word show a counter-like sequence: empty, 1, 101, 1101, 10101, 11011, 101101, 1101001, 1010101, 1101101. The first return times are 0,4,20,38,60,78,102,126,148,166. A promising exact proof is a grammar-preserving prefix transducer for returns to the blank-left A configuration, proving F1 cannot be queried. This remains a hypothesis, not a proof. In 100,000 live steps the exact simulator found 4,172 blank-left A returns: one empty word, one single 1, and 2,085 each beginning 101 and 110. Every nonempty word begins and ends in 1. No observed word contains 000, 1100, or 1111. The strict alternating front-prefix phase is a useful candidate macro-invariant; it must be proved under arbitrary tails, not merely sampled. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these nine; do not simply repeat them.
+All eight remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these eight; do not simply repeat them.
+
+## D2/20: new complete computational candidate using a return-language monoid
+
+The last literal `[8,6,11,20,13,13,2,17,15,22,4,0]` has a closed two-sided FAR certificate with **15 left states, 43 right states and 729 joint states**. Its F1 transition is halt, and the closed reachability set never includes F1. The source checker must still accept the certificate and the complete child partition.
+
+Discovery: the blank-left A return sequence begins empty, 1, 101, 1101, 10101, 11011, 101101, 1101001, 1010101. Infer a small DFA from suffix signatures of the first 30,000 return words (signature of a prefix = observed continuations of length at most eight). The seven live state representatives are empty, 1, 10, 11, 110, 1101, 11010. The inferred complete transition table, with dead state 7, is
+
+```
+0: 7 1
+1: 2 3
+2: 7 1
+3: 4 7
+4: 7 5
+5: 6 1
+6: 2 3
+7: 7 7
+```
+
+All observed return words are accepted by final states 0,1,5. This is finite evidence only. Crucially, one need not prove that the return grammar is correct: use the **entire induced DFA transformation** of each near-to-far stack word, with a two-bit suffix and blank flag, as the abstract stack descriptor. If T_b is the single-symbol state map and f the current word map, pushing b updates to f∘T_b. Existing exact FAR learning saturates push/pop edges and joint machine states independently of the grammar's acceptance condition. Width 0 and 1 fail; width 2 yields the closed certificate above. The descriptor and exact literal hint are tracked in `return_monoid.py` and `refined_far.py`. This is a new reusable route to descriptors when factor/phase heuristics lose grammar-state correlations. It is not a claim that the sampled regular return language is the exact orbit.
 
 ## Source gate
 
-Use workflow agent49-box27-sharded-child.yml with target 02vXX and an appropriate shard count. D0=2 prefix is Box27Orbit02VXX; parent literal is [8,-1,11,B1,13,13,2,-1,-1,-1,-1,-1]. D2/12 and D2/15 sharded gates dispatched in runs 47768417896 and 47768425167; source theorem acceptance is required before claiming a decrement. The other seven complete candidates are ready for targeted hosted gates. Do not start nine fresh full-tree searches simply to duplicate the census.
+Use workflow agent49-box27-sharded-child.yml with target 02vXX and an appropriate shard count. D0=2 prefix is Box27Orbit02VXX; parent literal is [8,-1,11,B1,13,13,2,-1,-1,-1,-1,-1]. D2/12 and D2/15 sharded gates **source-accepted** in runs [47768417896](https://github.com/FlareZ123/bb6/actions/runs/47768417896) and [47768425167](https://github.com/FlareZ123/bb6/actions/runs/47768425167), artifacts 16038301886 and 16038320832. Neither has yet been consumed into the accepted Canonical113 quotient. The other eight complete candidates, including the newly closed D2/20, are ready for targeted hosted gates. Do not start nine fresh full-tree searches simply to duplicate the census.
 
 Important: the compiler shards all originate from one generated source snapshot and verify exact part source hashes; the final join imports all dependency-closed part objects and checks the full original-source bound and transitive axiom audit. Only a successful final join accepts the child.

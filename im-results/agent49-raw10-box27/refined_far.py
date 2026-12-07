@@ -4,7 +4,11 @@ The descriptors are untrusted heuristics. The same two-sided automaton
 certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
+from return_monoid import return_monoid
+
 HINTS = {
+    # D2/20: learned return grammar monoid + 2-bit suffix, 15/43 stack states, 729 joint states.
+    (8,6,11,20,13,13,2,17,15,22,4,0): ("dfa","d2v20",2),
     # Longer phase alignment closes two D0=2/B1=6 carry rows.
     (8,21,11,6,13,13,2,19,3,1,3,0): ("af",2,16,False),
     (8,21,11,6,13,13,2,19,3,11,3,0): ("af",2,16,False),
@@ -253,7 +257,7 @@ def hinted(row,learn,rle):
     hint=HINTS.get(tuple(row))
     if hint is None:return None,None
     kind,*args=hint
-    desc={"gm":grams_mod,"f":factors,"r":rle,"count":factor_count,"af":aligned_factors,"rf":run_factors,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
+    desc={"gm":grams_mod,"f":factors,"r":rle,"count":factor_count,"af":aligned_factors,"rf":run_factors,"dfa":return_monoid,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
     c=learn(row,desc,120000)
     if c is None:raise RuntimeError(("saved descriptor no longer closes",row,hint))
     return ("far","hint:"+str(hint)),c
