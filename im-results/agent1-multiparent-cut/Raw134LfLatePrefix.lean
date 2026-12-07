@@ -21,6 +21,7 @@ def lfTable (a : Move) (c : Option Move) (d : Move) (e : Option Move) (f : Move)
   | (4,true) => e.map some
   | (5,false) => some (some ⟨true,false,5⟩)
   | (5,true) => some (some f)
+  | _ => none
 
 theorem sweepLF (a : Move) (c : Option Move) (d : Move) (e : Option Move) (f : Move)
     (n : Nat) (U R : List Bool) :
