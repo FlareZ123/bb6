@@ -5,6 +5,33 @@ certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
 HINTS = {
+    # D0=2, B1 children: exact exceptional descriptors beyond the aligned pool.
+    (8,18,11,3,13,13,2,9,22,20,4,0): ("f",2,4),
+    (8,18,11,3,13,13,2,9,24,20,4,0): ("f",2,4),
+    (8,20,11,3,13,13,2,9,22,20,4,0): ("f",2,4),
+    (8,20,11,3,13,13,2,9,24,20,4,0): ("f",2,4),
+    (8,20,11,3,13,13,2,13,24,20,4,0): ("f",2,4),
+    (8,24,11,8,13,13,2,17,7,15,4,0): ("f",5,2),
+    (8,14,11,8,13,13,2,19,16,23,17,0): ("f",2,2),
+    (8,16,11,8,13,13,2,23,14,1,17,0): ("gm",4,4),
+    (8,16,11,8,13,13,2,23,14,11,17,0): ("gm",4,4),
+    (8,16,11,8,13,13,2,23,14,21,17,0): ("f",3,4),
+    (8,14,11,8,13,13,2,23,4,21,19,0): ("f",2,2),
+    (8,24,11,13,13,13,2,19,2,13,4,0): ("gm",2,2),
+    (8,22,11,13,13,13,2,19,4,5,20,0): ("gm",3,4),
+    (8,22,11,13,13,13,2,19,4,9,20,0): ("r",6,3,6),
+    (8,24,11,13,13,13,2,19,4,5,20,0): ("gm",5,3),
+    (8,14,11,4,13,13,2,17,1,21,7,0): ("count",1,8,2,0),
+    (8,14,11,4,13,13,2,17,11,21,7,0): ("count",1,8,2,0),
+    (8,14,11,4,13,13,2,17,11,21,19,0): ("count",1,8,2,0),
+    (8,9,11,18,13,13,2,19,1,24,6,0): ("count",2,4,1,0),
+    (8,16,11,6,13,13,2,19,3,21,5,0): ("count",2,6,2,0),
+    (8,21,11,6,13,13,2,19,3,-1,5,0): ("count",2,6,2,0),
+    (8,23,11,6,13,13,2,19,3,17,16,0): ("count",3,5,2,0),
+    (8,23,11,6,13,13,2,19,3,17,17,0): ("count",3,5,1,0),
+    (8,21,11,6,13,13,2,19,16,3,5,0): ("count",2,6,2,0),
+    (8,17,11,6,13,13,2,23,5,-1,3,0): ("count",2,6,2,0),
+    (8,1,11,6,13,13,2,23,3,12,19,0): ("rf",3,1,5,True),
     # D16/5 final two: exact wide suffix closures (1541 and 18946 joint states).
     (8,8,11,18,13,13,16,5,22,-1,4,6): ("g",28),
     (8,8,11,18,13,13,16,5,22,-1,4,8): ("g",38),
@@ -235,4 +262,19 @@ def d16_modular(row,learn):
         for m in range(2,7):
             c=learn(row,grams_mod(k,m),30000)
             if c is not None:return ("far",f"d16-gm{k},{m}"),c
+    return None,None
+
+
+def d2_aligned(row,learn):
+    """Fast targeted phase-factor pool for the D0=2 branch.
+
+    A complete first-query census found hundreds of exact closures in this
+    pool. Use a small joint-state cap; saved exceptional hints are tried first.
+    """
+    if row[6]!=2:return None,None
+    for k in range(1,6):
+        for m in range(2,8):
+            for skipzero in (False,True):
+                c=learn(row,aligned_factors(k,m,skipzero),10000)
+                if c is not None:return ("far",f"d2-af{k},{m},{skipzero}"),c
     return None,None
