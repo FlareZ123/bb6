@@ -96,9 +96,7 @@ theorem scaled_root_window {μ x y : Int} {n p a d : Nat}
           | zero => rw [saccepts]; trivial
           | succ n =>
             have hsc : 2^(n+1+3)=2^(n+3)*2 := by
-              calc
-                2^(n+1+3)*2 = 2^((n+3)+1) := by congr 1 <;> omega
-                _ = 2^(n+1+3) := Nat.pow_succ 2 (n+3)
+              rw [show n+1+3=(n+3)+1 by omega,Nat.pow_succ]
             rw [hsc] at ha hd
             exact ih n (by omega) hr' hv' (by omega) (by omega) (by omega)
 
