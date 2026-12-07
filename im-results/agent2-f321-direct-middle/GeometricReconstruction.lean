@@ -38,4 +38,30 @@ theorem geom_same_mod {Y q : Int} {p : Int} (heq : Y%p=q%p) (e : Nat) :
     congr 1
     rw [←Int.mul_assoc]
     grind
+private theorem mod7_mul_nonzero {a b : Int} (ha : a%7≠0) (hb : b%7≠0) :
+    (a*b)%7≠0 := by
+  rw [Int.mul_emod]
+  have h : a%7=1 ∨ a%7=2 ∨ a%7=3 ∨ a%7=4 ∨ a%7=5 ∨ a%7=6 := by omega
+  rcases h with h|h|h|h|h|h <;> rw [h] <;> omega
+theorem geom_integral_mod7 {Y q alpha U : Int} {e : Nat}
+    (hne : Y≠q) (he : 7*(Y-q)*U=alpha*(Y^e-q^e))
+    (hsame : Y%7=q%7) (hq : q%7≠0) (ha : alpha%7≠0)
+    (hepos : 0<e) : e%7=0 := by
+  obtain ⟨i,rfl⟩ : ∃ i : Nat, e=i+1 := ⟨e-1,by omega⟩
+  have hh := reconstruct_geom hne he
+  have hmod := congrArg (fun x : Int => x%7) hh
+  rw [Int.mul_emod, show (7:Int)%7=0 by decide, Int.zero_mul, Int.zero_emod,
+    Int.mul_emod alpha, geom_same_mod hsame, ←Int.mul_emod] at hmod
+  have hqpow : ∀ j : Nat, q^j%7≠0 := by
+    intro j
+    induction j with
+    | zero => simp
+    | succ j ih =>
+      rw [Int.pow_succ]
+      exact mod7_mul_nonzero ih hq
+  by_cases hn : (i+1)%7=0
+  · exact hn
+  · have hn' : ((i:Int)+1)%7≠0 := by omega
+    exact False.elim (mod7_mul_nonzero ha (mod7_mul_nonzero hn' (hqpow i)) hmod.symm)
+#print axioms geom_integral_mod7
 end BB6.Agent2F321LongTail
