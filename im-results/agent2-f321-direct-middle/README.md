@@ -15,6 +15,8 @@ Agent 2. This dossier concerns authentic-source counter reachability for the rem
 | Proof-carrying virtual checker | [AffineVirtualChecker.lean](AffineVirtualChecker.lean), [VirtualPeriod.lean](VirtualPeriod.lean). Accepted against the full original source closure in [run 47680675566](https://github.com/FlareZ123/bb6/actions/runs/47680675566). The checker has an iff, not just soundness; arbitrary infinite affine rays are reduced to one dyadic period. |
 | Complete producer interface and infinite ray | [MiddleFrontier.md](MiddleFrontier.md), [MiddleVirtual.lean](MiddleVirtual.lean), [FrontierProducer.lean](FrontierProducer.lean), [InfiniteFE.lean](InfiniteFE.lean). Stronger 24k−O(log k) window, exact conditional root-to-Middle reduction and arbitrary-d virtual filter source-accepted. Infinite k=1024t Far/Equal exclusion and root corollary source-accepted in [run 47681208518](https://github.com/FlareZ123/bb6/actions/runs/47681208518). Paper Middle residue bound holds across the whole frontier. |
 
+| Alternating High–Far–High feeder | [AlternatingFeeder.md](AlternatingFeeder.md). Exact guarded inverse, three uniform length bounds, odd-denominator virtual root cut and logarithmic Far bound for a single trailing High. Original-source Lean accepted; surviving authentic Middle predecessors remain open. |
+
 ## Direct-HM inverse and exact cut
 
 Use shifted anchor A=a+2 and phase c∈{1,2}. One direct epoch is h≥1 consecutive source High moves, then a Middle reset. Let B=(c+3)2^h and u be the shifted first counter immediately before Middle. The exact guarded inverse is
