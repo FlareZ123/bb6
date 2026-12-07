@@ -120,12 +120,14 @@ theorem backward (n a b : Nat) (U : List Bool) :
     (by intro X Y; exact leftP X Y) (b+1) (w "0" ++ (rep Q a ++ L)) U
   have h0' : run0 table (5*(b+1)) (A (w "11" ++ stack n a b) U) =
       some (A (w "110" ++ (rep Q a ++ L)) R) := by
-    simpa only [A,stack,L,R,List.nil_append,List.append_assoc] using h0
+    have hh : w "110" = w "11" ++ w "0" := by rfl
+    simpa only [A,stack,L,R,List.nil_append,hh,List.append_assoc] using h0
   have h1 := sweepL table 0 (w "110") [] Q Q 4
     (by intro X Y; exact leftQ X Y) a L R
   have h1' : run0 table (4*a) (A (w "110" ++ (rep Q a ++ L)) R) =
       some (A (w "11011011" ++ rep V (n+1)) (rep Q a ++ R)) := by
-    simpa only [A,L,List.nil_append,List.append_assoc] using h1
+    have hh : w "11011011" = w "110" ++ w "11011" := by rfl
+    simpa only [A,L,List.nil_append,hh,List.append_assoc] using h1
   have h2 : run0 table 9 (A (w "11011011" ++ rep V (n+1)) (rep Q a ++ R)) =
       some (A (w "111" ++ rep V (n+1)) (w "11010" ++ (rep Q a ++ R))) := by rfl
   have h3 : run0 table 6
@@ -181,7 +183,10 @@ theorem phaseCore (n a b k : Nat) (T U : List Bool)
   have h3' : run0 table (8*(n+1)+10)
       (E (rep P (n+1) ++ (w "111011010" ++ (rep Q a ++ (rep P (b+1) ++ U))))) =
       some (cfg (n+1) (a+1) b U) := by
-    simpa only [cfg,rep,List.append_assoc] using h3
+    have e1 : w "111011010" = w "1110" ++ w "11010" := by rfl
+    have e2 : w "11010" = w "110" ++ Q := by rfl
+    have e3 : w "100110" = w "100" ++ w "110" := by rfl
+    simpa only [cfg,rep,e1,e2,e3,List.append_assoc] using h3
   have h := join0 (join0 (join0 h0 h1) h2) h3'
   rw [show 16*n+6*a+8*b+61+k =
     (3*n+2*a+3*b+20)+k+(5*n+4*a+5*b+23)+(8*(n+1)+10) by omega]
@@ -231,7 +236,7 @@ theorem phase5 (n a b : Nat) :
   have he : cfg (n+1) (a+1) (b+2) T0 =
       cfg (n+1) (a+1) b (rep P 2 ++ T0) := by
     unfold cfg
-    rw [show b+2+1=(b+1)+2 by omega,rep_add']
+    rw [show b+2+1=(b+1)+2 by omega,rep_add' P (b+1) 2]
     simp only [List.append_assoc]
   rw [he]
   exact h
