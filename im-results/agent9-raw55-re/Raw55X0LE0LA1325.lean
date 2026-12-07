@@ -22,7 +22,7 @@ def b (x : List Bool) : List Bool := true::false::false::true::false::false::fal
 def c (x : List Bool) : List Bool := false::false::false::false::true::false::false::true::false::false::false::false::true::false::x
 def d (x : List Bool) : List Bool := true::false::false::true::false::false::true::false::false::true::false::false::false::false::true::false::x
 
-theorem prefix {x y : List Bool} (hxy : Ret x y) : Ret (p x) (p y) := by
+theorem liftP {x y : List Bool} (hxy : Ret x y) : Ret (p x) (p y) := by
   obtain ⟨k,hk,h⟩ := hxy
   refine ⟨5+k+3,by omega,?_⟩
   intro L
@@ -68,7 +68,7 @@ theorem safe_prefix (n : Nat) (x : List Bool) (h : Safe n x) :
   | zero => trivial
   | succ n ih =>
     obtain ⟨y,hxy,hy⟩ := h
-    exact ⟨p y,prefix hxy,ih y hy⟩
+    exact ⟨p y,liftP hxy,ih y hy⟩
 
 theorem safe_mono (m n : Nat) (x : List Bool)
     (hle : n ≤ m) (h : Safe m x) : Safe n x := by
@@ -98,8 +98,8 @@ theorem safe_cycles (n : Nat) (x : List Bool) (h : Safe n x) :
     rw [show 4*(n+1)=4*n+4 by omega]
     refine ⟨b x,phaseA x,?_⟩
     refine ⟨p (c x),phaseB x,?_⟩
-    refine ⟨p (d x),prefix (phaseC x),?_⟩
-    exact ⟨p (p (a y)),prefix (phaseD hxy),hh⟩
+    refine ⟨p (d x),liftP (phaseC x),?_⟩
+    exact ⟨p (p (a y)),liftP (phaseD hxy),hh⟩
 
 def r0 : List Bool := [false,false,false,false,true,false,false,true]
 def r1 : List Bool := [true,false,false,true,false,false,true,false,false,true]
@@ -176,7 +176,10 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m := by
     rw [start_embed] at H
     rw [show 10+t=n+(10+t-n) by omega,run_append] at H
     cases he : run m n blank with
-    | none => simp [he] at H
+    | none =>
+      change (run m n blank).bind (run m (10+t-n)) = some (embed z) at H
+      rw [he] at H
+      contradiction
     | some c => rfl
 
 #print axioms safe_cycles
