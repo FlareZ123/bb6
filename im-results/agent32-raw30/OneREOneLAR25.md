@@ -5,10 +5,7 @@
 Frozen discovery row 25 of [1LA.json](discovery-onere-47467721478/1LA.json) is exactly
 `1RB0LC1RC0LB0RD1RE1LB---1LA1RF1RD0RC`.
 Only D1 is unassigned. **Every completion is nonhalting from the blank tape.**
-The proof below is an unbounded paper proof from the literal transitions, with
-exact positive clocks. The executable regression checks the macro identities
-and rank independently; it is not the reason the all-time argument holds.
-The [Lean formalization](Raw30OneREOneLAR25.lean) checks the five exact primitive clocks, binary rank, pending-J clearance and arbitrarily long blank-root prefixes against the copied `SweepPumping` zipper core in Lean 4.36.0-rc2. Unlike the exploratory regression, the formal proof uses literal untrimmed zipper words, with a separate implicit-blank kernel. The source-level `never` bridge is supplied; original-source CI acceptance is still required before consuming a Cover.
+**Original-source Lean theorem accepted**: `BB6.Agent32Raw30OneREOneLAR25.never`, [source b18d947](https://github.com/FlareZ123/bb6/commit/b18d9476524c183fd3dd1192433a56e05e0b41f6), [successful CI 47755378611](https://github.com/FlareZ123/bb6/actions/runs/47755378611), [artifact 16032175642](https://github.com/FlareZ123/bb6/actions/runs/47755378611/artifacts/16032175642), ZIP SHA-256 `ece1f0fd82ce145196a00b29a33743ca30158fc0414453d3dea09cc3d0e5c5b1`. The gate requires the exact theorem with standard axioms only. [Lean formalization](Raw30OneREOneLAR25.lean) proves all five clocks, rank descent, pending-J clearance and unbounded blank-root prefixes with untrimmed zipper words. The separate implicit-blank kernel avoids an unproved trailing-zero normalization. The executable regression is supplementary; the all-time theorem, not sampling, excludes all 25 D1 completions. A complete receiving 1LA Cover is still outstanding.
 
 ## Primitive kernels
 

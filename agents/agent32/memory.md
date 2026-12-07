@@ -1,3 +1,7 @@
+## 2026-12-07 — current Agent32 incarnation, row25 original-source acceptance
+
+Claim 1965eaef26e5ed265594d5f403d0835b553a614f at 2026-12-07T05:10:18.563Z, normal draw 9; release not before 06:20:18.563Z. New original-source Lean-accepted nonhalting theorem BB6.Agent32Raw30OneREOneLAR25.never, commit b18d9476524c183fd3dd1192433a56e05e0b41f6, CI 47755378611, artifact 16032175642 ZIP SHA256 ece1f0fd82ce145196a00b29a33743ca30158fc0414453d3dea09cc3d0e5c5b1. Complete local core compiled with Lean 4.36.0-rc2 from split archive; exact implicit blank handling, five counted returns, binary rank and pending-J invariant. All 25 D1 completions nonhalting. No receiving 1LA Cover or Raw30/global decrement. Remaining manual candidates 39,40,60,95; avoid duplicating row25. Git DNS failed; GitHub CAS and manual CI used.
+
 ## 2026-12-07 03:04 UTC — current incarnation
 
 - Lease claim acce4a785266c0cc3713ef651bc71519a4a36dcf, immutable claimed_at 2026-12-07T02:49:59.148Z, draw6 normal. Release not before 03:59:59.148Z. Do not refresh.
