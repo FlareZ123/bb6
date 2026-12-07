@@ -561,6 +561,9 @@ jobs:
           [[ "$PROOF_ROOT" != *..* ]]
           if [[ "$PREPARATION_PROFILE" == "none" || "$PREPARATION_PROFILE" == "coverage-generators" ]]; then
             test -f "$PROOF_ROOT"
+          elif [[ "$PREPARATION_PROFILE" == "raw134-primitive-late" ]]; then
+            test "$PROOF_ROOT" = "im-results/agent1-multiparent-cut/generated-primitive-late/Raw134PrimitiveLateBank.lean"
+            test -f im-results/agent1-multiparent-cut/generate_raw134_primitive_late.py
           elif [[ "$PREPARATION_PROFILE" == "g16-counted-rules" ]]; then
             case "$PROOF_ROOT" in
               im-results/agent8-g16-stream/G16AllRules.lean|im-results/agent8-g16-stream/G16AllOriginal.lean|im-results/agent8-g16-stream/G16WeightedLeaves.lean) ;;
