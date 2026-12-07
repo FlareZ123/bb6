@@ -2,8 +2,21 @@
 // Exact right stack with suffix-state annotations, regular protective envelope
 // at A/E boundaries. Abstract only the left stack.
 const I=require("./unary_ice.cjs"),G=require("./unary_gate_ice.cjs"),rules=I.rules;
-function build(P){
- const A=G.product(P,"L"),B=G.product(new Set(["$"]),"R");
+// Refine left summary by modular additive weights without capping runs.
+function leftMod(P,mods){
+ const A=G.product(P,"L"),nodes=[],ids=new Map(),go=[];
+ function id(q,z){const k=q+"|"+z.join(",");if(!ids.has(k)){ids.set(k,nodes.length);nodes.push([A.nodes[q][0],A.nodes[q][1],q,z]);go.push(new Map());}return ids.get(k)}
+ const start=id(A.start,mods.map(()=>0));
+ function step(p,x){if(go[p].has(x))return go[p].get(x);const [a,b,q,z]=nodes[p],q2=A.read(q,x);
+  const z2=z.map((v,i)=>{const [m,k]=mods[i];let d=k==="b"?+(x==="b"):k==="l"?+(x==="l"):k==="size"?+(x==="b"||x==="l"):k==="twos"?+(x==="b"&&b===2):k==="odd"?+(x==="b"&&(b===1||b===3||b===5)):0;return (v+d)%m;});
+  const j=id(q2,z2);go[p].set(x,j);return j;}
+ function read(p,w){for(let i=w.length-1;i>=0;i--)p=step(p,w[i]);return p;}
+ const root=read(start,"#"),ctx=[root],seen=new Set(ctx);
+ for(let i=0;i<ctx.length;i++){const p=ctx[i],b=nodes[p][1];for(const x of b===6?"b":b===0?"l":"bl"){const q=step(p,x);if(!seen.has(q)){seen.add(q);ctx.push(q)}}}
+ return {nodes,read,start,root,ctx};
+}
+function build(P,mods=[]){
+ const A=mods.length?leftMod(P,mods):G.product(P,"L"),B=G.product(new Set(["$"]),"R");
  const controls=[],ids=new Map(),edges=[],syms=[],symIds=new Map();
  function sym(c,q){const k=c+"|"+q;if(!symIds.has(k)){symIds.set(k,syms.length);syms.push({c,q});}return symIds.get(k)}
  function annotate(w,q){const u=[];for(let i=w.length-1;i>=0;i--){u.push(sym(w[i],q));q=B.read(q,w[i]);}return [q,u.reverse()]}
@@ -79,12 +92,12 @@ function witness(pds,sat,{maxNodes=200000,maxMs=7000}={}){
  }
 }
 function refine(P,w){let l="",added=0,maxLen=0;for(let i=w.path.length-1;i>=0;i--){const r=rules[w.path[i]];l=I.weakest(l,r.a,r.c);if(l&&!P.has(l)){P.add(l);added++;maxLen=Math.max(maxLen,l.length);}}if(l!==null&&"#".startsWith(l))throw Error("actual path to gateway");return {added,maxLen}}
-function run({maxRounds=1000,maxMs=10000,initial=null}={}){
+function run({maxRounds=1000,maxMs=10000,initial=null,mods=[]}={}){
  const start=Date.now(),P=initial||I.init(true).L,rows=[];
  for(let round=0;round<=maxRounds;round++){
-  const pds=build(P),sat=preStar(pds,{maxMs:maxMs-Date.now()+start});
+  const pds=build(P,mods),sat=preStar(pds,{maxMs:maxMs-Date.now()+start});
   const row={round,left:pds.A.nodes.length,right:pds.B.nodes.length,controls:pds.controls.length,rules:pds.transitions.length,alphabet:pds.syms.length,predicates:P.size,status:sat.status,nfa:sat.states,edges:sat.edges,saturationRounds:sat.round};rows.push(row);
-  if(sat.status==="CLOSED")return {status:"CLOSED",rows,ms:Date.now()-start,certificate:{P:[...P],controls:pds.controls,transitions:pds.transitions,syms:pds.syms,go:sat.go.map(r=>[...r].map(([a,s])=>[a,[...s.keys()]])),sink:sat.sink,start:pds.start,seed:pds.seed}};
+  if(sat.status==="CLOSED")return {status:"CLOSED",rows,ms:Date.now()-start,certificate:{P:[...P],mods,controls:pds.controls,transitions:pds.transitions,syms:pds.syms,go:sat.go.map(r=>[...r].map(([a,s])=>[a,[...s.keys()]])),sink:sat.sink,start:pds.start,seed:pds.seed}};
   if(sat.status!=="BAD_ADMITTED")return {status:sat.status,rows,ms:Date.now()-start,refinement:[...P]};
   const w=witness(pds,sat,{maxMs:maxMs-Date.now()+start});row.depth=w.path?.length;row.witnessNodes=w.nodes;
   if(w.status!=="WITNESS")return {status:w.status,rows,ms:Date.now()-start,refinement:[...P]};
@@ -92,7 +105,7 @@ function run({maxRounds=1000,maxMs=10000,initial=null}={}){
   const r=refine(P,w);Object.assign(row,r);if(!r.added)throw Error("no refinement "+JSON.stringify(w));
  }
 }
-module.exports={build,preStar,witness,refine,run};
+module.exports={leftMod,build,preStar,witness,refine,run};
 if(require.main===module){
  const [maxRounds=1000,maxMs=10000]=process.argv.slice(2).map(Number),s=run({maxRounds,maxMs});
  if(s.certificate)require("fs").writeFileSync("unary-guarded-right-cert.json",JSON.stringify(s.certificate));
