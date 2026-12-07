@@ -28,6 +28,8 @@ spec = {
         "26414": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD1LE"),
         "26415": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD0LF"),
         "34324": ("OneRAAliases", "1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA")}),
+    "1RE": ("remaining_fresh.json", 14413, {
+        "5218": ("OneRE5218PDS", "1RB0RC0LA---1LD1RD1LE1RA1RE0LF1RC0LF")}),
     "1LF": ("remaining_fresh.json", 14413, {
         "3882": ("OneLF3882", "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA"),
         "3885": ("OneLF3885", "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC"),
@@ -108,6 +110,9 @@ cfg.write_text(json.dumps(c,indent=2)+"\n")
 out.mkdir(parents=True,exist_ok=True)
 if move == "1LF":
     from emit_8228_pds import build
+    build(out)
+if move == "1RE":
+    from emit_5218_pds import build
     build(out)
 if still_open:
     # Preserve the exact accepted leaf bank, adding only literal-table proofs.

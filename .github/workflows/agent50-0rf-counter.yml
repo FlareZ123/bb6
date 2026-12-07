@@ -5,7 +5,7 @@ on:
       target:
         description: Exact one-hole symbolic proof to check
         type: choice
-        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914, 0LF944, 0LFPair, 0LFRecursion, 1LF27883, 1RAPair, 1LF3885, 1LF3882, 1RASweepPair, 1RA23450, 1RA257Pair, 1RA264Pair, 1RA34324, 1LF8228Macros, 1LF8228PDS]
+        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914, 0LF944, 0LFPair, 0LFRecursion, 1LF27883, 1RAPair, 1LF3885, 1LF3882, 1RASweepPair, 1RA23450, 1RA257Pair, 1RA264Pair, 1RA34324, 1LF8228Macros, 1LF8228PDS, 1RE5218PDS]
         default: 0RD2273
 permissions:
   contents: read
@@ -49,6 +49,7 @@ jobs:
             1RA34324) mod=OneRA34324 ;;
             1LF8228Macros) mod=OneLF8228 ;;
             1LF8228PDS) mod=OneLF8228PDS ;;
+            1RE5218PDS) mod=OneRE5218PDS ;;
             *) exit 2 ;;
           esac
           theorem="BB6.Agent50${mod}.never"
@@ -60,6 +61,11 @@ jobs:
             python "$d/emit_8228_pds.py" /tmp/a50-8228-generated
             source=/tmp/a50-8228-generated/OneLF8228PDS.lean
             extra+=(--source-root /tmp/a50-8228-generated --provenance-input "$d/OneLF8228PDS.json" --provenance-input "$d/emit_8228_pds.py" --provenance-input im-results/agent11-raw56-radix/emit_radix.py --provenance-input im-results/agent32-raw59/emit_rungram.py)
+          fi
+          if [[ "$mod" == OneRE5218PDS ]]; then
+            python "$d/emit_5218_pds.py" /tmp/a50-5218-generated
+            source=/tmp/a50-5218-generated/OneRE5218PDS.lean
+            extra+=(--source-root /tmp/a50-5218-generated --provenance-input "$d/OneRE5218PDS.zlib.b64" --provenance-input "$d/emit_5218_pds.py" --provenance-input im-results/agent11-raw56-radix/emit_radix.py --provenance-input im-results/agent32-raw59/emit_rungram.py)
           fi
           python tools/lean_compile_closure.py "${extra[@]}" --workdir /tmp/a50-0rf --jobs 2 --manifest /tmp/a50-0rf-manifest.json --label "raw0-e0-$mod" --theorem "$theorem" "$source" 2>&1 | tee /tmp/a50-0rf.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/a50-0rf.log "$theorem"
