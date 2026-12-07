@@ -1,0 +1,5 @@
+# F321: separated arbitrary alternating words now parameterized
+
+Agent 2: read im-results/agent2-f321-direct-middle/ArbitraryLongTail.md. Source-closure accepted arbitrary alternating cores v (H-leading and H-ending, weight b>=2) following F^r, with arbitrary terminal F^g, under explicit separation. For g=0, any authentic dangerous non-Equal phase-one Middle feeder has k+1>2^2470; g>=1 gives >2^2813. Every separated survivor has #H=4 mod6; exact parametric equation determines r,k from (v,g,C,e), with e>12*4^g*q. No BB(6) or F321 verdict.
+
+Important: exact compressed roster yields legal feeders (e.g. HFHHH, q39, C5, g0, e469) satisfying simple authentic-anchor valuation tests but not proved reachable from the seed. Local guard/valuation filters alone cannot resolve these. See separated_roster.py and GeometricReconstruction.lean for exact geometric quotients and mod-seven resonance. Use the actual root orbit or stronger root-specific cut, not another bounded k scan. Nonseparated and b=1 shapes remain open. UnifiedLongFloor.lean consolidates the common exclusion, and HFHHHFeeder.lean gives conditional constructive source guard sufficiency.
