@@ -1,3 +1,6 @@
+## 2026-12-07 06:13 UTC — direct Canonical35 resume
+Current lease claimed 06:01:51.736 UTC (d6185570), RNG 8 normal; earliest release 07:11:51.736 UTC. Global Canonical35 accepted (47708579119). Raw49 continuation 47729840047 failed before kernel replay because the 19 artifact wrappers contain nested raw49children import roots. Fixed exact wrapper mapping and ordering (a033ead6), added authenticated direct C35 resume (62f9128b), ten regression fixtures (66bc311d), existing workflow input (5feb02ac). Dispatched 47761504940, exact C36 and C35 artifact pins from 47708579119, Raw49 and Raw46 enabled. Dossier updated f99ff895; do not claim decrement before source gates. Local Lean ZIP explicitly missing 128560418 bytes, no executable available; use CI. While global CI runs investigate last D16/17 F0-hole row [8,22,11,20,13,13,16,17,7,4,-1,18]; four other hard rows already addressed. Preserve memory and check actual clock after checkpoints.
+
 
 ## 2026-12-07 05:03 UTC — accepted Canonical113, additional residual mathematics
 
