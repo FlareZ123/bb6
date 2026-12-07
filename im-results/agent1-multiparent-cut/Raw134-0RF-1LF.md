@@ -15,3 +15,34 @@ Parent table `1RB---1RC---0RD---1RE---0RF---1LF---`, six holes, cut 6, first que
 The same local scanner/basic bank on 1LA: 29,366 splits, 171,930 last-hole, 479,157 cycles, 24,332 opens. 24,081 basic FAR and 251 hard. One later query at 60,683; 250 horizon at 1M. On 1LB: 25,988 splits, 126,966 last-hole, 451,235 cycles, 19,524 opens. 10,022 basic FAR, 9,374 late-state, 128 hard; 3 later queries (17,506, 18,858, 157,801), 125 horizon at 1M. These are exploratory candidates, not Lean accepted.
 
 Reproduction: use existing discover.cpp/side_scan.hpp and `generate_late_state_far.py` (basic mode, bound 1000000) with the literal F0 substitutions at limit 15000, cut/depth 6, no targets, depth-boundary scanning enabled. Run the same scanner on the 341/251/128 residuals at limit 1000000; recursively expand only observed first queries. No global decrement.
+
+## Extended discovery checkpoint
+
+Extended block-RLE resolved 262 of 317 horizon cases, and 46 further forward block-FAR recipes left nine horizon cases. Among 82 horizon descendants of the five late C1 parents, 76 now have reflected width-six, runs-five, cap-two, modulus-one candidates. These are appended to the LF bank (indices 46–121). Six remain; none of the five late two-hole parents is entirely discharged yet. All candidates need source acceptance.
+
+Nine original horizon residuals:
+
+```
+1RB1LA1RC0LB0RD0LB1RE1LB0RF---1LF1RA
+1RB1LA1RC0LB0RD1RD1RE1LB0RF---1LF1RA
+1RB1LA1RC0LB0RD0LA1RE0LD0RF---1LF1RA
+1RB1LA1RC0LB0RD0LC1RE0LD0RF---1LF1RA
+1RB1LA1RC0LB0RD---1RE1RD0RF1RD1LF1RA
+1RB1LA1RC0LB0RD---1RE1RD0RF1LD1LF1RA
+1RB1LD1RC0LB0RD0LB1RE1LB0RF---1LF1RA
+1RB1LD1RC0LB0RD1RD1RE1LB0RF---1LF1RA
+1RB---1RC0LC0RD0LD1RE0LB0RF1RA1LF1RD
+```
+
+Six late descendants:
+
+```
+1RB1LA1RC0LB0RD0LB1RE1LA0RF---1LF1RA
+1RB1LA1RC0LB0RD0LB1RE1RA0RF---1LF1RA
+1RB1LA1RC0LB0RD0LB1RE1LE0RF---1LF1RA
+1RB1LD1RC0LB0RD0LB1RE1LA0RF---1LF1RA
+1RB1LA1RC0LB0RD0LB1RE1RA0RF---1LF1LC
+1RB1LA1RC0LB0RD0LF1RE1RA0RF---1LF1LC
+```
+
+Wider forward search and 200k–800k seeded search found no further candidates among these 15. Do not equate timeouts with nonhalting.
