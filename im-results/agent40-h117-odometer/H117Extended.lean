@@ -1252,74 +1252,74 @@ theorem aStep_shape (p q : Phase) (c d : Nat) (t o : Token)
     by_cases hc : 2 ≤ c
     · simp [aStep,hc] at h
       obtain ⟨rfl,rfl,rfl⟩ := h
-      simp [phaseNext,wt,wt_down,offset]
+      (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
     · simp [aStep,hc] at h
   case P.A =>
     by_cases hc : 1 ≤ c
     · simp [aStep,hc] at h
       obtain ⟨rfl,rfl,rfl⟩ := h
-      simp [phaseNext,wt,wt_down,offset]
+      (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
     · simp [aStep,hc] at h
   case P.B =>
     by_cases hc : 1 ≤ c
     · simp [aStep,hc] at h
       obtain ⟨rfl,rfl,rfl⟩ := h
-      simp [phaseNext,wt,wt_down,offset]
+      (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
     · simp [aStep,hc] at h
   case P.Z =>
     by_cases hc : 1 ≤ c
     · simp [aStep,hc] at h
       obtain ⟨rfl,rfl,rfl⟩ := h
-      simp [phaseNext,wt,wt_down,offset]
+      (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
     · simp [aStep,hc] at h
   case X.Z =>
     by_cases hc : 1 ≤ c
     · simp [aStep,hc] at h
       obtain ⟨rfl,rfl,rfl⟩ := h
-      simp [phaseNext,wt,wt_down,offset]
+      (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
     · simp [aStep,hc] at h
   case N.Z =>
     by_cases hc : 1 ≤ c
     · simp [aStep,hc] at h
       obtain ⟨rfl,rfl,rfl⟩ := h
-      simp [phaseNext,wt,wt_down,offset]
+      (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
     · simp [aStep,hc] at h
   case H.A =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case H.B =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case Y.A =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case Y.B =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case Y.Z =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case X.A =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case X.B =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case N.A =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
   case N.B =>
     simp [aStep] at h
     obtain ⟨rfl,rfl,rfl⟩ := h
-    simp [phaseNext,wt,wt_down,offset]
+    (try rw [wt_down]) <;> simp [phaseNext,wt,offset]
 
 theorem aScan_shape (ts os : List Token) (p q : Phase) (c d : Nat)
     (h : aScan p c ts = some (q,d,os)) :
@@ -1365,7 +1365,7 @@ theorem aScan_split (xs ys os : List Token) (p q : Phase) (c d : Nat)
         obtain ⟨q',d',os'⟩ := v
         simp [aScan,h₁,h₂] at h
         obtain ⟨rfl,rfl,rfl⟩ := h
-        obtain ⟨p'',c'',pre,post,hp,hpost,hos⟩ := ih p' c' os' h₂
+        obtain ⟨p'',c'',pre,post,hp,hpost,hos⟩ := ih os' p' c' h₂
         exact ⟨p'',c'',o::pre,post,by simp [aScan,h₁,hp],hpost,by simp [hos]⟩
 
 theorem height_append (xs ys : List Token) : height (xs ++ ys) = height xs + height ys := by
