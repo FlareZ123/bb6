@@ -132,4 +132,44 @@ theorem shadowOK_binary_bands (q : RecoveryMode) (s n : Nat) (y : Int)
 
 #print axioms shadowOK_binary_bands
 
+
+/-- The arithmetic bands give an actual successful compressed epoch.
+The mixed prefix is entirely summarized by its carry and staircase;
+no assumption on the intermediate guards is needed here. -/
+theorem spineStep_binary_bands (c : SpineRoot) (hv : c.cut.valid)
+    (ts : List ExtendedToken) (s n : Nat)
+    (he : (c.cut.head::c.cut.rest)++aExceptionBits 0 c.exp=ts++aExceptionBits s n)
+    (hn : 6≤n)
+    (hs : 2<s+(prefixSummary .c0 ts).carry)
+    (hb : let t := s+(prefixSummary .c0 ts).carry-2
+          t<2^(n-4) ∨ (2^n<8*t ∧ 20*t<3*2^n))
+    (hy : -(2:Int)^(n-4)≤(prefixSummary .c0 ts).stair.maxInput (-2*(c.cut.debt:Int)))
+    (hy0 : (prefixSummary .c0 ts).stair.maxInput (-2*(c.cut.debt:Int))≤0) :
+    ∃ c', spineStep c=some c' := by
+  dsimp only at hb
+  have hf : s+(prefixSummary .c0 ts).carry<2^n := by
+    have H : (2:Nat)^(n-4)≥4 := by
+      exact Nat.pow_le_pow_right (n:=2) (i:=2) (by decide) (by omega)
+    have hP : (2:Nat)^n=16*2^(n-4) := by
+      rw [show n=n-4+4 by omega,Nat.pow_add]; simp; omega
+    rcases hb with h|⟨h,h'⟩ <;> rw [hP] at * <;> omega
+  have H := shadowOK_binary_bands (prefixSummary .c0 ts).mode
+    (s+(prefixSummary .c0 ts).carry) n _ hn hs hb hy hy0
+  have hOK := (shadowOK_prefixSummary_iff .c0 ts s n (-2*(c.cut.debt:Int)) hf).2 H
+  rw [← he] at hOK
+  have hE : ∃ a,c.eval=some a ∧ a.error=0 := by
+    unfold SpineRoot.eval
+    rw [outputClose_zero_iff]
+    unfold shadowOK at hOK
+    have Hs := outputFinish_shadow (.stable .c0) ((c.cut.head::c.cut.rest)++aExceptionBits 0 c.exp) ⟨[],0,-2*(c.cut.debt:Int)⟩
+    rw [← Hs] at hOK
+    exact hOK
+  obtain ⟨a,ha,hzero⟩ := hE
+  obtain ⟨us,t,hu,hfixed⟩ := c.eval_frozenBase hv ha
+  have hrev : a.tokens.reverse=t::us.reverse := by simp [hu,List.reverse_append]
+  unfold spineStep
+  simp [ha,hzero,hrev]
+
+#print axioms spineStep_binary_bands
+
 end H013Separator
