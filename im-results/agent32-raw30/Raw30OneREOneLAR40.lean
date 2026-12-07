@@ -277,7 +277,7 @@ theorem arbitrary : ∀ k : Nat, ∃ t y, k ≤ t ∧ Reach table t ⟨0,[],[]�
   induction k with
   | zero =>
     exact ⟨10,Y [0] [],by decide,exactReach (show run0 table 10 ⟨0,[],[]⟩=some (Y [0] []) by rfl),
-      Good.y _ _ (by decide)⟩
+      Good.y _ _ (by rfl)⟩
   | succ k ih =>
     obtain ⟨t,x,ht,hr,hg⟩ := ih
     obtain ⟨n,y,hn,hs,hy⟩ := goodReturn hg
