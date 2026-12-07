@@ -1,0 +1,72 @@
+name: Raw30 exact OneRE OneLA manual and late leaves
+run-name: "Raw30 OneLA leaves source=${{ inputs.source_ref }}"
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  leaf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [0,1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Install exact Lean toolchain
+        run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check literal-bound leaves
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_NUM_THREADS: 1
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          w=/tmp/raw30-la
+          d=im-results/agent32-raw30
+          mkdir -p "$w/deps" "$w/accepted"
+          gh api repos/FlareZ123/bb6/actions/artifacts/15220979453/zip > "$w/deps.zip"
+          echo '834d12300be226cdbcd3d47a8592d00ba973dfef4500a2b8ec2c6fc48b3d43a2  '"$w/deps.zip" | sha256sum -c -
+          unzip -q "$w/deps.zip" -d "$w/deps"
+          cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
+          cp im-results/agent24-raw45/Raw45PadZipper.lean "$w/"
+          cp "$d/"Raw30OneREOneLA{Counter,R25,R33,R41,R67,R95,LateCore}.lean "$d/emit_onere_1LA_leaves.py" "$d/discovery-onere-47467721478/1LA.json" "$w/"
+          cd "$w"
+          export LEAN_PATH=.:deps
+          lean -o SweepPumping.olean SweepPumping.lean
+          lean -o Raw30OneREOneLAR33.olean Raw30OneREOneLAR33.lean
+          if [[ "$GROUP" == 0 ]]; then
+            lean -o Raw45PadZipper.olean Raw45PadZipper.lean
+            for mod in Counter R25 R41 R67 R95; do
+              lean -o "Raw30OneREOneLA$mod.olean" "Raw30OneREOneLA$mod.lean"
+            done
+          else
+            lean -o Raw30OneREOneLALateCore.olean Raw30OneREOneLALateCore.lean
+          fi
+          python3 emit_onere_1LA_leaves.py 1LA.json "$GROUP"
+          : > accepted/manifest.tsv
+          while read -r table mod ns kind; do
+            lean -s 262144 -o "$mod.olean" "$mod.lean" 2>&1 | tee "accepted/$mod.log"
+            grep -F "'$ns.cover' depends on axioms:" "accepted/$mod.log"
+            ! grep -Eq 'sorryAx|native_decide|error:' "accepted/$mod.log"
+            cp "$mod.lean" "$mod.olean" accepted/
+            echo "$table $mod $ns $kind" >> accepted/manifest.tsv
+          done < expected.manifest
+          diff -u expected.manifest accepted/manifest.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-OneREOneLA-leaf-group-${{ matrix.group }}
+          path: /tmp/raw30-la/accepted/
+          retention-days: 30
