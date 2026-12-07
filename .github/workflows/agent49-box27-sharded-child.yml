@@ -1,0 +1,219 @@
+name: Agent 49 Box27 sharded exact child source gate
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Exact child with a complete discovery candidate"
+        type: choice
+        options: ["14v19", "16v05", "16v07", "16v08", "16v17", "16v18", "16v19", "16v20"]
+        required: true
+      shards:
+        description: "Independent source-compilation shards (2-16)"
+        type: number
+        default: 8
+permissions:
+  contents: read
+  actions: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      artifact: ${{ steps.plan.outputs.artifact }}
+      prefix: ${{ steps.plan.outputs.prefix }}
+      d: ${{ steps.plan.outputs.d }}
+      v: ${{ steps.plan.outputs.v }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact prior D14/19 residual roster
+        if: ${{ inputs.target == '14v19' }}
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46291205524
+          name: raw10-box27-d14v19-residual-roster
+          path: /tmp/sharded-box27/residuals
+      - name: Generate the exact source once
+        env:
+          TARGET: ${{ inputs.target }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/sharded-box27
+          mkdir -p "$W/generated"
+          [[ "$TARGET" =~ ^(14v19|16v(05|07|08|17|18|19|20))$ ]]
+          if [[ "$TARGET" == 14v19 ]]; then
+            python "$D/generate_14v19_complete.py" "$W/residuals" "$W/generated" 2>&1 | tee "$W/generation.log"
+          else
+            v=$((10#${TARGET:3:2}))
+            python "$D/generate_orbit_child.py" 16 7 "$v" "$W/generated" --synthesize 2>&1 | tee "$W/generation.log"
+            python "$D/compact_join.py" "$W/generated/Box27Orbit16V${TARGET:3:2}Source.lean"
+          fi
+      - name: Partition independent Part source modules by size
+        id: plan
+        env:
+          TARGET: ${{ inputs.target }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          w = Path('/tmp/sharded-box27')
+          d, v = map(int, os.environ['TARGET'].split('v'))
+          prefix = f'Box27Orbit{d}V{v:02d}'
+          n = int(os.environ['SHARDS'])
+          assert 2 <= n <= 16
+          parts = sorted((w/'generated').glob(prefix+'Part*.lean'))
+          assert len(parts) >= n
+          assert (w/'generated'/(prefix+'Source.lean')).is_file()
+          # Largest source first gives a cheap deterministic cost-balancing heuristic.
+          groups = [[] for _ in range(n)]
+          loads = [0]*n
+          for p in sorted(parts, key=lambda x: (-x.stat().st_size, x.name)):
+              i = min(range(n), key=lambda x: (loads[x], x))
+              groups[i].append(p.name)
+              loads[i] += p.stat().st_size
+          plan = {'prefix':prefix, 'groups':groups, 'bytes':loads,
+                  'files':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                           for p in sorted((w/'generated').glob('*.lean'))}}
+          (w/'generated'/'shard-plan.json').write_text(json.dumps(plan,indent=2)+'\n')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('matrix='+json.dumps(list(range(n)))+'\n')
+              f.write(f'prefix={prefix}\nd={d}\nv={v}\n')
+              artifact = 'raw10-box27-child'+os.environ['TARGET']+('-complete' if d==14 else '')
+              f.write('artifact='+artifact+'\n')
+          print('Parts:',len(parts),'bytes per shard:',loads)
+          PY
+      - name: Upload single exact generated source snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: box27-sharded-generated
+          path: |
+            /tmp/sharded-box27/generated/
+            /tmp/sharded-box27/generation.log
+          if-no-files-found: error
+  compile-parts:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJSON(needs.generate.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: box27-sharded-generated
+          path: /tmp/sharded-box27
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/sharded-box27/old
+      - name: Compile independent exact part sources
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/sharded-box27
+          python im-results/agent13-coverage/unpack.py
+          for part in '' 03 22 23 24; do python "$D/generate_slice${part}.py"; done
+          python - <<'PY' > "$W/roots.txt"
+          import hashlib,json,os
+          from pathlib import Path
+          w=Path('/tmp/sharded-box27/generated')
+          plan=json.loads((w/'shard-plan.json').read_text())
+          for name,digest in plan['files'].items():
+              assert hashlib.sha256((w/name).read_bytes()).hexdigest()==digest, name
+          for name in plan['groups'][int(os.environ['SHARD'])]:
+              print(w/name)
+          PY
+          mapfile -t roots < "$W/roots.txt"
+          (( ${#roots[@]} > 0 ))
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --provenance-input "$W/generated/shard-plan.json" "${roots[@]}" 2>&1 | tee "$W/lean.log"
+      - name: Upload completed dependency-closed part objects
+        uses: actions/upload-artifact@v4
+        with:
+          name: box27-part-shard-${{ matrix.shard }}
+          path: /tmp/sharded-box27/closure/
+          if-no-files-found: error
+  join:
+    needs: [generate, compile-parts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: box27-sharded-generated
+          path: /tmp/sharded-box27
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: box27-part-shard-*
+          path: /tmp/sharded-box27/shards
+          merge-multiple: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/sharded-box27/old
+      - name: Merge exact checked shards and compile original source theorem
+        env:
+          PREFIX: ${{ needs.generate.outputs.prefix }}
+          D0: ${{ needs.generate.outputs.d }}
+          V: ${{ needs.generate.outputs.v }}
+          ARTIFACT: ${{ needs.generate.outputs.artifact }}
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/sharded-box27
+          python im-results/agent13-coverage/unpack.py
+          for part in '' 03 22 23 24; do python "$D/generate_slice${part}.py"; done
+          python tools/merge_lean_closure_manifests.py "$W/shards" --output-dir "$W/merged" --manifest "$W/merged/manifest.json" --expected-manifests "$SHARDS" --hardlink
+          python - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          w=Path('/tmp/sharded-box27')
+          plan=json.loads((w/'generated'/'shard-plan.json').read_text())
+          for name,digest in plan['files'].items():
+              assert hashlib.sha256((w/'generated'/name).read_bytes()).hexdigest()==digest, name
+          entries={e['module']:e for e in json.loads((w/'merged'/'manifest.json').read_text())['modules']}
+          for group in plan['groups']:
+              for name in group:
+                  assert entries[Path(name).stem]['source_sha256']==plan['files'][name], name
+          PY
+          B=$(sed -nE 's/.*theorem source_bound .* : WeightedBound ([0-9]+) m := by/\1/p' "$W/generated/${PREFIX}Source.lean")
+          test -n "$B"
+          ns="BB6.Agent49.$PREFIX"
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem "$ns.source_bound" --parent-table "8,-1,11,-1,13,13,$D0,$V,-1,-1,-1,-1" --weighted-bound "$B" --artifact-name "$ARTIFACT" --provenance-input "$W/generated/shard-plan.json" "$W/generated/${PREFIX}Source.lean" 2>&1 | tee "$W/lean.log"
+          # The root audit checks all transitive axioms even when part objects are reused.
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" "$ns.source_bound" "$ns.bound"
+      - name: Upload exact complete source Cover
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ needs.generate.outputs.artifact }}
+          path: |
+            /tmp/sharded-box27/closure/
+            /tmp/sharded-box27/generated/
+            /tmp/sharded-box27/generation.log
+            /tmp/sharded-box27/lean.log
+          if-no-files-found: error
