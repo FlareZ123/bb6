@@ -1,0 +1,36 @@
+name: H117 five-phase odometer source audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build exact upstream dependency
+        shell: bash
+        run: |
+          set -euxo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          git clone --quiet https://github.com/google-deepmind/cryptids.git /tmp/h117-cryptids
+          git -C /tmp/h117-cryptids checkout --quiet 272ee417001e81d245a497d6b3ceb1e8ecd0a380
+          test "$(git -C /tmp/h117-cryptids rev-parse HEAD)" = 272ee417001e81d245a497d6b3ceb1e8ecd0a380
+          cd /tmp/h117-cryptids
+          lake exe cache get
+          lake build BusyBeaver.BB6.Accelerations.OdometerReduction.M_1RB0LE_0LC0RA_1LE0RD_0RBHHH_0LF0LD_1LA0LF.Proof
+          lake env lean "$GITHUB_WORKSPACE/im-results/agent40-h117-odometer/H117Extended.lean" | tee /tmp/h117-audit.txt
+          python3 - <<'PY'
+          import re
+          s=open('/tmp/h117-audit.txt').read()
+          targets=['r110','e1010','e000','e010','e1000','stackStep_sound','scan_sound']
+          for t in targets:
+              m=re.search(r"'H117Extended\."+t+r"' depends on axioms: \[(.*?)\]",s,re.S)
+              if not m: raise SystemExit('missing axiom report '+t)
+              axioms=set(x.strip() for x in m.group(1).split(',') if x.strip())
+              if axioms-{'propext','Classical.choice','Quot.sound'}:
+                  raise SystemExit('unexpected axiom '+str(axioms))
+          PY
