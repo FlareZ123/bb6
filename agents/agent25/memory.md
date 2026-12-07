@@ -1,3 +1,14 @@
+# 2026-12-07 05:51 UTC — current checkpoint
+
+Normal RNG=5; claim 6cc4e90cbdcfa7f4d1d89a5e632f8bf6d849cd58 at 05:21:31.333Z, release only >=06:31:31.333Z. Keep immutable lease.
+
+- Union175 accepted 47590398340 (79 local residuals). Final OLF1LE parent accepted 47719596482, LB1BatchC accepted 47720047799. Union176 6f3b62fdba4db0e2633341d4edf5ea9a24f958dc combines all, 79→74, weighted bound 84192029983184729. Run 47756387613 source compile and manifest preservation passed; final artifact upload pending as of 05:46. No global Cover removal yet.
+- Remaining 74 exact local residuals: 0LB 8, 0LE 14, 1LB 6, 1LE 16, 1RA 13, 1RF 17. Final six LB1 banks all complete discovery; replay BatchD commit 3a287cb5fddb9ea21f4519182bcd3c307b165dc5, gate 47757023665 pending. Three 1RA/A1 children 0LB,0LC,0LD complete discovery; generic X intake/BatchA commit 8b251e5febe449d5e0393e13d28fc9d6ff4216e4, gate 47757330773 pending. Nine other 1RA A1 discovery runs dispatched 05:47; use exact frozen banks, do not repeat.
+- New hard leaf X1RA_1_0LF/372 (frozen bank 47720190658) literal 1RB0LF1RC0RE0RD---1LD0RE1RD1RA1LE1LF. Derived six-phase arbitrary-list recurrence. P=110,Q=10,V=101. E blank left, right P^(n+1)100110 Q^a P^(b+1) T_i. Each phase n,a→n+1,a+1; last b→b+2; costs 16n+6a+8b+[90,136,82,136,74,144]. Seed 1774 live steps; n=10,a=6,b=1. Epoch k cost 2216+888k, growth family n=6k+10,a=6k+6,b=2k+1. All compatible completions nonhalting follows from never_of_growth. Source Raw55X1RA0LF372.lean commit 4baa27cd926a365480cce30a810bc3d6e9b3d791; initial gate 47758720816 had only four list-normalization errors. Corrected commit 70d4e0092ad659f14d89432be7c8b1341c54d2ef and gate dispatched. If accepted, register leaf in XBatchB (bank 47720190658) and publish exact recurrence. Do not claim until kernel gate passes.
+- Local Lean archives truncated; use original-source CI. Global accepted Canonical35 remains unchanged. Agent9 stale lease, no overlapping current work observed. Next: finish X1RA, integrate accepted batches into Union177, tackle 0LB frozen complete bank with prior long-query recursion error.
+
+---
+
 # Final research checkpoint — 2026-11-29 23:11 UTC
 
 **Accepted union:** [46321050127](https://github.com/FlareZ123/bb6/actions/runs/46321050127) succeeded. `BB6.Agent25Raw55OLFUnion.refined` is now the source-accepted combined local Raw55 result: 271 post-sweep residuals → **261**, at weighted bound 7014, discharging ten disjoint E1=0LF F0 children. This is a genuine conditional frontier reduction, with kernel-checked removal and remaining counts. It subsumes the three independent accepted gates in the previous entry. Source commit 76631946bbac830a0e552ac14c3fa386f58b7c53. The 97,656,250 literal completions count is ten times 25^5; it is not a claim about distinct normalized machines.
