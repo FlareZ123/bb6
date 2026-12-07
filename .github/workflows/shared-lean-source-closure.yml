@@ -1241,6 +1241,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash im-results/agent9-raw55-re/merge_union178.sh
+      - name: Join accepted Union178 and eight further exact Covers for Union179
+        if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Union179.lean' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash im-results/agent9-raw55-re/merge_union179.sh
       - name: Recover compiled Raw55 54-child union after reporting-threshold failure
         if: ${{ inputs.root == 'im-results/agent9-raw55-re/Raw55Recovered54.lean' }}
         uses: actions/download-artifact@v4
@@ -2758,6 +2763,12 @@ jobs:
             overrides+=(--override FastBiDFA=/tmp/raw55-union178-merged/compiled/FastBiDFA.lean)
             precompiled+=(--precompiled-manifest /tmp/raw55-union178-merged/manifest.json --precompiled-dir /tmp/raw55-union178-merged/compiled)
             provenance+=(--provenance-input /tmp/raw55-union178-merged/manifest.json --provenance-input im-results/agent9-raw55-re/merge_union178.sh)
+          fi
+          if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Union179.lean" ]]; then
+            overrides+=(--source-root /tmp/raw55-union179-merged/compiled)
+            overrides+=(--override FastBiDFA=/tmp/raw55-union179-merged/compiled/FastBiDFA.lean)
+            precompiled+=(--precompiled-manifest /tmp/raw55-union179-merged/manifest.json --precompiled-dir /tmp/raw55-union179-merged/compiled)
+            provenance+=(--provenance-input /tmp/raw55-union179-merged/manifest.json --provenance-input im-results/agent9-raw55-re/merge_union179.sh)
           fi
           if [[ "$PROOF_ROOT" == "im-results/agent9-raw55-re/Raw55Recovered54.lean" ]]; then
             overrides+=(--source-root /tmp/raw55-54-recovery/compiled)
