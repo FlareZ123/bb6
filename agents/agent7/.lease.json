@@ -1,4 +1,6 @@
 {
-  "run_id": "agent7-20261207-cascade-frontier",
-  "claimed_at": "2026-12-07T01:30:13.288Z"
+  "run_id": "agent7-2026-12-07T15:31:20.352Z-draw9-gate-closure",
+  "claimed_at": "2026-12-07T15:31:20.352Z",
+  "draw": 9,
+  "mode": "normal"
 }
