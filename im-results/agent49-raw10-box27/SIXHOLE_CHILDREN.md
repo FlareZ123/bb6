@@ -1,3 +1,12 @@
+
+## 2026-12-07 05:03 UTC — accepted Canonical113, additional residual mathematics
+
+**Canonical113 source gate succeeded**: [47751460316](https://github.com/FlareZ123/bb6/actions/runs/47751460316), artifact 16030218942 (raw10-box27-canonical113), source commit 0da752766077c7830014e4522f5a420c50b10f56. The exact theorem `BB6.Agent49.Box27Canonical113.cover_iff_remaining113` consumes the D16/1,3,4,6 child bounds and removes four of 117 residual canonical keys. Its threshold is the maximum of 1687 and the four actual child bounds, read from the generated successor.json. This is a Box27 conditional equivalence, not the global BB(6) Canonical35 cut.
+
+D16/5: complete computational classification including two new exact finite automata (28-bit and 38-bit suffix descriptors) and saved hints, commit b9f5e3f0. [47751880119](https://github.com/FlareZ123/bb6/actions/runs/47751880119) generated the proof tree and compiled over 106 parts, then the runner received shutdown (143), not a mathematical rejection; full source bound not yet accepted. D14/19 complete source gate 47750849061 still running.
+
+D16/17: exhaustive local first-query census yielded five unresolved exact one-hole rows after terminal and FAR search. Four now have inductive arbitrary-tail carry proofs, locally checked on copied exact zipper semantics: Box27D16V17Counter (two left radix-four variants), Box27D16V17RightCounter, Box27D16V17OffsetCounter. Commits 956462fe, c81507b9, 4634e57c. Generator bank includes these four exact rows. The last row is [8,22,11,20,13,13,16,17,7,4,-1,18]; it remains open; F0 is the hole. No full D16/17 Cover asserted.
+
 # Six-hole child proof search
 
 The exact Box27 quotient in [SYMMETRY_FRONTIER.md](SYMMETRY_FRONTIER.md) reduces the full source Cover to 128 representative obligations. Current source-accepted progress is now stronger than the original 12/2 and 14/18 local proofs: the 12/3, 12/4, 12/17, 12/18, 12/19, 12/20, 14/3, 14/4, and 14/20 child Covers have hosted original-source CI acceptance. The 120-key conditional parent equivalence from run 46278234571 consumes the four new D0=12 children but retains 12/2, 12/4, 12/18, and 14/18 as explicit premises. A new dependency-closed D0=12 parent join is queued as run 46287658872; `Box27CanonicalAfter14V03V04V20.lean` and workflow mode `canonical117` are prepared to consume 14/3, 14/4, and 14/20 and regenerate 14/18 once the D12 artifact lands. No 117-key theorem is claimed until that CI job succeeds. No complete Raw10 parent or global BB(6) decrement is claimed.

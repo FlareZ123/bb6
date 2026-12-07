@@ -146,6 +146,12 @@ COUNTER20_ROWS=(
     (8,1,11,20,13,13,14,20,3,24,4,-1),
 )
 
+COUNTER16V17_ROWS=(
+    (8,23,11,6,13,13,16,17,8,3,19,-1),
+    (8,23,11,6,13,13,16,17,18,3,19,-1),
+    (8,-1,11,22,13,13,16,17,9,24,19,4),
+    (8,-1,11,24,13,13,16,17,22,17,19,4),
+)
 def initial_known_rows(d,v):
     known=KNOWN_ROWS
     if (d,v)==(12,17):
@@ -154,6 +160,7 @@ def initial_known_rows(d,v):
     if (d,v)==(14,3):known=(*known,*COUNTER14_ROWS)
     if (d,v)==(14,20):known=(*known,*COUNTER20_ROWS)
     if (d,v)==(16,1):known=(*known,(8,19,11,6,13,13,16,1,8,23,3,-1))
+    if (d,v)==(16,17):known=(*known,*COUNTER16V17_ROWS)
     return known
 
 LATE_QUERIES={

@@ -1,3 +1,12 @@
+
+## 2026-12-07 05:03 UTC — accepted Canonical113, additional residual mathematics
+
+**Canonical113 source gate succeeded**: [47751460316](https://github.com/FlareZ123/bb6/actions/runs/47751460316), artifact 16030218942 (raw10-box27-canonical113), source commit 0da752766077c7830014e4522f5a420c50b10f56. The exact theorem `BB6.Agent49.Box27Canonical113.cover_iff_remaining113` consumes the D16/1,3,4,6 child bounds and removes four of 117 residual canonical keys. Its threshold is the maximum of 1687 and the four actual child bounds, read from the generated successor.json. This is a Box27 conditional equivalence, not the global BB(6) Canonical35 cut.
+
+D16/5: complete computational classification including two new exact finite automata (28-bit and 38-bit suffix descriptors) and saved hints, commit b9f5e3f0. [47751880119](https://github.com/FlareZ123/bb6/actions/runs/47751880119) generated the proof tree and compiled over 106 parts, then the runner received shutdown (143), not a mathematical rejection; full source bound not yet accepted. D14/19 complete source gate 47750849061 still running.
+
+D16/17: exhaustive local first-query census yielded five unresolved exact one-hole rows after terminal and FAR search. Four now have inductive arbitrary-tail carry proofs, locally checked on copied exact zipper semantics: Box27D16V17Counter (two left radix-four variants), Box27D16V17RightCounter, Box27D16V17OffsetCounter. Commits 956462fe, c81507b9, 4634e57c. Generator bank includes these four exact rows. The last row is [8,22,11,20,13,13,16,17,7,4,-1,18]; it remains open; F0 is the hole. No full D16/17 Cover asserted.
+
 # Box27 E/F quotient and exact first-query terminal bank
 
 **Status:** the independent terminal bank and generic E/F transport compiled locally under Lean 4.36.0-rc2 with the actual original-source checker and only standard axioms. The numerical count below is an independently computed finite union of cylinder keys, conditional on acceptance of the prior union and composed source theorem. It is not a new global bound on BB(6).
