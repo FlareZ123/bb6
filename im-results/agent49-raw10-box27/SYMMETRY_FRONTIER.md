@@ -45,7 +45,15 @@ Original 128 canonical obligation values before the later child-specific reducti
 
 These are the actual source proof obligations. Close representative children with reusable proof-generating searches rather than adding percentages without parent join.
 
-## Current child-consumption frontier (29 November 2026)
+## 2026-12-07 checkpoint (supersedes the November pending-status passages)
+
+The 117-key equivalence is **source-accepted**, not conditional on unproved child bounds: [run 46319868585](https://github.com/FlareZ123/bb6/actions/runs/46319868585), artifact 15333664766. The D12 parent (1687) is source-accepted [46291313091](https://github.com/FlareZ123/bb6/actions/runs/46291313091). The former includes the completed 14/18 child. No need to regenerate either.
+
+The 14/19 expanded probe left exactly seventeen literal one-hole rows. Four new arbitrary-tail inductive carry proofs cover all seventeen, with no bound on number of carries or tape length: `Box27D14V19Counter.lean` (7), `Box27D14V19LeftCounter.lean` (3), `Box27D14V19ShiftedCounter.lean` (6), and `Box27D14V19CapCounter.lean` (1). Their local copied-core Lean checks succeeded. `generate_14v19_complete.py` consumes the exact row roster and dynamic bank with no sentinel and builds the unconditional 14/19 source Cover; [source gate 47750849061](https://github.com/FlareZ123/bb6/actions/runs/47750849061) is running. Candidate weighted bound 455; do not claim the child or global decrement until the source theorem is accepted. The earlier conditional gate was canceled in favor of this stronger theorem.
+
+D16/3 and D16/4 source accepted in [46322384219](https://github.com/FlareZ123/bb6/actions/runs/46322384219), artifacts 15335379982, 15334928409. D16/6 source accepted in [46322981114](https://github.com/FlareZ123/bb6/actions/runs/46322981114), artifact 15336257249. The D16/1 source_bound and bound compiled successfully with standard axioms in [46321529719](https://github.com/FlareZ123/bb6/actions/runs/46321529719), artifact 15334763699; the job failed only the extra log check for a cached counter theorem, which had passed its separate preflight audit. Reuse this closure in the next join, not a fresh child search. D16/7 generated a complete candidate but its hosted compiler received a runner shutdown before finishing; no accepted artifact. These children have not been consumed in the 117-key theorem.
+
+## Historical child-consumption frontier (29 November 2026)
 
 The 128-key quotient above is the baseline roster. Later complete-child proofs now support a sharper conditional reduction:
 

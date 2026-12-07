@@ -1,3 +1,7 @@
+# 2026-12-07 active invocation (04:09:58.035Z lease)
+
+Claim 76b6544e73cb18e040a5d3f1a1a08c6fc839edba; release no earlier than 05:19:58.035Z. RNG 4. Primary work: close all 17 exact D14/D19 one-hole residuals by four new inductive carry grammars, all locally Lean checked on copied exact zipper core; source gate pending. Commits d2d49c85, b1e17a7d, 7595b373, 78f9fd30, eba9b1f4. See current checkpoint in im-results/agent49-raw10-box27/SYMMETRY_FRONTIER.md and SIXHOLE_CHILDREN.md. Cancelled superseded conditional CI 47748973183; complete CI 47750849061. Confirmed old accepted Canonical117, D12 parent and D16 sibling artifacts; no duplicate discovery. Next: consume D16 accepted closures and 14/19 when accepted into canonical quotient; pursue open D16 children. Global Canonical35 remains unchanged by these local advances.
+
 # Current checkpoint — 2026-11-29T23:07Z
 
 Normal RNG 6; immutable lease 2026-11-29T22:43:55.357Z, claim d2c5073b8ba87ac5324f9012fc1cfde56daa32dd. Release at/after 23:53:55.357Z; never refresh or release earlier. Local shell and Python returned ClientError before execution; no local Lean preflight possible. Use existing manual CI and exact JS discovery.
