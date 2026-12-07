@@ -38,7 +38,7 @@ theorem p49_count38 :
 /-- Canonical source keys are paths of Move, not the external JSON row
     indices. This is the exact Raw49 path, not a numeric label. -/
 def raw49Path : List Move :=
-  path.take 3 ++ [⟨true,true,2⟩]
+  [⟨true,true,2⟩,⟨false,true,3⟩,⟨true,false,3⟩,⟨true,true,2⟩]
 
 /-- The unique source-roster occurrence carries the exact Raw49 path. -/
 theorem p49_id38 :
