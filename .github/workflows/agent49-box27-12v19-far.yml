@@ -1576,8 +1576,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          run-id: 46227514879
-          name: raw10-box27-child12v20
+          run-id: 47792643700
+          name: raw10-box27-unary03-proofs
           path: /tmp/box27-unary03/old
       - name: Compile exact arbitrary-tail recurrence
         run: |
@@ -1591,9 +1591,14 @@ jobs:
           esac
           NS="BB6.Agent49.$M"
           python im-results/agent13-coverage/unpack.py
-          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --theorem "$NS.never" "$D/$M.lean" 2>&1 | tee "$W/lean.log"
+          roots=("$D/$M.lean")
+          if [[ "$M" == Box27D03V06FourResidue ]]; then roots+=("$D/Box27D03V06Clock.lean"); fi
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root im-results/agent13-coverage --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --theorem "$NS.never" "${roots[@]}" 2>&1 | tee "$W/lean.log"
           names=("$NS.never")
           for thm in $EXTRA; do names+=("$NS.$thm"); done
+          if [[ "$M" == Box27D03V06FourResidue ]]; then
+            for thm in clockB_closed allRules nextClock frontTime; do names+=("BB6.Agent49.Box27D03V06Clock.$thm"); done
+          fi
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" "${names[@]}"
       - uses: actions/upload-artifact@v4
         if: always()
