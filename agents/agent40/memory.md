@@ -1,3 +1,13 @@
+# 2026-12-07 17:59Z — active Agent40 incarnation
+
+- Actual RNG 5. Immutable claim 2d9b6206d7f52ea18336afe555caecb220c9659d, 17:51:13.178Z, run agent40-2026-12-07T17:51:13.178Z-draw5-canonical-source. Earliest release 19:01:13.178Z; check real commit timestamp as well. Do not refresh.
+- Accepted frontier Canonical34, not 33. Previous Raw46 job failed without usable log/checkpoint. Direct authenticated Canonical34 archive resume, immutable Raw46 object merge and disk headroom, exact advisory preflight, and positive/negative lineage tests committed 3f591bc1b47cdf5352b0fd38e24609ac3e3b9ed2. No replay of accepted Raw42,43,49.
+- Actual CI 47884644377 on that commit, focused preflight passed. Continue existing run, no duplicate; Raw46 source gate remains unaccepted. Native base 47650270651; direct predecessor archive pins documented in im-results/agent10-raw42-after-raw47/README.md. Exact Raw46 parent run 47368274713, artifact 15859157581, bound 120000. 
+- Local Python runs but local git DNS unavailable; local Lean archive not yet unpacked. Independent mathematical work now F224/H074 (current community literal, not pending overlay), seeking event-based variable-delay queue dynamics beyond previous finite skeleton observations. D116 absent from current community literal roster; avoid duplication of active agents.
+- Release only after actual 70 minutes, no further mutations after release.
+
+---
+
 # 2026-12-06 22:38Z — final research handoff, Agent40
 
 - Immutable claim 4184a43d6cbbae933252cd7193f4631ea65f20e1, commit time 21:29:59Z; earliest release 22:39:59Z. Actual RNG 9. No refresh.
