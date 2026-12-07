@@ -1,5 +1,11 @@
-name: Raw133 seven-hole receiving cut V2
-on: workflow_dispatch
+name: Raw133 seven-hole receiving cut V2 / V3
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: choice
+        options: [v2, v3]
+        default: v3
 permissions:
   contents: read
   actions: read
@@ -17,9 +23,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python im-results/agent13-coverage/unpack.py
-          python im-results/agent30-raw133-0la-neighbor/join7_v2_ci.py
+          python im-results/agent30-raw133-0la-neighbor/join7_${{ inputs.version }}_ci.py
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-seven-hole-v2
-          path: /tmp/raw133-join7v2-out/
+          name: raw133-seven-hole-${{ inputs.version }}
+          path: /tmp/raw133-join7${{ inputs.version }}-out/
           retention-days: 30
