@@ -7,3 +7,7 @@ D0=3, B1 keys 1,2,3,4,6,8,10,12,13,14,15,16,17,18,19,20: 199136 initial timeout 
 D0=4, B1 keys 1,3,4,6,8,9,10,11,12,13,14,15,16,17,18,19,20: 266363 initial timeout rows, 257105 baseline FAR candidates, 9258 left. Long simulation to 2000 supplies 4148 candidate events, leaving 5110 for extended descriptors.
 
 Reproduce one child with `python fast_hints.py 3 3 13 /tmp/box27-hints --deep`. The output is a descriptor/event hint map plus the unresolved roster. Each descriptor must be independently replayed and each terminal event re-simulated by the original Python emitter; the final Lean audit must check every leaf and the total coverage theorem. The C++ tools do not replace the source proof gate.
+
+## D3/6 two nested unary restoration partial tables
+
+For [8,15,11,6,13,13,3,20,22,e,-1,13], e=14 or18, define W(k,R)=1^(2k+1)01R. With arbitrary left and right tails, A on left 0L/right W(k,R) returns positively to A on 1L/right W(k,R). A B sweep creates paired pending zeros. Restore each pair by a smaller-index nested call, emitting two ones; the E1=14 second sweep creates alternating pairs and the E1=18 second sweep creates another nested zero stack. Strong induction on k proves the entire restore terminates without querying F0. From blank the entry at four live steps is A on empty left/right W(0,[]); each outer return increments k. Proof body local Lean 4.36.0-rc2 accepted with standard axioms only. Original-source gate for Box27D03V06Unary.lean pending. The two partial rows cover every F0 choice.
