@@ -110,8 +110,8 @@ def emit(directory,i,e,k):
         lines += [f'def {name}Cmd{pos} : List Command := [{", ".join(map(lean_cmd,cc))}]',
                   f'def {name}Z{pos} : Z := {zstr(*tr[pos])}',
                   f'theorem {name}C{pos} : zrun {name}Table {pos-last} {name}Z{last} = some {name}Z{pos} := by',
-                  f'  exact execute_sound {name}Table {name}Cmd{pos} {name}Z{last} {name}Z{pos} (by decide +kernel)',
-                  f'theorem {name}P{pos} : zrun {name}Table {pos} start = some {name}Z{pos} := by exact join {name}P{last} {name}C{pos}']
+                  f'  exact execute_sound_at {name}Table {name}Cmd{pos} {pos-last} {name}Z{last} {name}Z{pos} (by decide +kernel) (by decide +kernel)',
+                  f'theorem {name}P{pos} : zrun {name}Table {pos} start = some {name}Z{pos} := by exact join_at {name}Table start {name}Z{last} {name}Z{pos} {last} {pos-last} {pos} (by decide) {name}P{last} {name}C{pos}']
         if j+GROUP>=len(cmds):
             assert pos==e and tr[-1][:2]==(3,242)
             lines += [f'theorem {name}Safe (m : Machine) (hm : compatible {name}Table m) : WeightedBound 1000000 m := by',
