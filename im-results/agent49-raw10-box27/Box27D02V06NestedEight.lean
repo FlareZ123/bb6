@@ -146,15 +146,20 @@ theorem eightBound (N : Nat)
     join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 (join0 H1 H2) H3) H4) H5) H6) H7) H8) H9) H10) H11⟩
 
 theorem eightRule (xs : List Bool) : EightRule xs := by
-  have all : ∀ n (xs : List Bool), count8 xs = n → EightRule xs := by
+  have all : ∀ n (xs : List Bool), count8 xs ≤ n → EightRule xs := by
     intro n
-    induction n using Nat.strong_induction_on with
-    | h n ih =>
+    induction n with
+    | zero =>
       intro zs hz
-      apply eightBound n _ zs (by omega)
+      apply eightBound 0 _ zs hz
       intro ys hy
-      exact ih (count8 ys) hy ys rfl
-  exact all (count8 xs) xs rfl
+      omega
+    | succ n ih =>
+      intro zs hz
+      apply eightBound (n+1) _ zs hz
+      intro ys hy
+      exact ih ys (by omega)
+  exact all (count8 xs) xs (by omega)
 
 def front (flag : Bool) (xs : List Bool) : Z0 :=
   ⟨0,[],two++(if flag then false::(four++rightWord xs) else rightWord xs)⟩
