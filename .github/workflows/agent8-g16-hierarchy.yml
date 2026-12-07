@@ -37,7 +37,7 @@ on:
         default: "0"
       packed_codec:
         type: choice
-        options: [raw, zstd]
+        options: [raw, zstd, phase]
         default: zstd
       max_scans:
         required: true
@@ -75,7 +75,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/result
-          g++ -O3 -std=c++20 -Wall -Wextra im-results/agent8-g16-stream/hierarchical-cache.cpp -lzstd -o /tmp/hierarchy
+          source=im-results/agent8-g16-stream/hierarchical-cache.cpp
+          if [ "$PACKED_CODEC" = phase ]; then
+            source=im-results/agent27-g16-carry-stream/phase-cache.cpp
+          fi
+          g++ -O3 -std=c++20 -Wall -Wextra "$source" -lzstd -o /tmp/hierarchy
           /tmp/hierarchy --selftest
           resume=""
           if [ "$RESUME_RUN" != 0 ]; then
