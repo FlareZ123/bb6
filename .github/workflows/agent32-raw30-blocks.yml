@@ -11,6 +11,10 @@ on:
         type: string
         default: ''
         description: Optional JSON group IDs; preserve accepted groups and retry only missing ones
+      rows:
+        type: string
+        default: ''
+        description: Optional JSON block-row indices, checked independently with the sparse indexed checker
       source_ref:
         type: string
         required: true
@@ -25,7 +29,7 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        group: ${{ fromJSON(inputs.groups != '' && inputs.groups || inputs.branch == 'OneREOneLA' && '[0,1,2,3,4,5,6,7,8]' || inputs.branch == 'OneREOneRD' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]' || inputs.branch == 'OneREZeroRF' && '[0,1,2,3,4]' || '[0,1,2,3,4,5,6,7]') }}
+        group: ${{ fromJSON(inputs.rows != '' && inputs.rows || inputs.groups != '' && inputs.groups || inputs.branch == 'OneREOneLA' && '[0,1,2,3,4,5,6,7,8]' || inputs.branch == 'OneREOneRD' && '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]' || inputs.branch == 'OneREZeroRF' && '[0,1,2,3,4]' || '[0,1,2,3,4,5,6,7]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +44,7 @@ jobs:
           LEAN_NUM_THREADS: 1
           GROUP: ${{ matrix.group }}
           LABEL: ${{ inputs.branch }}
+          ROW_MODE: ${{ inputs.rows != '' }}
         run: |
           set -euo pipefail
           w=/tmp/raw30
@@ -50,6 +55,7 @@ jobs:
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent13-block-far/{BlockMacro.lean,BlockFAR.lean,BlockFARBridge.lean,RangeCheck.lean,specialize.py} "$w/"
           cp "$d/"{BlockPair.template.lean,block_pair_cert.py} "$d/$LABEL-blocks.tsv" "$w/"
+          cp "$d/FastBlockPair.template.lean" im-results/agent32-raw59/MaskMap.lean "$w/"
           cd "$w"
           export LEAN_PATH=.:deps
           python3 - <<'PY'
@@ -68,12 +74,20 @@ jobs:
           else:
               groups=[range(0,4),[4],[5],[6],[7],range(8,12),range(12,16),range(16,21)]
           assert sorted(j for g in groups for j in g)==list(range(len(rows)))
-          Path('group.tsv').write_text(''.join(f'{j} {rows[j]}\n' for j in groups[int(os.environ['GROUP'])]))
+          selected=[int(os.environ['GROUP'])] if os.environ['ROW_MODE']=='true' else groups[int(os.environ['GROUP'])]
+          assert all(0<=j<len(rows) for j in selected)
+          Path('group.tsv').write_text(''.join(f'{j} {rows[j]}\n' for j in selected))
           PY
+          if [[ "$ROW_MODE" == true ]]; then
+            export FAST_BLOCK_PAIR=1
+            lean -o MaskMap.olean MaskMap.lean
+          fi
           for width in $(cut -d' ' -f3 group.tsv | sort -un); do
             python3 specialize.py "$width"
-            sed "s/WIDTH/$width/g" BlockPair.template.lean > "BlockPair$width.lean"
-            for mod in "BlockMacro$width" "BlockFAR$width" "BlockFARBridge$width" "BlockPair$width"; do
+            checker=BlockPair
+            if [[ "$ROW_MODE" == true ]]; then checker=FastBlockPair; fi
+            sed "s/WIDTH/$width/g" "$checker.template.lean" > "$checker$width.lean"
+            for mod in "BlockMacro$width" "BlockFAR$width" "BlockFARBridge$width" "$checker$width"; do
               lean -o "$mod.olean" "$mod.lean"
             done
           done
@@ -91,7 +105,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: raw30-${{ inputs.branch }}-block-group-${{ matrix.group }}
+          name: raw30-${{ inputs.branch }}-block-${{ inputs.rows != '' && 'row' || 'group' }}-${{ matrix.group }}
           path: /tmp/raw30/accepted/
           if-no-files-found: error
           retention-days: 30
