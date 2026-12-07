@@ -17,4 +17,34 @@ At state A scanning zero, use nearest-first L excluding the scanned bit and R in
 
 Local Lean 4.36.0-rc2 accepted these proofs against copied minimal matching primitive definitions, with propext and Quot.sound. Original-source CI is requested via the existing raw133-f03-graft workflow, stage return; do not treat this local audit as original-source acceptance until CI passes. The formula matched 237 authentic A0 returns; 50,000 macro returns were simulated without reaching the hole, not a proof of nonhalting.
 
-The next obligation is a correlated invariant on (L,R), not another finite primitive trace. The left parser can be summarized by a 6-state automaton whose modes are ready, virtual initial 1, prefix 0, prefix 10, prefix 100, failure. Transition rows (0,1) are (2,1),(3,0),(5,0),(4,3),(1,0),(5,5); modes 1,3,4 accept infinite zero padding. Reading L from mode 1 characterizes survival of repeated pop effects H. Independent push/pop closure fails: starting L empty, push 011 then H gives L=01, then push 011 gives L=01101 (unsafe in that abstraction). Right-side correlation is indispensable. Finite prefix and full transformation-monoid products tried so far admitted spurious unsafe prepared configurations. Do not claim a counterexample to the authentic orbit.
+The correlated invariant below supplies a complete mathematical nonhalting argument; the original-source transport and receiving graft still require Lean acceptance. The left parser can be summarized by a 6-state automaton whose modes are ready, virtual initial 1, prefix 0, prefix 10, prefix 100, failure. Transition rows (0,1) are (2,1),(3,0),(5,0),(4,3),(1,0),(5,5); modes 1,3,4 accept infinite zero padding. Reading L from mode 1 characterizes survival of repeated pop effects H. Independent push/pop closure fails: starting L empty, push 011 then H gives L=01, then push 011 gives L=01101 (unsafe in that abstraction). Right-side correlation is indispensable. Finite prefix and full transformation-monoid products tried earlier admitted spurious unsafe prepared configurations. The stronger invariant below avoids that obstruction.
+
+## Inductive nonhalting proof (7 December; paper-level, source acceptance pending)
+
+Use the preceding exact macro calculus with infinite trailing zero padding. Define a universal automaton on left words using modes 0,1,2,3,4,5 and the following successor sets on bits 0 and 1:
+
+| mode | 0 | 1 |
+|---|---|---|
+|0|{2}|{1}|
+|1|{3}|{0}|
+|2|{5}|{0}|
+|3|{4}|{3}|
+|4|{1,3}|{0}|
+|5|{5}|{5}|
+
+All branches must accept; a finite word accepts exactly when all final modes lie in {1,3,4}. This is invariant under appending blank zeros: the predecessor of {1,3,4} under bit 0 is precisely {1,3,4}. Write G_i(L) for acceptance starting in mode i. The new extra successor at (4,0) is essential: it is a universal obligation, not a nondeterministic choice of a favorable branch.
+
+**Invariant:** at A0, R=00U, G_1(L) and (U starts with 0 or G_3(L)), where the first bit of the empty word is 0. This is a joint stack invariant with only a one-bit right guard. Exact blank entry after nine primitive steps is L empty, R=0010001 modulo blank padding, so both G_1 and G_3 hold.
+
+### Push closure
+
+Write the pushed prefix P=0^(m+1) reverse(W) 11, W=(a1 1)...(ak 1), hence the reversed pairs are (1 ak)...(1 a1). The zero transitions keep modes 1,3,4 within {1,3,4}. On a reversed pair 1a, each of modes 1,2,4 goes to 2 if a=0, 1 if a=1; mode 3 goes to 4 if a=0, 3 if a=1. Thus on any pair the set {1,2,3,4} remains invariant; once a zero occurs every mode is in {2,4}, after which {1,2,4} stays invariant. On the final 11, modes 1,2,4 map to 1, and mode 3 maps to 3. Consequently, if G_1(L) and G_3(L), both G_1(PL) and G_3(PL) hold for every m,w. If w contains any zero, G_1(L) alone suffices for both conclusions. If w consists entirely of ones (including empty w), the push input U starts with 1, since its first pair or the delimiter 10 starts with 1; the invariant therefore gives G_3(L). So every push produces both good modes, irrespective of the next right word Y.
+
+### Pop closure
+
+Read 1L from mode 0, equivalent to G_1(L). Each token 01,11,1001 returns mode 0. At a token boundary the forbidden terminal 00 goes to absorbing failure 5, so cannot occur. A finite left word with infinite zero padding must reach a terminal: tokens consume at least two cells and no infinite token sequence can fit an eventually-zero word. The terminal 101 maps mode 0 to mode 3; hence G_3(X) for its remaining suffix X. The physical result L'=0X has G_1 because mode 1 on zero becomes 3. Its right output starts 000, so no G_3 obligation is needed. The terminal 1000 maps mode 0 to both modes 1 and 3, giving G_1(X) and G_3(X); its physical result L'=X satisfies the invariant regardless of the right output. This proves pop safety for all finite words and all legal right scans, not just authentic examples.
+
+### Consequence and remaining source boundary
+
+Every section has one exhaustive push/pop parse (scan pairs until the second bit is zero, and consume a finite ones run in a push). Both safe alternatives have strictly positive primitive cost. Starting at the nine-step blank entry, induction therefore gives arbitrarily long defined prefixes of the partial machine without ever consulting B1. All 25 literal completions are nonhalting, yielding a paper-level Cover at any weighted bound. The exact F03OneGraft receiving table is this literal; consuming the Cover would close F03, but neither a source-accepted F03 parent nor a global Canonical decrement is claimed yet. Use the existing ZEq/StackEq zero-padding transport (CorrelatedMacroTransport.lean) and never_of_section (F02CorrelatedProof.lean) to formalize the proof, then the existing manual raw133-f03-graft workflow. Local toolchain archive is incomplete (ZIP central directory reports 120155426 missing bytes), so CI is required for actual Lean checking.
+
