@@ -16,6 +16,7 @@ for module,_,_ in c["direct"].values(): assert (prior/(module+".lean")).is_file(
 spec = {
     "0RA": ("unresolved.json", 14413, {}),
     "1LF": ("remaining_fresh.json", 14413, {
+        "3885": ("OneLF3885", "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC"),
         "8080": ("OneLF8080", "1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF"),
         "10427": ("OneLF10427", "1RB0RC0LA---1LD0RE1LE1LC1LF0LD1RA1RF"),
         "11529": ("OneLF11529", "1RB0RC0LA---1LD0RF1LE0LD1LF1RE1RA0LD"),
@@ -68,7 +69,6 @@ expected = {i: table for i, (module, table) in proofs.items()}
 expected.update({i: row[3] for i, row in late.items()})
 still_open = {
     "3882": "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA",
-    "3885": "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC",
     "8228": "1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB",
 } if move == "1LF" else {}
 assert set(expected).isdisjoint(still_open)

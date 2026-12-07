@@ -4,8 +4,8 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 
 | id | table | status |
 |---|---|---|
-|3882|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA|open|
-|3885|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC|arbitrary-tail pump locally checked (copied model); original-source gate pending|
+|3882|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA|arbitrary-tail pump locally checked (copied model); original-source gate pending|
+|3885|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC|original-source Lean accepted [47853833212](https://github.com/FlareZ123/bb6/actions/runs/47853833212)|
 |8080|1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF|[original-source local proof](1LF8080.md)|
 |8228|1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB|open|
 |10427|1RB0RC0LA---1LD0RE1LE1LC1LF0LD1RA1RF|[original-source local proof](1LF10427.md)|
@@ -15,4 +15,6 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 
 27883: F, head at right frontier, blank-right zipper after 1768 literal steps has left word P++T. For every arbitrary left suffix L, 283 exact steps transform (F,P++L,[]) to (F,P++B++L,[]), with |P|=45, B=101101010. Induction on rep B gives exact unbounded execution with constant 283-step growth. Local Lean copied-interface test passed; Original-source Lean gate 47529623168 passed. No entire-parent closure or global decrement claimed.
 
-3885: [OneLF3885.lean](OneLF3885.lean). In the original zipper convention (left list includes the scanned cell), the exact blank entry at 2,778 transitions is A(P++T,[]). For any untouched left tail L, 9,407 transitions send A(P++L,[]) to A(P++B++L,[]) with |P|=49, |B|=71, |T|=8. Both literal identities and the induction compile in Lean 4.36.0-rc2 against the copied exact run0 definitions; the never theorem uses the copied interface of never_of_growth, so original-source acceptance is not yet asserted. This is a genuine translating pump, not a finite replay. Next: consume all accepted exact leaf proofs, solve 3882/8228, and compile the six-hole 1LF receiver.
+3885: [OneLF3885.lean](OneLF3885.lean). In the original zipper convention (left list includes the scanned cell), the exact blank entry at 2,778 transitions is A(P++T,[]). For any untouched left tail L, 9,407 transitions send A(P++L,[]) to A(P++B++L,[]) with |P|=49, |B|=71, |T|=8. Original-source Lean gate [47853833212](https://github.com/FlareZ123/bb6/actions/runs/47853833212) passed at commit 98d5ba028cdd62fc5c82834bef86453a1578e95f, including exact dependency closure and standard-axiom audit.
+
+3882: [OneLF3882.lean](OneLF3882.lean) translates in the opposite direction. At primitive step 12,814 the blank run is A([],P++T). For arbitrary untouched right suffix R, 3,890 transitions send A([],P++R) to A([],P++B++R), with |P|=56, |B|=20, |T|=66. The entry is chunked into 13 literal equalities. Entry, pump and induction compile in Lean 4.36.0-rc2 against the copied exact run0 definitions; the never theorem uses the copied interface of never_of_growth until the source gate passes. No whole-parent or global decrement yet. Next: finish 8228, consume all eight exact leaf proofs in the six-hole 1LF receiver.
