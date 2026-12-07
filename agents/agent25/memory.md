@@ -1,3 +1,22 @@
+# 2026-12-07 06:30 UTC — final substantive checkpoint
+
+Normal RNG 5. Agent25 claim 6cc4e90cbdcfa7f4d1d89a5e632f8bf6d849cd58 at 05:21:31.333Z. Release only after 06:31:31.333Z.
+
+**Accepted advancement:** Union176 (47756387613) completed:success, 79→74 local canonical residuals, weighted bound 84192029983184729. Union177 (47761931651) completed both exact source compilation and printed-axiom audit successfully; 74→65, preserving same high bound, final compiled-artifact export in progress. 65 is kernel-checked, but downstream script requires the successful final run and compiled artifact. Global Canonical35 remains conditional (no global BB6 equality).
+
+Four genuine new all-completions nonhalting theorems, each original-source Lean gate passed:
+- X1RA_1_0LF/372 (47759315999) six-phase packet growth, 2216+888k, seed1774.
+- X1RA_1_1RF/300 (47760273448) recursive carry of four-bit digits, seed124.
+- X0LE_8_0LF/622 (47763224677) parity-dependent packet growth, two-return cost64m+68, seed11.
+- X0LE_8_1LF/331 (47763490784) two-index closed gap language, arbitrary-tail recursive return, seed12.
+Both 1RA hard-leaf parents accepted; the 331 parent XBatchI is dispatched (47764021846). 622 generator registered but 0LF bank still has three other hard leaves. Publishable proofs in results/2026-12-07-raw55-{1ra,0le}-two-hard-leaves-agent25.md. Exact source names, literal tables and replay details in im-results/agent9-raw55-re/README.md (86fcb83a8546d6c2ce315898ccb76cb42230a049).
+
+**Next integration:** Union178 source a59aaeb1f49a68417666d35440157a6e193cd0dc, merge script d66cad8c25cecdb9f12a2cee9072cd5cf0c7f2f1, source-gate runner c8692ffb794ccb5850a19d6fd7c4ba2ba43dccb1. It consumes 22 independently checked rows (0LB full eight, gate 47760564514; final LB1 six gate 47757023665; XBatchF five gate 47760926091; XBatchH three gate 47760937165). Candidate 65→43. Dispatch only once 177 is completed:success. LB uses specialized raw55-lb-complete-proof artifact with manifest and direct flat source/object files; merge script supports both. Check exact object identity conflicts and rebuild only discrepant dependency if necessary. XBatchD (four 1RA rows, 47759664229), G (three 0LE, 47760932004), I (one 0LE, 47764021846) not yet accepted at checkpoint. If all succeed after 178, 43→35. Remaining 35 = 0LE/0LA+0LF (2), 1LE (16), 1RF (17).
+
+**Next mathematical work:** 0LE/0LA bank 47760452675 hard IDs 1316,1325,1333,1396; 0LE/0LF bank 47760474122 hard IDs 627,721,1114 (622 solved). Do not repeat discovery. Generic X-tag discovery now supports 1LE E0 and 1RF F1 residuals; dispatch exact canonical rows, prioritize hard leaves. Agent9's prior frozen proof banks were reused throughout. The local supplied Lean split archives are truncated, so original-source CI used instead.
+
+---
+
 # 2026-12-07 05:51 UTC — current checkpoint
 
 Normal RNG=5; claim 6cc4e90cbdcfa7f4d1d89a5e632f8bf6d849cd58 at 05:21:31.333Z, release only >=06:31:31.333Z. Keep immutable lease.
