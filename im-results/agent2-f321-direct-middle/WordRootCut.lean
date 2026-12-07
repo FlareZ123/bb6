@@ -21,14 +21,9 @@ theorem low_root_cut {A c p L h n : Nat}
   have hrep : Rep s A := hq
   have h8 : 8≤2^(n+3) := Nat.pow_le_pow_right (by decide : 0<2) (by omega : 3≤n+3)
   have hlarge : 1<A-2 := by omega
-  have hpow : 2^p*q=4*(2^(p-2)*q) := by
-    have he : 2^p=2^(p-2)*4 := by
-      calc
-        2^p=2^((p-2)+2) := by congr 1 <;> omega
-        _=_ := by rw [Nat.pow_add,show (2:Nat)^2=4 by decide]
-    rw [he]
-    ac_rfl
-  rw [hpow] at hq
+  have hfdiv : 4∣7*A+L :=
+    Nat.dvd_trans (Nat.pow_dvd_pow 2 (show 2≤p by omega)) ⟨q,hq⟩
+  have hmod := Nat.mod_eq_zero_of_dvd hfdiv
   have h4 : A%4=0 → L%4=0 := by omega
   have h2 : A%2=0 → L%2=0 := by omega
   change rejectFERecord n s=true at hcut
@@ -80,15 +75,10 @@ theorem source_word_root_excluded {v : List Letter} {k r c h a d A D C t p n : N
     ¬ ShiftRoot (r+2) c := by
   intro hr
   obtain ⟨x,y,_,hx,_,_,_,_⟩ := source_word_root_cut hv h0 hs hw ht hr hc hp hn hsize hcut
-  obtain ⟨q,hq⟩ := source_word_window hv h0 hs hw ht hn
-  have hpow : 2^p*q=4*(2^(p-2)*q) := by
-    have he : 2^p=2^((p-2)+2) := by
-      calc
-        2^p=2^((p-2)+2) := by congr 1 <;> omega
-        _=_ := by rw [Nat.pow_add,show (2:Nat)^2=4 by decide]
-    rw [he]
-    ac_rfl
-  rw [hpow] at hq
+  have hd := source_word_window hv h0 hs hw ht hn
+  have hfdiv : 4∣7*(r+2)+wordLow v k c h t p :=
+    Nat.dvd_trans (Nat.pow_dvd_pow 2 (show 2≤p by omega)) hd
+  have hmod := Nat.mod_eq_zero_of_dvd hfdiv
   omega
 
 #print axioms low_root_cut
