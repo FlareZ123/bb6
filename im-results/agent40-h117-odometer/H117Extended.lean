@@ -106,7 +106,7 @@ theorem stackStep_sound (p : Phase) (l : List OdomTok) (t : Token)
     by_cases hc : 2 ≤ cap l
     · simp [stackStep,hc] at h
       obtain ⟨rfl,rfl⟩ := h
-      simpa only [dec_L2] using zPpp (step_R_100 l ((0 : Fin 2) >> 0 >> r))
+      simpa only [conf,block,ListBlank.append,dec_L2] using zPpp (step_R_100 l ((0 : Fin 2) >> 0 >> r))
         (reflectDec (.L2 :: l) ((0 : Fin 2) >> r) (by simp; omega))
     · simp [stackStep,hc] at h
   case P.A =>
