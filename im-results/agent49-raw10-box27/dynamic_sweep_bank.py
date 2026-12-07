@@ -10,6 +10,11 @@ def write_bank(prefix, proofs, out):
     out=Path(out)
     imports=['Box27ReturnBank']
     entries=[]
+    if prefix=="Box27Orbit02V18":
+        mod="Box27D02V18BinaryCounter"
+        imports.append(mod)
+        ns="BB6.Agent49."+mod
+        entries.append(f"fromNever B {ns}.table {ns}.never")
     if prefix=="Box27Orbit02V06":
         mod="Box27D02V06AlternatingCounter"
         imports.append(mod)

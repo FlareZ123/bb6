@@ -17,7 +17,7 @@ Build `first_query_census.cpp` with g++ -O3 -std=c++17. Run `./census 2 3 1 3 4 
 | 13 | 29426 | 5587 | 22403 | 259 | Complete candidate |
 | 15 | 67026 | 13924 | 49641 | 780 | Complete candidate |
 | 17 | 79001 | 15085 | 58748 | 2008 | Complete candidate |
-| 18 | 167176 | 33962 | 118107 | 8420 | One difficult row left |
+| 18 | 167176 | 33962 | 118107 | 8420 | Complete candidate (last row inductive proof) |
 | 19 | 99326 | 21143 | 71179 | 3031 | Complete candidate |
 | 20 | 167301 | 46146 | 106075 | 8388 | Complete candidate |
 
@@ -25,10 +25,9 @@ All 38,522 initial timeout rows were tested with the baseline two-stack FAR pool
 
 ## Residual rows
 
-These six rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
+These five rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
 
 ```
-8,3,11,18,13,13,2,23,4,18,1,0
 8,24,11,6,13,13,2,17,15,2,4,0
 8,24,11,6,13,13,2,17,15,10,4,0
 8,21,11,6,13,13,2,19,3,7,17,0
@@ -36,7 +35,11 @@ These six rows are still open under the current *diagnostic* search. They have n
 8,21,11,6,13,13,2,20,3,8,19,0
 ```
 
-All six remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these eight; do not simply repeat them.
+All five remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these eight; do not simply repeat them.
+
+## D2/18: growing-prefix binary counter (Lean candidate)
+
+For the final literal `[8,3,11,18,13,13,2,23,4,18,1,0]`, the return family is A with left stack `0(100)^k101L` and empty right stack, arbitrary finite L, k≥0. Blank entry takes seven steps and has k=0, L=0. The left sweep consumes k copies of 100 at five steps each, then a five-step cap, producing A with left 1L and right `0(101)^(k+1)`. Write L=1^n S, where S starts with zero or is empty. The next n+1 A1 moves and the E right sweep perform binary carry, producing A with left `0 0^n 1 tail(S)`, right `1101(101)^k`. The six-step first right atom and k seven-step right atoms consume the whole right word, transferring 001 blocks onto the left stack; a four-step terminal atom and the identity `1(001)^k=(100)^k1` give the next return with k+1 and tail `0^n 1 tail(S)`. This is a closed all-time argument, not a sampled growth extrapolation. The exact source candidate is Box27D02V18BinaryCounter.lean; it is integrated into the known bank. No Lean acceptance has yet been obtained for this candidate.
 
 ## D2/6: alternating-block return invariant (two literals, Lean candidate)
 
