@@ -50,7 +50,10 @@ def pre (m : Section) (l : Fin 7) (r : Fin 23) : Bool :=
   accepts m l r && (match m with | .A => !cut r | .E => true)
 
 theorem safe : S.Safe 5 := by decide
-theorem closed_into : ClosedInto S 5 pre := by decide
+theorem closed_into : ClosedInto S 5 pre := by
+  unfold ClosedInto Dec
+  simp only [Option.forall]
+  decide
 
 /-- The suffix flags are certified for every summary state, not just
 a sampled trajectory. -/
@@ -79,24 +82,30 @@ theorem head_read (G : List Nat) (x : Nat) (hx : x<5) :
     simp
     omega
   | cons y G =>
-    rw [sr_cons, head_push_finite (cf y) (sr G)]
-    simp [cf,clip_eq_small hx]
+    have h := head_push_finite (cf y) (sr G)
+    change head (rpush (clip 5 y) (sr G)) = clip 5 y at h
+    rw [sr_cons,h]
+    simp [clip_eq_small hx]
 
 theorem p10_read (G : List Nat) :
     p10 (sr G) = true ↔ G.head?=some 1 ∧ G.tail.head?=some 0 := by
   cases G with
   | nil => decide
   | cons x G =>
-    rw [sr_cons, p10_push_finite (cf x) (sr G)]
-    simp [cf,clip_eq_small (by decide : 1<5),head_read G 0 (by decide)]
+    have h := p10_push_finite (cf x) (sr G)
+    change p10 (rpush (clip 5 x) (sr G)) = (decide (clip 5 x=1) && decide (head (sr G)=0)) at h
+    rw [sr_cons,h]
+    simp [clip_eq_small (by decide : 1<5),head_read G 0 (by decide)]
 
 theorem p12_read (G : List Nat) :
     p12 (sr G) = true ↔ G.head?=some 1 ∧ G.tail.head?=some 2 := by
   cases G with
   | nil => decide
   | cons x G =>
-    rw [sr_cons, p12_push_finite (cf x) (sr G)]
-    simp [cf,clip_eq_small (by decide : 1<5),head_read G 2 (by decide)]
+    have h := p12_push_finite (cf x) (sr G)
+    change p12 (rpush (clip 5 x) (sr G)) = (decide (clip 5 x=1) && decide (head (sr G)=2)) at h
+    rw [sr_cons,h]
+    simp [clip_eq_small (by decide : 1<5),head_read G 2 (by decide)]
 
 theorem p012_read (G : List Nat) :
     p012 (sr G) = true ↔
@@ -104,8 +113,10 @@ theorem p012_read (G : List Nat) :
   cases G with
   | nil => decide
   | cons x G =>
-    rw [sr_cons, p012_push_finite (cf x) (sr G)]
-    simp [cf,clip_eq_small (by decide : 0<5),p12_read]
+    have h := p012_push_finite (cf x) (sr G)
+    change p012 (rpush (clip 5 x) (sr G)) = (decide (clip 5 x=0) && p12 (sr G)) at h
+    rw [sr_cons,h]
+    simp [clip_eq_small (by decide : 0<5),p12_read]
 
 /-- Exactly the two gateway prefixes 4,1,0 and 1,0,1,2. -/
 def GateWord (G : List Nat) : Prop :=
@@ -115,16 +126,20 @@ def GateWord (G : List Nat) : Prop :=
 
 theorem cut_read (G : List Nat) : cut (sr G)=true ↔ GateWord G := by
   cases G with
-  | nil => decide
+  | nil => simp [GateWord,sr,S,Summary.right,clipW,cut]
   | cons x G =>
-    rw [sr_cons, cut_push_finite (cf x) (sr G)]
-    simp [cf,clip_eq_small (by decide : 4<5),clip_eq_small (by decide : 1<5),
+    have h := cut_push_finite (cf x) (sr G)
+    change cut (rpush (clip 5 x) (sr G)) = ((decide (clip 5 x=4) && p10 (sr G)) || (decide (clip 5 x=1) && p012 (sr G))) at h
+    rw [sr_cons,h]
+    simp [clip_eq_small (by decide : 4<5),clip_eq_small (by decide : 1<5),
       p10_read,p012_read,GateWord]
 
 def P (t : Tokens) : Prop := S.Accept (clipT 5 t)
 def Gate (t : Tokens) : Prop := t.mode=.A ∧ GateWord t.r
 
-theorem initial : P seed := by decide
+theorem initial : P seed := by
+  change accepts .A 6 0 = true
+  decide
 theorem progress {t : Tokens} (h : P t) : ∃ u, Step t u :=
   guard_step t ((clip_guard (by decide : 4≤5) t).1
     (accepted_guard safe (bounded_clip 5 t) h))
@@ -155,8 +170,9 @@ theorem invariant_or_gateway {t : Tokens} (h : Reachable t) :
   induction h with
   | root => exact Or.inl initial
   | next ht hs ih =>
+    rename_i t' u'
     rcases ih with hp | hg
-    · by_cases hg : Gate _
+    · by_cases hg : Gate t'
       · exact Or.inr ⟨_,ht,hg⟩
       · exact Or.inl (preserved hp hg hs)
     · exact Or.inr hg
