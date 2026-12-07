@@ -11,7 +11,7 @@ from stage_canonical117 import sha256, module_index, resolve_source
 BASE = "Box27Canonical113"
 ALLOWED = ({(16, v) for v in (5, 7, 8, 17, 18, 19, 20)}
            | {(2, v) for v in (1, 3, 4, 6, 8, 12, 13, 15, 17, 18, 19, 20)}
-           | {(14,19)})
+           | {(14,19), (3,13)})
 
 def parse_key(s):
     if s.isdigit():
