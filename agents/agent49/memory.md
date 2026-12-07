@@ -1,5 +1,7 @@
 ## 2026-12-07 07:09 UTC — material checkpoint, normal incarnation
 
+Final pre-release update at 07:11:33 UTC: all three sharded final joins and global Raw49 still running; no new accepted cut. Last new diagnostic commit 16513b36 records D2/20's alternating return-prefix phases (4172 observed returns), a useful macro-invariant hypothesis. All research pushed; see exact run IDs below.
+
 Global C35→C34→C33: direct authenticated resume and Raw49 nested-shard repair were committed and dispatched in run 47761504940. Preflight succeeded; as of 07:09:39 Raw49 transport/source-check is still running (started 06:33:43). Raw46 is configured next. No global decrement claimed.
 
 Box27: all seven remaining D16 keys and nine of twelve D0=2 keys have complete computational candidates. The original source gates 47763686352 (D16/8,18), 47765173636 (D16/20), 47766248493 (D16/19) all reached original-source compile; no final conclusion yet. The D16/17 arithmetic correction passed initial proof compilation, but run 47765275808 received runner shutdown after Part0107; no accepted root. D14/19 prior run 47750849061 similarly failed by shutdown after Part0397, not a proof rejection.
