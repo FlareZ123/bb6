@@ -13,6 +13,13 @@ open BB6.Agent31F321Density
 anchor would have an Equal predecessor b=b with b divisible by 4.
 That predecessor has neither a High nor a Far parent, and is not
 a small reset or the seed. -/
+private theorem root_diag_not_four {a d : Nat} (hr : Root a d)
+    (he : a=d) (ha : a%4=0) (hl : 1<a) : False := by
+  cases hr with
+  | seed => omega
+  | @step x y A D hroot hm =>
+    cases hm <;> omega
+
 theorem root_one_not_six_mod8 {A : Nat} (hr : ShiftRoot A 1)
     (hlarge : 8<A) : A%8≠6 := by
   intro h6
@@ -20,10 +27,7 @@ theorem root_one_not_six_mod8 {A : Nat} (hr : ShiftRoot A 1)
   obtain ⟨b,hb,hout⟩ := root_one_two_mod4_equal hr.2 rfl (by omega)
   have h4 : b%4=0 := by omega
   have hb' : 1<b := by omega
-  cases hb with
-  | seed => omega
-  | @step x y a d hroot hm =>
-    cases hm <;> omega
+  exact root_diag_not_four hb rfl h4 hb'
 
 /-- The arithmetic large-q alternative is impossible for every
 authentic even-tail feeder. The exclusion uses only exact balances
@@ -45,11 +49,11 @@ theorem even_long_root_impossible {k A c T e h r b j : Nat}
   rcases long_tail_root ht hs hr hb3 with ⟨hc,hh,hpar,_⟩|⟨hc,hh,hpar,_⟩|⟨hc,hh,hpar,h4⟩
   · omega
   · have hA6 : A%8=6 := by
-      unfold anchorLow M at hmod
+      unfold anchorLow at hmod
       unfold M at hh
       omega
     exact root_one_not_six_mod8 (hc ▸ hr) hlarge hA6
-  · unfold anchorLow M at hmod h4
+  · unfold anchorLow at hmod h4
     unfold M at hh
     omega
 
