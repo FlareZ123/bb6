@@ -45,6 +45,11 @@ def write_bank(prefix, proofs, out):
         imports.append(mod)
         ns="BB6.Agent49."+mod
         entries.extend(f"fromNever B ({ns}.table {v}) ({ns}.never {v})" for v in ["false","true"])
+    if prefix=="Box27Orbit02V06":
+        mod="Box27D02V06Doubling"
+        imports.append(mod)
+        ns="BB6.Agent49."+mod
+        entries.extend(f"fromNever B ({ns}.table {v}) ({ns}.never {v})" for v in ["false","true"])
     if prefix=="Box27Orbit14V03":
         imports.extend(["Box27D14V03Counter","Box27D14V03CapCounter","Box27D14V03QuadCounter"])
         ns="BB6.Agent49.Box27D14V03Counter"
