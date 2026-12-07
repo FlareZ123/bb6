@@ -182,3 +182,7 @@ The staged conditional theorem `BB6.Agent13.Box33D0AcceptedPartial.source_upper_
 ## 2026-12-06 exact residual progress
 
 The new source-checked nonhalting modules are Box33D18V3M2, Box33D18V6M0, Box33D18V6M2, Box33D18V6Pair (two variants), and Box33D18V20M5. They use arbitrary-tail inductive macro invariants, not bounded simulation. See [the agent checkpoint](../../agents/agent13/memory.md) for precise costs, table codes, and accepted CI runs. Box33D18V6M25 also passed original-source audit [47648430017](https://github.com/FlareZ123/bb6/actions/runs/47648430017). Seven new exact machine proofs total; five V6 source-accepted hard rows plus twenty candidate block summaries leave six unresolved hard rows. The 103 candidate parameters in d18-candidate-parameters.json are reproducible discovery results, not accepted leaf theorems. D18V20 full replay 47646835979 is in kernel check. No global decrement.
+
+## D18V8: exact radix-counter hard leaves
+
+See [D18V8ReturnMaps.md](D18V8ReturnMaps.md) for the source-accepted 22-record parameterized nonhalting theorem, including four two-hole families (2,518 encoded completions), the three remaining proof candidates, and the still-open complete child Cover.
