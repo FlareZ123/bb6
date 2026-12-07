@@ -5,6 +5,9 @@ certificate checker validates every returned certificate against its exact row.
 Keeping the successful descriptor per residual avoids repeating broad searches.
 """
 HINTS = {
+    # Longer phase alignment closes two D0=2/B1=6 carry rows.
+    (8,21,11,6,13,13,2,19,3,1,3,0): ("af",2,16,False),
+    (8,21,11,6,13,13,2,19,3,11,3,0): ("af",2,16,False),
     # D0=2, B1 children: exact exceptional descriptors beyond the aligned pool.
     (8,18,11,3,13,13,2,9,22,20,4,0): ("f",2,4),
     (8,18,11,3,13,13,2,9,24,20,4,0): ("f",2,4),
