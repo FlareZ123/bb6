@@ -43,6 +43,11 @@ on:
         required: false
         type: string
         default: ''
+      canonical34_resume:
+        description: 'Direct Raw46-only continuation: three comma-separated run:artifact:sha256 archive pins (Canonical36,35,34); native base required'
+        required: false
+        type: string
+        default: ''
       raw49_resume_checkpoint:
         description: 'Optional failed Raw49 replay checkpoint as run_id:artifact_id:artifact_sha256; resume checked DAG chunks'
         required: false
@@ -94,7 +99,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Preflight exact parents on accepted Canonical37
-        if: ${{ inputs.canonical37_run_id != '' }}
+        if: ${{ inputs.canonical37_run_id != '' && inputs.canonical34_resume == '' }}
         env:
           RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
           RAW46_RUN_ID: ${{ inputs.raw46_run_id }}
@@ -111,6 +116,25 @@ jobs:
             ids+=(46)
           fi
           python3 tools/preflight_canonical39_raw.py --accepted Canonical37 "${ids[@]}"
+      - name: Preflight direct Canonical34 to Raw46 route
+        if: ${{ inputs.canonical34_resume != '' }}
+        env:
+          RESUME: ${{ inputs.canonical34_resume }}
+          OBJECT_BASE: ${{ inputs.canonical37_object_base }}
+          BASE_RUN: ${{ inputs.canonical37_run_id }}
+          RAW46_RUN: ${{ inputs.raw46_run_id }}
+          OLD36: ${{ inputs.canonical36_resume || inputs.canonical36_artifact_resume }}
+          OLD35: ${{ inputs.canonical35_artifact_resume }}
+          CHECKPOINT42: ${{ inputs.raw42_resume_checkpoint }}
+          CHECKPOINT49: ${{ inputs.raw49_resume_checkpoint }}
+        run: |
+          set -euo pipefail
+          [[ "$OBJECT_BASE" == true && "$BASE_RUN" =~ ^[0-9]+$ && "$RAW46_RUN" == 47368274713 ]]
+          [[ -z "$OLD36$OLD35$CHECKPOINT42$CHECKPOINT49" ]]
+          [[ "$RESUME" =~ ^[0-9]+:[0-9]+:[a-f0-9]{64},[0-9]+:[0-9]+:[a-f0-9]{64},[0-9]+:[0-9]+:[a-f0-9]{64}$ ]]
+          python3 tools/preflight_canonical39_raw.py --accepted Canonical34 46 --table '1RB---_1RC---_0RD---_1LD0LC_------_------'
+          python3 -m py_compile im-results/agent12-raw46/consume_after_raw49.py
+          python3 im-results/agent12-raw46/test_canonical34_resume.py
       - name: Syntax-check Raw49 integration runner
         if: ${{ inputs.canonical37_run_id != '' && inputs.raw43_run_id != '' }}
         run: |
@@ -196,7 +220,7 @@ jobs:
           exit 1
 
   consume:
-    if: ${{ inputs.preflight_only != true }}
+    if: ${{ inputs.preflight_only != true && inputs.canonical34_resume == '' }}
     needs: preflight
     runs-on: ubuntu-latest
     timeout-minutes: 360
@@ -842,8 +866,8 @@ jobs:
   # Fresh import is from the exact base and the three pinned additive deltas
   # produced in this invocation, not a merely equal-size roster.
   raw46:
-    if: ${{ always() && inputs.preflight_only != true && inputs.raw46_run_id != '' && needs.consume.outputs.delta34_artifact != '' }}
-    needs: consume
+    if: ${{ always() && needs.preflight.result == 'success' && inputs.preflight_only != true && inputs.raw46_run_id != '' && (inputs.canonical34_resume != '' || needs.consume.outputs.delta34_artifact != '') }}
+    needs: [preflight, consume]
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -870,22 +894,26 @@ jobs:
           name: ${{ inputs.canonical37_object_base && 'canonical37-authenticated-object-closure' || 'canonical37-kernel-closure' }}
           path: /tmp/canonical37-base
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.canonical34_resume == '' }}
         with:
           github-token: ${{ github.token }}
           run-id: ${{ needs.consume.outputs.delta36_run_id }}
           name: canonical36-kernel-delta
           path: /tmp/canonical36-kernel-delta
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.canonical34_resume == '' }}
         with:
           github-token: ${{ github.token }}
           run-id: ${{ needs.consume.outputs.delta35_run_id }}
           name: canonical35-kernel-delta
           path: /tmp/canonical35-kernel-delta
       - uses: actions/download-artifact@v4
+        if: ${{ inputs.canonical34_resume == '' }}
         with:
           name: canonical34-kernel-delta
           path: /tmp/canonical34-kernel-delta
       - name: Fresh-import the exact receipt-pinned Canonical34 chain
+        if: ${{ inputs.canonical34_resume == '' }}
         env:
           BASE_PIN: ${{ needs.consume.outputs.base_pin }}
           DELTA36_PIN: ${{ needs.consume.outputs.delta36_pin }}
@@ -908,18 +936,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RAW46_RUN_ID: ${{ inputs.raw46_run_id }}
+          CANONICAL34_RESUME: ${{ inputs.canonical34_resume }}
+          BASE_RUN: ${{ inputs.canonical37_run_id }}
         run: |
           set -euo pipefail
           # Reserve 45 minutes for exporting/uploading the accepted delta or a
           # resumable replay checkpoint, even if the transport hits its limit.
           budget=$(( 360 * 60 - ($(date +%s) - RAW46_STARTED_EPOCH) - 45 * 60 ))
           (( budget >= 30 * 60 )) || { echo 'Insufficient replay budget; Canonical34 delta is already preserved' >&2; exit 1; }
-          timeout --kill-after=30s "${budget}s" python im-results/agent12-raw46/consume_after_raw49.py \
+          extra=()
+          if [[ -n "$CANONICAL34_RESUME" ]]; then
+            extra=(--canonical34-resume "$CANONICAL34_RESUME" --canonical37-base-run-id "$BASE_RUN" --canonical37-base-dir /tmp/canonical37-base)
+          fi
+          timeout --kill-after=30s "${budget}s" python -u im-results/agent12-raw46/consume_after_raw49.py \
             --raw49-work /tmp/canonical34-kernel-delta \
             --linked-dir /tmp/canonical34-linked \
             --raw46-run-id "$RAW46_RUN_ID" \
             --work /tmp/a12-raw46-canonical33 \
-            --chunk-size 64 --jobs 1 | tee /tmp/a12-raw46-canonical33.log
+            --chunk-size 64 --jobs 1 "${extra[@]}" | tee /tmp/a12-raw46-canonical33.log
           test -s /tmp/a12-raw46-canonical33/evidence/canonical33-raw46-after-raw49.json
       - uses: actions/upload-artifact@v4
         if: ${{ always() && steps.raw46_source_gate.outcome == 'failure' }}
@@ -946,10 +980,10 @@ jobs:
       - name: Export and fresh-import Canonical33 delta
         if: ${{ success() && steps.raw46_source_gate.outcome == 'success' }}
         env:
-          BASE_PIN: ${{ needs.consume.outputs.base_pin }}
-          DELTA36_PIN: ${{ needs.consume.outputs.delta36_pin }}
-          DELTA35_PIN: ${{ needs.consume.outputs.delta35_pin }}
-          DELTA34_PIN: ${{ needs.consume.outputs.delta34_pin }}
+          BASE_PIN: ${{ steps.raw46_source_gate.outputs.base_pin || needs.consume.outputs.base_pin }}
+          DELTA36_PIN: ${{ steps.raw46_source_gate.outputs.delta36_pin || needs.consume.outputs.delta36_pin }}
+          DELTA35_PIN: ${{ steps.raw46_source_gate.outputs.delta35_pin || needs.consume.outputs.delta35_pin }}
+          DELTA34_PIN: ${{ steps.raw46_source_gate.outputs.delta34_pin || needs.consume.outputs.delta34_pin }}
         run: |
           set -euo pipefail
           python tools/successor_delta.py export --raw 46 --base-pin "$BASE_PIN" \

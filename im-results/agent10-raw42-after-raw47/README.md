@@ -1,10 +1,16 @@
 # Raw42, Raw43, Raw49 and Raw46: Canonical37 → Canonical33 integration
 
-**Current boundary (7 December 2026, 01:07 UTC):** [Canonical35 is the accepted global theorem](../../results/2026-12-07-canonical35-raw43-source-accepted.md), leaving **35** residual Cover hypotheses; BB(6) remains unresolved. [Run 47708579119](https://github.com/FlareZ123/bb6/actions/runs/47708579119) source-accepted Raw43 after the Canonical36 Raw42 theorem, exported the reusable Canonical35 delta, and passed its fresh import. The source evidence is [artifact 16018135591](https://github.com/FlareZ123/bb6/actions/runs/47708579119/artifacts/16018135591); the reusable delta is [artifact 16018914051](https://github.com/FlareZ123/bb6/actions/runs/47708579119/artifacts/16018914051). The accepted scope uses the authenticated Canonical37 native-object closure with root source re-elaboration; it is not an independent full source rebuild.
+**Current boundary (7 December 2026): [Canonical34](../../results/2026-12-07-canonical34-raw49-source-accepted.md) is source-accepted, with 34 residual Cover hypotheses.** The exact accepted chain is Raw42 (37→36), Raw43 (36→35), Raw49 (35→34); the Raw49 source, delta export, fresh import and handoff passed in [run 47801234368](https://github.com/FlareZ123/bb6/actions/runs/47801234368). The later Raw46 job failed with its source step unfinished, no checkpoint artifact, and unavailable logs (HTTP 404). No Lean diagnostic or Canonical33 acceptance is available. The authenticated Canonical37 native-object base is not an independent source rebuild.
 
-**Next exact edges:** Raw49's accepted parent Cover at 7,014 targets Canonical35→Canonical34; Raw46's accepted parent Cover at 120,000 then targets Canonical34→Canonical33. Do not repeat the Raw42 or Raw43 parent searches, source gates, or import work. The existing dispatcher supports `canonical36_artifact_resume=producer_run_id:artifact_id:artifact_sha256`: it authenticates the exact Canonical36 Actions artifact, derives the `delta.json` manifest pin after download, and resumes Raw43 without replaying Raw42. Set `raw49_continue=true` and provide the accepted Raw43 and Raw46 parent run IDs to continue the existing chain in place.
+**Next mathematical edge:** consume Raw46's complete source-accepted parent Cover (120,000, run 47368274713) on Canonical34. The existing dispatcher now has a direct `canonical34_resume` route that requires the exact three predecessor archive identities, verifies actual ZIP digests and each completed source/export gate, binds the receipts to the authenticated native base, and freshly imports their exact additive chain. It does not rerun Raw42, Raw43 or Raw49. The Raw46 transport now uses immutable hardlinks and per-phase disk headroom rather than copying all imported objects. These changes are implementation, not acceptance; the focused preflight and actual source gate are required.
 
-**Legacy continuation:** `canonical36_resume=producer_run_id:delta_manifest_sha256` remains supported when the exact manifest pin is already available. The artifact-digest form is the preferred route when only the producer artifact ID/digest is recorded. Source-only dependency reconstruction remains an independent track; it must not block consumption of the accepted native-object chain.
+Use `canonical37_object_base=true`, `canonical37_run_id=47650270651`, `raw46_run_id=47368274713`, and the following `canonical34_resume` value (the order is 36, 35, 34):
+
+```
+47708579119:16015513609:a99ef2a45ccadd18d82dc7239c596885286b15ab3f877cf19a84a00701a25f0d,47708579119:16018914051:5c36b415563658b69cc2e035ddd2d0a2ef4b44a2111f159f6532ce20a3dbc418,47801234368:16060575991:0fb2923b336424613671ccaa16cb071085c459619e49ac427defd28b962313be
+```
+
+Source-only dependency reconstruction remains independent. Earlier continuation inputs are retained for historical recovery; do not use them to repeat accepted source gates.
 
 ## Historical recovery and accepted predecessor
 
