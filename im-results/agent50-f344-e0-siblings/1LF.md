@@ -4,7 +4,7 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 
 | id | table | status |
 |---|---|---|
-|3882|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA|arbitrary-tail pump locally checked (copied model); original-source gate pending|
+|3882|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA|original-source Lean accepted [47855299447](https://github.com/FlareZ123/bb6/actions/runs/47855299447)|
 |3885|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC|original-source Lean accepted [47853833212](https://github.com/FlareZ123/bb6/actions/runs/47853833212)|
 |8080|1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF|[original-source local proof](1LF8080.md)|
 |8228|1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB|open|
@@ -17,4 +17,4 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 
 3885: [OneLF3885.lean](OneLF3885.lean). In the original zipper convention (left list includes the scanned cell), the exact blank entry at 2,778 transitions is A(P++T,[]). For any untouched left tail L, 9,407 transitions send A(P++L,[]) to A(P++B++L,[]) with |P|=49, |B|=71, |T|=8. Original-source Lean gate [47853833212](https://github.com/FlareZ123/bb6/actions/runs/47853833212) passed at commit 98d5ba028cdd62fc5c82834bef86453a1578e95f, including exact dependency closure and standard-axiom audit.
 
-3882: [OneLF3882.lean](OneLF3882.lean) translates in the opposite direction. At primitive step 12,814 the blank run is A([],P++T). For arbitrary untouched right suffix R, 3,890 transitions send A([],P++R) to A([],P++B++R), with |P|=56, |B|=20, |T|=66. The entry is chunked into 13 literal equalities. Entry, pump and induction compile in Lean 4.36.0-rc2 against the copied exact run0 definitions; the never theorem uses the copied interface of never_of_growth until the source gate passes. No whole-parent or global decrement yet. Next: finish 8228, consume all eight exact leaf proofs in the six-hole 1LF receiver.
+3882: [OneLF3882.lean](OneLF3882.lean) translates in the opposite direction. At primitive step 12,814 the blank run is A([],P++T). For arbitrary untouched right suffix R, 3,890 transitions send A([],P++R) to A([],P++B++R), with |P|=56, |B|=20, |T|=66. The entry is chunked into 13 literal equalities. Original-source Lean gate [47855299447](https://github.com/FlareZ123/bb6/actions/runs/47855299447) passed at commit c4f644cd9cdab799df611c383daf88175e1026d8, including exact dependency closure and standard-axiom audit. No whole-parent or global decrement yet. Next: finish 8228, consume all eight exact leaf proofs in the six-hole 1LF receiver.
