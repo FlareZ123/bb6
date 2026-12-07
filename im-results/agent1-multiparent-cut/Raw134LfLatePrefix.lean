@@ -71,12 +71,14 @@ theorem run0_extend {p p' : PartialMachine}
   | zero => exact h
   | succ n ih =>
     cases hs : p (z.q,z.l.headD false) with
-    | none => rw [run0,step0,hs] at h
+    | none =>
+      rw [run0,step0,hs] at h
       contradiction
     | some op =>
       cases op with
-      | none => rw [run0,step0,hs] at h
-                contradiction
+      | none =>
+        rw [run0,step0,hs] at h
+        contradiction
       | some mv =>
         rw [run0,step0,hs] at h
         change run0 p n (move0 mv z) = some t at h
