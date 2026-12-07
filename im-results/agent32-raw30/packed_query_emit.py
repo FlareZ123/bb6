@@ -7,6 +7,7 @@ or sweep segment and unpacks the unique final zipper state.
 def long_prefix(r,s,step,word):
     t=r["query"]; z=(0,"","");j=0;elapsed=0
     s+=["set_option linter.unusedSimpArgs false",
+        "set_option exponentiation.threshold 10000",
         "open BB6.Agent32PackedQuery",
         "theorem push_pos_iff (b : Bool) (x : Nat) : 0 < push b x ↔ 0<x ∨ b=true := by",
         "  cases b <;> simp [push] <;> omega"]
@@ -55,7 +56,7 @@ def long_prefix(r,s,step,word):
         j+=1
         s += [f"def p{j} : PZ := {packed(z)}",
               f"theorem part{j} : prun table {k} p{j-1} = some p{j} := {proof}",
-              f"theorem pprefix{j} : prun table {elapsed+k} p0 = some p{j} := "+(f"part{j}" if j==1 else f"pjoin pprefix{j-1} part{j}")]
+              f"theorem pprefix{j} : prun table {elapsed+k} p0 = some p{j} := "+(f"part{j}" if j==1 else f"pjoin (p:=table) (n:={elapsed}) (k:={k}) (a:=p0) (b:=p{j-1}) (c:=p{j}) pprefix{j-1} part{j}")]
         elapsed+=k
     q,l,rr=z
     s += [f"def c{j} : Z0 := ⟨{q},{word(l)},{word(rr)}⟩",
