@@ -214,6 +214,27 @@ def authenticate_raw49_artifacts(api_json):
         "aggregate": transfer_artifact(aggregate_spec),
     }
 
+def discover_shard_roots(directory: Path, expected_names):
+    """Match pinned artifact wrappers, not the nested Lean import directory."""
+    directory = Path(directory).resolve()
+    found = {}
+    for obj in directory.rglob("Raw49C*All.olean"):
+        rel = obj.relative_to(directory)
+        assert len(rel.parts) >= 2, f"unwrapped child object: {obj}"
+        artifact = rel.parts[0]
+        assert artifact in expected_names, f"unpinned child artifact: {obj}"
+        root = obj.parent
+        assert root in (directory / artifact, directory / artifact / "raw49children"), (
+            "unexpected nested import root", str(root))
+        assert found.setdefault(artifact, root) == root, (
+            "multiple import roots in artifact", artifact, str(root))
+    assert set(found) == set(expected_names), (
+        "missing or extra child artifacts", sorted(set(expected_names) - set(found)),
+        sorted(set(found) - set(expected_names)))
+    # Match the original producer join (lexically sorted absolute import roots).
+    return sorted(found.values(), key=str)
+
+
 def unique_producer_files(ordered_roots):
     selected = {}
     duplicate_versions = []
@@ -416,11 +437,9 @@ def main():
     base_dir, delta_dir, witness_dir = base_root.parent, delta_root.parent, witness_root.parent
     aggregate_dir = aggregate_object.parent
 
-    shard_roots = sorted(
-        {p.parent for p in args.raw49_shards.resolve().rglob("Raw49C*All.olean")},
-        key=lambda p: p.name)
-    expected_shard_dirs = {f"raw49-transfer-child-{i}" for i in range(19)}
-    assert {p.name for p in shard_roots} == expected_shard_dirs, [str(p) for p in shard_roots]
+    expected_shard_dirs = {item["artifact_name"] for item in artifact_meta["children"]}
+    assert expected_shard_dirs == {f"raw49-transfer-child-{i}" for i in range(19)}
+    shard_roots = discover_shard_roots(args.raw49_shards, expected_shard_dirs)
     child_ids = sorted(
         int(m.group(1))
         for root in shard_roots
