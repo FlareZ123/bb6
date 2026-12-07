@@ -11,7 +11,7 @@ Build `first_query_census.cpp` with g++ -O3 -std=c++17. Run `./census 2 3 1 3 4 
 | 1 | 49551 | 9627 | 36745 | 1197 | Complete candidate |
 | 3 | 64226 | 12843 | 47204 | 1610 | Complete candidate |
 | 4 | 132701 | 34006 | 86466 | 6921 | Complete candidate |
-| 6 | 54376 | 10521 | 39387 | 2293 | Five open; two accepted nonhalting proofs |
+| 6 | 54376 | 10521 | 39387 | 2293 | Three diagnostic rows open; four accepted nonhalting proofs |
 | 8 | 62101 | 13936 | 42299 | 3382 | Complete candidate |
 | 12 | 46226 | 7582 | 36562 | 233 | Source accepted, consumed |
 | 13 | 29426 | 5587 | 22403 | 259 | Complete candidate |
@@ -25,23 +25,21 @@ All 38,522 initial timeout rows were tested with the baseline two-stack FAR pool
 
 ## Residual rows
 
-These five rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
+These three rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
 
 ```
 8,24,11,6,13,13,2,17,15,2,4,0
 8,24,11,6,13,13,2,17,15,10,4,0
 8,21,11,6,13,13,2,19,3,7,17,0
-8,23,11,6,13,13,2,19,3,5,17,0
-8,21,11,6,13,13,2,20,3,8,19,0
 ```
 
-All five remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these five; do not simply repeat them.
+All three remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these three; do not simply repeat them.
 
-## D2/18: growing-prefix binary counter (Lean candidate)
+## D2/18: growing-prefix binary counter (source accepted)
 
-For the final literal `[8,3,11,18,13,13,2,23,4,18,1,0]`, the return family is A with left stack `0(100)^k101L` and empty right stack, arbitrary finite L, k≥0. Blank entry takes seven steps and has k=0, L=0. The left sweep consumes k copies of 100 at five steps each, then a five-step cap, producing A with left 1L and right `0(101)^(k+1)`. Write L=1^n S, where S starts with zero or is empty. The next n+1 A1 moves and the E right sweep perform binary carry, producing A with left `0 0^n 1 tail(S)`, right `1101(101)^k`. The six-step first right atom and k seven-step right atoms consume the whole right word, transferring 001 blocks onto the left stack; a four-step terminal atom and the identity `1(001)^k=(100)^k1` give the next return with k+1 and tail `0^n 1 tail(S)`. This is a closed all-time argument, not a sampled growth extrapolation. The exact source candidate is Box27D02V18BinaryCounter.lean; it is integrated into the known bank. No Lean acceptance has yet been obtained for this candidate.
+For the final literal `[8,3,11,18,13,13,2,23,4,18,1,0]`, the return family is A with left stack `0(100)^k101L` and empty right stack, arbitrary finite L, k≥0. Blank entry takes seven steps and has k=0, L=0. The left sweep consumes k copies of 100 at five steps each, then a five-step cap, producing A with left 1L and right `0(101)^(k+1)`. Write L=1^n S, where S starts with zero or is empty. The next n+1 A1 moves and the E right sweep perform binary carry, producing A with left `0 0^n 1 tail(S)`, right `1101(101)^k`. The six-step first right atom and k seven-step right atoms consume the whole right word, transferring 001 blocks onto the left stack; a four-step terminal atom and the identity `1(001)^k=(100)^k1` give the next return with k+1 and tail `0^n 1 tail(S)`. This is a closed all-time argument, not a sampled growth extrapolation. The exact source candidate is Box27D02V18BinaryCounter.lean; it is integrated into the known bank. Original-source Lean gate accepted in run 47775090977; full child join remains separate.
 
-## D2/6: alternating-block return invariant (two literals, Lean candidate)
+## D2/6: alternating-block return invariant (two literals, source accepted)
 
 For the two rows `[8,3,11,6,13,13,2,23,e,12,19,0]` with e=3 or 4, the state-A family has arbitrary left stack L and right stack 111·1^n·(01)^m, n,m≥0 (nearest first, left includes scanned cell). It is reached in 11 or 13 live steps from blank, with L empty, n=0, m=1. On A1 one move removes the left head and increments n. On A0 (including empty L) the exact B sweep moves through n ones, writing zeros. A and D sweeps transfer m alternating pairs through the left stack and back. The next state-A configuration is of the same family with n'=0, m'=m+1 and a new arbitrary left stack. All boundary atoms avoid F1, the sole halt instruction. The inductive invariant is over all n,m and all left tails, not a finite-prefix observation. See Box27D02V06AlternatingCounter.lean for a source-level formalization, integrated in the known bank. Both literal nonhalting theorems are **source-accepted** in [run 47773817072](https://github.com/FlareZ123/bb6/actions/runs/47773817072), artifact 16039506461 (original-source closure and axiom audit). They are not yet a full D2/6 child Cover.
 
@@ -69,3 +67,17 @@ All observed return words are accepted by final states 0,1,5. This is finite evi
 Use workflow agent49-box27-sharded-child.yml with target 02vXX and an appropriate shard count. D0=2 prefix is Box27Orbit02VXX; parent literal is [8,-1,11,B1,13,13,2,-1,-1,-1,-1,-1]. D2/12 and D2/15 sharded gates **source-accepted** in runs [47768417896](https://github.com/FlareZ123/bb6/actions/runs/47768417896) and [47768425167](https://github.com/FlareZ123/bb6/actions/runs/47768425167), artifacts 16038301886 and 16038320832. Both were consumed, together with D16/17, in the **accepted Canonical110** successor [run 47772239106](https://github.com/FlareZ123/bb6/actions/runs/47772239106), artifact 16039776166. This is an inner Box27 decrement, not a global canonical decrement. The other eight complete candidates, including the newly closed D2/20, are ready for targeted hosted gates. Do not start nine fresh full-tree searches simply to duplicate the census.
 
 Important: the compiler shards all originate from one generated source snapshot and verify exact part source hashes; the final join imports all dependency-closed part objects and checks the full original-source bound and transitive axiom audit. Only a successful final join accepts the child.
+
+## Additional accepted return theorems (2026-12-07 08:26 UTC)
+
+- D2/6 [8,23,11,6,13,13,2,19,3,5,17,0]: `Box27D02V06FourPhase.lean`, accepted run 47777388103. A, left 00, right 100·1110·(11101110)^k·(11110)^b·1 returns in 135+62k+36b live steps with both k,b incremented.
+- D2/6 [8,21,11,6,13,13,2,20,3,8,19,0]: `Box27D02V06NestedEight.lean`, accepted run 47779144491. Structural restoration induction and bounded induction on the number of eight-runs certify arbitrary words of two/eight-runs, including adjacent eights. Two positive return phases alternately insert a four-run and replace it with an eight-run. No finite-growth inference.
+- Expanded D2/20 [8,0,11,20,13,13,2,13,22,4,23,5]: `Box27D02V20QuinaryCounter.lean`, accepted run 47779840606, artifact 16041734391. Five digits 000,100,101,010,110; optional short terminal digit 1; arbitrary carry depth is handled by induction and a triple-erasure sweep. The other expanded obstruction [8,4,11,20,13,13,2,11,24,0,15,23] halts after 4773 live transitions. Both are now in the generator. Whole D2/20 join remains unaccepted; new sharded gate dispatched after 9040bed5.
+
+## New D2/6 E1=7 exponential-return candidate (not proved)
+
+For [8,21,11,6,13,13,2,19,3,7,17,0], set P=1100110, Q=1110, with words nearest-first. C0 with left empty and right P^k Q^m P1, k≥1,m≥0, appears to return to C0 with right P^(k+1) Q^(m+2^(k-1)) P1 after exactly 13·4^(k-1)+191·2^(k-1)−13+13·2^k·m live transitions. The blank run reaches (k,m)=(2,1) at step 244. Exact literal simulator checked all 28 pairs k=1..7, m∈{0,1,3,7}, including all intermediate configurations and absence of an earlier C0 empty-left return. See `d2v06_exponential_return.py`. This suggests an inner doubling sweep iterated k times; prove that sweep on arbitrary untouched tails and close the recurrence by induction rather than simulating larger k. Do not count this row as solved.
+
+## Monotone accepted successor
+
+Canonical110 was reduced to **Canonical108** using the accepted D16/8 and D16/18 child roots, original-source run 47775564970, artifact 16040129111. Five complete child obligations eliminated since Canonical113; no global decrement is asserted.
