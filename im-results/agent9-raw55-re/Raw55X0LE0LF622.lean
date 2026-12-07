@@ -57,7 +57,7 @@ theorem oddBase (m : Nat) :
   change V ++ (w "0" ++ (rep PP m ++ w "101")) = V ++ rep V (2*m+2)
   rw [evenBase]
 
-theorem prefix (m : Nat) (R : List Bool) :
+theorem prefixSweep (m : Nat) (R : List Bool) :
     run0 table (4+4*m) (A [] (rep PP (m+1) ++ R)) =
       some (A (w "00" ++ (rep PP m ++ w "101")) R) := by
   have h0 : run0 table 4 (A [] (rep PP (m+1) ++ R)) =
@@ -134,7 +134,7 @@ theorem evenForward (m : Nat) :
     run0 table (18*m+7) (family (2*m)) =
       some (A (w "0011" ++ (rep S (2*m) ++ rep V (2*m+2))) []) := by
   let L := rep PP m ++ w "101"
-  have h0 := prefix m (V ++ rep QQ m)
+  have h0 := prefixSweep m (V ++ rep QQ m)
   have h1 := bridgeEven m L
   have h2 := suffixSweep m (w "0" ++ L)
   have h := join0 (join0 h0 h1) h2
@@ -150,7 +150,7 @@ theorem oddForward (m : Nat) :
     run0 table (18*m+18) (family (2*m+1)) =
       some (A (w "0011" ++ (rep S (2*m+1) ++ rep V (2*m+3))) []) := by
   let L := rep PP m ++ w "101"
-  have h0 := prefix m (P ++ (V ++ (Q ++ rep QQ m)))
+  have h0 := prefixSweep m (P ++ (V ++ (Q ++ rep QQ m)))
   have h1 := bridgeOdd m L
   have h2 := suffixSweep m (S ++ (w "010" ++ L))
   have h := join0 (join0 h0 h1) h2
