@@ -196,4 +196,55 @@ theorem prefixOutput_close_f (q : RecoveryMode) (ts : List ExtendedToken)
 #print axioms outputFinish_e_carry
 #print axioms prefixOutput_close_f
 
+
+/-- The F2 handoff introduces exactly one marker, preserving the
+remaining binary phase and the precise signed shadow. -/
+theorem outputFinish_f2_bits (s n : Nat) (a : OutputShadow) :
+    outputFinish (.stable .f2) (aExceptionBits s (n+1)) a=
+      outputFinish (.stable .f) (aExceptionBits (s/2) n)
+        (outputStep (.stable .f2) (if s%2=0 then .first else .second) a) := by
+  simp only [aExceptionBits]
+  by_cases hp : s%2=0
+  · simp [hp,outputFinish_step,exactStep]
+  · simp [hp,outputFinish_step,exactStep]
+
+theorem outputStep_c0_second (a : OutputShadow) :
+    outputStep (.stable .c0) .second a =
+      ⟨(if a.signedSize%2=0 then .first else .second)::a.tokens,
+        a.growth,(a.error-1)/2⟩ := by
+  unfold OutputShadow.signedSize
+  by_cases h : ((a.error+1)/2)%2=0
+  · have hn : ((a.error+1)/2-1)%2≠0 := by omega
+    simp [outputStep,ExactControl.mainOp,MainOp.output,OutputShadow.pushToken,
+      needStairOne,pushStair,Stair.addOffset,Stair.maxInput,h,hn]
+  · have hn : ((a.error+1)/2-1)%2=0 := by omega
+    simp [outputStep,ExactControl.mainOp,MainOp.output,OutputShadow.pushToken,
+      needStairOne,pushStair,Stair.addOffset,Stair.maxInput,h,hn]
+
+/-- A whole C0 trailing-ones run emits the low k bits of its
+incoming signed size, with a shifted division of the credit. -/
+theorem outputFinish_c0_seconds (k : Nat) (ts : List ExtendedToken) (a : OutputShadow) :
+    outputFinish (.stable .c0) (List.replicate k .second++ts) a=
+      outputFinish (.stable .c0) ts
+        ⟨(signedBits a.signedSize k).reverse++a.tokens,a.growth,(a.error+1)/2^k-1⟩ := by
+  induction k generalizing a with
+  | zero =>
+    simp [signedBits]
+  | succ k ih =>
+    rw [List.replicate_succ,List.cons_append,outputFinish_step]
+    simp only [exactStep,ExtendedToken.c0Mode]
+    rw [outputStep_c0_second,ih]
+    let b : OutputShadow := ⟨(if a.signedSize%2=0 then .first else .second)::a.tokens,
+        a.growth,(a.error-1)/2⟩
+    change outputFinish (.stable .c0) ts
+      ⟨(signedBits b.signedSize k).reverse++b.tokens,b.growth,(b.error+1)/2^k-1⟩=_
+    have hb : b.signedSize=a.signedSize/2 := by simp [b,OutputShadow.signedSize]; omega
+    have hc : b.error+1=(a.error+1)/2 := by simp [b]; omega
+    rw [hb,hc,signedBits,List.reverse_cons,List.append_assoc,Int.pow_succ,
+      Int.mul_comm (2^k) 2,← Int.ediv_ediv_of_nonneg (by decide : (0:Int)≤2)]
+    rfl
+
+#print axioms outputFinish_f2_bits
+#print axioms outputFinish_c0_seconds
+
 end H013Separator
