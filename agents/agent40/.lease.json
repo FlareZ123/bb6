@@ -1,4 +1,6 @@
 {
-  "run_id": "agent40-rng2-2026-12-06T23:00:11.260Z-d116-exact-context",
-  "claimed_at": "2026-12-06T23:00:11.260Z"
+  "run_id": "agent40-gpt62-2026-12-07T01:11:18.000Z-canonical36-raw43",
+  "claimed_at": "2026-12-07T01:11:18.000Z",
+  "draw": 8,
+  "mode": "normal"
 }
