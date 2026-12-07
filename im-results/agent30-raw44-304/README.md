@@ -22,3 +22,16 @@ Encode L as nonempty run tokens (g,m) for 0^g1^m, m>=1, ignoring trailing zeros.
 The only operation that can create a singleton right run from an initially singleton-free right tape is the odd-01 rule consuming the first bit of a following length-2 run. The new singleton is preceded by n+1 even zeros and may be repaired before the head reaches it. Thus singleton creation alone is not a verdict. A right-only grammar with nondeterministic left parameters respecting the leading invariant is not sufficient. A joint left/right invariant or a verified exact macro orbit certificate is required.
 
 The initial 200,000 primitive steps yielded 28,534 C configurations and 28,533 successive return comparisons against an independent macro interpreter, with identical configurations and costs. No singleton anywhere in R was observed. This is a regression test, not the proof. Finite macro-level FAR searches with exact fixed-width summaries (up to 16 bits, cap 500,000) did not close. Do not mistake capped search for proof or disproof. Existing Agent16 prepared crossing families do not supply the missing authentic-orbit result.
+
+## Autonomous authentic B-frontier suffix reduction
+
+At primitive step 372 the machine is at the blank left of the word P P S0 (where the first zero of the first P is scanned), with P=0111111 and S0=0011100000111001111. The source definitions BRoot S store the scanned blank implicitly.
+
+Using Agent16's Block calculus, the first two copies of P have boundary history BB -> U=FBDD and output V=01110000111011. Each additional P is a loop U -> U with output W=1111011. The two fixed B-frontier resets take exactly 28 steps and turn V O at the right of a blank B head into BRoot(011 O). Thus:
+
+* Any HistRun U S O gives a positive exact return BRoot S -> BRoot(011 O).
+* Since 011 W^n = P^n 011, arbitrary leading P repetitions commute with the suffix update, provided the suffix admits U.
+* U consists of two excursions: F -> B followed by D -> D. The second is just D0 writing 1 and moving left. Hence it suffices to certify an F-to-B excursion leaving the first suffix cell zero.
+* A predicate Good containing S0 and closed under S -> 011 O whenever HistRun U (S padded by some finite zeros) O provides arbitrarily long original-machine live prefixes. The padding-equivalence lemmas make this criterion sound even if a sweep visits new blank cells. The conditional NeverHalts bridge is in Raw44C304SuffixPad.lean.
+
+These statements are locally checked (except the final original-semantics bridge, submitted to source CI), but **the predicate Good has not been constructed**. This is a new authentic-root reduction rather than the earlier prepared-family theorem. One cannot blindly remove every leading P: the last P can have a different outgoing history on exceptional suffixes. The certified commute requires the U interface. In the first 333 observed phase-2 roots, taking all but the last leading P as pumps worked in every tested case with at least three P blocks, yet suffix excursion widths were not bounded by the sample (maximum 245 cells after normalization). A finite prefix-rule catalogue is therefore not a sufficient proof without closure.
