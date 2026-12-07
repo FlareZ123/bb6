@@ -1,0 +1,17 @@
+# Raw134 E0=0RF / F0=1LF — first new frontier and late-prefix reuse
+
+**Status:** exploratory exact scanner and finite automata candidates, plus 51 new original-source Lean proof candidates. No full LF Cover or global decrement. Work is disjoint from the accepted LD leaf bank.
+
+Parent table `1RB---1RC---0RD---1RE---0RF---1LF---`, six holes, cut 6, first query F1 at step 7. A local reproduction of the existing side-scan/first-hole recursion (15,000-step limit, full depth) produced 40,607 splits, 205,024 last-hole closures, 696,184 translated-cycle closures and 32,754 open tables. Basic `generate_late_state_far.py` descriptors (20k abstract-state cap) found 22,604 FAR and 9,809 late-state candidates, leaving 341 (329 one-hole, 12 two-hole). Deep exact side scan to one million on just these yielded 24 first-hole arrivals (19 one-hole, 5 two-hole) and 317 horizon cases, no additional cycles.
+
+## Reuse of the existing LD trace
+
+14 of the 19 one-hole queries have the *identical* 13,200-section word trace as LD; F0 is changed from 1LD to 1LF but the six local detours still satisfy the same Kit with clock parameters checked for each table. Five two-hole queries have the same terminal too. The two-hole queries all encounter C1 with E1 unassigned; it is **not** sound to apply the last-hole lemma to them. Among their 120 nonhalt C1 refinements, exact continuation to 1M produced 37 E1 first-query arrivals, 1 translated cycle, and 82 horizon cases.
+
+`Raw134LfLatePrefix.lean` lifts the accepted LD chain to the LF table and transports any successful run0 prefix through ordinary-transition extension. `Raw134LfLateCovers.lean` consumes it for 14 single-hole queries and 37 exact later E1 queries (1–14 primitive steps after the shared terminal). No re-simulation of the long blank prefix is used in the proof. All candidate targets are listed in `raw134_lf_late_targets.json`. These 51 have candidate WeightedBound 1000000; the five two-hole parents still need their remaining children. Three other one-hole late queries at 287230/330654 reach E1; two at 171510/78840 reach C1 but differ in their local detours. Do not mark the 341 residuals solved from the initial finite scan.
+
+## Other disjoint siblings
+
+The same local scanner/basic bank on 1LA: 29,366 splits, 171,930 last-hole, 479,157 cycles, 24,332 opens. 24,081 basic FAR and 251 hard. One later query at 60,683; 250 horizon at 1M. On 1LB: 25,988 splits, 126,966 last-hole, 451,235 cycles, 19,524 opens. 10,022 basic FAR, 9,374 late-state, 128 hard; 3 later queries (17,506, 18,858, 157,801), 125 horizon at 1M. These are exploratory candidates, not Lean accepted.
+
+Reproduction: use existing discover.cpp/side_scan.hpp and `generate_late_state_far.py` (basic mode, bound 1000000) with the literal F0 substitutions at limit 15000, cut/depth 6, no targets, depth-boundary scanning enabled. Run the same scanner on the 341/251/128 residuals at limit 1000000; recursively expand only observed first queries. No global decrement.
