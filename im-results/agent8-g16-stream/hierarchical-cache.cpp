@@ -458,6 +458,7 @@ struct Hierarchy : Search {
   }
 };
 
+#ifndef G16_HIERARCHY_NO_MAIN
 int main(int argc,char**argv){
  try {
   Hierarchy g;g.cap=8000000;g.maxWork=12000000000ULL;
@@ -480,3 +481,5 @@ int main(int argc,char**argv){
   g.solveHierarchy(depth,resume,budget);
  }catch(const std::exception&e){std::cerr<<"STOP: "<<e.what()<<"\n";return 2;}
 }
+
+#endif // G16_HIERARCHY_NO_MAIN
