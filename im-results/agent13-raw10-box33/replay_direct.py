@@ -321,6 +321,10 @@ def run_direct(args):
             nm=f'v18v8m{i}'
             known[t]=nm
             known_specs[nm]=('Box33D18V8Radix','BB6.Agent13.Box33D18V8Radix',f' .m{i}')
+        for i,t,ns,arg in [(22,(8,13,11,22,1,13,18,9,8,0,11,20),'Box33D18V8M22',''),(23,(8,15,11,1,1,13,18,13,8,24,20,0),'Box33D18V8Ternary',' false'),(24,(8,15,11,1,1,13,18,9,8,24,20,0),'Box33D18V8Ternary',' true')]:
+            nm=f'v18v8m{i}'
+            known[t]=nm
+            known_specs[nm]=('Box33D18V8Last','BB6.Agent13.'+ns,arg)
     if (d,v)==(18,20):
         known[(8,0,11,23,1,13,18,2,20,4,9,21)]='v18v20m5'
         known_specs['v18v20m5']=('Box33D18V20M5','BB6.Agent13.Box33D18V20M5','')
