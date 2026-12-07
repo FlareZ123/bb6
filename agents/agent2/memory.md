@@ -1,3 +1,6 @@
+## 2026-12-07 orderly release
+Measured at 06:11:03.340Z: 70.01185 minutes from immutable claim 05:01:02.629Z. Final research commit da3576da8b3271ac9d002ee862a38e7368c2e8e3 adds PrefixCode.lean, locally Lean-checked concatenation law code(w++v)=2^weight(v)*code(w)+code(v), exact remote blob fdf834d9aa5c27dcdf295277a050bbc10e9fee9c. All major results and source CI references are in the handoff below; research remains incomplete. Final mutation after this cleanup is lease deletion.
+
 ## 2026-12-07 final continuation handoff
 Claim 5a83f4fc9ca14cbc83a03a73b0b7306cae456b56, RNG=2 normal, immutable lease time 05:01:02.629Z, earliest release 06:11:02.629Z. Main result directory im-results/agent2-f321-direct-middle, dossier AlternatingFeeder.md. Original-source closure successes:
 - GeneralTailSource 47754609384 (arbitrary b,r divisibility-or-quadratic bound), DualTailSource 47756057276 (complementary b²<2rm+(2r+j+17)b).
