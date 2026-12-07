@@ -1,0 +1,43 @@
+name: Raw133 A01 exact six-hole closure
+on:
+  workflow_dispatch:
+    inputs:
+      parent_run:
+        type: string
+        required: true
+      parent_artifact:
+        type: string
+        required: true
+      parent_digest:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Consume exact accepted A01 and gap-word proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PARENT_RUN: ${{ inputs.parent_run }}
+          PARENT_ARTIFACT: ${{ inputs.parent_artifact }}
+          PARENT_DIGEST: ${{ inputs.parent_digest }}
+        run: |
+          set -euo pipefail
+          python im-results/agent13-coverage/unpack.py
+          python im-results/agent30-raw133-0la-neighbor/a01_closed_join_ci.py "$PARENT_RUN" "$PARENT_ARTIFACT" "$PARENT_DIGEST"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-a01-closed
+          path: /tmp/raw133-a01-close-out/
+          retention-days: 30

@@ -1,11 +1,11 @@
-# A01 two-gap carry invariant (locally kernel-checked)
+# A01 two-gap carry invariant (kernel-checked)
 
 Two exact partial tables (F1 undefined):
 
 - p96: `1RB0LB1RC0RB0RD0RF1LE0LD0LA0LD1RB---`
 - p97: `1RB0LB1RC0RB0RD0RA1LE0LF0LA0LD1LE---`
 
-For each table, all compatible completions are nonhalting on the blank tape. The Lean theorem is `BB6.Agent10A01Gap.never`, with `cover` giving a weighted Cover for arbitrary bounds. Locally checked with Lean 4.36.0-rc2 using the accepted dependency closure 47760894175, artifact 16034086798. A fresh standalone CI acceptance is still required for receiving integration.
+For each table, all compatible completions are nonhalting on the blank tape. The Lean theorem is `BB6.Agent10A01Gap.never`, with `cover` giving a weighted Cover for arbitrary bounds. Locally checked with Lean 4.36.0-rc2 using the accepted dependency closure 47760894175, artifact 16034086798. Standalone CI run 47895046056 succeeded; compiled artifact 16094501248, SHA256 cacc4acb75847d0c120c896b1dfed970ef6b9c3cd96a3b90f62f5b33effea598. The receiving integration is still pending.
 
 Write a right tape as successive gap lengths g, encoded by 0^g1. The invariant consists of arbitrary words of gaps 1/2, plus words having one gap 3 preceded by a prefix P in (2|11)* and followed by arbitrary 1/2 gaps. At a blank-left A section the scanner recognizes tokens 2 and 11. The macro laws (proved on arbitrary prefixes and arbitrary remaining binary tape tails in Lean) are:
 
