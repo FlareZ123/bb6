@@ -114,7 +114,7 @@ theorem recoveryViewStep_markerBudget {v u : RecoveryView} {t : ExtendedToken}
     · simp [recoveryViewStep,hg] at h
       obtain ⟨rfl,rfl⟩ := h
       have hw : (v.localNet.fNext t).width=v.localNet.width := by
-        by_cases ht : t=.first <;> simp [NetView.fNext,ht,NetView.push,NetView.advance] 
+        by_cases ht : t=.first <;> simp [NetView.fNext,ht,NetView.advance,NetView.push_width] 
       simp [RecoveryView.markBudget,RecoveryView.control,ControlView.chargeGain,
         NetView.fNext_markers,DormantView.frontier,hw,markerCount] <;> omega
 
