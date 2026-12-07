@@ -179,10 +179,29 @@ LATE_HALTS={
 }
 
 LATE_QUERIES={
+    (8,20,11,2,13,13,3,17,8,21,-1,15):(10,2035394),
+    (8,2,11,4,13,13,3,19,-1,23,13,21):(8,27148),
+    (8,4,11,19,13,13,3,23,4,19,-1,11):(10,31159),
+    (8,3,11,19,13,13,3,23,4,20,-1,11):(10,31150),
+    (8,3,11,20,13,13,3,23,4,20,-1,11):(10,30752),
+    (8,13,11,20,13,13,3,23,22,-1,2,24):(9,23837),
+    (8,21,11,20,13,13,4,15,17,4,-1,3):(10,24655),
     (8,22,11,19,13,13,16,4,24,9,-1,6):(10,12927),
     (8,23,11,20,13,13,16,8,-1,4,10,21):(8,4281),
     (8,23,11,20,13,13,16,8,-1,4,16,21):(8,4165),
 }
+
+def replay_late_query(row,N):
+    # No quadratic history storage for very late first queries. The tape
+    # interval [-N-1,N+1] contains all visited positions through N steps.
+    assert row.count(-1)==1 and 0 not in row
+    tape=bytearray(2*N+3);q=0;h=N+1
+    for t in range(N+1):
+        i=2*q+tape[h];a=row[i]
+        if a<0:return ('last',i,t)
+        assert a>0
+        n=a-1;tape[h]=(n>>1)&1;q=n>>2;h+=1 if n&1 else -1
+    return ('timeout',)
 
 def replay_fast_hint(row,hint):
     # A C++ result is only a search hint, never a proof. Reconstruct the
@@ -220,7 +239,7 @@ def discover(d,s,v,dynamic_out=None):
                 assert w==('halt',t),w
             elif key in LATE_QUERIES:
                 i,t=LATE_QUERIES[key]
-                w=simulate_long(row,t,64)
+                w=replay_late_query(row,t)
                 assert w==('last',i,t),w
             elif (fast:=replay_fast_hint(row,hints.get(','.join(map(str,row))))) is not None:
                 w=fast
