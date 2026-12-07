@@ -113,4 +113,6 @@ theorem cover2 (B : Nat) : Cover (WeightedBound B) parent2 := by
 #print axioms cover2
 #print axioms cover3
 #print axioms cover4
+theorem all_covers (B : Nat) : Cover (WeightedBound B) parent2 ∧ Cover (WeightedBound B) parent3 ∧ Cover (WeightedBound B) parent4 := ⟨cover2 B,cover3 B,cover4 B⟩
+#print axioms all_covers
 end BB6.Agent10F17ThreeGrowth
