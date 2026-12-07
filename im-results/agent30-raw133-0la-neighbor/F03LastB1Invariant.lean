@@ -196,7 +196,7 @@ theorem pop_progress (L w Y : List Bool) (h1 : good 1 L = true) :
   | q =>
     have h2 := tokens_run ts (true::false::true::X) V
     have h3 := finish_101 X (tokOutputs ts.reverse ++ V)
-    simp only [termBits,List.cons_append,List.nil_append] at heA
+    simp only [termBits,List.append_assoc,List.cons_append,List.nil_append] at heA
     obtain ⟨d,hd,heD⟩ := run_congr parent _ heA (join0 h2 h3)
     refine ⟨_,d,by omega,join0 hp hd,?_⟩
     apply inv_congr (z_symm heD)
@@ -204,7 +204,7 @@ theorem pop_progress (L w Y : List Bool) (h1 : good 1 L = true) :
   | s =>
     have h2 := tokens_run ts (true::false::false::false::X) V
     have h3 := finish_1000 X (tokOutputs ts.reverse ++ V)
-    simp only [termBits,List.cons_append,List.nil_append] at heA
+    simp only [termBits,List.append_assoc,List.cons_append,List.nil_append] at heA
     obtain ⟨d,hd,heD⟩ := run_congr parent _ heA (join0 h2 h3)
     refine ⟨_,d,by omega,join0 hp hd,?_⟩
     apply inv_congr (z_symm heD)
