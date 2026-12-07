@@ -64,4 +64,32 @@ theorem geom_integral_mod7 {Y q alpha U : Int} {e : Nat}
   · have hn' : ((i:Int)+1)%7≠0 := by omega
     exact False.elim (mod7_mul_nonzero ha (mod7_mul_nonzero hn' (hqpow i)) hmod.symm)
 #print axioms geom_integral_mod7
+theorem geom_nonneg {Y q : Int} (hY : 0≤Y) (hq : 0≤q) (e : Nat) :
+    0≤geom Y q e := by
+  induction e with
+  | zero => simp [geom]
+  | succ e ih =>
+    rw [geom]
+    exact Int.add_nonneg (Int.pow_nonneg hY) (Int.mul_nonneg hq ih)
+
+theorem geom_band {Y q : Int} (hY : 0≤Y) (hq : 0≤q) (hsep : 2*q≤Y) (e : Nat) :
+    Y^e≤geom Y q (e+1) ∧ geom Y q (e+1)≤2*Y^e := by
+  induction e with
+  | zero => simp [geom]
+  | succ e ih =>
+    rw [geom]
+    have hn := geom_nonneg hY hq (e+1)
+    have hl := Int.mul_nonneg hq hn
+    have hu := Int.mul_le_mul_of_nonneg_left ih.2 hq
+    have hp : 0≤Y^e := Int.pow_nonneg hY
+    have hs := Int.mul_le_mul_of_nonneg_right hsep hp
+    rw [Int.pow_succ]
+    constructor
+    · omega
+    · have h1 : q*(2*Y^e)=(2*q)*Y^e := by ac_rfl
+      have h2 : Y^e*Y=Y*Y^e := by ac_rfl
+      rw [h1] at hu
+      rw [h2]
+      omega
+#print axioms geom_band
 end BB6.Agent2F321LongTail
