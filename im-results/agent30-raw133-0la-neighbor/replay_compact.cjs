@@ -23,7 +23,12 @@ const previous=new Proxy(Object.create(null),{get(o,t){
     if(!extra.has(t))throw Error("missing exact residual refinement "+t);
     r=extra.get(t);
     if(r[0]==="scan"){
-      if(r.length!==2||!Number.isInteger(r[1])||d.scan(d.parse(t),r[1])[0]!=="cycle")throw Error("non-cycle targeted scan "+t);
+      if(r.length!==2||!Number.isInteger(r[1]))throw Error("invalid targeted scan "+t);
+      const p=d.parse(t),v=d.scan(p,r[1]);
+      // A late query at the only remaining hole is a last-hole cut,
+      // not a tree-changing split. The receiving checker still proves it.
+      if(v[0]!=="cycle"&&!(v[0]==="hole"&&p.filter(x=>x<0).length===1&&v[1]+2<=e.BOUND))
+        throw Error("tree-changing targeted scan "+t);
     }else if(!["far","unknown"].includes(r[0]))throw Error("unexpected tree-changing refinement");
     consumed.push(t);
   }
