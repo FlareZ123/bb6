@@ -122,9 +122,44 @@ def write(out, module, imports, body):
     (out/(module+".lean")).write_text(
         "".join(f"import {m}\n" for m in sorted(set(imports))) + HEAD + "\n".join(body) + END)
 
-def generate_cover(got, evidence, out, target="all", small=280, shard=3000, index=0, bound=B):
-    stem = f"Raw36D1{index:02d}Semantic"
-    ns = f"BB6.Agent7Raw36D1{index:02d}"
+def generate_cover(got, evidence, out, target="all", small=280, shard=3000, index=0, bound=B,
+                   unresolved=None):
+    """Optionally consume one exact literal as an explicit theorem premise.
+
+    unresolved is (normalized table, module, fully qualified table constant).
+    Every dependent proof receives the same hypothesis; no axiom or opaque
+    certificate is introduced. Use separate module/namespace identities so
+    a later unconditional root may safely import the conditional closure.
+    """
+    stem = f"Raw36D1{index:02d}Semantic" + ("Exact" if unresolved else "")
+    ns = f"BB6.Agent7Raw36D1{index:02d}" + ("Exact" if unresolved else "")
+    affected_ids = set()
+    if unresolved:
+        assert target == "all", "exact conditional generation must consume every child"
+        unresolved_key, unresolved_module, unresolved_table = unresolved
+        assert norm(unresolved_key) == unresolved_key and len(unresolved_key) == 36
+        assert unresolved_key not in evidence
+        assert unresolved_key in {norm(t) for t in got["opens"]}
+        assert set(evidence) | {unresolved_key} == {norm(t) for t in got["opens"]}
+        evidence = dict(evidence)
+        evidence[unresolved_key] = ("u",)
+        def mark(t):
+            hit = (t[0] == "open" and norm(t[1]) == unresolved_key
+                   or t[0] == "split" and any(mark(k) for k in t[3]))
+            if hit:
+                affected_ids.add(id(t))
+            return hit
+        assert mark(got["tree"]), "literal absent from exact tree"
+    else:
+        unresolved_key = None
+    def premise(t):
+        return id(t) in affected_ids
+    def binder(t):
+        if not premise(t):
+            return ""
+        return f" (hResidual : ∀ m, compatible {unresolved_table} m → WeightedBound {bound} m)"
+    def use(t):
+        return " hResidual" if premise(t) else ""
     assert norm(got["parent"]) == "1RB---1RC---0RD---0LD"+MOVES[index]+"------------"
     assert got["stats"]["score"] <= bound
     def write_module_source(out, module, imports, body):
@@ -170,21 +205,21 @@ def generate_cover(got, evidence, out, target="all", small=280, shard=3000, inde
             ev[k] = ("h", module, pump_ns)
     for i in targets:
         rr = [(k, ev[k]) for k in sorted(subtree_keys(kids[i]))
-              if ev[k][0] not in ("h", "b", "f", "l", "c")]
+              if ev[k][0] not in ("h", "b", "f", "l", "c", "u")]
         prefix = stem+f"C{i:02d}"
         ext.update(generate(rr, out, prefix, ns+f".C{i:02d}Automata"))
     base = f"""abbrev rootTable : PartialMachine :=
   refine BB6.Agent29Raw36.parent (3,true) (some {move(MOVES[index])})
 abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv)
 """
-    write_module_source(out, stem+"Base", ["D100WeightedSplit"], [base])
+    write_module_source(out, stem+"Base", ["D100WeightedSplit"] + ([unresolved_module] if unresolved else []), [base])
     used = set()
     metrics = {}
 
     def measure(t):
         if id(t) not in metrics:
             ms = [measure(k) for k in t[3]] if t[0] == "split" else []
-            special = t[0] == "open" and ev[norm(t[1])][0] == "b"
+            special = t[0] == "open" and ev[norm(t[1])][0] in ("b", "u")
             metrics[id(t)] = (1+sum(x[0] for x in ms), special or any(x[1] for x in ms))
         return metrics[id(t)]
 
@@ -209,7 +244,7 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
                 return f".last {v[1]} {slot(v[2])}"
             if v[0] == "c":
                 return f".cycle {v[1]} {v[2]} {str(v[3]).lower()} ({v[4]})"
-            assert v[0] != "b"
+            assert v[0] not in ("b", "u")
             module, proof_ns = v[1:] if v[0] == "h" else ext[k]
             imports.add(module)
             return f".proven {proof_ns}.table {proof_ns}.never"
@@ -233,15 +268,21 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
         def emit(p,c,t,pexpr,name,body,imports):
             nonlocal counter
             size, contains_bound = measure(t)
-            signature = f"theorem {name} : ∀ m, compatible {pexpr} m → WeightedBound {bound} m :="
+            signature = f"theorem {name}{binder(t)} : ∀ m, compatible {pexpr} m → WeightedBound {bound} m :="
             if t[0] == "open" and contains_bound:
                 k = raw(p)
                 assert parse(t[1]) == p and k not in used
                 used.add(k)
-                _, module, q, proof, C = ev[k]
-                imports.add(module)
-                body += [signature,
-                         f"  externalBound {bound} {C} {pexpr} {q} (by decide) (by rfl) {proof}"]
+                if ev[k][0] == "u":
+                    assert unresolved and k == unresolved_key
+                    # Kernel checks the exact literal table equality here.
+                    body += [signature,
+                             f"  externalBound {bound} {bound} {pexpr} {unresolved_table} (by decide) (by rfl) hResidual"]
+                else:
+                    _, module, q, proof, C = ev[k]
+                    imports.add(module)
+                    body += [signature,
+                             f"  externalBound {bound} {C} {pexpr} {q} (by decide) (by rfl) {proof}"]
                 return
             if size <= small and not contains_bound:
                 term = render(p,c,t,imports)
@@ -266,7 +307,7 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
                     imports.add(module)
                 else:
                     emit(refine(p,s,mv),max(c,j%6+1),k,pc,cn,body,imports)
-                proofs.append(f"(by exact {cn})")
+                proofs.append(f"(by exact {cn}{use(k)})")
             body += [signature, f"  splitBound24 {bound} {pexpr} {c} {n} {slot(s)}",
                      "    (by decide) (by rfl) (by rfl) (by rfl)",
                      *("    "+pr for pr in proofs)]
@@ -290,14 +331,16 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
     assert used == wanted, (wanted-used,used-wanted)
     root_module = stem+"Cover"
     if target == "all":
-        proofs = [f"(by exact kid{i:02d}_bound)" if i in indices else "(by exact True.intro)"
+        proofs = [f"(by exact kid{i:02d}_bound{use(kids[i])})" if i in indices else "(by exact True.intro)"
                   for i in range(24)]
-        body = [f"theorem bound : ∀ m, compatible rootTable m → WeightedBound {bound} m :=",
+        bound_name = "bound_from_residual" if unresolved else "bound"
+        cover_name = "conditional_exact" if unresolved else "cover"
+        body = [f"theorem {bound_name}{binder(got['tree'])} : ∀ m, compatible rootTable m → WeightedBound {bound} m :=",
                 f"  splitBound24 {bound} rootTable {cut} {n} {slot(s)}",
                 "    (by decide) (by rfl) (by rfl) (by rfl)",
                 *("    "+pr for pr in proofs),
-                f"theorem cover : Cover (WeightedBound {bound}) rootTable := Cover.leaf rootTable bound",
-                "#print axioms cover"]
+                f"theorem {cover_name}{binder(got['tree'])} : Cover (WeightedBound {bound}) rootTable := Cover.leaf rootTable ({bound_name}{use(got['tree'])})",
+                f"#print axioms {cover_name}"]
         write_module_source(out,root_module,[stem+f"Kid{i:02d}" for i in indices],body)
     elif target == "covered":
         remaining = [i for i in indices if i not in targets]
@@ -316,10 +359,18 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
                 "#print axioms conditional"]
         write_module_source(out,stem+"Partial",[stem+"Base"]+[stem+f"Kid{i:02d}" for i in targets],body)
     report = {"parent":norm(got["parent"]),"bound":bound,"census_digest":hashlib.sha256("\n".join(sorted(allkeys)).encode()).hexdigest(),"target":target,
-              "complete_indices":complete,"missing_keys":len(allkeys-evidence.keys()),"generated_indices":targets,
-              "indices":indices,"covered_keys":len(used),
+              "complete_indices": [i for i in complete if not premise(kids[i])], "missing_keys":len(allkeys-evidence.keys()) + int(unresolved is not None), "generated_indices":targets,
+              "indices":indices,"covered_keys":len(used) - int(unresolved is not None),
               "child_open_counts":{str(i):len(subtree_keys(kids[i])) for i in indices},
               "source_files":len(list(out.glob("*.lean")))}
+    if unresolved:
+        affected = [i for i in indices if premise(kids[i])]
+        assert len(affected) == 1
+        report.update({"explicit_residual": unresolved_key,
+                       "residual_table_constant": unresolved_table,
+                       "conditional_child": affected[0],
+                       "conditional_root_theorem": ns+".conditional_exact",
+                       "proof_kind": "conditional-on-exact-literal-weighted-bound"})
     (out/f"d1{index:02d}-generation.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report),flush=True)
 
