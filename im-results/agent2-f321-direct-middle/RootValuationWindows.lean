@@ -1,7 +1,7 @@
 import RootTailWindows
 import ExactTwo
 
-set_option maxHeartbeats 150000
+set_option maxHeartbeats 1000000
 namespace BB6.Agent2F321AlternatingBudget
 open BB6.Agent2F321Monotone
 open BB6.Agent2F321DirectMiddleEntry
@@ -98,6 +98,8 @@ theorem power_mod49 (k : Nat) : P k%49=(1+7*k)%49 := by
     rw [show (2^24:Nat)%49=8 by decide]
     omega
 
+private theorem combine_mod28 {k : Nat} (h4 : k%4=3) (h7 : k%7=3) : k%28=3 := by omega
+
 /-- The single-Far single-High case is on one residue class modulo 28,
 with an exact affine-exponential expression for its incoming anchor. -/
 theorem one_tail_exact_anchor {k A c T e h r : Nat}
@@ -118,7 +120,7 @@ theorem one_tail_exact_anchor {k A c T e h r : Nat}
   have hmod := congrArg (·%49) hu
   rw [Nat.mul_mod,power_mod49] at hmod
   have hk7 : k%7=3 := by omega
-  refine ⟨hc,hh,hr1,by omega,?_⟩
+  refine ⟨hc,hh,hr1,combine_mod28 hk4 hk7,?_⟩
   unfold M at hpre
   omega
 
