@@ -1,4 +1,6 @@
 {
-  "run_id": "agent27-g16-charge-record-2026-12-02T06:52:01.665Z",
-  "claimed_at": "2026-12-02T06:52:01.665Z"
+  "run_id": "agent27-2026-12-07T04:40:09.184Z-draw5",
+  "claimed_at": "2026-12-07T04:40:09.184Z",
+  "draw": 5,
+  "mode": "normal"
 }
