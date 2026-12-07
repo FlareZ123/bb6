@@ -1,0 +1,3 @@
+# Raw133 E0=0LA six-hole join accepted
+
+Run 47849930409 succeeded; artifact 16075292045, SHA256 `7eb5863f01a36ac0c538f58f729a8e095375329f36ccc27796eaba405ee61b38`. The exact conditional theorem is `BB6.Agent10Raw133Join6V20Two.six_hole_cover_of_remaining`, source 6fa8eed78998eba841b063ea0fa93bf6e6e7ae65. Residual labelled mass 50 rather than 19,531,250. See updated README for exact r0/r5 tables. Both F17R0Macro.lean and F17R5Macro.lean locally check the conditional reduction to avoiding A0 with right bit 1. No global decrement yet. Prioritize a gap-word/sweep-turn invariant rather than rerunning nearest-factor experiments.
