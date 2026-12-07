@@ -1,6 +1,6 @@
 # Raw30 OneRE/1LA row39: exact all-parameter affine epoch (paper certificate)
 
-**New mathematical result, 2026-12-07, Agent30.** All compatible completions of the exact one-hole table
+**All-parameter affine epoch, 2026-12-07, Agents30 and 32.** The finite symbolic recurrence now has a standalone Lean kernel proof in [R39SymbolicSound.lean](R39SymbolicSound.lean): `affine_epoch` gives a concrete 240-edge alternating `SweepChain` for every natural parameter, with exact cost and exterior-zero relation. The proof was locally compiled against the unchanged relevant transducer definitions of R39RepeatFeed using Lean 4.36.0-rc2; axiom profile `[propext, Classical.choice, Quot.sound]`. It is not yet a machine-level Lean theorem. All compatible completions of the exact one-hole table
 `1RB0LD1RC1LF0RD1RE1LB0RE1LA1RC---0LA`
 are nonhalting. This is a finite symbolic, arbitrary-parameter proof using Agent32's source-accepted exact macro rules (47855133454), **not yet an original-source Lean-accepted full never theorem or receiving Cover**.
 
@@ -55,4 +55,4 @@ python im-results/agent32-raw30/r39_affine_epoch.py
 # primitive seed 2382
 ```
 
-Next: formalize the generic finite transducer feed/repeat soundness from Agent32's original-source macro module; check these 240 finite loop rows in Lean, derive the arbitrary positive-run theorem and exact one-hole Cover, and consume into the OneRE/1LA receiver. Do not claim a kernel-accepted row39 or parent/global decrement until that source gate. The earlier finite-window and run-factor widening attempts encountered spurious holes; no further blind widening needed.
+The standalone symbolic soundness proof handles cut rotation, the repeat loop, reversal and exact exterior-zero decomposition; `exact_epoch` checks the *literal* final symbolic triple (14 extra ones in P and 150 in S), and `final_eval` proves the exact successor parameter. Next: connect each successful concrete `Sweep` edge to original-source `Reach` by proving the packet scanner semantics against `raw_sound`, and use the exact blank seed to derive `NeverHalts` and the one-hole Cover before consuming the receiver. Do not claim a kernel-accepted row39 or parent/global decrement until that source gate. The earlier finite-window and run-factor widening attempts encountered spurious holes; no further blind widening needed.
