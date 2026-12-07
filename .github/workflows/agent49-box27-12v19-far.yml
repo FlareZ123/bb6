@@ -1202,7 +1202,7 @@ jobs:
             selected[$v]="$run"
             tag=$(printf '%02d' "$v")
             # A matrix may have failed siblings, so check the exact child job.
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --paginate --jq ".jobs[] | select(.conclusion == \"success\" and (.name | endswith(\"($v, $tag)\"))) | .id" > "$W/job-$tag.txt"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --paginate --jq ".jobs[] | select(.conclusion == \"success\" and ((.name | endswith(\"($v, $tag)\")) or .name == \"join\")) | .id" > "$W/job-$tag.txt"
             test -s "$W/job-$tag.txt"
             gh run download "$run" -R "$GITHUB_REPOSITORY" -n "raw10-box27-child16v$tag" -D "$W/inputs/v$tag"
             echo "$v" >> "$W/values.txt"
