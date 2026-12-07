@@ -11,7 +11,7 @@ Build `first_query_census.cpp` with g++ -O3 -std=c++17. Run `./census 2 3 1 3 4 
 | 1 | 49551 | 9627 | 36745 | 1197 | Complete candidate |
 | 3 | 64226 | 12843 | 47204 | 1610 | Complete candidate |
 | 4 | 132701 | 34006 | 86466 | 6921 | Complete candidate |
-| 6 | 54376 | 10521 | 39387 | 2293 | Three diagnostic rows open; four accepted nonhalting proofs |
+| 6 | 54376 | 10521 | 39387 | 2293 | Two diagnostic rows open; four accepted proofs plus exponential source candidate |
 | 8 | 62101 | 13936 | 42299 | 3382 | Complete candidate |
 | 12 | 46226 | 7582 | 36562 | 233 | Source accepted, consumed |
 | 13 | 29426 | 5587 | 22403 | 259 | Complete candidate |
@@ -25,7 +25,7 @@ All 38,522 initial timeout rows were tested with the baseline two-stack FAR pool
 
 ## Residual rows
 
-These three rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
+The first two rows remain open under the current *diagnostic* search; the third has the locally checked exponential proof below (original-source gate pending). They have not been proved to run forever, and a long simulation is not such a proof.
 
 ```
 8,24,11,6,13,13,2,17,15,2,4,0
@@ -74,9 +74,13 @@ Important: the compiler shards all originate from one generated source snapshot 
 - D2/6 [8,21,11,6,13,13,2,20,3,8,19,0]: `Box27D02V06NestedEight.lean`, accepted run 47779144491. Structural restoration induction and bounded induction on the number of eight-runs certify arbitrary words of two/eight-runs, including adjacent eights. Two positive return phases alternately insert a four-run and replace it with an eight-run. No finite-growth inference.
 - Expanded D2/20 [8,0,11,20,13,13,2,13,22,4,23,5]: `Box27D02V20QuinaryCounter.lean`, accepted run 47779840606, artifact 16041734391. Five digits 000,100,101,010,110; optional short terminal digit 1; arbitrary carry depth is handled by induction and a triple-erasure sweep. The other expanded obstruction [8,4,11,20,13,13,2,11,24,0,15,23] halts after 4773 live transitions. Both are now in the generator. Whole D2/20 join remains unaccepted; new sharded gate dispatched after 9040bed5.
 
-## New D2/6 E1=7 exponential-return candidate (not proved)
+## D2/6 E1=7 exponential return: inductive proof, source gate pending
 
-For [8,21,11,6,13,13,2,19,3,7,17,0], set P=1100110, Q=1110, with words nearest-first. C0 with left empty and right P^k Q^m P1, k≥1,m≥0, appears to return to C0 with right P^(k+1) Q^(m+2^(k-1)) P1 after exactly 13·4^(k-1)+191·2^(k-1)−13+13·2^k·m live transitions. The blank run reaches (k,m)=(2,1) at step 244. Exact literal simulator checked all 28 pairs k=1..7, m∈{0,1,3,7}, including all intermediate configurations and absence of an earlier C0 empty-left return. See `d2v06_exponential_return.py`. This suggests an inner doubling sweep iterated k times; prove that sweep on arbitrary untouched tails and close the recurrence by induction rather than simulating larger k. Do not count this row as solved.
+For [8,21,11,6,13,13,2,19,3,7,17,0], set P=1100110, Q=1110, with words nearest-first. Write C(a,b) for state C, empty left stack, right P^(a+1) Q^b P1. The blank entry is C(1,1) after 244 live steps. A new arbitrary-tail inductive proof shows the return C(a,b) → C(a+1,b+2^a), with exact positive live cost 13·4^a+191·2^a+26·2^a·b−13.
+
+The inner rule is F with left 0101100 L and right 0110 P^a Q^b P1, returning to F with left 0101101 L and right 0110 P^a Q^(b+2^a) P1. It costs V(a,b)−34 where V(a,b)=13·4^a+191·2^a+26·2^a·b. A 31-step entry, rightward scans (27/P, 8/Q), 121-step cap, and 18-step Q restorations produce a pending-P stack and b+1 Q blocks. Process the pending P blocks in order: when i have been emitted, the next nested call inserts 2^i Q blocks, then emits P in 7 steps. Strong induction on a proves every call finite and live; the exact cost follows from V(a+1,b)=V(a,b)+V(a,b+2^a). The outer 42-step entry instead of 31, 7-step final cap and 3-step exit give the stated return cost. The previous 28 samples are no longer the basis of the claim.
+
+The proof body in Box27D02V06Exponential.lean was checked locally using Lean 4.36.0-rc2 with exact copied Z0/run0/sweepR definitions; standard axioms only. It imports the original Box27ReturnInvariant for the actual source-level NeverHalts theorem. Hosted source/axiom gate is pending; do not count it as accepted or consume the full D2/6 child yet.
 
 ## Monotone accepted successor
 
