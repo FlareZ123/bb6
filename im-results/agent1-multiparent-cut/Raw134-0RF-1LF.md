@@ -46,3 +46,7 @@ Six late descendants:
 ```
 
 Wider forward search and 200k–800k seeded search found no further candidates among these 15. Do not equate timeouts with nonhalting.
+
+## Ten-million-step focused scan: only one horizon table
+
+All fifteen residuals listed above were scanned further with the same exact side scanner. Fourteen reach their sole unassigned slot, so these are finite-score candidates, not conjectured nonhalting machines. Exact counts and queried slots are stored in `raw134_deep_late.json` (maximum 8,280,702 primitive steps). The new `generate_raw134_deep_late.py` emits packed binary integer checkpoints, verifies each 2,048-step interval by kernel decide, explicitly joins the intervals, and uses the existing Agent13 PackedZipper correspondence plus the weighted last-hole certificate. Conservative bound 10,000,000 includes incoming blank delays. Original-source acceptance is pending. The only remaining horizon table is `1RB---1RC0LC0RD0LD1RE0LB0RF1RA1LF1RD` (unassigned **A1**). An independent simple array-tape run through 1,000,000,000 steps found no A1 query; at that point the visited interval was [-21859,17029]. This is only a finite observation, not a proof of nonhalting. A-return observations suggest long alternating 10-block sweeps; investigate exact symbolic macro transitions, not more raw horizon tests.
