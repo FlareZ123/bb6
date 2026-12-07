@@ -88,3 +88,16 @@ The generic exclusion reduces D*r modulo 3 to 3q+u (u=1,2). Its target residue m
 ## 2026-11-25 source-audit checkpoint
 
 Pinned original-source CI [45547394921](https://github.com/FlareZ123/bb6/actions/runs/45547394921) succeeded at 04:35:56Z. Its exact inputs were original F119 upstream module at 3647718b5df22e1a61462dec0376bd204526285a, F119.lean, F119Inverse2.lean, F119RootInverse2.lean, and F119SourceBridge.lean. The theorem `F119SourceBridge.raw_halts_iff_second_classes` depends only on propext, Classical.choice, Quot.sound. No whole-root decision follows merely from the four exponent classes. The generalized affine theorem is queued for the same exact source closure.
+
+## Third inverse gate (7 December 2026)
+
+The four second-parent families have D=100, N=k+4 and C=681,687,627,741 respectively. The general affine inverse theorem now excludes every non-generic predecessor for k≥12 (A=11), and every generic valuation h≥8. The only reachable small-section values below 32 are 4,8,14,22 with tag 1, so k=0,3 are impossible. The eight finite modular periods for h=0..7 are 60,300,60,120,60,300,420,240. The exact branch table is:
+
+| Previous k class (mod 60) | Third-parent h,r | Necessary k class |
+|---|---|---|
+| 0 | 0,2 | k≡0 mod 60 |
+| 3 | 1,1 or 1,2 | k≡183 or 243 mod 300 |
+| 39 | 0,2 | k≡39 mod 60 |
+| 48 | 1,1 or 1,2 | k≡108 or 228 mod 300 |
+
+Thus only 14 of the previous 20 allowed residues modulo 300 remain. The finite arithmetic table in [F119ThirdArithmetic.lean](F119ThirdArithmetic.lean) compiled locally with Lean 4.36.0-rc2 using ordinary kernel `decide`; [F119ThirdRoot.lean](F119ThirdRoot.lean) locally elaborated against exact-signature temporary interfaces (not committed). The actual-source bridge [F119ThirdSourceBridge.lean](F119ThirdSourceBridge.lean) must pass the pinned original-source audit before source acceptance. No decision of F119 follows solely from this restriction. 

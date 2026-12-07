@@ -1,0 +1,6 @@
+im-results/agent40-f119-ternary/F119RootInverse2.lean
+im-results/agent40-f119-ternary/F119AffineInverse.lean
+im-results/agent40-f119-ternary/F119AffineRoot.lean
+im-results/agent40-f119-ternary/F119ThirdArithmetic.lean
+im-results/agent40-f119-ternary/F119ThirdRoot.lean
+im-results/agent40-f119-ternary/F119SourceBridge.lean
