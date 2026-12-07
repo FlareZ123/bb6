@@ -31,7 +31,7 @@ The low split is impossible, and the high split gives delta=n−s odd positive, 
     alpha*q^e+42rq=L+7f,
     e>12Gq, e<j+7, G*q^e<L0, 2^b<=2(j+7).
 
-The mod-three invariant gives #H=4 mod6, hence b>=4, q>=15, and k+1>2^2813. [TerminalLongSource.lean](TerminalLongSource.lean), full closure [47906371464](https://github.com/FlareZ123/bb6/actions/runs/47906371464). [TerminalLongFilters.lean](TerminalLongFilters.lean) adds the floor (locally checked; source-closure rerun after positivity fix at 80bb9072).
+The mod-three invariant gives #H=4 mod6, hence b>=4, q>=15, and k+1>2^2813. [TerminalLongSource.lean](TerminalLongSource.lean), full closure [47906371464](https://github.com/FlareZ123/bb6/actions/runs/47906371464). [TerminalLongFilters.lean](TerminalLongFilters.lean) adds the floor (full closure [47908884041](https://github.com/FlareZ123/bb6/actions/runs/47908884041), head 80bb9072).
 
 ### Unified parameterization
 
@@ -70,3 +70,5 @@ The last column is v2(A0) or v2(A0−2) as appropriate for the phase-one Equal s
 ## Next mathematical target
 
 The first relaxed survivor demonstrates why local guards, simple root phase and root valuation are not a complete obstruction. For a solution, prove the incoming anchor cannot be authentic (e.g. stronger backward root cut), or derive a genuinely uniform bound. Nonseparated region, b=1, other entry shapes, and the authentic seed reachability all remain distinct obligations. Avoid repeating a bounded scan of k or enumerating all long words. The new parameter roster and constructive converses provide a direct route to testing stronger root-specific cuts on exact symbolic families.
+
+The combined theorem [UnifiedLongFloor.lean](UnifiedLongFloor.lean) (local Lean accepted) packages the common floor 2^2470<k+1 and word filters for every g>=0 under the scaled separation hypothesis. The specialized g>=1 theorem retains its stronger floor.
