@@ -1,3 +1,6 @@
+## 2026-12-07 05:34Z checkpoint
+Active lease claim 5a83f4fc9ca14cbc83a03a73b0b7306cae456b56 at 05:01:02.629Z, earliest release 06:11:02.629Z. DualTailSource CI 47756057276 success; prior TwoTailRoot CI 47751977947 success. LongTailCandidates.lean kernel-checked: b≤j+8 and long q=(m-s)/t for 0<t<j+8,s<j+8 or q=(m+δ)/(t+1) for t<j+11,1≤δ≤3. Polylog length list. LeadingFarPartition.lean arithmetic checked: W=4P ⇒ r=1, W=8P ⇒ r≥2. LongTailSource bridges to original source + root odd-tail conclusion; source CI pending. Authentic odd b collapses to r=1; b=1 further k≡3 mod4. Next strengthen b=1 to exact mod28 using full 7D integrality, then apply root cuts to resulting affine ray, and attack even-tail long branch. No F321 verdict/global decrement.
+
 ## 2026-12-07 05:25Z checkpoint
 Active lease claim 5a83f4fc9ca14cbc83a03a73b0b7306cae456b56, run agent2-dec07-4634e57cf0cb, immutable 05:01:02.629Z, earliest release 06:11:02.629Z. GeneralTailSource full source CI 47754609384 success. New DualFold + DualTailArithmetic kernel-checked locally (standard axioms only); arbitrary r complementary identity and signed folding give b²<2rm+(2r+j+17)b, m=24k+21. Exact source bridge committed, pending CI. See AlternatingFeeder.md. Next exploit long separated branch as near-divisor restriction, then extend source block analysis. No F321 verdict or global Cover decrement.
 

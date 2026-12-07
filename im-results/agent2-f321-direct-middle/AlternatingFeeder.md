@@ -61,7 +61,7 @@ AlternatingPhaseRoot.lean: [source closure 47751630279](https://github.com/Flare
 - c=1,h=m,b odd, and either L mod8=0 or (L mod4=2 and b mod6=5);
 - c=1,h=m+1,b even, and either L mod8=0 or (L mod4=2 and b mod6=4);
 - c=2,h=m,b even,L mod4=0.
-For b=2, TwoTailRoot.lean has a corrected proof submitted to source CI: c=1,h=m+1,A mod8=0,k+r divisible by4, or c=2,h=m,A mod4=0,k+r even. First attempt failed only on a shifted-coordinate equality; correction 46bf68da2504ba15ec73d2733c4e1944aeff318a. Do not treat this last bridge as source-accepted until its new run succeeds. These are necessary cuts, not an assertion that surviving classes are empty.
+For b=2, TwoTailRoot.lean is source-accepted [47751977947](https://github.com/FlareZ123/bb6/actions/runs/47751977947): c=1,h=m+1,A mod8=0,k+r divisible by4, or c=2,h=m,A mod4=0,k+r even. First attempt failed only on a shifted-coordinate equality; correction 46bf68da2504ba15ec73d2733c4e1944aeff318a. The corrected run succeeded. These are necessary cuts, not an assertion that surviving classes are empty.
 
 ### General trailing High length: exact separation and quadratic window
 
@@ -92,8 +92,15 @@ This follows from the complementary identity Q*N+(H*P+L0)=(Q*2^b+1)(7C*P+42r)+Q*
     2^b ≤ 60+32*Q^floor(m/b)*L0,
     b^2 < 2rm+(2r+j+17)b.
 
-The second inequality uses L0≤2048Q(k+1), Q≤2^(2r), and k+1≤2^j. For fixed r, b=O(sqrt(k)+log k); no assumption that r=1 is made. [DualFold.lean](DualFold.lean) and [DualTailArithmetic.lean](DualTailArithmetic.lean) are kernel-checked locally with only propext, Classical.choice and Quot.sound. [DualTailSource.lean](DualTailSource.lean) bridges to the exact guarded relation; full source-closure CI is pending. Together with the preceding window, both axes of the two-run inverse problem now have rigorous sublinear restrictions for fixed opposite run length (subject to the specified divisibility alternative on the Far-length side). Neither window proves the absence of all feeders.
+The second inequality uses L0≤2048Q(k+1), Q≤2^(2r), and k+1≤2^j. For fixed r, b=O(sqrt(k)+log k); no assumption that r=1 is made. [DualFold.lean](DualFold.lean) and [DualTailArithmetic.lean](DualTailArithmetic.lean) are kernel-checked locally with only propext, Classical.choice and Quot.sound. [DualTailSource.lean](DualTailSource.lean) bridges to the exact guarded relation; full source closure passed in [47756057276](https://github.com/FlareZ123/bb6/actions/runs/47756057276). Together with the preceding window, both axes of the two-run inverse problem now have rigorous sublinear restrictions for fixed opposite run length (subject to the specified divisibility alternative on the Far-length side). Neither window proves the absence of all feeders.
+
+
+### Exact long-region candidates and leading-scale guard cuts
+
+For b≥2, the separated low branch gives t=floor(m/q)>0, t<j+8, s=m mod q<j+8, and m=qt+s. In the high branch K=(16+7Ca)a^t is not divisible by 16, because a is odd and C is 4, 5 or 8. Therefore delta=q-s is between 1 and 3. Since K=2^delta v with v≤L, t<j+11 and m+delta=q(t+1). Both branches require b≤j+8 from a|L. Thus the entire long region is covered by O((log k)^3) length choices: enumerate b,t,s and q=(m-s)/t, or b,t,delta and q=(m+delta)/(t+1), retaining integral q>b of matching parity. The small exact split equations can be checked without constructing the giant 2^m. [LongTailCandidates.lean](LongTailCandidates.lean) is locally kernel-checked (propext, Quot.sound); source bridge in [LongTailSource.lean](LongTailSource.lean) pending full CI.
+
+The actual Middle guards strengthen the leading scale classification dramatically. For W=4P, r≥2 implies 16u≤4^r u, so 15u≤4P+6r. The lower Middle guard gives 2U+2≤4P+u+6r+b. Combining these with the target equality and the linear b,r bounds contradicts the exponential scale P. Hence r=1. Conversely W=8P and r=1 would imply 3u+z=8P+6, V≥2z, U+V=8P+u+6+b and V+2<3U. These contradict 7U+42k+44=16P. Hence r≥2. [LeadingFarPartition.lean](LeadingFarPartition.lean) proves both arithmetic facts and the source bridge; full source-closure check pending. In particular every authentic odd b has c=1, h=m, r=1, by the already accepted phase cuts. With b=1, this forces k=3 mod4, replacing the earlier logarithmic Far search by a single length. The remaining even-tail families are C=5 with arbitrary positive r and C=8 with r≥2.
 
 ## Remaining work
 
-Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; use the separated exceptional equations to tighten the general quadratic window, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
+Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; use the exact long-region candidate formulas and eliminate even-tail survivors, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
