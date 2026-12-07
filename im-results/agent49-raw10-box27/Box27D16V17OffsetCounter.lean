@@ -83,7 +83,7 @@ theorem carrySat (k : Nat) (R : List Bool) :
     run0 table 3 (phase k (false::true::true::R)) =
       some (phase (k+1) R) := by
   have H := pushAtom (one (3*k)++[false]) R
-  have he : 3*(k+1)+1 = 3*k+1+1+1 := by omega
+  have he : 3*(k+1)+1 = 3*k+1+1+1+1 := by omega
   simpa [phase,stack,one,he,List.replicate_succ] using H
 
 theorem padGood (k : Nat) (R : List Bool) (h : Good R) : Good (pad k R) := by
