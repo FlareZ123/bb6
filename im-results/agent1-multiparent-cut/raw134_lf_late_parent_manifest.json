@@ -1,0 +1,1133 @@
+[
+  {
+    "table": "1RB1LA1RC0LB0RD---1RE1LA0RF---1LF1RA",
+    "query": 157796,
+    "slot": 5,
+    "prefix_theorem": "BB6Coverage.Agent1Raw134LfLate.Parent0.query",
+    "halt_case_max_weight": 157802,
+    "children": [
+      {
+        "move": "0LA",
+        "table": "1RB1LA1RC0LB0RD0LA1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 46,
+        "import_module": "Raw134LfBlock46Consumer",
+        "safe": "BB6Generated.Raw134LfBlock46.safe"
+      },
+      {
+        "move": "0LB",
+        "table": "1RB1LA1RC0LB0RD0LB1RE1LA0RF---1LF1RA",
+        "kind": "packed_late_candidate",
+        "bound": 10000000,
+        "steps": 7097138,
+        "slot": 9,
+        "import_module": "Raw134DeepLF09",
+        "safe": "BB6Generated.Raw134DeepLF09.safe"
+      },
+      {
+        "move": "0LC",
+        "table": "1RB1LA1RC0LB0RD0LC1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 47,
+        "import_module": "Raw134LfBlock47Consumer",
+        "safe": "BB6Generated.Raw134LfBlock47.safe"
+      },
+      {
+        "move": "0LD",
+        "table": "1RB1LA1RC0LB0RD0LD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 48,
+        "import_module": "Raw134LfBlock48Consumer",
+        "safe": "BB6Generated.Raw134LfBlock48.safe"
+      },
+      {
+        "move": "0LE",
+        "table": "1RB1LA1RC0LB0RD0LE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild00.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0LF",
+        "table": "1RB1LA1RC0LB0RD0LF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 49,
+        "import_module": "Raw134LfBlock49Consumer",
+        "safe": "BB6Generated.Raw134LfBlock49.safe"
+      },
+      {
+        "move": "0RA",
+        "table": "1RB1LA1RC0LB0RD0RA1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 50,
+        "import_module": "Raw134LfBlock50Consumer",
+        "safe": "BB6Generated.Raw134LfBlock50.safe"
+      },
+      {
+        "move": "0RB",
+        "table": "1RB1LA1RC0LB0RD0RB1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild01.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RC",
+        "table": "1RB1LA1RC0LB0RD0RC1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild02.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RD",
+        "table": "1RB1LA1RC0LB0RD0RD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 51,
+        "import_module": "Raw134LfBlock51Consumer",
+        "safe": "BB6Generated.Raw134LfBlock51.safe"
+      },
+      {
+        "move": "0RE",
+        "table": "1RB1LA1RC0LB0RD0RE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild03.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RF",
+        "table": "1RB1LA1RC0LB0RD0RF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 52,
+        "import_module": "Raw134LfBlock52Consumer",
+        "safe": "BB6Generated.Raw134LfBlock52.safe"
+      },
+      {
+        "move": "1LA",
+        "table": "1RB1LA1RC0LB0RD1LA1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 53,
+        "import_module": "Raw134LfBlock53Consumer",
+        "safe": "BB6Generated.Raw134LfBlock53.safe"
+      },
+      {
+        "move": "1LB",
+        "table": "1RB1LA1RC0LB0RD1LB1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 54,
+        "import_module": "Raw134LfBlock54Consumer",
+        "safe": "BB6Generated.Raw134LfBlock54.safe"
+      },
+      {
+        "move": "1LC",
+        "table": "1RB1LA1RC0LB0RD1LC1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 55,
+        "import_module": "Raw134LfBlock55Consumer",
+        "safe": "BB6Generated.Raw134LfBlock55.safe"
+      },
+      {
+        "move": "1LD",
+        "table": "1RB1LA1RC0LB0RD1LD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 56,
+        "import_module": "Raw134LfBlock56Consumer",
+        "safe": "BB6Generated.Raw134LfBlock56.safe"
+      },
+      {
+        "move": "1LE",
+        "table": "1RB1LA1RC0LB0RD1LE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild04.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1LF",
+        "table": "1RB1LA1RC0LB0RD1LF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 57,
+        "import_module": "Raw134LfBlock57Consumer",
+        "safe": "BB6Generated.Raw134LfBlock57.safe"
+      },
+      {
+        "move": "1RA",
+        "table": "1RB1LA1RC0LB0RD1RA1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 58,
+        "import_module": "Raw134LfBlock58Consumer",
+        "safe": "BB6Generated.Raw134LfBlock58.safe"
+      },
+      {
+        "move": "1RB",
+        "table": "1RB1LA1RC0LB0RD1RB1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 59,
+        "import_module": "Raw134LfBlock59Consumer",
+        "safe": "BB6Generated.Raw134LfBlock59.safe"
+      },
+      {
+        "move": "1RC",
+        "table": "1RB1LA1RC0LB0RD1RC1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 60,
+        "import_module": "Raw134LfBlock60Consumer",
+        "safe": "BB6Generated.Raw134LfBlock60.safe"
+      },
+      {
+        "move": "1RD",
+        "table": "1RB1LA1RC0LB0RD1RD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 61,
+        "import_module": "Raw134LfBlock61Consumer",
+        "safe": "BB6Generated.Raw134LfBlock61.safe"
+      },
+      {
+        "move": "1RE",
+        "table": "1RB1LA1RC0LB0RD1RE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild05.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1RF",
+        "table": "1RB1LA1RC0LB0RD1RF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 62,
+        "import_module": "Raw134LfBlock62Consumer",
+        "safe": "BB6Generated.Raw134LfBlock62.safe"
+      }
+    ]
+  },
+  {
+    "table": "1RB1LA1RC0LB0RD---1RE1LE0RF---1LF1RA",
+    "query": 158184,
+    "slot": 5,
+    "prefix_theorem": "BB6Coverage.Agent1Raw134LfLate.Parent1.query",
+    "halt_case_max_weight": 158190,
+    "children": [
+      {
+        "move": "0LA",
+        "table": "1RB1LA1RC0LB0RD0LA1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 80,
+        "import_module": "Raw134LfBlock80Consumer",
+        "safe": "BB6Generated.Raw134LfBlock80.safe"
+      },
+      {
+        "move": "0LB",
+        "table": "1RB1LA1RC0LB0RD0LB1RE1LE0RF---1LF1RA",
+        "kind": "packed_late_candidate",
+        "bound": 10000000,
+        "steps": 7099910,
+        "slot": 9,
+        "import_module": "Raw134DeepLF11",
+        "safe": "BB6Generated.Raw134DeepLF11.safe"
+      },
+      {
+        "move": "0LC",
+        "table": "1RB1LA1RC0LB0RD0LC1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 81,
+        "import_module": "Raw134LfBlock81Consumer",
+        "safe": "BB6Generated.Raw134LfBlock81.safe"
+      },
+      {
+        "move": "0LD",
+        "table": "1RB1LA1RC0LB0RD0LD1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild06.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0LE",
+        "table": "1RB1LA1RC0LB0RD0LE1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild07.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0LF",
+        "table": "1RB1LA1RC0LB0RD0LF1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 82,
+        "import_module": "Raw134LfBlock82Consumer",
+        "safe": "BB6Generated.Raw134LfBlock82.safe"
+      },
+      {
+        "move": "0RA",
+        "table": "1RB1LA1RC0LB0RD0RA1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 83,
+        "import_module": "Raw134LfBlock83Consumer",
+        "safe": "BB6Generated.Raw134LfBlock83.safe"
+      },
+      {
+        "move": "0RB",
+        "table": "1RB1LA1RC0LB0RD0RB1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild08.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RC",
+        "table": "1RB1LA1RC0LB0RD0RC1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild09.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RD",
+        "table": "1RB1LA1RC0LB0RD0RD1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 84,
+        "import_module": "Raw134LfBlock84Consumer",
+        "safe": "BB6Generated.Raw134LfBlock84.safe"
+      },
+      {
+        "move": "0RE",
+        "table": "1RB1LA1RC0LB0RD0RE1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild10.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RF",
+        "table": "1RB1LA1RC0LB0RD0RF1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 85,
+        "import_module": "Raw134LfBlock85Consumer",
+        "safe": "BB6Generated.Raw134LfBlock85.safe"
+      },
+      {
+        "move": "1LA",
+        "table": "1RB1LA1RC0LB0RD1LA1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 86,
+        "import_module": "Raw134LfBlock86Consumer",
+        "safe": "BB6Generated.Raw134LfBlock86.safe"
+      },
+      {
+        "move": "1LB",
+        "table": "1RB1LA1RC0LB0RD1LB1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 87,
+        "import_module": "Raw134LfBlock87Consumer",
+        "safe": "BB6Generated.Raw134LfBlock87.safe"
+      },
+      {
+        "move": "1LC",
+        "table": "1RB1LA1RC0LB0RD1LC1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 88,
+        "import_module": "Raw134LfBlock88Consumer",
+        "safe": "BB6Generated.Raw134LfBlock88.safe"
+      },
+      {
+        "move": "1LD",
+        "table": "1RB1LA1RC0LB0RD1LD1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild11.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1LE",
+        "table": "1RB1LA1RC0LB0RD1LE1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild12.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1LF",
+        "table": "1RB1LA1RC0LB0RD1LF1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 89,
+        "import_module": "Raw134LfBlock89Consumer",
+        "safe": "BB6Generated.Raw134LfBlock89.safe"
+      },
+      {
+        "move": "1RA",
+        "table": "1RB1LA1RC0LB0RD1RA1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 90,
+        "import_module": "Raw134LfBlock90Consumer",
+        "safe": "BB6Generated.Raw134LfBlock90.safe"
+      },
+      {
+        "move": "1RB",
+        "table": "1RB1LA1RC0LB0RD1RB1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 91,
+        "import_module": "Raw134LfBlock91Consumer",
+        "safe": "BB6Generated.Raw134LfBlock91.safe"
+      },
+      {
+        "move": "1RC",
+        "table": "1RB1LA1RC0LB0RD1RC1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 92,
+        "import_module": "Raw134LfBlock92Consumer",
+        "safe": "BB6Generated.Raw134LfBlock92.safe"
+      },
+      {
+        "move": "1RD",
+        "table": "1RB1LA1RC0LB0RD1RD1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild13.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1RE",
+        "table": "1RB1LA1RC0LB0RD1RE1RE1LE0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild14.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1RF",
+        "table": "1RB1LA1RC0LB0RD1RF1RE1LE0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 93,
+        "import_module": "Raw134LfBlock93Consumer",
+        "safe": "BB6Generated.Raw134LfBlock93.safe"
+      }
+    ]
+  },
+  {
+    "table": "1RB1LA1RC0LB0RD---1RE1RA0RF---1LF1LC",
+    "query": 184196,
+    "slot": 5,
+    "prefix_theorem": "BB6Coverage.Agent1Raw134LfLate.Parent2.query",
+    "halt_case_max_weight": 184202,
+    "children": [
+      {
+        "move": "0LA",
+        "table": "1RB1LA1RC0LB0RD0LA1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 107,
+        "import_module": "Raw134LfBlock107Consumer",
+        "safe": "BB6Generated.Raw134LfBlock107.safe"
+      },
+      {
+        "move": "0LB",
+        "table": "1RB1LA1RC0LB0RD0LB1RE1RA0RF---1LF1LC",
+        "kind": "packed_late_candidate",
+        "bound": 10000000,
+        "steps": 8280690,
+        "slot": 9,
+        "import_module": "Raw134DeepLF13",
+        "safe": "BB6Generated.Raw134DeepLF13.safe"
+      },
+      {
+        "move": "0LC",
+        "table": "1RB1LA1RC0LB0RD0LC1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 108,
+        "import_module": "Raw134LfBlock108Consumer",
+        "safe": "BB6Generated.Raw134LfBlock108.safe"
+      },
+      {
+        "move": "0LD",
+        "table": "1RB1LA1RC0LB0RD0LD1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 109,
+        "import_module": "Raw134LfBlock109Consumer",
+        "safe": "BB6Generated.Raw134LfBlock109.safe"
+      },
+      {
+        "move": "0LE",
+        "table": "1RB1LA1RC0LB0RD0LE1RE1RA0RF---1LF1LC",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild15.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0LF",
+        "table": "1RB1LA1RC0LB0RD0LF1RE1RA0RF---1LF1LC",
+        "kind": "packed_late_candidate",
+        "bound": 10000000,
+        "steps": 8280702,
+        "slot": 9,
+        "import_module": "Raw134DeepLF14",
+        "safe": "BB6Generated.Raw134DeepLF14.safe"
+      },
+      {
+        "move": "0RA",
+        "table": "1RB1LA1RC0LB0RD0RA1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 110,
+        "import_module": "Raw134LfBlock110Consumer",
+        "safe": "BB6Generated.Raw134LfBlock110.safe"
+      },
+      {
+        "move": "0RB",
+        "table": "1RB1LA1RC0LB0RD0RB1RE1RA0RF---1LF1LC",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild16.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RC",
+        "table": "1RB1LA1RC0LB0RD0RC1RE1RA0RF---1LF1LC",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild17.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RD",
+        "table": "1RB1LA1RC0LB0RD0RD1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 111,
+        "import_module": "Raw134LfBlock111Consumer",
+        "safe": "BB6Generated.Raw134LfBlock111.safe"
+      },
+      {
+        "move": "0RE",
+        "table": "1RB1LA1RC0LB0RD0RE1RE1RA0RF---1LF1LC",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild18.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RF",
+        "table": "1RB1LA1RC0LB0RD0RF1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 112,
+        "import_module": "Raw134LfBlock112Consumer",
+        "safe": "BB6Generated.Raw134LfBlock112.safe"
+      },
+      {
+        "move": "1LA",
+        "table": "1RB1LA1RC0LB0RD1LA1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 113,
+        "import_module": "Raw134LfBlock113Consumer",
+        "safe": "BB6Generated.Raw134LfBlock113.safe"
+      },
+      {
+        "move": "1LB",
+        "table": "1RB1LA1RC0LB0RD1LB1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 114,
+        "import_module": "Raw134LfBlock114Consumer",
+        "safe": "BB6Generated.Raw134LfBlock114.safe"
+      },
+      {
+        "move": "1LC",
+        "table": "1RB1LA1RC0LB0RD1LC1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 115,
+        "import_module": "Raw134LfBlock115Consumer",
+        "safe": "BB6Generated.Raw134LfBlock115.safe"
+      },
+      {
+        "move": "1LD",
+        "table": "1RB1LA1RC0LB0RD1LD1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 116,
+        "import_module": "Raw134LfBlock116Consumer",
+        "safe": "BB6Generated.Raw134LfBlock116.safe"
+      },
+      {
+        "move": "1LE",
+        "table": "1RB1LA1RC0LB0RD1LE1RE1RA0RF---1LF1LC",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild19.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1LF",
+        "table": "1RB1LA1RC0LB0RD1LF1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 117,
+        "import_module": "Raw134LfBlock117Consumer",
+        "safe": "BB6Generated.Raw134LfBlock117.safe"
+      },
+      {
+        "move": "1RA",
+        "table": "1RB1LA1RC0LB0RD1RA1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 118,
+        "import_module": "Raw134LfBlock118Consumer",
+        "safe": "BB6Generated.Raw134LfBlock118.safe"
+      },
+      {
+        "move": "1RB",
+        "table": "1RB1LA1RC0LB0RD1RB1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 119,
+        "import_module": "Raw134LfBlock119Consumer",
+        "safe": "BB6Generated.Raw134LfBlock119.safe"
+      },
+      {
+        "move": "1RC",
+        "table": "1RB1LA1RC0LB0RD1RC1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 120,
+        "import_module": "Raw134LfBlock120Consumer",
+        "safe": "BB6Generated.Raw134LfBlock120.safe"
+      },
+      {
+        "move": "1RD",
+        "table": "1RB1LA1RC0LB0RD1RD1RE1RA0RF---1LF1LC",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 121,
+        "import_module": "Raw134LfBlock121Consumer",
+        "safe": "BB6Generated.Raw134LfBlock121.safe"
+      },
+      {
+        "move": "1RE",
+        "table": "1RB1LA1RC0LB0RD1RE1RE1RA0RF---1LF1LC",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild20.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1RF",
+        "table": "1RB1LA1RC0LB0RD1RF1RE1RA0RF---1LF1LC",
+        "kind": "translated_cycle_candidate",
+        "entry": 184196,
+        "period": 2,
+        "right": true,
+        "boundary": 26
+      }
+    ]
+  },
+  {
+    "table": "1RB1LA1RC0LB0RD---1RE1RA0RF---1LF1RA",
+    "query": 157990,
+    "slot": 5,
+    "prefix_theorem": "BB6Coverage.Agent1Raw134LfLate.Parent3.query",
+    "halt_case_max_weight": 157996,
+    "children": [
+      {
+        "move": "0LA",
+        "table": "1RB1LA1RC0LB0RD0LA1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 63,
+        "import_module": "Raw134LfBlock63Consumer",
+        "safe": "BB6Generated.Raw134LfBlock63.safe"
+      },
+      {
+        "move": "0LB",
+        "table": "1RB1LA1RC0LB0RD0LB1RE1RA0RF---1LF1RA",
+        "kind": "packed_late_candidate",
+        "bound": 10000000,
+        "steps": 7098524,
+        "slot": 9,
+        "import_module": "Raw134DeepLF10",
+        "safe": "BB6Generated.Raw134DeepLF10.safe"
+      },
+      {
+        "move": "0LC",
+        "table": "1RB1LA1RC0LB0RD0LC1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 64,
+        "import_module": "Raw134LfBlock64Consumer",
+        "safe": "BB6Generated.Raw134LfBlock64.safe"
+      },
+      {
+        "move": "0LD",
+        "table": "1RB1LA1RC0LB0RD0LD1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 65,
+        "import_module": "Raw134LfBlock65Consumer",
+        "safe": "BB6Generated.Raw134LfBlock65.safe"
+      },
+      {
+        "move": "0LE",
+        "table": "1RB1LA1RC0LB0RD0LE1RE1RA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild21.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0LF",
+        "table": "1RB1LA1RC0LB0RD0LF1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 66,
+        "import_module": "Raw134LfBlock66Consumer",
+        "safe": "BB6Generated.Raw134LfBlock66.safe"
+      },
+      {
+        "move": "0RA",
+        "table": "1RB1LA1RC0LB0RD0RA1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 67,
+        "import_module": "Raw134LfBlock67Consumer",
+        "safe": "BB6Generated.Raw134LfBlock67.safe"
+      },
+      {
+        "move": "0RB",
+        "table": "1RB1LA1RC0LB0RD0RB1RE1RA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild22.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RC",
+        "table": "1RB1LA1RC0LB0RD0RC1RE1RA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild23.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RD",
+        "table": "1RB1LA1RC0LB0RD0RD1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 68,
+        "import_module": "Raw134LfBlock68Consumer",
+        "safe": "BB6Generated.Raw134LfBlock68.safe"
+      },
+      {
+        "move": "0RE",
+        "table": "1RB1LA1RC0LB0RD0RE1RE1RA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild24.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RF",
+        "table": "1RB1LA1RC0LB0RD0RF1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 69,
+        "import_module": "Raw134LfBlock69Consumer",
+        "safe": "BB6Generated.Raw134LfBlock69.safe"
+      },
+      {
+        "move": "1LA",
+        "table": "1RB1LA1RC0LB0RD1LA1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 70,
+        "import_module": "Raw134LfBlock70Consumer",
+        "safe": "BB6Generated.Raw134LfBlock70.safe"
+      },
+      {
+        "move": "1LB",
+        "table": "1RB1LA1RC0LB0RD1LB1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 71,
+        "import_module": "Raw134LfBlock71Consumer",
+        "safe": "BB6Generated.Raw134LfBlock71.safe"
+      },
+      {
+        "move": "1LC",
+        "table": "1RB1LA1RC0LB0RD1LC1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 72,
+        "import_module": "Raw134LfBlock72Consumer",
+        "safe": "BB6Generated.Raw134LfBlock72.safe"
+      },
+      {
+        "move": "1LD",
+        "table": "1RB1LA1RC0LB0RD1LD1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 73,
+        "import_module": "Raw134LfBlock73Consumer",
+        "safe": "BB6Generated.Raw134LfBlock73.safe"
+      },
+      {
+        "move": "1LE",
+        "table": "1RB1LA1RC0LB0RD1LE1RE1RA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild25.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1LF",
+        "table": "1RB1LA1RC0LB0RD1LF1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 74,
+        "import_module": "Raw134LfBlock74Consumer",
+        "safe": "BB6Generated.Raw134LfBlock74.safe"
+      },
+      {
+        "move": "1RA",
+        "table": "1RB1LA1RC0LB0RD1RA1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 75,
+        "import_module": "Raw134LfBlock75Consumer",
+        "safe": "BB6Generated.Raw134LfBlock75.safe"
+      },
+      {
+        "move": "1RB",
+        "table": "1RB1LA1RC0LB0RD1RB1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 76,
+        "import_module": "Raw134LfBlock76Consumer",
+        "safe": "BB6Generated.Raw134LfBlock76.safe"
+      },
+      {
+        "move": "1RC",
+        "table": "1RB1LA1RC0LB0RD1RC1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 77,
+        "import_module": "Raw134LfBlock77Consumer",
+        "safe": "BB6Generated.Raw134LfBlock77.safe"
+      },
+      {
+        "move": "1RD",
+        "table": "1RB1LA1RC0LB0RD1RD1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 78,
+        "import_module": "Raw134LfBlock78Consumer",
+        "safe": "BB6Generated.Raw134LfBlock78.safe"
+      },
+      {
+        "move": "1RE",
+        "table": "1RB1LA1RC0LB0RD1RE1RE1RA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild26.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1RF",
+        "table": "1RB1LA1RC0LB0RD1RF1RE1RA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 79,
+        "import_module": "Raw134LfBlock79Consumer",
+        "safe": "BB6Generated.Raw134LfBlock79.safe"
+      }
+    ]
+  },
+  {
+    "table": "1RB1LD1RC0LB0RD---1RE1LA0RF---1LF1RA",
+    "query": 157796,
+    "slot": 5,
+    "prefix_theorem": "BB6Coverage.Agent1Raw134LfLate.Parent4.query",
+    "halt_case_max_weight": 157802,
+    "children": [
+      {
+        "move": "0LA",
+        "table": "1RB1LD1RC0LB0RD0LA1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild27.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0LB",
+        "table": "1RB1LD1RC0LB0RD0LB1RE1LA0RF---1LF1RA",
+        "kind": "packed_late_candidate",
+        "bound": 10000000,
+        "steps": 7097138,
+        "slot": 9,
+        "import_module": "Raw134DeepLF12",
+        "safe": "BB6Generated.Raw134DeepLF12.safe"
+      },
+      {
+        "move": "0LC",
+        "table": "1RB1LD1RC0LB0RD0LC1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 94,
+        "import_module": "Raw134LfBlock94Consumer",
+        "safe": "BB6Generated.Raw134LfBlock94.safe"
+      },
+      {
+        "move": "0LD",
+        "table": "1RB1LD1RC0LB0RD0LD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 95,
+        "import_module": "Raw134LfBlock95Consumer",
+        "safe": "BB6Generated.Raw134LfBlock95.safe"
+      },
+      {
+        "move": "0LE",
+        "table": "1RB1LD1RC0LB0RD0LE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild28.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0LF",
+        "table": "1RB1LD1RC0LB0RD0LF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 96,
+        "import_module": "Raw134LfBlock96Consumer",
+        "safe": "BB6Generated.Raw134LfBlock96.safe"
+      },
+      {
+        "move": "0RA",
+        "table": "1RB1LD1RC0LB0RD0RA1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild29.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RB",
+        "table": "1RB1LD1RC0LB0RD0RB1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild30.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RC",
+        "table": "1RB1LD1RC0LB0RD0RC1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild31.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RD",
+        "table": "1RB1LD1RC0LB0RD0RD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 97,
+        "import_module": "Raw134LfBlock97Consumer",
+        "safe": "BB6Generated.Raw134LfBlock97.safe"
+      },
+      {
+        "move": "0RE",
+        "table": "1RB1LD1RC0LB0RD0RE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild32.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "0RF",
+        "table": "1RB1LD1RC0LB0RD0RF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 98,
+        "import_module": "Raw134LfBlock98Consumer",
+        "safe": "BB6Generated.Raw134LfBlock98.safe"
+      },
+      {
+        "move": "1LA",
+        "table": "1RB1LD1RC0LB0RD1LA1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild33.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1LB",
+        "table": "1RB1LD1RC0LB0RD1LB1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 99,
+        "import_module": "Raw134LfBlock99Consumer",
+        "safe": "BB6Generated.Raw134LfBlock99.safe"
+      },
+      {
+        "move": "1LC",
+        "table": "1RB1LD1RC0LB0RD1LC1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 100,
+        "import_module": "Raw134LfBlock100Consumer",
+        "safe": "BB6Generated.Raw134LfBlock100.safe"
+      },
+      {
+        "move": "1LD",
+        "table": "1RB1LD1RC0LB0RD1LD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 101,
+        "import_module": "Raw134LfBlock101Consumer",
+        "safe": "BB6Generated.Raw134LfBlock101.safe"
+      },
+      {
+        "move": "1LE",
+        "table": "1RB1LD1RC0LB0RD1LE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild34.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1LF",
+        "table": "1RB1LD1RC0LB0RD1LF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 102,
+        "import_module": "Raw134LfBlock102Consumer",
+        "safe": "BB6Generated.Raw134LfBlock102.safe"
+      },
+      {
+        "move": "1RA",
+        "table": "1RB1LD1RC0LB0RD1RA1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild35.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1RB",
+        "table": "1RB1LD1RC0LB0RD1RB1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 103,
+        "import_module": "Raw134LfBlock103Consumer",
+        "safe": "BB6Generated.Raw134LfBlock103.safe"
+      },
+      {
+        "move": "1RC",
+        "table": "1RB1LD1RC0LB0RD1RC1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 104,
+        "import_module": "Raw134LfBlock104Consumer",
+        "safe": "BB6Generated.Raw134LfBlock104.safe"
+      },
+      {
+        "move": "1RD",
+        "table": "1RB1LD1RC0LB0RD1RD1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 105,
+        "import_module": "Raw134LfBlock105Consumer",
+        "safe": "BB6Generated.Raw134LfBlock105.safe"
+      },
+      {
+        "move": "1RE",
+        "table": "1RB1LD1RC0LB0RD1RE1RE1LA0RF---1LF1RA",
+        "kind": "source_accepted",
+        "bound": 1000000,
+        "import_module": "Raw134LfLateCovers",
+        "safe": "BB6Generated.Raw134LfLateChild36.safe",
+        "run": 47782877704
+      },
+      {
+        "move": "1RF",
+        "table": "1RB1LD1RC0LB0RD1RF1RE1LA0RF---1LF1RA",
+        "kind": "block_candidate",
+        "bound": 1000000,
+        "recipe_index": 106,
+        "import_module": "Raw134LfBlock106Consumer",
+        "safe": "BB6Generated.Raw134LfBlock106.safe"
+      }
+    ]
+  }
+]
