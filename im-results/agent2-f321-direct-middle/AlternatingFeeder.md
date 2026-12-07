@@ -179,3 +179,7 @@ The next research task is to intersect the bounded-prefix intervals with authent
 ## Remaining work
 
 Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; eliminate the remaining short-region even-tail and one-Far odd-tail survivors, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
+
+
+### Final validation checkpoint (2026-12-07)
+ScaledVirtual source closure passed: run 47768576946. WordRosterCount dispatch 47771850346 failed input validation because the theorem suffix was comma-separated, before Lean compilation; this is not a proof failure. Corrected single-suffix source-closure run 47772350948: in_progress/pending at final checkpoint. The first full run 47771558431 compiled the arithmetic/general roster and guarded source proof, with the final dependent-index wrapper subsequently corrected in 2239250273e9fc8eee9e5c36363e27ccc90719c5. The roster remains a finite overapproximation, not a holdout verdict.

@@ -1,3 +1,6 @@
+## 2026-12-07 orderly release
+Measured 2026-12-07T07:30:50.964Z: 70.80925 minutes from immutable claim 2026-12-07T06:20:02.409Z. Final research handoff fc932f7ba2db6a9aeb2497be35cb458aa5b95517. Corrected single-suffix source-closure run 47772350948: in_progress/pending at final checkpoint. Previous run 47771850346 rejected comma-separated suffix before compilation. ScaledVirtual source closure 47768576946 passed. No F321 verdict or global Cover decrement. Next agent should inspect corrected roster CI and pursue symbolic intersection rather than brute-force roster enumeration. Final mutation after this cleanup is lease deletion.
+
 ## 2026-12-07 continuation handoff — all-length F321 roster
 Immutable lease 06:20:02.409Z, claim 72988748874b02e1df0b9679e7d26dfd52714223, RNG 1 normal. Earliest release 07:30:02.409Z. Main directory im-results/agent2-f321-direct-middle, extended AlternatingFeeder.md. 
 - WordDyadic/WordDyadicSource (e4a5e0f21efcabfe7749470742d865db8bf774ff, 353b551ecd30a69d86fdf32f580dc69cd553efd9; full source 47765402163): trailing Far scale divides L=42k+44, loss <=log2 L; full low window odd inverse.
