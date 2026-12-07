@@ -79,7 +79,7 @@ theorem growth (v : Bool) (k : Nat) : run0 (table v) (cost v (phases k)) (cfg (p
   macroStep v (phases k)
 theorem positive (v : Bool) (s : Phase) : 0 < cost v s := by
   cases s with
-  | a r => decide
+  | a r => change 0 < 6; decide
   | e b n r => cases b <;> cases v <;> simp [cost] <;> omega
 theorem never (v : Bool) (m : Machine) (hm : compatible (table v) m) : NeverHalts m :=
   never_of_growth (table v) (fun k => cfg (phases k)) 35 (fun k => cost v (phases k))
