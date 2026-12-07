@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "canonical113", "probe14v19", "far14v19", "residual14v19", "complete14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16", "siblings16b", "child16v05", "child16v17", "siblings16c", "child16v20", "child16v19", "canonical-after16", "counter02-preflight", "counter18-preflight", "fourphase-preflight", "nestedeight-preflight", "quinary-preflight", "exponential-preflight"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "canonical113", "probe14v19", "far14v19", "residual14v19", "complete14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16", "siblings16b", "child16v05", "child16v17", "siblings16c", "child16v20", "child16v19", "canonical-after16", "counter02-preflight", "counter18-preflight", "fourphase-preflight", "nestedeight-preflight", "quinary-preflight", "exponential-preflight", "safesweep-preflight"]
         default: "proofs"
       box27_base_run:
         description: "Optional accepted mixed successor run ID (default Canonical113)"
@@ -1486,5 +1486,41 @@ jobs:
           path: |
             /tmp/box27-exponential/closure/
             /tmp/box27-exponential/lean.log
+          if-no-files-found: error
+
+
+  safesweep-preflight:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'safesweep-preflight' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 46227514879
+          name: raw10-box27-child12v20
+          path: /tmp/box27-safesweep/old
+      - name: Compile exact arbitrary-tail recurrence
+        run: |
+          set -euo pipefail
+          D=im-results/agent49-raw10-box27
+          W=/tmp/box27-safesweep
+          python im-results/agent13-coverage/unpack.py
+          python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/old/closure/manifest.json" --precompiled-dir "$W/old/closure" --theorem BB6.Agent49.Box27D02V06SafeSweep.never "$D/Box27D02V06SafeSweep.lean" 2>&1 | tee "$W/lean.log"
+          python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" BB6.Agent49.Box27D02V06SafeSweep.never BB6.Agent49.Box27D02V06SafeSweep.advance
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw10-box27-safesweep-proofs
+          path: |
+            /tmp/box27-safesweep/closure/
+            /tmp/box27-safesweep/lean.log
           if-no-files-found: error
 
