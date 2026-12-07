@@ -94,24 +94,6 @@ private theorem root_phase {a d : Nat} (hr : Root a d) :
     · exact seed_step_phase6 hm
     · exact phase6_preserved hp hm
 
-private theorem highs_root {h a d A D : Nat}
-    (hh : Highs h a d A D) (hr : Root a d) : Root A D := by
-  induction hh with
-  | nil => exact hr
-  | snoc ht ih =>
-    apply Root.step ih
-    simpa using (CounterMove.high _ _ (by omega : _ ≤ _))
-
-private theorem fars_root {r a d A D : Nat}
-    (hf : Fars r a d A D) (hr : Root a d) : Root A D := by
-  induction hf with
-  | nil => exact hr
-  | snoc ht hd ih =>
-    have hm : CounterMove _ _ _ _ := CounterMove.far _ _ (by omega) (by omega)
-    have hsub : _ - 3*_ = _ := by omega
-    rw [hsub] at hm
-    exact Root.step ih hm
-
 /-- Genuine phase-one Equal-only predecessors have an extra mod-3
 restriction; it is independent of the virtual depth. -/
 theorem root_equal_only_mod12 {A : Nat} (hr : ShiftRoot A 1)
