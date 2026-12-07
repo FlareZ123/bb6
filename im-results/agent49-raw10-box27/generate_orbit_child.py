@@ -91,8 +91,10 @@ def simulate_long(row,N=20000,window=256):
 def rescue(row):
     w=simulate_long(row,2000,64)
     if w[0]!='timeout':return w,None
-    from refined_far import hinted,d16_modular
+    from refined_far import hinted,d16_modular,d2_aligned
     h,c=hinted(row,learn,rle)
+    if c is not None:return h,c
+    h,c=d2_aligned(row,learn)
     if c is not None:return h,c
     h,c=d16_modular(row,learn)
     if c is not None:return h,c
@@ -164,6 +166,14 @@ def initial_known_rows(d,v):
     if (d,v)==(16,20):known=(*known,(8,16,11,-1,13,13,16,20,23,4,18,21))
     return known
 
+# Exact known long halts; simulate_long must independently replay the first halt.
+LATE_HALTS={
+    (8,21,11,6,13,13,2,19,3,8,12,0):6537,
+    (8,21,11,6,13,13,2,19,3,8,19,0):5591,
+    (8,23,11,6,13,13,2,19,3,8,12,0):6537,
+    (8,21,11,6,13,13,2,20,3,14,19,0):5758,
+}
+
 LATE_QUERIES={
     (8,22,11,19,13,13,16,4,24,9,-1,6):(10,12927),
     (8,23,11,20,13,13,16,8,-1,4,10,21):(8,4281),
@@ -184,6 +194,10 @@ def discover(d,s,v,dynamic_out=None):
             key=tuple(row)
             known_index=known_index_by_row.get(key)
             if known_index is not None: w=['known',known_index]
+            elif key in LATE_HALTS:
+                t=LATE_HALTS[key]
+                w=simulate_long(row,t,64)
+                assert w==('halt',t),w
             elif key in LATE_QUERIES:
                 i,t=LATE_QUERIES[key]
                 w=simulate_long(row,t,64)
