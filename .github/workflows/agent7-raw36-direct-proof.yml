@@ -48,7 +48,7 @@ on:
         type: string
         default: '46122807180'
       child:
-        description: 'all, covered, matrix (D122 recent-accept), or one action index 0..23'
+        description: 'all, covered, exact-conditional (D116), matrix (D122/D116), or action index 0..23'
         type: string
         default: 'all'
       far_run_id:
@@ -665,7 +665,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ "$INDEX" =~ ^(4|16|22)$ ]]
-          [[ "$TARGET" =~ ^(all|covered|[0-9]|1[0-9]|2[0-3])$ ]]
+          [[ "$TARGET" =~ ^(all|covered|exact-conditional|[0-9]|1[0-9]|2[0-3])$ ]]
           printf -v pad '%02d' "$INDEX"
           opt=()
           if [[ -f /tmp/recent-residual/residual.json ]]; then opt+=(--residual /tmp/recent-residual); fi
@@ -673,6 +673,15 @@ jobs:
             EXTRA=im-results/agent29-raw36-d122-counter/manual-extra-d122.json
             test -s "$EXTRA"
             opt+=(--extra "$EXTRA")
+          elif [[ "$INDEX" == "16" ]]; then
+            EXTRA=im-results/agent29-raw36-d116/manual-extra-d116.json
+            test -s "$EXTRA"
+            opt+=(--extra "$EXTRA")
+          fi
+          if [[ "$TARGET" == exact-conditional ]]; then
+            [[ "$INDEX" == 16 ]]
+            opt+=(--d116-exact-residual)
+            TARGET=all
           fi
           python im-results/agent7-raw36-direct/generate_recent_cover.py \
             --index "$INDEX" --census "/tmp/recent-census/direct$pad.json.gz" \
@@ -698,14 +707,14 @@ jobs:
           path: /tmp/recent-generation.log
           if-no-files-found: warn
   recent-accept:
-    if: inputs.recipe == 'recent-accept' && (inputs.child != 'matrix' || inputs.index == '22')
+    if: inputs.recipe == 'recent-accept' && (inputs.child != 'matrix' || inputs.index == '22' || inputs.index == '16')
     runs-on: ubuntu-latest
     timeout-minutes: 360
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        target: ${{ fromJSON(inputs.child == 'matrix' && '["17","12","13","14","23","16","5","0","15","1","4","2","11"]' || format('["{0}"]', inputs.child)) }}
+        target: ${{ fromJSON(inputs.child == 'matrix' && (inputs.index == '16' && '["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]' || '["17","12","13","14","23","16","5","0","15","1","4","2","11"]') || format('["{0}"]', inputs.child)) }}
     steps:
       - name: Resolve successful source preparation revision
         id: resolve
@@ -777,7 +786,24 @@ jobs:
           stem="Raw36D1${pad}Semantic"
           ns="BB6.Agent7Raw36D1${pad}"
           report="/tmp/recent-source/d1${pad}-generation.json"
-          if [[ "$TARGET" == covered ]]; then
+          kind=$(python - "$report" <<'PY'
+          import json,sys
+          print(json.load(open(sys.argv[1])).get('proof_kind','closed-or-coarse-conditional'))
+          PY
+          )
+          exact=false
+          if [[ "$kind" == conditional-on-exact-literal-weighted-bound ]]; then
+            [[ "$INDEX" == 16 ]]
+            stem+="Exact"; ns+="Exact"; exact=true
+            if [[ "$TARGET" == all || "$TARGET" == covered ]]; then
+              echo 'Refusing to label conditional root as unconditional; use exact-conditional' >&2
+              exit 2
+            fi
+          fi
+          if [[ "$TARGET" == exact-conditional ]]; then
+            [[ "$exact" == true ]]
+            root="${stem}Cover"; theorem="$ns.conditional_exact"
+          elif [[ "$TARGET" == covered ]]; then
             if [[ -f "/tmp/recent-source/${stem}Cover.lean" ]]; then
               root="${stem}Cover"; theorem="$ns.cover"
             else
@@ -789,10 +815,21 @@ jobs:
             [[ "$TARGET" =~ ^([0-9]|1[0-9]|2[0-3])$ ]]
             printf -v kid '%02d' "$TARGET"
             root="${stem}Kid$kid"; theorem="$ns.kid${kid}_bound"
+            if [[ "$exact" == true ]]; then
+              affected=$(python - "$report" <<'PY'
+          import json,sys
+          print(json.load(open(sys.argv[1]))['conditional_child'])
+          PY
+          )
+              if [[ "$TARGET" == "$affected" ]]; then theorem+="_from_residual"; fi
+            fi
           fi
           test -s "/tmp/recent-source/$root.lean"
           roots=("/tmp/recent-source/$root.lean")
           provenance=(--provenance-input "$report" --provenance-input /tmp/recent-source/source-manifest.sha256)
+          if [[ "$exact" == true ]]; then
+            provenance+=(--provenance-input im-results/agent29-raw36-d116/manual-extra-d116.json --provenance-input /tmp/recent-source/missing.txt)
+          fi
           if [[ "$INDEX" == "22" && ( "$TARGET" == all || "$TARGET" == covered ) ]]; then
             echo "D122 exact residual leaves:"
             cat /tmp/recent-source/missing.txt
@@ -817,7 +854,7 @@ jobs:
           from pathlib import Path
           from itertools import product
           r=json.load(open(sys.argv[1]));t=sys.argv[2];p=r['parent']
-          if t not in ('all','covered'):
+          if t not in ('all','covered','exact-conditional'):
               i=int(t);assert i in r['generated_indices']
               src=(Path(sys.argv[1]).parent/(sys.argv[3]+'Base.lean')).read_text()
               m=re.search(r'refine rootTable \((\d+),(true|false)\) \(some mv\)',src);assert m
