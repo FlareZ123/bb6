@@ -71,14 +71,18 @@ theorem run0_extend {p p' : PartialMachine}
   | zero => exact h
   | succ n ih =>
     cases hs : p (z.q,z.l.headD false) with
-    | none => simp [run0,step0,hs] at h
+    | none => rw [run0,step0,hs] at h
+      contradiction
     | some op =>
       cases op with
-      | none => simp [run0,step0,hs] at h
+      | none => rw [run0,step0,hs] at h
+                contradiction
       | some mv =>
-        have h' : run0 p n (move0 mv z) = some t := by simpa [run0,step0,hs] using h
+        rw [run0,step0,hs] at h
+        change run0 p n (move0 mv z) = some t at h
         have hs' := he _ _ hs
-        simpa [run0,step0,hs'] using ih h'
+        rw [run0,step0,hs']
+        exact ih h
 
 theorem c1_extend (a c d f : Move) (e : Option Move) :
     ∀ s mv, lfTable a none d e f s = some (some mv) →
