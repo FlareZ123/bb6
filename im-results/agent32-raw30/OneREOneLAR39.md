@@ -1,6 +1,8 @@
-# OneRE/1LA row 39: exact three-section reduction (conditional)
+# OneRE/1LA row 39: exact nonhalting theorem (accepted)
 
-Literal `1RB0LD1RC1LF0RD1RE1LB0RE1LA1RC---0LA`, hole F0. This is the sole unresolved mathematical row in the frozen 104-row 1LA hard roster after row 60's proof. **Not a nonhalting proof.**
+Literal `1RB0LD1RC1LF0RD1RE1LB0RE1LA1RC---0LA`, hole F0. This was the last unresolved mathematical row in the frozen 104-row 1LA hard roster after row 60's proof. **Now resolved.** Original-source CI [47888691662](https://github.com/FlareZ123/bb6/actions/runs/47888691662), source `935b77b0dccdaa1221c7e786e87510339ecdbd4a`, **success**. Artifact 16090647190 SHA256 `9835d0f19b1708c8fc3f94d00a27908816231a3713afe58090d62623bce8592d`. Exports `BB6.Agent32R39Machine.never` and `BB6.Agent32Raw30OneREOneLALeaf.R39.cover : Cover (WeightedBound 24000000) table` for the exact literal. Thus all 25 compatible completions are nonhalting. No parent/global decrement until accepted receiving Cover.
+
+The earlier conditional reduction below is retained as historical mathematical context. [Affine epoch proof](OneREOneLAR39AffineEpoch.md) gives the all-parameter theorem.
 
 Let L be the nearest-first tape strictly left of the head, R the nearest-first residual right word; both are implicitly zero padded. X(L,R) denotes A with head/right 00R, C(L,R) denotes C with head/right R, T(L,R) denotes A with head/right 1R. The initial blank is X([],[]). The following rules hold for arbitrary untouched tails. Each count is a count of defined primitive transitions.
 
