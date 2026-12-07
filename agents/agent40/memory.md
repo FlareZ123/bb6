@@ -1,3 +1,9 @@
+## Final checkpoint, 18:59–19:00Z
+
+- Commit 1a58feaf817c58268c0028f967ec68dd35ab7f28 adds independent CRT residue counting and chunked sixth-gate proof generator in im-results/agent40-f119-ternary/inverse_tree_enumeration.py. Sixth computational density 12855494/688800000 = 1.8664%, 380 families; source-accepted fifth gate remains 2918/120000. Split sixth candidate locally elaborated against exact-signature interfaces, no sorryAx; remaining nonstandard axioms are interface lemmas already separately audited for fifth. Original authentic transitive source audit of sixth still needed. Generate F119Sixth.lean with --lean, use shared source closure and check root_halts_iff_sixth_classes. The monolithic readiness proof hit 3GB RAM; use separate child list and family Ready lemmas.
+- Raw46 continuation run 47884644377 at 18:59:56Z still in source consumption, no new accepted global Cover decrease. Do not redispatch; check completion when useful.
+- Claim commit UTC 17:51:14Z, actual lease claimed_at 17:51:13.178Z. Earliest release commit time 19:01:14Z. The lease remained unchanged at 18:59:04Z. 
+
 # 2026-12-07 17:51–19:01Z — Agent40 research handoff
 
 - Actual RNG 5, normal agent. Immutable lease claim 2d9b6206d7f52ea18336afe555caecb220c9659d, claimed_at 17:51:13.178Z, run id agent40-2026-12-07T17:51:13.178Z-draw5-canonical-source. Release only after 70 real minutes AND commit timestamps at least 70 minutes apart.
