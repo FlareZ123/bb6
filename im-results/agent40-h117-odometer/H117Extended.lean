@@ -1413,4 +1413,88 @@ theorem synchronize (p : Phase) : phaseScan p [.B,.Z,.B,.Z] = .N := by
 #print axioms H117Extended.aScan_prefix_height
 #print axioms H117Extended.synchronize
 
+
+def bitNat (b : Bool) : Nat := if b then 1 else 0
+def bitToken (b : Bool) : Token := if b then .B else .Z
+def bitValue : List Bool → Nat
+  | [] => 0
+  | b::bs => bitNat b + 2 * bitValue bs
+
+theorem bitNat_mod (u : Nat) : bitNat (u%2 == 1) = u%2 := by
+  unfold bitNat
+  by_cases h : u%2=1
+  · simp [h]
+  · have h0 : u%2=0 := by omega
+    simp [h0]
+
+theorem bitValue_lt (bs : List Bool) : bitValue bs < 2^bs.length := by
+  induction bs with
+  | nil => decide
+  | cons b bs ih =>
+    cases b <;> simp [bitValue,bitNat,Nat.pow_succ] <;> omega
+
+theorem down_eq_bit (v w : Nat) (h : v%2=w%2) :
+    down v = bitToken (w%2 == 1) := by
+  unfold down bitToken
+  by_cases hz : w%2=0
+  · simp [h,hz]
+  · have h1 : w%2=1 := by omega
+    simp [h,h1]
+
+theorem nStep_bit (u : Nat) (b : Bool) (hu : 2≤u) :
+    aStep .N (u-1) (bitToken b) =
+      some (.N,(u+bitNat b)/2-1,bitToken ((u+bitNat b)%2==1)) := by
+  cases b
+  · have hc : 1≤u-1 := by omega
+    simp only [bitToken, Bool.false_eq_true, if_false, aStep, if_pos hc, bitNat, Nat.add_zero]
+    rw [down_eq_bit (u-1-1) u (by omega)]
+    have he : (u-1-1)/2=u/2-1 := by omega
+    rw [he]
+    rfl
+  · simp only [bitToken, if_true, bitNat, aStep]
+    rw [down_eq_bit (u-1) (u+1) (by omega)]
+    have he : (u-1)/2=(u+1)/2-1 := by omega
+    rw [he]
+    rfl
+
+theorem nTail_exact (bs : List Bool) (u : Nat) (hu : 2^bs.length≤u) :
+    ∃ c os, aScan .N (u-1) (bs.map bitToken) = some (.N,c,os.map bitToken) ∧
+      os.length=bs.length ∧ u+bitValue bs=(c+1)*2^bs.length+bitValue os := by
+  induction bs generalizing u with
+  | nil =>
+    refine ⟨u-1,[],rfl,rfl,?_⟩
+    simp [bitValue] at hu ⊢
+    omega
+  | cons b bs ih =>
+    have hu' : 2^bs.length*2 ≤ u := by simpa [Nat.pow_succ] using hu
+    have hu2 : 2≤u := by have := Nat.two_pow_pos bs.length; omega
+    let v := u+bitNat b
+    have hv : 2^bs.length≤v/2 := by dsimp [v]; omega
+    obtain ⟨c,os,hs,hl,he⟩ := ih (v/2) hv
+    refine ⟨c,(v%2==1)::os,?_,by simp [hl],?_⟩
+    · simp [aScan,nStep_bit u b hu2,show u+bitNat b=v from rfl,hs]
+    · simp only [bitValue,List.length_cons,Nat.pow_succ,← Nat.mul_assoc,bitNat_mod]
+      have hv' : v=u+bitNat b := rfl
+      omega
+
+theorem nTail_eight (bs : List Bool) (u : Nat)
+    (hu : 2^bs.length≤u) (hub : u≤8*2^bs.length)
+    (hlb : 8*2^bs.length≤u+bitValue bs) :
+    ∃ os, aScan .N (u-1) (bs.map bitToken) = some (.N,7,os.map bitToken) ∧
+      os.length=bs.length ∧ bitValue os = u+bitValue bs-8*2^bs.length := by
+  obtain ⟨c,os,hs,hl,he⟩ := nTail_exact bs u hu
+  have hvo := bitValue_lt os
+  rw [hl] at hvo
+  have hvi := bitValue_lt bs
+  have hc : c+1=(u+bitValue bs)/2^bs.length := by
+    rw [he,Nat.mul_comm,Nat.mul_add_div (Nat.two_pow_pos _)]
+    simp [Nat.div_eq_of_lt hvo]
+  have hdiv : (u+bitValue bs)/2^bs.length=8 := by
+    apply Nat.div_eq_of_lt_le <;> omega
+  have h7 : c=7 := by omega
+  exact ⟨os,by simpa [h7] using hs,hl,by rw [h7] at he; omega⟩
+
+#print axioms H117Extended.nTail_exact
+#print axioms H117Extended.nTail_eight
+
 end H117Extended
