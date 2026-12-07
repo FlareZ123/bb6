@@ -70,69 +70,12 @@ def manual_emit(r):
     else:s += ["  intro k d hk hd",f"  have h := {ns}.never m hm (k+1)","  rw [hk.2] at h","  exact False.elim (Bool.noConfusion h)"]
     return finish(r,s)
 
-def compact_word(s):
-    # Repeated three-cell packets dominate the four long trajectories.
-    # This changes only the presentation of a concrete list, not its value.
-    parts=[]
-    while s:
-        for pat in ("011","110","101"):
-            n=0
-            while s[3*n:3*n+3]==pat:n+=1
-            if n>=3:
-                parts.append(f"(rep {word(pat)} {n})")
-                s=s[3*n:]
-                break
-        else:
-            n=1
-            while n<len(s) and s[n]==s[0]:n+=1
-            parts.append(word(s[:n]))
-            s=s[n:]
-    return "("+" ++ ".join(parts)+")" if parts else "[]"
-
-def long_prefix(r,s):
-    t=r["query"]; z=(0,"","");j=0;elapsed=0
-    s+=["def c0 : Z0 := ⟨0,[],[]⟩"]
-    def cfg(z):
-        q,l,r=z
-        return f"⟨{q},{compact_word(l)},{compact_word(r)}⟩"
-    def sweep(z):
-        q,l,rr=z
-        nl=len(l)-len(l.lstrip("1"))
-        nr=len(rr)-len(rr.lstrip("1"))
-        if q==3 and nl>=8:
-            return nl,f"sweepL table 3 [] [] [true] [true] 1 (by intro L R; rfl) {nl} {compact_word(l[nl:])} {compact_word(rr)}"
-        if q==1 and nl>=1 and nr>=8:
-            return nr,f"sweepR table 1 [true] [] [true] [true] 1 (by intro L R; rfl) {nr} {compact_word(l[1:])} {compact_word(rr[nr:])}"
-        if q==2 and nl>=1 and nr>=9:
-            n=nr//3
-            # C1/E1/F1 are a three-cell rightward cycle.
-            out="101" if r["table"][27:30]=="0RF" else "011"
-            return 3*n,f"sweepR table 2 [true] [] [true,true,true] {word(out)} 3 (by intro L R; rfl) {n} {compact_word(l[1:])} {compact_word(rr[3*n:])}"
-        return None
-    while elapsed<t:
-        sw=sweep(z)
-        if sw is not None:
-            k,proof=sw
-            assert elapsed+k<=t
-            for _ in range(k):z=step(r["table"],z)
-        else:
-            k=0
-            while elapsed+k<t and k<32:
-                z=step(r["table"],z);k+=1
-                if sweep(z) is not None:break
-            proof="by rfl"
-        j+=1
-        s += [f"def c{j} : Z0 := {cfg(z)}",
-              f"theorem part{j} : run0 table {k} c{j-1} = some c{j} := {proof}",
-              f"theorem prefix{j} : run0 table {elapsed+k} c0 = some c{j} := "+(f"part{j}" if j==1 else f"join0 prefix{j-1} part{j}")]
-        elapsed+=k
-    return j,z
-
 def late_emit(r):
-    s=start(r,["Raw30OneREOneLALateCore"])
+    s=start(r,["Raw30OneREOneLALateCore"]+(["PackedQuery"] if r["query"]>50000 else []))
     t=r["query"]
     if t>50000:
-        j,z=long_prefix(r,s)
+        from packed_query_emit import long_prefix
+        j,z=long_prefix(r,s,step,word)
     else:
         t=r["query"]; z=(0,"","");j=0;elapsed=0
         s+=["def c0 : Z0 := ⟨0,[],[]⟩"]

@@ -73,6 +73,12 @@ jobs:
               lean -o "Raw30OneREOneLA$mod.olean" "Raw30OneREOneLA$mod.lean"
             done
           else
+            if [[ "$GROUP" -ge 1 && "$GROUP" -le 4 ]]; then
+              cp "$GITHUB_WORKSPACE/$d/"{PackedQuery.lean,packed_query_emit.py} .
+              lean -o PackedQuery.olean PackedQuery.lean 2>&1 | tee accepted/PackedQuery.log
+              ! grep -Eq 'sorryAx|native_decide|error:' accepted/PackedQuery.log
+              cp PackedQuery.{lean,olean} accepted/
+            fi
             lean -o Raw30OneREOneLAR33.olean Raw30OneREOneLAR33.lean
             lean -o Raw30OneREOneLALateCore.olean Raw30OneREOneLALateCore.lean
           fi
