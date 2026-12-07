@@ -66,8 +66,10 @@ theorem run_closed (I : Tokens → Prop)
 def prepared : Tokens := ⟨.A,[1,5,5,7,1,5,8],[1,0,1,2]⟩
 def dead : Tokens := ⟨.A,[3,3,1,3,3,1,3,3,3,1,3,3,1,2,3,3,1,3,1,3,3,1,3,1,3,3,1,2],[1,1,0]⟩
 
-theorem prepared_P : P prepared := by decide
-theorem prepared_gate : Gate prepared := by decide
+theorem prepared_P : P prepared := by
+  change accepts .A 1 21 = true
+  decide
+theorem prepared_gate : Gate prepared := by simp [Gate,GateWord,prepared]
 theorem prepared_not_first : g1 prepared = false := by decide
 theorem exact_dead_path : runAvoid 785 prepared = some dead := by decide
 theorem dead_no_step : ¬ ∃ u, Step dead u := by
