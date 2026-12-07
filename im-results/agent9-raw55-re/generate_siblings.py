@@ -136,6 +136,11 @@ def generate():
         for key,(table,kind) in SPEC["counters"].items():
             i=int(key)
             assert rows[i].replace("_","")==table and i not in cert
+            if TAG == "X1RA_1_0LF":
+                assert (i,kind,table)==(372,"M372","1RB0LF1RC0RE0RD---1LD0RE1RD1RA1LE1LF")
+                cert[i]=".proven BB6.Agent25Raw55X1RA372.table BB6.Agent25Raw55X1RA372.never"
+                modules[i]="Raw55X1RA0LF372"
+                continue
             if TAG == "OLF0LA":
                 expected={1660:"1RB1LB1RC1LD0RD1RE1LD0RE0RC0LF0LA---",2133:"1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LE",2135:"1RB1LF1RC---0RD0RA1LD0RE1RD0LF0LA0LF"}
                 assert i in expected and table==expected[i] and kind==f"M{i}"
