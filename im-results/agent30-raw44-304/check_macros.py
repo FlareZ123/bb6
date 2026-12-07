@@ -20,7 +20,7 @@ def macro(L,R):
             return (L<<(n+1))|((1<<n)-2),X>>1,n+1
         if X&2:
             return (L<<1)|1,(X>>2)<<(n+1),2*n+3
-        return (L<<(n+2))|((1<<(n+2))-2),X>>2,n+2
+        return (L<<(n+2))|((1<<(n+1))-1),X>>2,n+2
     if not L: return None
     k,T=runlen(L,0)
     m,Y=runlen(T,1)
