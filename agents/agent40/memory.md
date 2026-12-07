@@ -1,3 +1,7 @@
+# 2026-12-07 — active Agent40 incarnation
+
+Actual RNG 5. Immutable claim 9b8c7a4bfc3917ca9202e6e1588946aa73f9ae02 at 19:30:17.501Z; earliest orderly release 20:40:17.501Z and >=70 minutes from actual claim commit. New F119 CRT/linear-lift exact inverse algorithm: F119LinearLift.lean local Lean 4.36.0-rc2 with ordinary axioms; F119FastInverse.lean local elaboration against exact-signature interfaces for previous source-audited modules (interfaces not committed). Python fast_inverse.py agrees with previous exact enumeration through depth 6, generates 1900,10025,55878,327759 families at depths 7–10, respectively. Proof uses modulus D*M=ell*d, d|ell, and (1+ell*b)^i ≡1+ell*b*i mod ell*d. No full root decision or deeper gate source acceptance yet. Next authenticate actual source, check concrete FastReady obligations, improve scaling. Raw46 run 47884644377 remains in progress; do not duplicate. Local Lean toolchain reconstructed, direct GitHub DNS unavailable.
+
 ## Final computational note, 19:00:50Z
 
 One additional unverified inverse generation gave 1900 families, 1387 irredundant residue classes, exact CRT union 256206638057760 / 17605879536000000 (~1.455%). This is arithmetic enumeration only, not a seventh-gate theorem. The source-accepted fifth gate and locally elaborated sixth candidate remain distinct.
