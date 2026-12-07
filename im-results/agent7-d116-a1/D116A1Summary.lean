@@ -221,8 +221,8 @@ theorem check_sound {S : Summary m n} {K : Nat} (hk : 4≤K) (h : S.check K = tr
   have H := of_decide_eq_true h
   exact ⟨H.1,summary_lift hk H.2.1 H.2.2⟩
 
-/-- A successful finite check certifies every compatible original machine. -/
 open BB6Coverage in
+/-- A successful finite check certifies every compatible original machine. -/
 theorem summary_never {S : Summary m n} {K : Nat} (hk : 4≤K)
     (h : S.check K = true) (mach : Machine) (hm : compatible table mach) : NeverHalts mach :=
   conditional_never (fun t => S.Accept (clipT K t))
