@@ -26,7 +26,7 @@ jobs:
           python3 - <<'PY'
           import re
           s=open('/tmp/h117-audit.txt').read()
-          targets=['r110','e1010','e000','e010','e1000','stackStep_sound','scan_sound','aStep_refine','aScan_refine','cycle_sound','root_seed','nextCycle_sound','nonhalt_of_cycle_invariant','aStep_shape','aScan_shape','nextCycle_shape','aScan_prefix_height','synchronize']
+          targets=['r110','e1010','e000','e010','e1000','stackStep_sound','scan_sound','aStep_refine','aScan_refine','cycle_sound','root_seed','nextCycle_sound','nonhalt_of_cycle_invariant','aStep_shape','aScan_shape','nextCycle_shape','aScan_prefix_height','synchronize','nTail_exact','nTail_eight']
           for t in targets:
               m=re.search(r"'H117Extended\."+t+r"' depends on axioms: \[(.*?)\]",s,re.S)
               if not m: raise SystemExit('missing axiom report '+t)
