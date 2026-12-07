@@ -103,7 +103,9 @@ theorem source_interior_roster {k r c A D R : Nat}
     (hf : CounterMove A D R 1) (hne : A≠D)
     (hd : 7*R+168*k+190=2^(24*k+27)) :
     (r:Int)+2∈sourceAnchorRoster k c := by
-  have hb : R=4*A+6 ∧ D≤3*A+1 := by cases hf <;> omega
+  have boundary {R' C' : Nat} (hm : CounterMove A D R' C') (hc' : C'=1) :
+      R'=4*A+6 ∧ D≤3*A+1 := by cases hm <;> omega
+  have hb := boundary hf rfl
   rw [show 24*k+27=(24*k+21)+6 by omega,Nat.pow_add,
       show (2:Nat)^6=64 by decide,Nat.mul_comm] at hd
   obtain ⟨w,hw⟩ := source_guarded hs
