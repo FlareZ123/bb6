@@ -27,8 +27,10 @@ In all cases W3=2W+10s+43. In particular the first large gate after this small e
 
 6. The right frontier at the returned distinguished counter is WI+WO-1 in the D/A branch and WI+WV-3 in the C branch, both W3=2W+10s+43. The new F3=2J3+8-W3 is 3 mod 4 for D/A; for C it is 1 mod 4 if s=2 mod 4 and 3 mod 4 otherwise. W3=1 mod 4. The original admissible parity pair (F=1,W=3 mod 4) has not been restored. Do not equate F3=1 with re-entry into the previous grammar.
 
-## Remaining proof work
+## Continuation and remaining proof work
 
-The arithmetic is universal on the displayed domain and has no finite search bound. The source lemmas for historical A/C expansion contacts, A-marker completion and an even-terminal counter's odd-low completion should be combined with GuardedInternal and FastDrain to turn the above derivation into a guarded chronological source theorem. The chronology must use only actual first-contact certificates created during the segment. After J3, a new parity phase or another historical query remains to be analyzed; the proof does not yet exclude later B contacts or resolve H023.
+[SmallGatePhaseNext.md](SmallGatePhaseNext.md) now analyzes the next scalar drains and a second large gate. In the C branch with s=2 mod 4 the original distinguished parity is restored; with s=4 mod 8 the second gate is confined to new blocks and its terminal-double obstruction has an arbitrary-tail source solution. The full chronological composition remains open.
+
+The arithmetic is universal on the displayed domain and has no finite search bound. The source lemmas for historical A/C expansion contacts, A-marker completion and an even-terminal counter's odd-low completion should be combined with GuardedInternal and FastDrain to turn the above derivation into a guarded chronological source theorem. The chronology must use only actual first-contact certificates created during the segment. The new continuation narrows the subsequent phases; it does not yet exclude all later B contacts or resolve H023.
 
 The arithmetic module was locally compiled from the text in this directory; its local SHA-256 is 9eccbe4fac1c2f545131c1cba3d2954c9ebcc5cf42a4bb5047a727174e2421d9. No source closure audit or exactness theorem is claimed for this addition.
