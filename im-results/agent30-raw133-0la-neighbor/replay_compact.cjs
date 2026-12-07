@@ -22,7 +22,9 @@ const previous=new Proxy(Object.create(null),{get(o,t){
   else {
     if(!extra.has(t))throw Error("missing exact residual refinement "+t);
     r=extra.get(t);
-    if(!["far","unknown"].includes(r[0]))throw Error("unexpected tree-changing refinement");
+    if(r[0]==="scan"){
+      if(r.length!==2||!Number.isInteger(r[1])||d.scan(d.parse(t),r[1])[0]!=="cycle")throw Error("non-cycle targeted scan "+t);
+    }else if(!["far","unknown"].includes(r[0]))throw Error("unexpected tree-changing refinement");
     consumed.push(t);
   }
   o[t]=r;return r;
