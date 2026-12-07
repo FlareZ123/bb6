@@ -89,6 +89,25 @@ theorem second_gateway_obstruction :
   rintro ⟨I,hi,ht,hc⟩
   exact dead_no_step (ht dead (run_closed I hc 785 prepared dead hi exact_dead_path))
 
+/-- The first gateway also has a short exact prepared counterexample. -/
+def first0 : Tokens := ⟨.A,[],[4,1,0]⟩
+def first1 : Tokens := ⟨.E,[],[1,2,1,0]⟩
+def first2 : Tokens := ⟨.A,[1],[1,2,1,0]⟩
+def first3 : Tokens := ⟨.A,[1,2],[1,1,0]⟩
+
+theorem first_gateway_obstruction :
+    P first0 ∧ g1 first0 = true ∧
+    Step first0 first1 ∧ Step first1 first2 ∧ Step first2 first3 ∧
+    ¬ ∃ u, Step first3 u := by
+  refine ⟨?_,by decide,.alarge 0 [] [1,0],.eEnd [1,2,1,0],.a12 [1] [1,0],?_⟩
+  · change accepts .A 6 16 = true
+    decide
+  · rintro ⟨u,hu⟩
+    have hg := cstep_guard (clip_step (K:=5) (by decide) hu)
+    exact BB6.Agent7D116A1CapObstruction.dead110_guard (t:=first3) (by decide)
+      ((clip_guard (K:=5) (by decide) first3).1 hg)
+
+#print axioms first_gateway_obstruction
 #print axioms exact_dead_path
 #print axioms second_gateway_obstruction
 end BB6.Agent7D116A1GateObstruction
