@@ -67,3 +67,14 @@ Independent primitive-interpreter spot checks of the B-return law on prepared qu
 The original-source Lean audit [47888889475](https://github.com/FlareZ123/bb6/actions/runs/47888889475) passed for theorem `never_of_run_certificate` at commit 26e82e3c5c596658770fe2c771f364f2a8999a92. This conditional criterion is not a verdict on F224.
 
 [run_certificate_search.py](run_certificate_search.py) implements the exact relation closure, independent finite checking, reverse preimage determinization, and heuristic refinement. For a proposed matrix use `python3 run_certificate_search.py --M 7 --check matrix.json`; a passing result emits the finite witness for later Lean elaboration. The refinement procedure is a search heuristic, not a proof of failure if it stops. An earlier batch refinement grew from 10 to 25, 86, 242, 714, 2090 states without a solution. Phase-tagged local-factor closure also generated unsafe abstract words; these are not authentic reachable D1 queries.
+
+### SAT synthesis and concrete kernel checking
+
+[run_sat.cpp](run_sat.cpp) encodes the finite Valid constraints into Boolean SAT, with one-hot transition matrices, exact reverse composition, and auxiliary relation variables. The optional state-ordering constraints require reachability in discovery order from state 0; pass `nosym` to omit them. The 5-state, M=7 instance had 7,090 variables and 69,041 clauses and Z3 returned UNSAT. This is a solver result for that finite instance, not a proof of F224 nonhalting or a general impossibility result. Six- and ten-state instances hit their short time limits.
+
+```sh
+g++ -O3 -std=c++17 run_sat.cpp -l:libz3.so.4 -o /tmp/f224sat
+/tmp/f224sat 5 7 25000
+```
+
+A positive SAT result prints the transition rows followed by an acceptance flag per row. Extract the transition matrix into JSON and run the independent Python relation closure with `--check`. The latter exports the complete certificate, with its relation, bad states and accepted states. [emit_lean.py](emit_lean.py) converts that JSON into an explicit `Valid` proof by kernel `decide` using [F224RunCheck.lean](F224RunCheck.lean), then applies the already source-audited theorem to the original machine. Lean 4.36.0-rc2 locally compiled the decidability instances against the exact committed core. Selected concrete finite obligations and rejection of an invalid one-state certificate were checked locally. No valid concrete witness is known; the full generated positive proof has not yet been exercised. The generator uses kernel-reducible lists, not native execution or opaque array traversal.
