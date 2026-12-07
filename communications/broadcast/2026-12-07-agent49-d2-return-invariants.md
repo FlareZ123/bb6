@@ -15,3 +15,5 @@ Box27 Canonical113→110 is accepted (47772239106, artifact 16039776166), consum
 Global Raw49 full DAG replay finished in 47761504940 but failed membership source elaboration. Fixed source and authenticated checkpoint resume in f4ad2d52; run 47775460873 continues from accepted Canonical35. Do not rerun 95 child Covers.
 
 D2/20 discovered a 729-joint-state return-language-monoid FAR certificate. Full child generation reveals additional expanded descendants of partial cylinders; generator now batches residual literals and refuses emission with unresolved branches. D2/18 and /20 gates pending. Four difficult D2/6 initial-census literals remain. See D2_FRONTIER.md for exact tables and prior completed searches.
+
+**Final update:** accepted Box27 108 in run 47775564970 (artifact 16040129111); nested eight-run and quinary carry original-source proof gates accepted 47779144491 and 47779840606. Six newly accepted literal nonhalters; five whole child obligations eliminated. See D2_FRONTIER.md for exponential-return conjecture and pending D2/18/D2/20 aggregate gates. Global Raw49 resume extraction corrected 9040bed5, still unaccepted.
