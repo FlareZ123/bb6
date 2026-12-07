@@ -8,7 +8,7 @@ on:
         options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "canonical113", "probe14v19", "far14v19", "residual14v19", "complete14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16", "siblings16b", "child16v05", "child16v17", "siblings16c", "child16v20", "child16v19", "canonical-after16"]
         default: "proofs"
       accepted_d16:
-        description: "For canonical-after16: space-separated remaining D16 value=successful run ID pairs (e.g. 8=123 18=123)"
+        description: "For canonical-after16: space-separated exact child D/V=run ID pairs (e.g. 2/12=123 16/17=456); legacy V=run means D16"
         type: string
         required: false
         default: ""
@@ -1195,17 +1195,27 @@ jobs:
           (( ${#pairs[@]} > 0 ))
           declare -A selected
           for pair in "${pairs[@]}"; do
-            [[ "$pair" =~ ^(5|7|8|17|18|19|20)=([0-9]+)$ ]] || { echo "Invalid child selection $pair"; exit 1; }
-            v="${BASH_REMATCH[1]}"
-            run="${BASH_REMATCH[2]}"
-            [[ ! -v selected[$v] ]] || { echo "Duplicate child $v"; exit 1; }
-            selected[$v]="$run"
-            tag=$(printf '%02d' "$v")
+            if [[ "$pair" =~ ^([0-9]{1,2})/([0-9]{1,2})=([0-9]+)$ ]]; then
+              d=$((10#${BASH_REMATCH[1]})); v=$((10#${BASH_REMATCH[2]})); run="${BASH_REMATCH[3]}"
+            elif [[ "$pair" =~ ^(5|7|8|17|18|19|20)=([0-9]+)$ ]]; then
+              d=16; v="${BASH_REMATCH[1]}"; run="${BASH_REMATCH[2]}"
+            else echo "Invalid child selection $pair"; exit 1; fi
+            case "$d/$v" in
+              2/1|2/3|2/4|2/6|2/8|2/12|2/13|2/15|2/17|2/18|2/19|2/20|14/19|16/5|16/7|16/8|16/17|16/18|16/19|16/20) ;;
+              *) echo "Invalid residual key $d/$v"; exit 1;;
+            esac
+            tag=$(printf "%02dv%02d" "$d" "$v")
+            key="d$tag"
+            [[ ! -v selected[$key] ]] || { echo "Duplicate child $key"; exit 1; }
+            selected[$key]="$run"
+            vtag=$(printf "%02d" "$v")
             # A matrix may have failed siblings, so check the exact child job.
-            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --paginate --jq ".jobs[] | select(.conclusion == \"success\" and ((.name | endswith(\"($v, $tag)\")) or .name == \"join\")) | .id" > "$W/job-$tag.txt"
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs?per_page=100" --paginate --jq ".jobs[] | select(.conclusion == \"success\" and ((.name | endswith(\"($v, $vtag)\")) or .name == \"join\")) | .id" > "$W/job-$tag.txt"
             test -s "$W/job-$tag.txt"
-            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "raw10-box27-child16v$tag" -D "$W/inputs/v$tag"
-            echo "$v" >> "$W/values.txt"
+            artifact="raw10-box27-child$tag"
+            if (( d == 14 )); then artifact="$artifact-complete"; fi
+            gh run download "$run" -R "$GITHUB_REPOSITORY" -n "$artifact" -D "$W/inputs/$key"
+            echo "$tag" >> "$W/values.txt"
           done
       - name: Stage and merge exact source closures
         run: |
@@ -1220,7 +1230,7 @@ jobs:
           python "$D/stage_canonical_after16.py" "$W/inputs" "$W/staged" "${values[@]}"
           mkdir -p "$W/mergeinputs"
           for key in base "${values[@]}"; do
-            if [[ "$key" != base ]]; then key=$(printf 'v%02d' "$key"); fi
+            if [[ "$key" != base ]]; then key="d$key"; fi
             mkdir -p "$W/mergeinputs/$key"
             cp -al "$W/inputs/$key/closure" "$W/mergeinputs/$key/"
           done
@@ -1237,7 +1247,7 @@ jobs:
           D=im-results/agent49-raw10-box27
           W=/tmp/box27-after16
           module=$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["module"])' "$W/staged/successor.json")
-          [[ "$module" =~ ^Box27CanonicalAfter16(V[0-9][0-9])+$ ]]
+          [[ "$module" =~ ^Box27CanonicalAfter(16(V[0-9][0-9])+|(D[0-9][0-9]V[0-9][0-9])+)$ ]]
           theorem="BB6.Agent49.$module.cover_iff_remainingNext"
           count="BB6.Agent49.$module.remainingCountNext"
           python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/staged" --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem "$theorem" --artifact-name raw10-box27-after16 --provenance-input "$D/stage_canonical_after16.py" --provenance-input "$W/staged/successor.json" "$W/staged/$module.lean" 2>&1 | tee "$W/lean.log"
