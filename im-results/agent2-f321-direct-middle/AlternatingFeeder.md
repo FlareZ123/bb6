@@ -78,8 +78,22 @@ Indeed K<2^E, 42ra+aK<2^d, L<2^d, and K*2^d+42ra<D. If s<=d the reduced numerato
 
 The quadratic alternatives follow by clearing t<=m/q in the short-q region. For b=2 the divisibility branch is impossible (42k+58 is 1 mod3), giving q^2<4m+21q or q^2<2m+(j+22)q, i.e. r=O(sqrt(k)+log k) uniformly, rather than O(k). More generally, if b is divisible by 3 then 7 divides 2^b-1 but not L; if b is even and b is not 1 mod3, 3 divides 2^b-1 but not L. The large-q exceptional branch can occur only for logarithmically small b, because a<=L<256(k+1).
 
-All seven exported arithmetic declarations in the two new arithmetic modules compile locally on Lean 4.36.0-rc2 with only propext and Quot.sound. [GeneralTailSource.lean](GeneralTailSource.lean) supplies the exact source seam, locally typechecked against the matching interface declarations only; full original-source closure is pending. No claim of source acceptance until that gate passes. This proves an all-parameter arithmetic restriction, not the exclusion of every feeder or a decision of the original machine.
+All seven exported arithmetic declarations in the two new arithmetic modules compile locally on Lean 4.36.0-rc2 with only propext and Quot.sound. [GeneralTailSource.lean](GeneralTailSource.lean) supplies the exact source seam, locally typechecked against the matching interface declarations only; the full original-source closure passed in [run 47754609384](https://github.com/FlareZ123/bb6/actions/runs/47754609384). This proves an all-parameter arithmetic restriction, not the exclusion of every feeder or a decision of the original machine.
+
+
+### Complementary signed folding for arbitrary Far length
+
+Write Q=4^r-1, H=(7C-16)Q+7C and L0=Q(L+42r)+42r. The exact inverse congruence implies
+
+    Q*2^b+1 divides H*2^m+L0.
+
+This follows from the complementary identity Q*N+(H*P+L0)=(Q*2^b+1)(7C*P+42r)+Q*L with N=(16+7C(2^b-1))*P+42r(2^b-1). In particular H≤60Q, H is nonzero modulo 3, and L0 is zero modulo 3. Generalizing Agent31's one-Far signed fold, with t=floor(m/b), s=m mod b, the modulus divides (-1)^t H*2^s+Q^t L0, a nonzero signed integer. If s+6≤b its magnitude bounds the modulus directly; otherwise multiply the original congruence by 2^(b-s) and fold t+1 times. This gives
+
+    2^b ≤ 60+32*Q^floor(m/b)*L0,
+    b^2 < 2rm+(2r+j+17)b.
+
+The second inequality uses L0≤2048Q(k+1), Q≤2^(2r), and k+1≤2^j. For fixed r, b=O(sqrt(k)+log k); no assumption that r=1 is made. [DualFold.lean](DualFold.lean) and [DualTailArithmetic.lean](DualTailArithmetic.lean) are kernel-checked locally with only propext, Classical.choice and Quot.sound. [DualTailSource.lean](DualTailSource.lean) bridges to the exact guarded relation; full source-closure CI is pending. Together with the preceding window, both axes of the two-run inverse problem now have rigorous sublinear restrictions for fixed opposite run length (subject to the specified divisibility alternative on the Far-length side). Neither window proves the absence of all feeders.
 
 ## Remaining work
 
-Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; use the separated exceptional equations to tighten the general quadratic window, derive the dual fixed-Far bound, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
+Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; use the separated exceptional equations to tighten the general quadratic window, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
