@@ -270,5 +270,18 @@ theorem execute_sound (p : PartialMachine) (cs : List Command) (z z' : Z)
       rw [hc] at h
       exact join (c.exec_sound p z a hc) (ih a h)
 
+theorem execute_sound_at (p : PartialMachine) (cs : List Command) (n : Nat) (z z' : Z)
+    (hn : total cs = n) (h : execute p cs z = some z') : zrun p n z = some z' := by
+  rw [← hn]
+  exact execute_sound p cs z z' h
+
+theorem join_at (p : PartialMachine) (a b c : Z) (n k t : Nat)
+    (hn : n+k=t) (h : zrun p n a = some b) (g : zrun p k b = some c) :
+    zrun p t a = some c := by
+  rw [← hn]
+  exact join h g
+
 #print axioms execute_sound
+#print axioms execute_sound_at
+#print axioms join_at
 end BB6Coverage.Agent10CompressedTrace
