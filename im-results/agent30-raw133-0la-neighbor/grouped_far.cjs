@@ -60,12 +60,12 @@ function compress(p,c){
    overapproximation of all fixed tables admitted by the choice rows.
    An undefined row is rejecting whenever it is reached. */
 function learnChoices(choices,desc,limit=12000){
-  const [initial,P,K]=desc,tab=[[initial],[initial]],ids=[new Map([[K(initial),0]]),new Map([[K(initial),0]])],
+  const ds=desc.asym??[desc,desc],tab=ds.map(z=>[z[0]]),ids=ds.map(z=>new Map([[z[2](z[0]),0]])),
     D=[[],[]],edges=[[[[0,0]]],[[[0,0]]]],wait=[[[]],[[]]];
   const todo=[[0,0,0,0]],seen=new Set([0]);let failure=false,capped=false;
   function dfa(d,i,b){
     let j=D[d][i]?.[b];if(j!==undefined)return j;
-    const y=P(tab[d][i],b),k=K(y);j=ids[d].get(k);
+    const y=ds[d][1](tab[d][i],b),k=ds[d][2](y);j=ids[d].get(k);
     if(j===undefined){j=tab[d].length;tab[d].push(y);ids[d].set(k,j);edges[d].push([]);wait[d].push([])}
     (D[d][i]??=[])[b]=j;return j;
   }
@@ -96,7 +96,8 @@ function learnChoices(choices,desc,limit=12000){
   return {edges,pushes:tab.map((t,d)=>t.map((_,k)=>[D[d][k]?.[0]??0,D[d][k]?.[1]??0])),seen:todo};
 }
 function descriptor(d,extra,sp){
-  return sp[0]==="modStack"?extra.modStack(d,...sp.slice(1)):
+  return sp[0]==="asym"?{asym:[descriptor(d,extra,sp[1]),descriptor(d,extra,sp[2])]}:
+    sp[0]==="modStack"?extra.modStack(d,...sp.slice(1)):
     sp[0]==="xorRle"?extra.xorRle(d,...sp.slice(1)):
     (d[sp[0]]??extra[sp[0]])(...sp.slice(1));
 }

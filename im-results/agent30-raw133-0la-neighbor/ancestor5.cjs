@@ -83,6 +83,7 @@ function buildBranch(d,x,opts={},previous=null){
   const rootLiteral=opts.root??ROOT, root=d.parse(rootLiteral), target=opts.target??TARGET, recipe={}, used=new Set(), far=[], open=[], residual=[], stats={};
   const replay=previous!==null, fallback=opts.fallback??LONG, limit=opts.limit??LIMIT;
   const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram,positioned,xorRle:(...args)=>xorRle(d,...args),modStack:(...args)=>modStack(d,...args)};
+  desc.asym=(a,b)=>({asym:[desc[a[0]](...a.slice(1)),desc[b[0]](...b.slice(1))]});
   const base=d.baseSpecs(), extra=d.extraSpecs().slice(0,opts.extraSpecCount), phases=phaseSpecs();
   let maxQuery=0, maxStates=0, longScans=0;
   const inc=k=>stats[k]=(stats[k]||0)+1;

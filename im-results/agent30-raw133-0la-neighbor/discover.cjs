@@ -28,9 +28,9 @@ function blockRle(width,runs,cap,mod){
 }
 
 function learn(p,desc,limit=20000){
- const [initial,P,key]=desc,tab=[[initial],[initial]],ids=[new Map([[key(initial),0]]),new Map([[key(initial),0]])],D=[[],[]],edges=[[[[0,0]]],[[[0,0]]]],wait=[[[]],[[]]];
+ const ds=desc.asym??[desc,desc],tab=ds.map(z=>[z[0]]),ids=ds.map(z=>new Map([[z[2](z[0]),0]])),D=[[],[]],edges=[[[[0,0]]],[[[0,0]]]],wait=[[[]],[[]]];
  const todo=[[0,0,0,0]],seen=new Set([0]);let failure=false,capped=false;
- function dfa(d,i,b){let j=D[d][i]?.[b];if(j!==undefined)return j;let y=P(tab[d][i],b),k=key(y);j=ids[d].get(k);if(j===undefined){j=tab[d].length;tab[d].push(y);ids[d].set(k,j);edges[d].push([]);wait[d].push([])}(D[d][i]??=[])[b]=j;return j}
+ function dfa(d,i,b){let j=D[d][i]?.[b];if(j!==undefined)return j;let y=ds[d][1](tab[d][i],b),k=ds[d][2](y);j=ids[d].get(k);if(j===undefined){j=tab[d].length;tab[d].push(y);ids[d].set(k,j);edges[d].push([]);wait[d].push([])}(D[d][i]??=[])[b]=j;return j}
  function add(q,b,l,r){if(failure||capped)return;let k=((2*q+b)*65536+l)*65536+r;if(seen.has(k))return;seen.add(k);todo.push([q,b,l,r]);if(p[2*q+b]<0)failure=true;if(todo.length>=limit)capped=true}
  function pop(c,e,j){let [q,b,l,r]=c,m=p[2*q+b],s=m%6,[bit,pre]=e;if(m%12>=6)add(s,bit,j,pre);else add(s,bit,pre,j)}
  function addEdge(d,x,b,pre){let es=edges[d][x];if(es.some(e=>e[0]===b&&e[1]===pre))return;let e=[b,pre];es.push(e);for(let [c,j] of wait[d][x]){pop(c,e,j);if(failure||capped)return}}
