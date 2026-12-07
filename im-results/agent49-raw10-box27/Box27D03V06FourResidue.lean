@@ -159,7 +159,7 @@ theorem r1Succ (j : Nat) (hb : Blocks j) (h1 : R1 j) (h2 : R2 j) : R1 (j+1) := b
   have H7 := second (4*j) (m+2) true L R
   have J := join0 (join0 (join0 (join0 (join0 (join0 H1 H2) H3') H4) H5) H6) H7
   refine ⟨1+(4*j+4)+3+1+t+u+1+v+(1+4*j+4+(4*j+4)+1),by omega,?_⟩
-  simpa only [show 4*(j+1)+1=4*j+5 by omega] using J
+  simpa [show 4*(j+1)+1=4*j+5 by omega, show 4*j+4+1=4*j+5 by omega] using J
 
 theorem allRules (j : Nat) : Blocks j ∧ R1 j ∧ R2 j := by
   induction j with
