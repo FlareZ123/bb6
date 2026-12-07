@@ -1,0 +1,36 @@
+{
+  "OneRB2477": {
+    "table": "1RB0RC0LA1RA1LD0RC1LE---1RB0LF0LD1LB",
+    "abstract": [
+      "phaseBlocks",
+      6,
+      3,
+      2,
+      2
+    ],
+    "reverse": true,
+    "counts": [
+      568,
+      924,
+      9379,
+      1691
+    ]
+  },
+  "OneRB12230": {
+    "table": "1RB0RC0LA1RC1LD1LF1LE1RF1RB0LC---0RB",
+    "abstract": [
+      "phaseBlocks",
+      3,
+      3,
+      2,
+      2
+    ],
+    "reverse": false,
+    "counts": [
+      437,
+      70,
+      4255,
+      582
+    ]
+  }
+}

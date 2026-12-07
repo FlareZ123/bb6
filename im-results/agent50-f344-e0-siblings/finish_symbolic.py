@@ -28,6 +28,9 @@ spec = {
         "26414": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD1LE"),
         "26415": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD0LF"),
         "34324": ("OneRAAliases", "1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA")}),
+    "1RB": ("remaining_fresh.json", 14413, {
+        "2477": ("OneRB2477", "1RB0RC0LA1RA1LD0RC1LE---1RB0LF0LD1LB"),
+        "12230": ("OneRB12230", "1RB0RC0LA1RC1LD1LF1LE1RF1RB0LC---0RB")}),
     "1RE": ("remaining_fresh.json", 14413, {
         "5218": ("OneRE5218PDS", "1RB0RC0LA---1LD1RD1LE1RA1RE0LF1RC0LF")}),
     "1LF": ("remaining_fresh.json", 14413, {
@@ -114,6 +117,9 @@ if move == "1LF":
 if move == "1RE":
     from emit_5218_pds import build
     build(out)
+if move == "1RB":
+    from emit_phase_pds import build
+    build(out, ["OneRB2477", "OneRB12230"])
 if still_open:
     # Preserve the exact accepted leaf bank, adding only literal-table proofs.
     root=c["prefix"]+"SymbolicLeafBank"

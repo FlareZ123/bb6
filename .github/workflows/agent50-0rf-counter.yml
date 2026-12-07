@@ -5,7 +5,7 @@ on:
       target:
         description: Exact one-hole symbolic proof to check
         type: choice
-        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914, 0LF944, 0LFPair, 0LFRecursion, 1LF27883, 1RAPair, 1LF3885, 1LF3882, 1RASweepPair, 1RA23450, 1RA257Pair, 1RA264Pair, 1RA34324, 1LF8228Macros, 1LF8228PDS, 1RE5218PDS]
+        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914, 0LF944, 0LFPair, 0LFRecursion, 1LF27883, 1RAPair, 1LF3885, 1LF3882, 1RASweepPair, 1RA23450, 1RA257Pair, 1RA264Pair, 1RA34324, 1LF8228Macros, 1LF8228PDS, 1RE5218PDS, 1RB2477, 1RB12230]
         default: 0RD2273
 permissions:
   contents: read
@@ -50,6 +50,8 @@ jobs:
             1LF8228Macros) mod=OneLF8228 ;;
             1LF8228PDS) mod=OneLF8228PDS ;;
             1RE5218PDS) mod=OneRE5218PDS ;;
+            1RB2477) mod=OneRB2477 ;;
+            1RB12230) mod=OneRB12230 ;;
             *) exit 2 ;;
           esac
           theorem="BB6.Agent50${mod}.never"
@@ -67,6 +69,11 @@ jobs:
             source=/tmp/a50-5218-generated/OneRE5218PDS.lean
             extra+=(--source-root /tmp/a50-5218-generated --provenance-input "$d/OneRE5218PDS.zlib.b64" --provenance-input "$d/emit_5218_pds.py" --provenance-input im-results/agent11-raw56-radix/emit_radix.py --provenance-input im-results/agent32-raw59/emit_rungram.py)
           fi
+          if [[ "$mod" == OneRB2477 || "$mod" == OneRB12230 ]]; then
+            python "$d/emit_phase_pds.py" /tmp/a50-phase-generated "$mod"
+            source="/tmp/a50-phase-generated/$mod.lean"
+            extra+=(--source-root /tmp/a50-phase-generated --provenance-input "$d/phase_pds_specs.json" --provenance-input "$d/emit_phase_pds.py" --provenance-input im-results/agent30-raw133-0la-neighbor/pds_descriptor.py --provenance-input im-results/agent30-raw133-0la-neighbor/f17_pushdown.py --provenance-input im-results/agent11-raw56-radix/emit_radix.py --provenance-input im-results/agent32-raw59/emit_rungram.py)
+          fi
           python tools/lean_compile_closure.py "${extra[@]}" --workdir /tmp/a50-0rf --jobs 2 --manifest /tmp/a50-0rf-manifest.json --label "raw0-e0-$mod" --theorem "$theorem" "$source" 2>&1 | tee /tmp/a50-0rf.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/a50-0rf.log "$theorem"
       - uses: actions/upload-artifact@v4
@@ -75,6 +82,7 @@ jobs:
           name: raw0-${{ inputs.target }}-symbolic
           path: |
             /tmp/a50-0rf/
+            /tmp/a50-phase-generated/
             /tmp/a50-0rf-manifest.json
             /tmp/a50-0rf.log
           retention-days: 60
