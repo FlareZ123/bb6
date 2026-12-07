@@ -98,4 +98,9 @@ theorem shortE0 (R : List Bool) :
 #print axioms rule8
 #print axioms rule9
 #print axioms shortE00
+-- Conditional translating pump: the authentic blank entry is still open.
+theorem terminalPump (L : List Bool) :
+    run0 table 43 (E ([false,false,true,false,true,true]++L) [true,true,true,true,true,false,true,true,true,true,true,true]) =
+      some (E ([false,false,true,false,true,true,false,true,true]++L) [true,true,true,true,true,false,true,true,true,true,true,true]) := by rfl
+#print axioms terminalPump
 end BB6.Agent50OneLF8228

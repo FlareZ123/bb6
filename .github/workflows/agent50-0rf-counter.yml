@@ -52,7 +52,7 @@ jobs:
           esac
           theorem="BB6.Agent50${mod}.never"
           if [[ "$mod" == ZeroLFPair ]]; then theorem="BB6.Agent50ZeroLFPair.rightPass"; fi
-          if [[ "$mod" == OneLF8228 ]]; then theorem="BB6.Agent50OneLF8228.rule9"; fi
+          if [[ "$mod" == OneLF8228 ]]; then theorem="BB6.Agent50OneLF8228.terminalPump"; fi
           python tools/lean_compile_closure.py --workdir /tmp/a50-0rf --jobs 2 --manifest /tmp/a50-0rf-manifest.json --label "raw0-e0-$mod" --theorem "$theorem" "$d/$mod.lean" 2>&1 | tee /tmp/a50-0rf.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/a50-0rf.log "$theorem"
       - uses: actions/upload-artifact@v4
