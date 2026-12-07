@@ -52,34 +52,36 @@ offsets of arbitrary alternating tails. -/
 def longExp (b t : Nat) : Nat := 7+b*(t+1)
 def longCut (b t j : Nat) : Nat := b+max (j+12) (longExp b t)+1
 
-theorem long_split {k r b j : Nat} {C a f : Int}
+/-- Extra radix width for a final Far block of length g. -/
+def scaledExp (b t g : Nat) : Nat := 7+2*g+b*(t+1)
+def scaledCut (b t j g : Nat) : Nat := b+max (j+12) (scaledExp b t g)+1
+
+theorem scaled_long_split {k r b j g m : Nat} {C a f L : Int}
     (hr : 0<r) (hb : 1≤b) (hbM : b≤24*k+21)
-    (hrM : r≤24*k+23) (hC : 0≤C ∧ C≤8)
+    (hrM : r≤24*k+23) (hC : 0≤C ∧ C≤8*2^(2*g))
+    (hL0 : 0<L ∧ L≤42*(k:Int)+44)
     (ha : 0<a ∧ a<2^b)
     (hf : -(3*(b:Int))*a≤f ∧ f≤a)
     (hj : k+1≤2^j)
-    (hbig : longCut b ((24*k+21)/(b+2*r)) j+
-      longExp b ((24*k+21)/(b+2*r))+2≤b+2*r)
+    (hbig : scaledCut b (m/(b+2*r)) j g+
+      scaledExp b (m/(b+2*r)) g+2≤b+2*r)
     (hmod : (2^(b+2*r)-a)∣
-      (16+7*C*a)*2^(24*k+21)+42*(r:Int)*a-(42*(k:Int)+44+7*f)) :
+      (16+7*C*a)*2^m+42*(r:Int)*a-(L+7*f)) :
     let n := b+2*r
-    let m := 24*k+21
     let t := m/n
     let s := m%n
     let K := (16+7*C*a)*a^t
-    let T := 42*(k:Int)+44+7*f
+    let T := L+7*f
     K*2^s+42*(r:Int)*a=T ∨
       ∃ v, 0≤v ∧ v≤K ∧ K*2^s=2^n*v ∧ a*(42*(r:Int)+v)=T := by
   let n := b+2*r
-  let m := 24*k+21
   let t := m/n
   let s := m%n
   let K := (16+7*C*a)*a^t
-  let T := 42*(k:Int)+44+7*f
-  let L : Int := 42*(k:Int)+44
+  let T := L+7*f
   let J : Int := 42*(r:Int)*a
-  let E := longExp b t
-  let d := longCut b t j
+  let E := scaledExp b t g
+  let d := scaledCut b t j g
   let B : Int := 2^d
   let D : Int := 2^n-a
   have hn : 0<n := by omega
@@ -109,17 +111,22 @@ theorem long_split {k r b j : Nat} {C a f : Int}
   have hK : K<2^E := by
     have h1 := Int.mul_le_mul_of_nonneg_right hC.2 (by omega : 0≤a)
     have hp : 0<(2:Int)^b := Int.pow_pos (by decide)
-    have h2 : 16+7*C*a<128*2^b := by
-      rw [show 7*C*a=7*(C*a) by ac_rfl]
-      have h3 := pow2mono (show 0≤b by omega)
-      simp at h3
+    have hG : 1≤(2:Int)^(2*g) := by
+      have := Int.pow_pos (n:=2) (m:=2*g) (by decide)
       omega
+    have hG' := Int.mul_le_mul_of_nonneg_right (show (1:Int)≤2^b by omega) (by omega : 0≤(2:Int)^(2*g))
+    have h2 : 16+7*C*a<128*2^(2*g)*2^b := by
+      have h3 := Int.mul_le_mul_of_nonneg_left (show a≤2^b by omega) (show 0≤8*(2:Int)^(2*g) by omega)
+      have h4 := Int.mul_le_mul_of_nonneg_left h1 (by decide : (0:Int)≤7)
+      rw [show 7*(C*a)=7*C*a by ac_rfl] at h4
+      grind
     have h3 := ipowmono (by omega : 0≤a) (by omega : a≤2^b) t
     have h4 := Int.mul_lt_mul h2 h3 (Int.pow_pos ha.1)
-      (by have := Int.pow_pos (n:=2) (m:=b) (by decide); omega)
-    change K<128*2^b*(2^b)^t at h4
-    rw [←Int.pow_mul,show (128:Int)=2^7 by decide,←Int.pow_add,←Int.pow_add] at h4
-    have he : 7+b+b*t=E := by unfold E longExp; rw [Nat.mul_add,Nat.mul_one]; omega
+      (by have := Int.pow_pos (n:=2) (m:=b) (by decide)
+          exact Int.le_of_lt (Int.mul_pos (Int.mul_pos (by decide) (by omega : 0<(2:Int)^(2*g))) this))
+    change K<128*2^(2*g)*2^b*(2^b)^t at h4
+    rw [←Int.pow_mul,show (128:Int)=2^7 by decide,←Int.pow_add,←Int.pow_add,←Int.pow_add] at h4
+    have he : 7+2*g+b+b*t=E := by unfold E scaledExp; rw [Nat.mul_add,Nat.mul_one]; omega
     rwa [he] at h4
   -- All terms not involving K fit below the smaller radix.
   have hj' : (k:Int)+1≤2^j := by exact_mod_cast hj
@@ -149,18 +156,18 @@ theorem long_split {k r b j : Nat} {C a f : Int}
     rw [Int.add_mul,Int.mul_assoc] at hh
     rw [Int.neg_mul] at hf'
     change -(21*(b:Int)*a)≤7*f ∧ 7*f≤21*(b:Int)*a at hf'
-    dsimp [J,T,L]
+    dsimp [J,T]
     rw [he]
     grind
   have hAK : a*K<2^(b+E) := by
     rw [Int.pow_add]
     exact Int.mul_lt_mul ha.2 (by omega : K≤2^E) hK0 (Int.pow_nonneg (by decide))
   have hd1 : b+j+12≤d-1 := by
-    dsimp [d,longCut]
+    dsimp [d,scaledCut]
     have := Nat.le_max_left (j+12) E
     omega
   have hd2 : b+E≤d-1 := by
-    dsimp [d,longCut]
+    dsimp [d,scaledCut]
     have := Nat.le_max_right (j+12) E
     omega
   have hB : 0<B := Int.pow_pos (by decide)
@@ -215,6 +222,31 @@ theorem long_split {k r b j : Nat} {C a f : Int}
       rw [Int.mul_add,show a*(42*(r:Int))=42*(r:Int)*a by ac_rfl]
       exact h2⟩
 
+
+theorem long_split {k r b j : Nat} {C a f : Int}
+    (hr : 0<r) (hb : 1≤b) (hbM : b≤24*k+21)
+    (hrM : r≤24*k+23) (hC : 0≤C ∧ C≤8)
+    (ha : 0<a ∧ a<2^b)
+    (hf : -(3*(b:Int))*a≤f ∧ f≤a)
+    (hj : k+1≤2^j)
+    (hbig : longCut b ((24*k+21)/(b+2*r)) j+
+      longExp b ((24*k+21)/(b+2*r))+2≤b+2*r)
+    (hmod : (2^(b+2*r)-a)∣
+      (16+7*C*a)*2^(24*k+21)+42*(r:Int)*a-(42*(k:Int)+44+7*f)) :
+    let n := b+2*r
+    let m := 24*k+21
+    let t := m/n
+    let s := m%n
+    let K := (16+7*C*a)*a^t
+    let T := 42*(k:Int)+44+7*f
+    K*2^s+42*(r:Int)*a=T ∨
+      ∃ v, 0≤v ∧ v≤K ∧ K*2^s=2^n*v ∧ a*(42*(r:Int)+v)=T := by
+  apply scaled_long_split (g:=0) (m:=24*k+21) hr hb hbM hrM (by simpa using hC)
+    (by omega : 0<42*(k:Int)+44 ∧ 42*(k:Int)+44≤42*(k:Int)+44) ha hf hj
+  · simpa [scaledCut,scaledExp,longCut,longExp] using hbig
+  · exact hmod
+
 #print axioms near_power_fold
 #print axioms long_split
+#print axioms scaled_long_split
 end BB6.Agent2F321LongTail
