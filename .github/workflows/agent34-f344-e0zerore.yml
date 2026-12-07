@@ -356,7 +356,7 @@ jobs:
             if [[ "$MODULAR" == true ]]; then generator=("$d/modular_resume.py" "$d/modular_search.js"); fi
             if [[ "$LEARN" == true ]]; then generator=("$d/learn_resume.py" "$d/learn_far.js"); fi
             if [[ "$HOME_MAP" == true ]]; then generator=("$d/home_resume.py" "$d/home_map_hits.json" "$d/check_home_map.js"); fi
-            if [[ "$SYMBOLIC" == true ]]; then generator=("$d/finish_symbolic.py" "$d/ZeroRB1446.lean" "$d/ZeroRB1624.lean" "$d/ZeroRC19496.lean" "$d/ZeroRD2273.lean" "$d/ZeroRF33200.lean" "$d/OneLAPair.lean" "$d/OneLA17176.lean" "$d/OneLA17181.lean" "$d/OneLA26093.lean" "$d/ZeroLF944.lean" "$d/ZeroLF5240.lean" "$d/ZeroLF5271.lean" "$d/ZeroLF13914.lean" "$d/ZeroLFPair.lean" "$d/ZeroLFRecursion.lean" "$d/ZeroLF5522.lean" "${d}/ZeroLF5598.lean" "$d/OneLF8080.lean" "$d/OneLF10427.lean" "$d/OneLF11529.lean" "$d/OneLF27883.lean" "$d/OneLF34119.lean" im-results/agent34-f344-f1rd/emit_late.py); fi
+            if [[ "$SYMBOLIC" == true ]]; then generator=("$d/finish_symbolic.py" "$d/ZeroRB1446.lean" "$d/ZeroRB1624.lean" "$d/ZeroRC19496.lean" "$d/ZeroRD2273.lean" "$d/ZeroRF33200.lean" "$d/OneLAPair.lean" "$d/OneLA17176.lean" "$d/OneLA17181.lean" "$d/OneLA26093.lean" "$d/ZeroLF944.lean" "$d/ZeroLF5240.lean" "$d/ZeroLF5271.lean" "$d/ZeroLF13914.lean" "$d/ZeroLFPair.lean" "$d/ZeroLFRecursion.lean" "$d/ZeroLF5522.lean" "${d}/ZeroLF5598.lean" "$d/OneLF3882.lean" "$d/OneLF3885.lean" "$d/OneLF8080.lean" "$d/OneLF10427.lean" "$d/OneLF11529.lean" "$d/OneLF27883.lean" "$d/OneLF34119.lean" im-results/agent34-f344-f1rd/emit_late.py); fi
             provenance=()
             for f in "${generator[@]}"; do provenance+=(--provenance-input "$f"); done
             reuse_manifest="$root/prior/manifest.json"
