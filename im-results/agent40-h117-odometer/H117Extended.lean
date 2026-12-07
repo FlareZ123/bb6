@@ -345,30 +345,33 @@ theorem word_append (a b : List Token) : word (a++b) = word a ++ word b := by
   | nil => rfl
   | cons t ts ih => simp [word,ih,List.append_assoc]
 
+theorem blankZ (n : Nat) : word (List.replicate n .Z) +> (default : zB) = default := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [List.replicate_succ,word,append_list_assoc,ih]
+    simp [block,ListBlank.append,z00]
+
 theorem cycle_sound (ts os : List Token) (n : Nat)
     (h : aScan .H 0 (ts ++ List.replicate n .Z) = some (.N,0,os)) :
     (conf .H [] (word ts +> default)) [target_tm]⊢⁺
       conf .H [] (word (os ++ [.B]) +> default) := by
-  obtain ⟨k,hk,hc,hd⟩ := aScan_refine (ts ++ List.replicate n .Z) .H [] .N 0 os h
-  have hz : word (List.replicate n .Z) +> (default : zB) = default := by
-    induction n with
-    | zero => rfl
-    | succ n ih =>
-      rw [List.replicate_succ,word,append_list_assoc,ih]
-      simp [block,ListBlank.append,z00]
+  obtain ⟨k,hk,hc,hd⟩ := aScan_refine (ts ++ List.replicate n .Z) .H [] .N 0 os (by simpa only [cap] using h)
+  have hz := blankZ n
   have hscan := scan_sound (ts ++ List.replicate n .Z) .H [] .N k (default : zB) hk
   rw [word_append,append_list_assoc,hz] at hscan
   have hstep : (cfg_R k (default : zB)) [target_tm]⊢⁺
-      cfg_R [] (drain k +> ((1 : Fin 2) >> default)) := by
+      cfg_R [] (drain k +> ((1 : Fin 2) >> (default : zB))) := by
     have h0 := step_R_0 k (default : zB)
     rw [z00] at h0
     exact zPpp h0 (run_drain k _ hc)
+  change (conf .H [] (word ts +> default)) [target_tm]⊢* cfg_R k (default : zB) at hscan
   have htotal := zSpp hscan hstep
   rw [hd] at htotal
   simp only [drain,append_list_assoc,ListBlank.append] at htotal
   rw [word_append]
   simp only [word,block,List.append_nil,append_list_assoc,ListBlank.append,z00]
-  exact htotal
+  simpa only [conf] using htotal
 
 #print axioms H117Extended.aStep_refine
 #print axioms H117Extended.aScan_refine
