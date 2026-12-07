@@ -7,6 +7,7 @@ on:
         type: choice
         options:
           - f20
+          - v20three
           - v20
           - v19
           - v18
