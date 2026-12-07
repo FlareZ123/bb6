@@ -1,3 +1,7 @@
+## Final computational note, 19:00:50Z
+
+One additional unverified inverse generation gave 1900 families, 1387 irredundant residue classes, exact CRT union 256206638057760 / 17605879536000000 (~1.455%). This is arithmetic enumeration only, not a seventh-gate theorem. The source-accepted fifth gate and locally elaborated sixth candidate remain distinct.
+
 ## Final checkpoint, 18:59–19:00Z
 
 - Commit 1a58feaf817c58268c0028f967ec68dd35ab7f28 adds independent CRT residue counting and chunked sixth-gate proof generator in im-results/agent40-f119-ternary/inverse_tree_enumeration.py. Sixth computational density 12855494/688800000 = 1.8664%, 380 families; source-accepted fifth gate remains 2918/120000. Split sixth candidate locally elaborated against exact-signature interfaces, no sorryAx; remaining nonstandard axioms are interface lemmas already separately audited for fifth. Original authentic transitive source audit of sixth still needed. Generate F119Sixth.lean with --lean, use shared source closure and check root_halts_iff_sixth_classes. The monolithic readiness proof hit 3GB RAM; use separate child list and family Ready lemmas.
