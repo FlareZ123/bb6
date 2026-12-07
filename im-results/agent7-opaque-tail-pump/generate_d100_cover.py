@@ -322,7 +322,7 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
             mods.append(module)
             return module
 
-        name = f"kid{i:02d}_bound"
+        name = f"kid{i:02d}_bound" + ("_from_residual" if premise(kids[i]) else "")
         write_module(refine(P,s,MOVES[i]),max(cut,i%6+1),kids[i],
                      f"(child {move(MOVES[i])})",name,True)
         print("child",i,"nodes",measure(kids[i])[0],"OPEN",len(subtree_keys(kids[i])),
@@ -331,7 +331,7 @@ abbrev child (mv : Move) : PartialMachine := refine rootTable {slot(s)} (some mv
     assert used == wanted, (wanted-used,used-wanted)
     root_module = stem+"Cover"
     if target == "all":
-        proofs = [f"(by exact kid{i:02d}_bound{use(kids[i])})" if i in indices else "(by exact True.intro)"
+        proofs = [f"(by exact kid{i:02d}_bound"+("_from_residual hResidual" if premise(kids[i]) else "")+")" if i in indices else "(by exact True.intro)"
                   for i in range(24)]
         bound_name = "bound_from_residual" if unresolved else "bound"
         cover_name = "conditional_exact" if unresolved else "cover"
