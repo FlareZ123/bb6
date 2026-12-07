@@ -51,8 +51,11 @@ theorem clearMany (k : Nat) (l r : Stream) :
   induction k generalizing r with
   | zero => rfl
   | succ k ih =>
-    rw [show 3*(k+1)=3+3*k by omega,run_add,show k+1=1+k by omega,rep_add [true,false,true] 1 k,
-      clearBlock,Option.bind_some,ih,←rep_add, Nat.add_comm k 1]
+    rw [show 3*(k+1)=3+3*k by omega,run_add]
+    change (run 3 (atL .D (L 1 (L k l)) r)).bind (run (3*k)) = _
+    rw [clearBlock,Option.bind_some,ih]
+    change some (atL .D l (rep [false,false,false] k (rep [false,false,false] 1 r))) = _
+    rw [←rep_add,show k+1=Nat.succ k by omega]
 theorem pre0 (e b : Bool) (l r : Stream) :
     run 3 (atScan e l (pad false b r)) =
     some (atL .D l (push false (pad true b r))) := by
@@ -66,7 +69,8 @@ theorem commuteZero (k : Nat) (r : Stream) : Z k (push false r) = push false (Z 
   induction k with
   | zero => rfl
   | succ k ih =>
-    simp only [Z,rep_succ,word_cons,word_nil] at *
+    change push false (push false (push false (Z k (push false r)))) =
+      push false (push false (push false (push false (Z k r))))
     rw [ih]
 
 theorem finish (k : Nat) (r : Stream) :
@@ -80,7 +84,8 @@ theorem carry0 (e : Bool) (k : Nat) (b : Bool) (w : List (Bool × Bool)) :
   rw [run_add (3+3*k) 1,run_add 3 (3*k)]
   change ((run 3 (atScan e (L k z) (pad false b (enc w)))).bind (run (3*k))).bind (run 1) = _
   rw [pre0,Option.bind_some,clearMany,Option.bind_some,finish]
-  simp only [phase,enc_zeroes,enc,rep_zero]
+  simp only [phase,enc_zeroes,enc]
+  rfl
 
 theorem carry10 (e : Bool) (k : Nat) (w : List (Bool × Bool)) :
     run (5+3*k+1) (phase e k ((true,false)::w)) =
@@ -88,7 +93,8 @@ theorem carry10 (e : Bool) (k : Nat) (w : List (Bool × Bool)) :
   rw [run_add (5+3*k) 1,run_add 5 (3*k)]
   change ((run 5 (atScan e (L k z) (pad true false (enc w)))).bind (run (3*k))).bind (run 1) = _
   rw [pre10,Option.bind_some,clearMany,Option.bind_some,finish]
-  simp only [phase,enc_zeroes,enc,rep_zero]
+  simp only [phase,enc_zeroes,enc]
+  rfl
 
 theorem carry11 (e : Bool) (k : Nat) (w : List (Bool × Bool)) :
     run 3 (phase e k ((true,true)::w)) = some (phase true (k+1) w) := by
@@ -197,8 +203,11 @@ theorem clearMany (k : Nat) (l r : Stream) :
   induction k generalizing r with
   | zero => rfl
   | succ k ih =>
-    rw [show 2*(k+1)=2+2*k by omega,run_add,show k+1=1+k by omega,rep_add [true,true] 1 k,
-      clearBlock,Option.bind_some,ih,←rep_add,Nat.add_comm k 1]
+    rw [show 2*(k+1)=2+2*k by omega,run_add]
+    change (run alt 2 (atL .D (L 1 (L k l)) r)).bind (run alt (2*k)) = _
+    rw [clearBlock,Option.bind_some,ih]
+    change some (atL .D l (rep [false,false] k (rep [false,false] 1 r))) = _
+    rw [←rep_add,show k+1=Nat.succ k by omega]
 
 theorem toggle (w : List Digit) :
     run alt 4 (low false w) = some (low true w) := by
