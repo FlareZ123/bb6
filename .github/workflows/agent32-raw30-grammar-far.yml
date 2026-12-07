@@ -1,0 +1,48 @@
+name: Agent32 Raw30 grammar-seeded macro FAR
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  discover:
+    strategy:
+      fail-fast: false
+      matrix:
+        row: [39, 40, 60]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref }}
+      - name: Recover established macro FAR source
+        run: python im-results/agent32-macro-far/unpack.py
+      - name: Search exact framed certificates
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/raw30-grammar
+          python -u im-results/agent32-raw30/search_macro_grammar.py ${{ matrix.row }} /tmp/raw30-grammar --seconds 540 2>&1 | tee /tmp/raw30-grammar/search.log
+      - name: Check original source proof on hit
+        run: |
+          set -euo pipefail
+          if [[ ! -f /tmp/raw30-grammar/hit.txt ]]; then exit 0; fi
+          if ! command -v lean >/dev/null; then
+            curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+            export PATH="$HOME/.elan/bin:$PATH"
+          fi
+          python im-results/agent13-coverage/unpack.py
+          cp /tmp/raw30-grammar/Raw30MacroGrammar.lean im-results/agent32-macro-far/
+          python tools/lean_compile_closure.py --workdir /tmp/raw30-grammar/objects --jobs 4 --manifest /tmp/raw30-grammar/manifest.json --label "Raw30 grammar macro FAR" --theorem BB6Coverage.Agent32MacroGrammar.M${{ matrix.row }}.never im-results/agent32-macro-far/Raw30MacroGrammar.lean 2>&1 | tee /tmp/raw30-grammar/check.log
+          python im-results/agent32-raw59/check_axioms.py /tmp/raw30-grammar/check.log BB6Coverage.Agent32MacroGrammar.M${{ matrix.row }}.never
+          ! grep -Eq 'sorryAx|native_decide' /tmp/raw30-grammar/check.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raw30-grammar-row${{ matrix.row }}
+          path: /tmp/raw30-grammar/
+          retention-days: 90
