@@ -58,8 +58,19 @@ def emit(out,name,code,n,slot):
         k=cp[i+1][0]-cp[i][0]
         p.append(f'theorem edge{i} : run0 p {k} s{i} = some s{i+1} := by decide +kernel')
     end=len(cp)-1
+    # Explicit named balanced joins prevent elaborator from trying to reduce
+    # a huge nested run0 term to infer the implicit clocks.
+    def joins(i,j):
+        if j==i+1:return f'edge{i}'
+        m=(i+j)//2
+        a,b=joins(i,m),joins(m,j)
+        k=cp[m][0]-cp[i][0];h=cp[j][0]-cp[m][0]
+        ident=f'join_{i}_{j}'
+        p.append(f'theorem {ident} : run0 p {k+h} s{i} = some s{j} := @join0 p {k} {h} s{i} s{m} s{j} {a} {b}')
+        return ident
+    full=joins(0,end)
     p += [f'theorem query : run0 p {n} (project padded) = some s{end} :=',
-          '  '+balanced([f'edge{i}' for i in range(end)]),
+          '  '+full,
           f'theorem terminal_slot : (s{end}.q,s{end}.l.headD false) = ({slot//2},{str(bool(slot%2)).lower()}) := by decide +kernel',
           f'theorem rest : ∀ s, s ≠ (s{end}.q,s{end}.l.headD false) → ∃ mv, p s = some (some mv) := by',
           '  rintro ⟨i,b⟩ hs',
