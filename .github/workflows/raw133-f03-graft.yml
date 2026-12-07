@@ -1,10 +1,10 @@
-name: Raw133 F03 exact residual graft
+name: Raw133 exact residual graft (F03 and F14)
 on:
   workflow_dispatch:
     inputs:
       stage:
         type: choice
-        options: ['six', 'five', 'three', 'two', 'one', 'return', 'closed']
+        options: ['six', 'five', 'three', 'two', 'one', 'return', 'closed', 'f14']
         default: 'six'
 permissions:
   contents: read
@@ -28,6 +28,10 @@ jobs:
         run: |
           set -euo pipefail
           python im-results/agent13-coverage/unpack.py
+          if [[ "$STAGE" == f14 ]]; then
+            python im-results/agent30-raw133-0la-neighbor/close_sibling_ci.py f14 /tmp/f14-inputs /tmp/f14-merged /tmp/f03-graft
+            exit 0
+          fi
           PYTHONPATH="im-results/agent30-raw133-0la-neighbor/" python - <<'PY'
           import os
           from pathlib import Path
@@ -86,6 +90,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: raw133-f03-${{ inputs.stage }}-residual-parent
+          name: ${{ inputs.stage == 'f14' && 'raw133-f14-closed' || format('raw133-f03-{0}-residual-parent', inputs.stage) }}
           path: /tmp/f03-graft/
           retention-days: 30
