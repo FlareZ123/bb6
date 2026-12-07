@@ -79,6 +79,6 @@ def emit(out,name,code,n,slot):
 
 def main():
     out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
-    modules=[emit(out,*s) for s in SPECS]
+    modules=[emit(out,*s) for s in SPECS if len(sys.argv)<3 or s[0].startswith(sys.argv[2])]
     (out/'Raw134PrimitiveLateBank.lean').write_text('\n'.join('import '+m for m in modules)+'\n\n'+'\n'.join('#print axioms BB6Generated.'+m+'.safe' for m in modules)+'\n')
 if __name__=='__main__':main()

@@ -11,6 +11,10 @@ HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "parents.json").read_text())
 
 def generate_certified_sources(cfg, out):
+    if cfg.get("raw134_extended_blocks"):
+        subprocess.run([sys.executable, str(HERE/"generate_raw134_extended_blocks.py"), str(out/"generated"), cfg["raw134_extended_blocks"]], check=True)
+    if cfg.get("raw134_primitive_late"):
+        subprocess.run([sys.executable, str(HERE/"generate_raw134_primitive_late.py"), str(out/"generated"), cfg["raw134_primitive_late"]], check=True)
     if cfg.get("raw134_ld_blocks"):
         subprocess.run([sys.executable, str(HERE/"generate_raw134_ld_blocks.py"), str(out/"generated")], check=True)
     for target in cfg.get("certified", []):

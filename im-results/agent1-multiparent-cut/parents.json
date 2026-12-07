@@ -3416,5 +3416,203 @@
     "extra_far_context_quotient": true,
     "closed_cut_chunk_nodes": 125,
     "closed_cut_group_nodes": 500
+  },
+  "raw134rf_1lb": {
+    "table": "1RB---1RC---0RD---1RE---0RF---1LB---",
+    "cut": 6,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 5,
+    "depth": 6,
+    "limit": 15000,
+    "bound": 1000000,
+    "certified": [
+      {
+        "table": "1RB1LA1RC0LB0RD1LA1RE1LA0RF---1LB1RA",
+        "module": "Raw134LbBlock00",
+        "kind": "static",
+        "import_module": "Raw134LbBlock00Consumer",
+        "safe": "BB6Generated.Raw134LbBlock00.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LA1RE1RA0RF---1LB1RA",
+        "module": "Raw134LbBlock01",
+        "kind": "static",
+        "import_module": "Raw134LbBlock01Consumer",
+        "safe": "BB6Generated.Raw134LbBlock01.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LA1RE1RC0RF---1LB1RA",
+        "module": "Raw134LbBlock02",
+        "kind": "static",
+        "import_module": "Raw134LbBlock02Consumer",
+        "safe": "BB6Generated.Raw134LbBlock02.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LA1RE1LE0RF---1LB1RA",
+        "module": "Raw134LbBlock03",
+        "kind": "static",
+        "import_module": "Raw134LbBlock03Consumer",
+        "safe": "BB6Generated.Raw134LbBlock03.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LA1RE1RA0RF---1LB1LC",
+        "module": "Raw134LbBlock04",
+        "kind": "static",
+        "import_module": "Raw134LbBlock04Consumer",
+        "safe": "BB6Generated.Raw134LbBlock04.safe"
+      },
+      {
+        "table": "1RB1LC1RC0LB0RD1LA1RE1LA0RF---1LB1RA",
+        "module": "Raw134LbBlock05",
+        "kind": "static",
+        "import_module": "Raw134LbBlock05Consumer",
+        "safe": "BB6Generated.Raw134LbBlock05.safe"
+      },
+      {
+        "table": "1RB1LC1RC0LB0RD1LA1RE1RA0RF---1LB1RA",
+        "module": "Raw134LbBlock06",
+        "kind": "static",
+        "import_module": "Raw134LbBlock06Consumer",
+        "safe": "BB6Generated.Raw134LbBlock06.safe"
+      },
+      {
+        "table": "1RB1LC1RC0LB0RD1LA1RE1LE0RF---1LB1RA",
+        "module": "Raw134LbBlock07",
+        "kind": "static",
+        "import_module": "Raw134LbBlock07Consumer",
+        "safe": "BB6Generated.Raw134LbBlock07.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LC1RE1LA0RF---1LB1RA",
+        "module": "Raw134LbBlock08",
+        "kind": "static",
+        "import_module": "Raw134LbBlock08Consumer",
+        "safe": "BB6Generated.Raw134LbBlock08.safe"
+      },
+      {
+        "table": "1RB1LC1RC0LB0RD1LA1RE1RA0RF---1LB1LC",
+        "module": "Raw134LbBlock09",
+        "kind": "static",
+        "import_module": "Raw134LbBlock09Consumer",
+        "safe": "BB6Generated.Raw134LbBlock09.safe"
+      },
+      {
+        "table": "1RB1LC1RC0LB0RD1LC1RE1LA0RF---1LB1RA",
+        "module": "Raw134LbBlock10",
+        "kind": "static",
+        "import_module": "Raw134LbBlock10Consumer",
+        "safe": "BB6Generated.Raw134LbBlock10.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LC1RE1RA0RF---1LB1RA",
+        "module": "Raw134LbBlock11",
+        "kind": "static",
+        "import_module": "Raw134LbBlock11Consumer",
+        "safe": "BB6Generated.Raw134LbBlock11.safe"
+      },
+      {
+        "table": "1RB1LD1RC0LB0RD1LC1RE1LA0RF---1LB1RA",
+        "module": "Raw134LbBlock12",
+        "kind": "static",
+        "import_module": "Raw134LbBlock12Consumer",
+        "safe": "BB6Generated.Raw134LbBlock12.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LC1RE1RA0RF---1LB1LC",
+        "module": "Raw134LbBlock13",
+        "kind": "static",
+        "import_module": "Raw134LbBlock13Consumer",
+        "safe": "BB6Generated.Raw134LbBlock13.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LC1RE1LE0RF---1LB1RA",
+        "module": "Raw134LbBlock14",
+        "kind": "static",
+        "import_module": "Raw134LbBlock14Consumer",
+        "safe": "BB6Generated.Raw134LbBlock14.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LD1RE1RA0RF---1LB1RA",
+        "module": "Raw134LbBlock15",
+        "kind": "static",
+        "import_module": "Raw134LbBlock15Consumer",
+        "safe": "BB6Generated.Raw134LbBlock15.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LD1RE1LA0RF---1LB1RA",
+        "module": "Raw134LbBlock16",
+        "kind": "static",
+        "import_module": "Raw134LbBlock16Consumer",
+        "safe": "BB6Generated.Raw134LbBlock16.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LD1RE1RA0RF---1LB1LC",
+        "module": "Raw134LbBlock17",
+        "kind": "static",
+        "import_module": "Raw134LbBlock17Consumer",
+        "safe": "BB6Generated.Raw134LbBlock17.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LF1RE1LA0RF---1LB1RA",
+        "module": "Raw134LbBlock18",
+        "kind": "static",
+        "import_module": "Raw134LbBlock18Consumer",
+        "safe": "BB6Generated.Raw134LbBlock18.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LF1RE1RC0RF---1LB1RA",
+        "module": "Raw134LbBlock19",
+        "kind": "static",
+        "import_module": "Raw134LbBlock19Consumer",
+        "safe": "BB6Generated.Raw134LbBlock19.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LF1RE1RA0RF---1LB1RA",
+        "module": "Raw134LbBlock20",
+        "kind": "static",
+        "import_module": "Raw134LbBlock20Consumer",
+        "safe": "BB6Generated.Raw134LbBlock20.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LF1RE1LE0RF---1LB1RA",
+        "module": "Raw134LbBlock21",
+        "kind": "static",
+        "import_module": "Raw134LbBlock21Consumer",
+        "safe": "BB6Generated.Raw134LbBlock21.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LA1RE0LF0RF---1LB1RA",
+        "module": "Raw134PrimitiveLB1",
+        "source_table": "p",
+        "kind": "static",
+        "import_module": "Raw134PrimitiveLB1",
+        "safe": "BB6Generated.Raw134PrimitiveLB1.safe"
+      },
+      {
+        "table": "1RB1LD1RC0LB0RD1LA1RE1LA0RF---1LB1RA",
+        "module": "Raw134PrimitiveLB2",
+        "source_table": "p",
+        "kind": "static",
+        "import_module": "Raw134PrimitiveLB2",
+        "safe": "BB6Generated.Raw134PrimitiveLB2.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LB0RD1LF1RE0LF0RF---1LB1RA",
+        "module": "Raw134PrimitiveLB3",
+        "source_table": "p",
+        "kind": "static",
+        "import_module": "Raw134PrimitiveLB3",
+        "safe": "BB6Generated.Raw134PrimitiveLB3.safe"
+      }
+    ],
+    "scan_depth_boundary": true,
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "extra_far_context_quotient": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500,
+    "raw134_extended_blocks": "LB",
+    "raw134_primitive_late": "LB"
   }
 }
