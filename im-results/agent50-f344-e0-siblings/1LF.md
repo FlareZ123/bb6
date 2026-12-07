@@ -5,14 +5,14 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 | id | table | status |
 |---|---|---|
 |3882|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA|open|
-|3885|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC|open|
-|8080|1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF|open|
+|3885|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC|arbitrary-tail pump locally checked (copied model); original-source gate pending|
+|8080|1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF|[original-source local proof](1LF8080.md)|
 |8228|1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB|open|
-|10427|1RB0RC0LA---1LD0RE1LE1LC1LF0LD1RA1RF|open|
-|11529|1RB0RC0LA---1LD0RF1LE0LD1LF1RE1RA0LD|open|
+|10427|1RB0RC0LA---1LD0RE1LE1LC1LF0LD1RA1RF|[original-source local proof](1LF10427.md)|
+|11529|1RB0RC0LA---1LD0RF1LE0LD1LF1RE1RA0LD|[tracked source](OneLF11529.lean); receiver audit pending|
 |27883|1RB0RC0LA---1LD0RF1LE0RA1LF0LD1RC0LE|original-source Lean accepted 47529623168|
-|34119|1RB0RC0LA---1LD0RE1LE0RF1LF0LE1RD1RA|open|
+|34119|1RB0RC0LA---1LD0RE1LE0RF1LF0LE1RD1RA|[original-source local proof](1LF34119.md)|
 
 27883: F, head at right frontier, blank-right zipper after 1768 literal steps has left word P++T. For every arbitrary left suffix L, 283 exact steps transform (F,P++L,[]) to (F,P++B++L,[]), with |P|=45, B=101101010. Induction on rep B gives exact unbounded execution with constant 283-step growth. Local Lean copied-interface test passed; Original-source Lean gate 47529623168 passed. No entire-parent closure or global decrement claimed.
 
-Simulation clues (not proofs): 10427 grows alternating 10 on left with a fixed-width active core; 11529 grows 100 on left; 34119 grows 101010101 on left with sweeps; 8228 has long alternating blocks and 3882/3885 complex run-length blocks. The latter pair differ only F1.
+3885: [OneLF3885.lean](OneLF3885.lean). In the original zipper convention (left list includes the scanned cell), the exact blank entry at 2,778 transitions is A(P++T,[]). For any untouched left tail L, 9,407 transitions send A(P++L,[]) to A(P++B++L,[]) with |P|=49, |B|=71, |T|=8. Both literal identities and the induction compile in Lean 4.36.0-rc2 against the copied exact run0 definitions; the never theorem uses the copied interface of never_of_growth, so original-source acceptance is not yet asserted. This is a genuine translating pump, not a finite replay. Next: consume all accepted exact leaf proofs, solve 3882/8228, and compile the six-hole 1LF receiver.
