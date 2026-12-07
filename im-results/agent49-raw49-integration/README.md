@@ -1,6 +1,6 @@
 # Raw49 Canonical35 → Canonical34 integration
 
-**Status:** prepared integration runner; not yet source-accepted. This is an intermediate result, not a new mathematical result and not an exact BB(6) proof.
+**Status:** Canonical35 accepted; Raw49 integration repair dispatched in [47761504940](https://github.com/FlareZ123/bb6/actions/runs/47761504940), not yet source-accepted. This is an intermediate result, not a new mathematical result and not an exact BB(6) proof.
 
 ## Why this edge
 
@@ -17,7 +17,7 @@ Agent24's pinned `raw49-artifact-manifest.json` records all artifact IDs, digest
 
 ## Integration method
 
-`check_after_canonical35.py` runs in the same job as the existing Agent10 Raw42/Raw43 consumer, after the Canonical35 delta has been exported and uploaded.
+`check_after_canonical35.py` runs in the existing Agent10 consumer, either after Canonical35 export or by directly authenticating and importing the accepted Canonical36/35 delta chain.
 
 It:
 - authenticates the Canonical37, Raw42 and Raw43 receipt chain, including the explicit run IDs;
@@ -41,6 +41,19 @@ The existing `.github/workflows/agent10-raw42-after-canonical37.yml` has been ex
 
 The exact insertion is preserved in `workflow-step-fragment.yml`. A failed replay uploads `raw49-kernel-replay-checkpoint`; a later run can supply that downloaded replay directory through `--resume-from`.
 
-Canonical35 is now source-accepted in [run 47708579119](https://github.com/FlareZ123/bb6/actions/runs/47708579119), so the Raw49 integration is now the next global edge. Dispatch the existing Agent10 workflow with `canonical36_artifact_resume=47708579119:16015513609:a99ef2a45ccadd18d82dc7239c596885286b15ab3f877cf19a84a00701a25f0d`, `raw43_run_id=46243069699`, `raw49_continue=true`, and `raw46_run_id=47368274713`. The artifact-resume path authenticates the exact Canonical36 artifact and derives its delta manifest pin after download, so Raw42 is not replayed; Raw43 is source-checked at the new workflow revision, then Raw49 is checked against the exact 35-entry Canonical35 roster. The intended result is a source-accepted 35→34 successor and reusable `canonical34-kernel-delta`; the separate Raw46 job can then attempt 34→33. These are targets, not accepted results until their exact source receipts pass.
+Canonical35 was accepted in [47708579119](https://github.com/FlareZ123/bb6/actions/runs/47708579119). The first Raw49 continuation [47729840047](https://github.com/FlareZ123/bb6/actions/runs/47729840047) failed **before replay**: all 19 shard wrappers were present but their actual import roots were nested under `raw49children`. Commit a033ead6 fixes wrapper discovery, preserves exact child roster checking, and sorts roots deterministically. Commit 62f9128b adds direct authenticated Canonical35 resume, 66bc311d adds regression tests, and 5feb02ac wires the route into the existing workflow.
+
+The current run [47761504940](https://github.com/FlareZ123/bb6/actions/runs/47761504940) uses:
+```
+raw42_run_id=46207246661
+canonical37_run_id=47650270651
+canonical37_object_base=true
+canonical36_artifact_resume=47708579119:16015513609:a99ef2a45ccadd18d82dc7239c596885286b15ab3f877cf19a84a00701a25f0d
+canonical35_artifact_resume=47708579119:16018914051:5c36b415563658b69cc2e035ddd2d0a2ef4b44a2111f159f6532ce20a3dbc418
+raw43_run_id=46243069699
+raw49_continue=true
+raw46_run_id=47368274713
+```
+This skips both accepted Raw42 and Raw43 source replays; the full base, delta inventories, exact receipts, and final axiom audit are checked before Raw49 consumption. The target is a source-accepted 35→34 successor and reusable `canonical34-kernel-delta`, followed by the separate Raw46 34→33 job. Neither edge is claimed accepted until its gate passes.
 
 Raw54's prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is source-accepted, but the attempted eight-child root assembly run 46308117624 failed in preflight at `tools/test_lean_compile_module_index.py:46` before assembly; it uploaded no artifacts. No complete Raw54 parent Cover has been accepted, so it is not yet a competing unconditional removal.
