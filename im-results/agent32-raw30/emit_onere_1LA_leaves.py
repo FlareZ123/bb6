@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate exact literal-bound leaf proof adapters and chunked late-query proofs.
 The finite simulator is untrusted: Lean checks every chunk and the unique hole.
-The three unresolved rows are explicitly excluded, never installed as axioms.
+The two unresolved rows are explicitly excluded, never installed as axioms.
 """
 import json,re,sys
 from pathlib import Path
@@ -14,10 +14,10 @@ assert [r["i"] for r in rows]==list(range(104))
 assert len({r["table"] for r in rows})==104
 assert all(len(r["table"])==36 and r["table"].count("---")==1 for r in rows)
 manual={i:("Raw30OneREOneLACounter",f"BB6.Agent32Raw30OneREOneLACounter.R{i}","never") for i in [8,9,35,36,68,98,100]}
-for i in [25,33,41,67,95]:
+for i in [25,33,40,41,67,95]:
     mod=f"Raw30OneREOneLAR{i}"
     manual[i]=(mod,f"BB6.Agent32{mod}","safe" if i==33 else "never")
-residual={39,40,60}
+residual={39,60}
 block=[r for r in rows if "certificate" in r]
 late=[r for r in rows if r["query"] is not None]
 assert len(block)==43 and len(late)==46
