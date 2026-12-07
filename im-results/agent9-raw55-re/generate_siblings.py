@@ -141,6 +141,11 @@ def generate():
                 cert[i]=".proven BB6.Agent25Raw55X0LE331.table BB6.Agent25Raw55X0LE331.never"
                 modules[i]="Raw55X0LE1LF331"
                 continue
+            if TAG == "X1LE_8_1LB":
+                assert (i,kind,table)==(102,"M102","1RB1RF1RC0LB0RD1RA1LD0RE1LB1LE---0RC")
+                cert[i]=".proven BB6.Agent9Raw55X1LE1LB102.table BB6.Agent9Raw55X1LE1LB102.never"
+                modules[i]="Raw55X1LE1LB102"
+                continue
             if TAG == "X0LE_8_0LA":
                 expected={1316:"1RB1LE1RC0RE0RD0RF1LD0RE0LA0LE1RA---",1325:"1RB1LE1RC1RF0RD0RF1LD0RE0LA0LE1RA---",1333:"1RB1LE1RC---0RD0RF1LD0RE0LA0LE1RF0RB",1396:"1RB1LE1RC0RB0RD1RF1LD0RE0LA0LE0RA---"}
                 assert i in expected and table==expected[i] and kind==f"M{i}"
