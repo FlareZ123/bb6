@@ -23,7 +23,7 @@ theorem root_even_diagonal_four {a d : Nat} (hr : Root a d)
     | middleOdd => omega
     | far h1 h2 =>
       obtain ⟨r,b,f,p,q,_,_,_,_,_,hodd,_,hU⟩ :=
-        below_even_far_tail hroot h1 (by omega)
+        below_even_far_tail hroot (by omega) (by omega)
       refine ⟨r+1,b+2,by omega,hodd,?_⟩
       rw [Nat.pow_succ]
       have h := congrArg (4*·) hU
@@ -40,6 +40,7 @@ theorem root_equal_valuation {A : Nat} (hr : ShiftRoot A 1)
   obtain ⟨a,ha,he⟩ := root_one_two_mod4_equal hr.2 rfl (by omega)
   obtain ⟨n,v,hn,hv,hav⟩ := root_even_diagonal_four ha rfl (by omega) (by omega)
   refine ⟨2*n+1,by omega,by omega,exactTwo_twice_four hv ?_⟩
+  rw [Nat.mul_assoc,←hav]
   omega
 
 /-- Every phase-two anchor has a positive even exact valuation. -/
@@ -105,7 +106,7 @@ theorem one_tail_exact_anchor {k A c T e h r : Nat}
     c=1 ∧ h=M k ∧ r=1 ∧ k%28=3 ∧ 49*A+1218*k+1234=240*P k := by
   obtain ⟨hc,hh,hr1,hk4⟩ := one_tail_single_far ht hs hr
   obtain ⟨_,_,_,_,_,u,z,U,_,_,_,hT,hpre,hfar,hsum,_,_,_⟩ := hfh_source_iff.mpr hs
-  rw [hc,hh,hr1] at hpre hfar hsum
+  simp only [hc,hh,hr1] at hpre hfar hsum
   change A+1+3+M k=u+P k*(1+3) at hpre
   change P k*(1+3)+6*1+u=4^1*u+z at hfar
   change U+2^1*z=4^1*u+z+1 at hsum

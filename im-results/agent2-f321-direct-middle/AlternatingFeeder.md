@@ -121,6 +121,10 @@ For any odd-denominator window p<=m obtained by AlternatingResidue, 2^p divides 
 
 For b=r=1, c=1,h=m, the original exact equations yield 49u+42k+9=44P and 49A+1218k+1234=240P. Since P=1+7k mod49, k=3 mod7. Together with k=3 mod4 this gives k=3 mod28, leaving a single arithmetic progression, not just a necessary mod4 condition.
 
+### Beyond one Far run: arbitrary packet leading partition
+
+Using Agent31's literal guarded Packets relation, let j be the total number of Far letters in any interior suffix following the initial High block; every following High block has length <=m, so rank increases by at most (m+6)j. At W<=4P, a second consecutive Far after the first implies 15(a+2)<=W+6 and therefore initial shifted sum X0<= (64P+6)/15. A Middle target requires 7X>=32P-84k-74; hence P<4(m+6)j. Thus at low scale, if j>=2 and 4(m+6)j<=P, a High must follow the first Far. At W>=8P a High after the first Far would imply 7X0>=8W+7>=64P+7, impossible under the final Middle rank cap 7X<64P. If j>=2 the first two Far letters must therefore be consecutive, regardless of j. This extends the two-run guard partition to arbitrarily alternating suffixes, and both terminal Middle phases. ArbitraryLeadingArithmetic.lean checked locally; ArbitraryLeadingPartition.lean source bridge pending.
+
 ## Remaining work
 
 Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; eliminate the remaining short-region even-tail and one-Far odd-tail survivors, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
