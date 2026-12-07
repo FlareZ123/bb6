@@ -19,6 +19,56 @@ HINTS = {
     (8,19,11,20,13,13,16,8,22,1,-1,8): ("count",2,4,2,0),
     (8,19,11,20,13,13,16,8,24,1,-1,4): ("count",1,4,0,0),
     (8,23,11,20,13,13,16,8,14,1,-1,1): ("count",2,4,2,0),
+    # D16/19 complete residual bank (49 exact closure hints).
+    (8,17,11,22,13,13,16,19,3,1,2,-1): ("f",4,1),
+    (8,4,11,7,13,13,16,19,21,2,-1,2): ("f",3,6),
+    (8,4,11,7,13,13,16,19,23,2,-1,4): ("f",3,6),
+    (8,4,11,7,13,13,16,19,23,2,-1,6): ("f",3,6),
+    (8,4,11,7,13,13,16,19,23,2,-1,11): ("f",3,6),
+    (8,20,11,17,13,13,16,19,21,2,-1,7): ("r",8,1,3),
+    (8,21,11,18,13,13,16,19,4,6,-1,1): ("f",4,6),
+    (8,-1,11,18,13,13,16,19,23,6,1,9): ("f",5,2),
+    (8,1,11,22,13,13,16,19,4,6,4,-1): ("f",4,6),
+    (8,12,11,22,13,13,16,19,17,6,4,-1): ("f",3,5),
+    (8,-1,11,6,13,13,16,19,23,8,1,9): ("r",6,3,6),
+    (8,1,11,22,13,13,16,19,4,8,20,-1): ("r",6,1,5),
+    (8,1,11,22,13,13,16,19,4,18,4,-1): ("f",4,6),
+    (8,1,11,24,13,13,16,19,4,18,17,-1): ("f",4,6),
+    (8,21,11,18,13,13,16,19,4,18,-1,1): ("f",4,6),
+    (8,21,11,20,13,13,16,19,4,18,-1,1): ("r",5,3,3),
+    (8,-1,11,7,13,13,16,19,21,18,4,1): ("f",4,5),
+    (8,13,11,22,13,13,16,19,3,20,-1,18): ("r",5,2,6),
+    (8,9,11,-1,13,13,16,19,22,20,4,5): ("f",4,1),
+    (8,14,11,-1,13,13,16,19,22,20,4,5): ("f",5,1),
+    (8,17,11,-1,13,13,16,19,22,20,4,5): ("f",4,3),
+    (8,22,11,-1,13,13,16,19,22,20,4,5): ("f",4,3),
+    (8,-1,11,6,13,13,16,19,10,21,3,4): ("r",4,2,6),
+    (8,-1,11,6,13,13,16,19,22,21,3,4): ("f",3,2),
+    (8,-1,11,6,13,13,16,19,24,21,3,4): ("r",4,2,6),
+    (8,9,11,7,13,13,16,19,21,22,-1,4): ("f",3,6),
+    (8,4,11,7,13,13,16,19,23,22,-1,4): ("f",3,6),
+    (8,1,11,18,13,13,16,19,4,22,-1,18): ("f",4,6),
+    (8,-1,11,7,13,13,16,19,23,22,3,18): ("r",5,11,4),
+    (8,9,11,-1,13,13,16,19,4,22,18,24): ("r",7,2,4),
+    (8,4,11,7,13,13,16,19,-1,23,5,2): ("f",3,4),
+    (8,5,11,4,13,13,16,19,-1,23,3,15): ("f",3,6),
+    (8,8,11,4,13,13,16,19,-1,23,3,15): ("f",3,6),
+    (8,-1,11,6,13,13,16,19,7,23,4,21): ("r",4,1,6),
+    (8,-1,11,22,13,13,16,19,21,24,3,6): ("r",5,3,6),
+    (8,-1,11,22,13,13,16,19,9,24,4,17): ("f",3,3),
+    (8,23,11,-1,13,13,16,19,17,24,4,22): ("f",2,3),
+    (8,22,11,4,13,13,16,19,6,9,4,-1): ("count",3,6,3,0),
+    (8,22,11,4,13,13,16,19,6,9,19,-1): ("count",3,6,3,0),
+    (8,-1,11,24,13,13,16,19,22,9,4,17): ("count",2,3,3,0),
+    (8,22,11,4,13,13,16,19,2,9,3,-1): ("af",2,6,False),
+    (8,24,11,1,13,13,16,19,2,9,4,-1): ("af",2,6,False),
+    (8,24,11,4,13,13,16,19,2,9,4,-1): ("af",2,6,False),
+    (8,22,11,4,13,13,16,19,6,9,3,-1): ("af",2,6,False),
+    (8,24,11,4,13,13,16,19,6,9,4,-1): ("af",2,6,False),
+    (8,-1,11,24,13,13,16,19,6,12,15,4): ("af",2,3,False),
+    (8,-1,11,24,13,13,16,19,22,12,11,4): ("af",2,3,False),
+    (8,-1,11,24,13,13,16,19,22,12,15,4): ("af",2,3,False),
+    (8,23,11,6,13,13,16,19,3,2,17,-1): ("rf",3,1,5,True),
     # D16/20 complete residual FAR bank; paired-counter row is a Lean proof.
     (8,6,11,14,13,13,16,20,1,24,-1,4): ("r",2,1,5),
     (8,23,11,-1,13,13,16,20,1,18,9,3): ("f",5,4),
@@ -136,11 +186,44 @@ def factor_count(k,m,cap,skip0):
         return a,(c&~(field<<pos))|(n<<pos)
     return (0,0),push
 
+def aligned_factors(k,m,skipzero=False):
+    """Suffix factors indexed by depth residue, not just a global factor set.
+
+    This preserves phase-aligned digit constraints even when the head has
+    moved arbitrarily far through the stack. Initial infinite zero padding
+    is stationary until the first nonzero cell, like grams_mod.
+    """
+    mask=(1<<k)-1
+    def push(x,b):
+        a,l,S=x
+        if not a and not l and not S and not b:return x
+        n=((a<<1)|b)&mask
+        L=(l+1)%m
+        return n,L,S|(0 if skipzero and n==0 else 1<<(L*(1<<k)+n))
+    return (0,0,0),push
+
+def run_factors(k,cap,mod,with_bit=True):
+    """Global factors of completed runs with capped modular run lengths.
+
+    Keep the unfinished top run separately. Appending a different symbol
+    finalizes its run and records the last k completed-run symbols.
+    """
+    def push(x,b):
+        bit,n,suf,fs=x
+        if bit==b:
+            if n==0:return x
+            return bit,n+1 if n<cap+mod-1 else cap,suf,fs
+        if n==0:return b,1,suf,fs
+        sym=(bit,n) if with_bit else n
+        f=suf+(sym,)
+        return b,1,f[-(k-1):] if k>1 else (),fs|{f}
+    return (0,0,(),frozenset()),push
+
 def hinted(row,learn,rle):
     hint=HINTS.get(tuple(row))
     if hint is None:return None,None
     kind,*args=hint
-    desc={"gm":grams_mod,"f":factors,"r":rle,"count":factor_count,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
+    desc={"gm":grams_mod,"f":factors,"r":rle,"count":factor_count,"af":aligned_factors,"rf":run_factors,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
     c=learn(row,desc,120000)
     if c is None:raise RuntimeError(("saved descriptor no longer closes",row,hint))
     return ("far","hint:"+str(hint)),c
