@@ -156,8 +156,7 @@ theorem oddForward (m : Nat) :
   have h := join0 (join0 h0 h1) h2
   have hp : rep PP (m+1) ++ P = rep P (2*m+3) := by
     rw [PP,rep_pair,rep_snoc]
-    congr 1
-    omega
+    congr 1 <;> omega
   have hq : Q ++ rep QQ m = rep Q (2*m+1) := by
     rw [QQ,rep_pair]
     rfl
