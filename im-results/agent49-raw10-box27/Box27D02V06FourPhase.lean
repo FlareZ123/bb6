@@ -56,10 +56,10 @@ theorem rightQ (L R : List Bool) :
 theorem turn (L : List Bool) :
     run0 table 12 ⟨0,[false]++L,[true,true]⟩ = some ⟨0,[true]++L,[true,true,false,true]⟩ := by rfl
 
-theorem leftQ (R : List Bool) :
+theorem leftQ (L R : List Bool) :
     run0 table 9 ⟨0,[true]++qL++L,capL++R⟩ = some ⟨0,[true]++L,capL++Q++R⟩ := by rfl
 
-theorem leftPP (R : List Bool) :
+theorem leftPP (L R : List Bool) :
     run0 table 18 ⟨0,[true]++pLL++L,capL++R⟩ = some ⟨0,[true]++L,capL++W++R⟩ := by rfl
 
 theorem finish2 (R : List Bool) :
@@ -74,7 +74,7 @@ theorem start4 (R : List Bool) :
 theorem rightW (L R : List Bool) :
     run0 table 16 ⟨0,[false]++L,([true]++Q)++W++R⟩ = some ⟨0,[false]++wL++L,([true]++Q)++R⟩ := by rfl
 
-theorem leftW (R : List Bool) :
+theorem leftW (L R : List Bool) :
     run0 table 12 ⟨0,[true]++wL++L,capL++R⟩ = some ⟨0,[true]++L,capL++PP++R⟩ := by rfl
 
 theorem finish4 (R : List Bool) :
