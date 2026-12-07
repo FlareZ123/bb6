@@ -701,7 +701,14 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" > /tmp/raw49-checkpoint-artifacts.json
           jq -e --argjson id "$artifact" --arg digest "sha256:$digest" '.artifacts | map(select(.id == $id and .name == "raw49-kernel-replay-checkpoint" and .digest == $digest and .expired == false)) | length == 1' /tmp/raw49-checkpoint-artifacts.json
           gh run download "$run" -R "$GITHUB_REPOSITORY" -n raw49-kernel-replay-checkpoint -D /tmp/raw49-resume
-          test -s /tmp/raw49-resume/raw49-kernel-replay/report.json
+          # upload-artifact preserves paths relative to the common ancestor
+          # (which may be /tmp, rather than the replay work directory).
+          mapfile -t reports < <(find /tmp/raw49-resume -type f -path '*/raw49-kernel-replay/report.json')
+          if [[ -s /tmp/raw49-resume/report.json ]]; then reports+=(/tmp/raw49-resume/report.json); fi
+          if [[ "${#reports[@]}" != 1 ]]; then printf 'Expected exactly one replay report, got %s\n' "${#reports[@]}" >&2; find /tmp/raw49-resume -maxdepth 4 -name report.json -print >&2; exit 1; fi
+          test -s "${reports[0]}"
+          replay_dir="$(dirname "${reports[0]}")"
+          printf '%s\n' "$replay_dir" > /tmp/raw49-resume-dir
 
       - name: Transport and source-check Raw49 on Canonical35
         id: raw49_source_gate
@@ -728,7 +735,7 @@ jobs:
             raw43_work=/tmp/canonical35-kernel-delta
             resume_args+=(--canonical35-delta-run-id "$DELTA35_RUN_ID" --canonical35-artifact-id "$DELTA35_ARTIFACT_ID" --canonical35-artifact-digest "$DELTA35_ARTIFACT_DIGEST" --canonical37-base-dir /tmp/canonical37-base)
           fi
-          if [[ -n "$RAW49_RESUME" ]]; then resume_args+=(--resume-from /tmp/raw49-resume/raw49-kernel-replay); fi
+          if [[ -n "$RAW49_RESUME" ]]; then resume_args+=(--resume-from "$(cat /tmp/raw49-resume-dir)"); fi
           python -m py_compile im-results/agent49-raw49-integration/check_after_canonical35.py
           python -m py_compile tools/successor_delta.py
           timeout --kill-after=30s 240m python im-results/agent49-raw49-integration/check_after_canonical35.py \
