@@ -1,0 +1,101 @@
+name: Raw133 F15 compressed exact cycle prefix recovery
+on: workflow_dispatch
+permissions:
+  contents: read
+  actions: read
+jobs:
+  long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        move: [3,4,20]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_compressed_ci.py long ${{ matrix.move }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f15-long-${{ matrix.move }}
+          path: /tmp/f15-out/
+          retention-days: 30
+  missing:
+    needs: long
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f15-long-*
+          path: /tmp/f15-stage
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_compressed_ci.py missing
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f15-resume-2
+          path: /tmp/f15-out/
+          retention-days: 30
+  child:
+    needs: missing
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: f15-resume-2
+          path: /tmp/f15-stage/f15-resume-2
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_compressed_ci.py child
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f15-resumed-child-22
+          path: /tmp/f15-out/
+          retention-days: 30
+  parent:
+    needs: child
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          name: f15-resumed-child-22
+          path: /tmp/f15-stage/child22
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_compressed_ci.py parent
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f15-closed
+          path: /tmp/f15-out/
+          retention-days: 30
