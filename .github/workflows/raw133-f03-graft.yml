@@ -4,7 +4,7 @@ on:
     inputs:
       stage:
         type: choice
-        options: ['six', 'five', 'three', 'two', 'one', 'return']
+        options: ['six', 'five', 'three', 'two', 'one', 'return', 'closed']
         default: 'six'
 permissions:
   contents: read
@@ -49,9 +49,19 @@ jobs:
               base.PINS['f03']=[47638568942,15982668091,'c84781c1f25aedaddaa47e1aa43b01a58cae499eb30b7fcd17c6706ff9260540','F03ThreeGraft']
           if one:
               base.PINS['f03']=[47639345527,15983197520,'643749bd7dfbce731d6813b84484263b11078264eb99e68007a032b5a528c24c','F03TwoGraft']
-          if stage=='return':
+          if stage in ('return','closed'):
               base.PINS['f03']=[47706857722,16011566230,'27ed764797cc0c4609684adbfe8214c2bcd0ec786ee1ab3dbeadf78116d8860d','F03OneGraft']
           base.fetch_pin('f03',parent)
+          if stage=='closed':
+              source=base.HERE/'F03Closed.lean'
+              ns='BB6.Agent30F03LastB1.'
+              names=[ns+s for s in ['push_return','pop101','pop1000','pop_bad','pair_good','left_parse','progress','never','cover']]
+              names+=['BB6.Agent30Raw133F03Closed.exact_last','BB6.Agent30Raw133F03Closed.cover']
+              prov=[source]+[base.HERE/f for f in ['F03LastB1Return.lean','F03LastB1Invariant.lean','CorrelatedMacroTransport.lean']]
+              data=g.compile_sources([source],out,[parent/'compiled'],base.bundle(parent),prov,names,jobs=2)
+              assert 'F03OneGraft' in data['precompiled_core']['reused_modules']
+              print('ACCEPTED unconditional exact F03 parent Cover')
+              raise SystemExit(0)
           if stage=='return':
               source=base.HERE/'F03LastB1Return.lean'
               ns='BB6.Agent30F03LastB1.'
