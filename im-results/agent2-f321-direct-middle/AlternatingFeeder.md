@@ -63,8 +63,23 @@ AlternatingPhaseRoot.lean: [source closure 47751630279](https://github.com/Flare
 - c=2,h=m,b even,L mod4=0.
 For b=2, TwoTailRoot.lean has a corrected proof submitted to source CI: c=1,h=m+1,A mod8=0,k+r divisible by4, or c=2,h=m,A mod4=0,k+r even. First attempt failed only on a shifted-coordinate equality; correction 46bf68da2504ba15ec73d2733c4e1944aeff318a. Do not treat this last bridge as source-accepted until its new run succeeds. These are necessary cuts, not an assertion that surviving classes are empty.
 
-For the next generalization, D=2^(b+2r)-(2^b-1). With q=b+2r and a=2^b-1, the exact inverse gives a necessary congruence: [16+7C*a]*2^(m mod q)*a^(m/q)+42r*a == 42k+44+7b (mod D). This is the general analogue of the Mersenne reduction; attempt a small-remainder bound when q is large compared to b*(m/q+1) and log k. No such general length theorem is claimed here.
+### General trailing High length: exact separation and quadratic window
+
+Let q=b+2r, a=2^b-1, D=2^q-a, m=24k+21, t=floor(m/q), s=m mod q, L=42k+44+7b, and K=(16+7Ca)a^t. From the exact inverse, (K*2^s+42ra) mod D = L mod D. The new [SeparatedModulus.lean](SeparatedModulus.lean) is a generic radix separation theorem; [GeneralTailArithmetic.lean](GeneralTailArithmetic.lean) applies it with E=6+b(t+1), d=b+max(j+9,E)+1, k+1<=2^j. If q>=d+E+2, then one of the following exact equations holds:
+
+    K*2^s+42ra=L,
+    K*2^s=2^q*v and a*(42r+v)=L for some v.
+
+Indeed K<2^E, 42ra+aK<2^d, L<2^d, and K*2^d+42ra<D. If s<=d the reduced numerator is below D; otherwise compare the low parts modulo 2^d using the quotient v<=K. In the first branch t=0 would make 2^s=2^m>L, impossible; hence a divides L in either branch. Consequently every exact guarded feeder satisfies the alternative
+
+    (2^b-1) divides (42k+44+7b), or
+    q^2 < 2bm+(3b+15)q, or
+    q^2 < bm+(2b+j+18)q.
+
+The quadratic alternatives follow by clearing t<=m/q in the short-q region. For b=2 the divisibility branch is impossible (42k+58 is 1 mod3), giving q^2<4m+21q or q^2<2m+(j+22)q, i.e. r=O(sqrt(k)+log k) uniformly, rather than O(k). More generally, if b is divisible by 3 then 7 divides 2^b-1 but not L; if b is even and b is not 1 mod3, 3 divides 2^b-1 but not L. The large-q exceptional branch can occur only for logarithmically small b, because a<=L<256(k+1).
+
+All seven exported arithmetic declarations in the two new arithmetic modules compile locally on Lean 4.36.0-rc2 with only propext and Quot.sound. [GeneralTailSource.lean](GeneralTailSource.lean) supplies the exact source seam, locally typechecked against the matching interface declarations only; full original-source closure is pending. No claim of source acceptance until that gate passes. This proves an all-parameter arithmetic restriction, not the exclusion of every feeder or a decision of the original machine.
 
 ## Remaining work
 
-Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; generalize the Mersenne logarithmic argument to b>1 (denominator 2^(b+2r)-2^b+1), extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
+Exclude the surviving authentic predecessor classes, especially Middle-produced predecessors; use the separated exceptional equations to tighten the general quadratic window, derive the dual fixed-Far bound, extend to multiple alternating Far blocks, or prove that genuine histories cannot contain them. The infinite initial multiple-1024 target restriction from InfiniteFE and MonotoneRoot remains relevant.
