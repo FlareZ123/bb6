@@ -92,8 +92,8 @@ theorem transfer (k : Nat) (L R : List Char) :
         ⟨'X',rep 'l' k ++ ['b'] ++ L,'r'::R⟩ := by
       simpa [rep,List.append_assoc] using one (⟨'X','X',['l'],[],[],['r']⟩) (by decide) (rep 'l' k ++ ['b'] ++ L) (R)
     have h2 := ih ('r'::R)
-    rw [rep_snoc 'r' k,List.append_assoc]
-    exact join h h2
+    rw [rep_snoc 'r' k]
+    simpa only [List.append_assoc,List.cons_append,List.nil_append] using join h h2
 
 theorem step_pos {t u : Tokens} (h : Step t u) (hp : Pos t.l) : Pos u.l := by
   cases h with
