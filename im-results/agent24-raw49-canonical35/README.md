@@ -1,6 +1,6 @@
 # Raw49 after Canonical35: prepared conditional removal
 
-This directory prepares the next global edge after the existing Raw42 then Raw43 consumer. It is an intermediate source module, not yet source-accepted and not a global result.
+This directory prepares the next global edge after the source-accepted Raw42→Canonical36 and Raw43→Canonical35 consumers. It remains an intermediate source module, not yet a source-accepted Raw49 consumer and not a global result.
 
 ## Exact intended edge
 
@@ -16,9 +16,9 @@ The existing planned global path is:
 2. Canonical36 --Raw43--> Canonical35;
 3. Canonical35 --Raw49--> Canonical34.
 
-The Raw42/Raw43 consumer is prepared but must wait for the corrected authenticated Canonical37 closure package. Do not assume Canonical35 exists until the Raw43 integrated theorem and authenticated successor package have actually passed. This module specifically assumes Raw49 is the next removal from that exact Canonical35 roster; if another parent (for example Raw54) is consumed first, recompute the membership and counts against the new predecessor roster rather than reusing these proofs.
+Canonical35 is now source-accepted in [run 47708579119](https://github.com/FlareZ123/bb6/actions/runs/47708579119), with 35 residual Covers. This module assumes Raw49 is the next removal from that exact Canonical35 roster; if another parent (for example Raw54) is consumed first, recompute membership and counts against the new predecessor roster rather than reusing these proofs. The Raw49 global consumer itself remains unaccepted.
 
-Before compiling the prepared modules, compile `im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean` against the authenticated Canonical37 closure; that source module is not itself part of the precompiled Canonical37 package. Then compile `Raw49AfterCanonical35Conditional.lean` against the authenticated Raw43/Canonical35 module and finally `Raw49Canonical34AfterRaw43.lean` against the full Raw49 artifact union.
+Before compiling the prepared modules, compile `im-results/agent19-raw49-c80/Raw49Canonical37Membership.lean` against the authenticated Canonical37 closure; that source module is not itself part of the precompiled Canonical37 package. Then compile `Raw49AfterCanonical35Conditional.lean` against the accepted Raw43/Canonical35 module and finally `Raw49Canonical34AfterRaw43.lean` against the full Raw49 artifact union.
 
 ## Prepared theorem
 
@@ -38,4 +38,4 @@ Compile in this order: (1) Agent19's `Raw49Canonical37Membership.lean` against t
 
 ## Trust boundary
 
-The membership module is prepared in source but has not yet been compiled against an authenticated Canonical37/Canonical35 package. This directory contains no accepted global theorem, no Canonical37/35/34 count change, and no BB(6) upper bound. Compile this module only after the actual Raw43 integrated source gate succeeds; do not create a competing workflow or replay the Raw49 parent.
+The membership module is prepared in source but has not yet been compiled in the Raw49 Canonical35 consumer. Canonical35 is accepted with 35 residual Covers; no Canonical34 theorem or 35→34 count change is accepted yet, and no BB(6) upper bound follows. Use the existing Agent10/Agent49 integration path; do not create a competing workflow or replay the Raw49 parent.

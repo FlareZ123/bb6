@@ -33,6 +33,11 @@ on:
         required: false
         type: string
         default: ''
+      canonical36_artifact_resume:
+        description: 'Optional accepted Canonical36 delta as producer_run_id:artifact_id:artifact_sha256; derive the manifest pin after authenticated download'
+        required: false
+        type: string
+        default: ''
       raw49_continue:
         description: 'After Raw43 acceptance and delta upload, also consume Raw49'
         required: false
@@ -119,6 +124,8 @@ jobs:
           python tools/test_immutable_object_views.py
           python tools/test_raw42_replay_checkpoint.py
           python tools/test_successor_delta.py
+          python -m py_compile tools/resolve_successor_artifact_pin.py
+          python tools/test_resolve_successor_artifact_pin.py
           python -m py_compile im-results/agent25-raw43/consume_after_raw42.py im-results/agent25-raw43/dag_chunked_kernel_replay.py
           python tools/test_mixed_kernel_roots.py
       - name: Require exact object-mode Raw42 checkpoint pin
@@ -130,15 +137,24 @@ jobs:
         run: |
           [[ "$RESUME" =~ ^[0-9]+:[a-f0-9]{64}$ && "$OBJECT_BASE" == true && -n "$BASE_RUN" ]] || { echo 'Raw42 resume requires run_id:manifest_sha256 and explicit Canonical37 object mode' >&2; exit 1; }
       - name: Require exact cross-run Canonical36 delta pin
-        if: ${{ inputs.canonical36_resume != '' }}
+        if: ${{ (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '') }}
         env:
           RESUME: ${{ inputs.canonical36_resume }}
+          ARTIFACT_RESUME: ${{ inputs.canonical36_artifact_resume }}
           OBJECT_BASE: ${{ inputs.canonical37_object_base }}
           BASE_RUN: ${{ inputs.canonical37_run_id }}
           RAW43_RUN: ${{ inputs.raw43_run_id }}
           RAW42_CHECKPOINT: ${{ inputs.raw42_resume_checkpoint }}
         run: |
-          [[ "$RESUME" =~ ^[0-9]+:[a-f0-9]{64}$ && "$OBJECT_BASE" == true && "$BASE_RUN" =~ ^[0-9]+$ && "$RAW43_RUN" =~ ^[0-9]+$ && -z "$RAW42_CHECKPOINT" ]] || { echo 'Canonical36 continuation requires an independently pinned delta, explicit native base, Raw43 parent and no Raw42 replay checkpoint' >&2; exit 1; }
+          set -euo pipefail
+          if [[ -n "$RESUME" && -n "$ARTIFACT_RESUME" ]]; then
+            echo 'Choose exactly one Canonical36 resume form' >&2; exit 1
+          elif [[ -n "$RESUME" ]]; then
+            [[ "$RESUME" =~ ^[0-9]+:[a-f0-9]{64}$ ]] || { echo 'Expected run_id:delta_manifest_sha256' >&2; exit 1; }
+          else
+            [[ "$ARTIFACT_RESUME" =~ ^[0-9]+:[0-9]+:[a-f0-9]{64}$ ]] || { echo 'Expected run_id:artifact_id:artifact_sha256' >&2; exit 1; }
+          fi
+          [[ "$OBJECT_BASE" == true && "$BASE_RUN" =~ ^[0-9]+$ && "$RAW43_RUN" =~ ^[0-9]+$ && -z "$RAW42_CHECKPOINT" ]] || { echo 'Canonical36 continuation requires an explicit native base, Raw43 parent and no Raw42 replay checkpoint' >&2; exit 1; }
       - name: Require explicit Canonical37 producer for object mode
         if: ${{ inputs.canonical37_object_base && inputs.canonical37_run_id == '' }}
         run: |
@@ -189,7 +205,7 @@ jobs:
           echo "ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0-rc2" >> "$GITHUB_ENV"
 
       - name: Gate disk headroom before Raw42 parent download
-        if: ${{ inputs.canonical36_resume == '' }}
+        if: ${{ (inputs.canonical36_resume == '' && inputs.canonical36_artifact_resume == '') }}
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ inputs.raw42_run_id }}
@@ -199,7 +215,7 @@ jobs:
           python tools/artifact_download_headroom.py --run-id "$RUN_ID" --artifact raw42-parent-compose
 
       - name: Download source-accepted Raw42 parent closure
-        if: ${{ inputs.canonical36_resume == '' }}
+        if: ${{ (inputs.canonical36_resume == '' && inputs.canonical36_artifact_resume == '') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -234,30 +250,55 @@ jobs:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.canonical37_run_id }}
           name: ${{ inputs.canonical37_object_base && 'canonical37-authenticated-object-closure' || 'canonical37-kernel-closure' }}
-          path: ${{ inputs.canonical36_resume != '' && '/tmp/canonical37-base' || '/tmp/canonical37-predecessor' }}
+          path: ${{ (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '') && '/tmp/canonical37-base' || '/tmp/canonical37-predecessor' }}
 
       - name: Resolve and gate accepted Canonical36 delta download
         id: canonical36_resume_pin
-        if: ${{ inputs.canonical36_resume != '' }}
+        if: ${{ (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '') }}
         env:
           GH_TOKEN: ${{ github.token }}
           RESUME: ${{ inputs.canonical36_resume }}
+          ARTIFACT_RESUME: ${{ inputs.canonical36_artifact_resume }}
         run: |
           set -euo pipefail
-          [[ "$RESUME" =~ ^([0-9]+):([a-f0-9]{64})$ ]]
-          run_id="${BASH_REMATCH[1]}"
-          pin="${BASH_REMATCH[2]}"
+          if [[ -n "$RESUME" ]]; then
+            [[ "$RESUME" =~ ^([0-9]+):([a-f0-9]{64})$ ]]
+            run_id="${BASH_REMATCH[1]}"
+            pin="${BASH_REMATCH[2]}"
+            echo "pin=$pin" >> "$GITHUB_OUTPUT"
+          else
+            [[ "$ARTIFACT_RESUME" =~ ^([0-9]+):([0-9]+):([a-f0-9]{64})$ ]]
+            run_id="${BASH_REMATCH[1]}"
+            echo "artifact_id=${BASH_REMATCH[2]}" >> "$GITHUB_OUTPUT"
+            echo "artifact_digest=${BASH_REMATCH[3]}" >> "$GITHUB_OUTPUT"
+          fi
           echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
-          echo "pin=$pin" >> "$GITHUB_OUTPUT"
           python tools/artifact_download_headroom.py --run-id "$run_id" --artifact canonical36-kernel-delta
       - name: Download pinned accepted Canonical36 delta
-        if: ${{ inputs.canonical36_resume != '' }}
+        if: ${{ (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '') }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.canonical36_resume_pin.outputs.run_id }}
           name: canonical36-kernel-delta
           path: /tmp/canonical36-kernel-delta
+      - name: Authenticate downloaded Canonical36 artifact and derive delta pin
+        id: canonical36_artifact_pin
+        if: ${{ inputs.canonical36_artifact_resume != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.canonical36_resume_pin.outputs.run_id }}
+          ARTIFACT_ID: ${{ steps.canonical36_resume_pin.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ steps.canonical36_resume_pin.outputs.artifact_digest }}
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/resolve_successor_artifact_pin.py
+          python tools/resolve_successor_artifact_pin.py \
+            --run-id "$RUN_ID" \
+            --artifact-id "$ARTIFACT_ID" \
+            --artifact-digest "$ARTIFACT_DIGEST" \
+            --delta-json /tmp/canonical36-kernel-delta/delta.json \
+            --output "$GITHUB_OUTPUT"
 
       - name: Resolve and gate optional Raw42 replay checkpoint download
         id: raw42_resume_pin
@@ -284,7 +325,7 @@ jobs:
 
       - name: Authenticate and consume Raw42 on Canonical37
         id: raw42_source_gate
-        if: ${{ inputs.canonical36_resume == '' }}
+        if: ${{ (inputs.canonical36_resume == '' && inputs.canonical36_artifact_resume == '') }}
         env:
           GH_TOKEN: ${{ github.token }}
           RAW42_RUN_ID: ${{ inputs.raw42_run_id }}
@@ -433,7 +474,7 @@ jobs:
       # On failure preserve actual completed stages, not just their report.
       - name: Prepare resumable Raw42 kernel replay prefix
         id: raw42_checkpoint
-        if: ${{ always() && inputs.canonical37_object_base && steps.upload_canonical36_delta.outcome != 'success' && inputs.canonical36_resume == '' }}
+        if: ${{ always() && inputs.canonical37_object_base && steps.upload_canonical36_delta.outcome != 'success' && (inputs.canonical36_resume == '' && inputs.canonical36_artifact_resume == '') }}
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -466,7 +507,7 @@ jobs:
           rm -rf /tmp/raw42-parent-artifact
 
       - name: Download source-accepted Raw43 parent closure
-        if: ${{ success() && inputs.raw43_run_id != '' && (steps.upload_canonical36_delta.outcome == 'success' || inputs.canonical36_resume != '') }}
+        if: ${{ success() && inputs.raw43_run_id != '' && (steps.upload_canonical36_delta.outcome == 'success' || (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '')) }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
@@ -476,14 +517,14 @@ jobs:
 
       - name: Consume Raw43 on the same source-checked Canonical36
         id: raw43_source_gate
-        if: ${{ success() && inputs.raw43_run_id != '' && (steps.upload_canonical36_delta.outcome == 'success' || inputs.canonical36_resume != '') }}
+        if: ${{ success() && inputs.raw43_run_id != '' && (steps.upload_canonical36_delta.outcome == 'success' || (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '')) }}
         env:
           GH_TOKEN: ${{ github.token }}
           RAW43_RUN_ID: ${{ inputs.raw43_run_id }}
           RAW42_RUN_ID: ${{ inputs.raw42_run_id }}
           BASE_RUN_ID: ${{ inputs.canonical37_run_id }}
           DELTA36_RUN_ID: ${{ steps.canonical36_resume_pin.outputs.run_id }}
-          DELTA36_PIN: ${{ steps.canonical36_resume_pin.outputs.pin }}
+          DELTA36_PIN: ${{ steps.canonical36_resume_pin.outputs.pin || steps.canonical36_artifact_pin.outputs.pin }}
         run: |
           set -euo pipefail
           raw42_work=/tmp/a10-raw42-canonical36
@@ -517,7 +558,7 @@ jobs:
 
       - name: Export and fresh-import Canonical35 delta
         id: export_canonical35_delta
-        if: ${{ always() && steps.raw43_source_gate.outcome == 'success' && (steps.export_canonical36_delta.outcome == 'success' || inputs.canonical36_resume != '') }}
+        if: ${{ always() && steps.raw43_source_gate.outcome == 'success' && (steps.export_canonical36_delta.outcome == 'success' || (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '')) }}
         continue-on-error: true
         env:
           DELTA36_PIN: ${{ steps.export_canonical36_delta.outputs.pin || steps.raw43_source_gate.outputs.delta36_pin }}
@@ -606,7 +647,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
           DELTA36_RUN_ID: ${{ steps.canonical36_resume_pin.outputs.run_id }}
-          DELTA36_PIN: ${{ steps.canonical36_resume_pin.outputs.pin }}
+          DELTA36_PIN: ${{ steps.canonical36_resume_pin.outputs.pin || steps.canonical36_artifact_pin.outputs.pin }}
         run: |
           set -euo pipefail
           raw42_work=/tmp/a10-raw42-canonical36
@@ -661,7 +702,7 @@ jobs:
 
       - name: Export and fresh-import Canonical34 delta
         id: export_canonical34_delta
-        if: ${{ always() && steps.raw49_source_gate.outcome == 'success' && ((steps.export_canonical36_delta.outcome == 'success' && steps.upload_canonical36_delta.outcome == 'success') || inputs.canonical36_resume != '') && steps.export_canonical35_delta.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
+        if: ${{ always() && steps.raw49_source_gate.outcome == 'success' && ((steps.export_canonical36_delta.outcome == 'success' && steps.upload_canonical36_delta.outcome == 'success') || (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '')) && steps.export_canonical35_delta.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success' }}
         continue-on-error: true
         env:
           DELTA36_PIN: ${{ steps.export_canonical36_delta.outputs.pin || steps.raw43_source_gate.outputs.delta36_pin }}
@@ -690,9 +731,9 @@ jobs:
           retention-days: 30
 
       - name: Enforce successor package handoff separately from source acceptance
-        if: ${{ always() && inputs.canonical37_run_id != '' && (steps.raw42_source_gate.outcome == 'success' || (inputs.canonical36_resume != '' && steps.raw43_source_gate.outcome == 'success')) }}
+        if: ${{ always() && inputs.canonical37_run_id != '' && (steps.raw42_source_gate.outcome == 'success' || ((inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '') && steps.raw43_source_gate.outcome == 'success')) }}
         env:
-          C36_RESUME: ${{ inputs.canonical36_resume != '' }}
+          C36_RESUME: ${{ (inputs.canonical36_resume != '' || inputs.canonical36_artifact_resume != '') }}
           C36_EXPORT: ${{ steps.export_canonical36_delta.outcome }}
           C36_UPLOAD: ${{ steps.upload_canonical36_delta.outcome }}
           C35_SOURCE: ${{ steps.raw43_source_gate.outcome }}

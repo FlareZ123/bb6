@@ -4,9 +4,10 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 /-!
-Prepared (not yet source-accepted) second step of the joint Raw42/Raw43
-successor. It consumes the actual integrated Raw42 theorem, not a new
-copy of its proof. The Raw43 Cover is the sole additional premise.
+Source-accepted component of the Canonical35 successor (CI run 47708579119).
+It consumes the actual integrated Raw42 theorem, not a new copy of its proof.
+The Raw43 Cover is the sole additional premise. The final accepted wrapper is
+Raw43Canonical35AfterRaw42.lean.
 -/
 
 namespace BB6.Agent25Raw43AfterCanonical36Conditional
