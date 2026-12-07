@@ -1184,4 +1184,233 @@ theorem root_seed : (init [] : Cfg (Fin 2) (Fin 6)) [target_tm]⊢⁺
 
 #print axioms H117Extended.root_seed
 
+
+-- The regular observed recurrence is a partial deterministic function.
+-- Its failure is deliberately NOT a TM halting verdict.
+def nextCycle (ts : List Token) : Option (List Token) :=
+  match aScan .H 0 (ts ++ [.Z,.Z,.Z]) with
+  | some (.N,0,os) => some (os ++ [.B])
+  | _ => none
+
+theorem nextCycle_sound (ts us : List Token) (h : nextCycle ts = some us) :
+    (conf .H [] (word ts +> default)) [target_tm]⊢⁺
+      conf .H [] (word us +> default) := by
+  unfold nextCycle at h
+  split at h
+  · rename_i os hs
+    have hu : os ++ [.B] = us := Option.some.inj h
+    rw [← hu]
+    exact cycle_sound ts os 3 hs
+  · contradiction
+
+-- A closed arithmetic word invariant would discharge the literal H117.
+theorem nonhalt_of_cycle_invariant (P : List Token → Prop)
+    (hseed : P seed)
+    (hclosed : ∀ ts, P ts → ∃ us, nextCycle ts = some us ∧ P us) :
+    IsNotHalt target_tm := by
+  apply IsNotHalt.of_reachesPlus_invariant
+    (P := fun cfg => ∃ ts, P ts ∧ cfg = conf .H [] (word ts +> default))
+    root_seed.to_star
+  · exact ⟨seed,hseed,rfl⟩
+  · intro cfg hc
+    obtain ⟨ts,hts,rfl⟩ := hc
+    obtain ⟨us,hu,hP⟩ := hclosed ts hts
+    exact ⟨_,nextCycle_sound ts us hu,us,hP,rfl⟩
+
+def phaseNext (p : Phase) (t : Token) : Phase :=
+  match p,t with
+  | .H,.A | .H,.Z => .H
+  | .H,.B => .P
+  | .P,.A | .Y,.A => .Y
+  | .P,.B | .Y,.B => .X
+  | .P,.Z | .Y,.Z | .X,.B => .P
+  | .X,.A => .H
+  | .X,.Z | .N,_ => .N
+
+def wt : Token → Int
+  | .A => 1
+  | _ => -1
+
+def offset : Phase → Int
+  | .H | .Y => 0
+  | .P | .X => 2
+  | .N => 4
+
+def height : List Token → Int
+  | [] => 0
+  | t::ts => wt t + height ts
+
+theorem wt_down (c : Nat) : wt (down c) = -1 := by
+  unfold down
+  split <;> rfl
+
+theorem aStep_shape (p q : Phase) (c d : Nat) (t o : Token)
+    (h : aStep p c t = some (q,d,o)) :
+    q = phaseNext p t ∧ wt o + offset p = wt t + offset q := by
+  cases p <;> cases t
+  case H.Z =>
+    by_cases hc : 2 ≤ c
+    · simp [aStep,hc] at h
+      obtain ⟨rfl,rfl,rfl⟩ := h
+      simp [phaseNext,wt,wt_down,offset]
+    · simp [aStep,hc] at h
+  case P.A =>
+    by_cases hc : 1 ≤ c
+    · simp [aStep,hc] at h
+      obtain ⟨rfl,rfl,rfl⟩ := h
+      simp [phaseNext,wt,wt_down,offset]
+    · simp [aStep,hc] at h
+  case P.B =>
+    by_cases hc : 1 ≤ c
+    · simp [aStep,hc] at h
+      obtain ⟨rfl,rfl,rfl⟩ := h
+      simp [phaseNext,wt,wt_down,offset]
+    · simp [aStep,hc] at h
+  case P.Z =>
+    by_cases hc : 1 ≤ c
+    · simp [aStep,hc] at h
+      obtain ⟨rfl,rfl,rfl⟩ := h
+      simp [phaseNext,wt,wt_down,offset]
+    · simp [aStep,hc] at h
+  case X.Z =>
+    by_cases hc : 1 ≤ c
+    · simp [aStep,hc] at h
+      obtain ⟨rfl,rfl,rfl⟩ := h
+      simp [phaseNext,wt,wt_down,offset]
+    · simp [aStep,hc] at h
+  case N.Z =>
+    by_cases hc : 1 ≤ c
+    · simp [aStep,hc] at h
+      obtain ⟨rfl,rfl,rfl⟩ := h
+      simp [phaseNext,wt,wt_down,offset]
+    · simp [aStep,hc] at h
+  case H.A =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case H.B =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case Y.A =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case Y.B =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case Y.Z =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case X.A =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case X.B =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case N.A =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+  case N.B =>
+    simp [aStep] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [phaseNext,wt,wt_down,offset]
+
+theorem aScan_shape (ts os : List Token) (p q : Phase) (c d : Nat)
+    (h : aScan p c ts = some (q,d,os)) :
+    os.length = ts.length ∧ height os + offset p = height ts + offset q := by
+  induction ts generalizing os p q c d with
+  | nil =>
+    simp [aScan] at h
+    obtain ⟨rfl,rfl,rfl⟩ := h
+    simp [height]
+  | cons t ts ih =>
+    cases h₁ : aStep p c t with
+    | none => simp [aScan,h₁] at h
+    | some v =>
+      obtain ⟨p',c',o⟩ := v
+      cases h₂ : aScan p' c' ts with
+      | none => simp [aScan,h₁,h₂] at h
+      | some v =>
+        obtain ⟨q',d',os'⟩ := v
+        simp [aScan,h₁,h₂] at h
+        obtain ⟨rfl,rfl,rfl⟩ := h
+        obtain ⟨hl,hh⟩ := ih os' p' q' c' d' h₂
+        have hshape := (aStep_shape p p' c c' t o h₁).2
+        constructor
+        · simp [hl]
+        · simp only [height]
+          omega
+
+theorem aScan_split (xs ys os : List Token) (p q : Phase) (c d : Nat)
+    (h : aScan p c (xs ++ ys) = some (q,d,os)) :
+    ∃ p' c' pre post, aScan p c xs = some (p',c',pre) ∧
+        aScan p' c' ys = some (q,d,post) ∧ os = pre ++ post := by
+  induction xs generalizing p c os with
+  | nil =>
+    exact ⟨p,c,[],os,rfl,h,rfl⟩
+  | cons t ts ih =>
+    cases h₁ : aStep p c t with
+    | none => simp [aScan,h₁] at h
+    | some v =>
+      obtain ⟨p',c',o⟩ := v
+      cases h₂ : aScan p' c' (ts ++ ys) with
+      | none => simp [aScan,h₁,h₂] at h
+      | some v =>
+        obtain ⟨q',d',os'⟩ := v
+        simp [aScan,h₁,h₂] at h
+        obtain ⟨rfl,rfl,rfl⟩ := h
+        obtain ⟨p'',c'',pre,post,hp,hpost,hos⟩ := ih p' c' os' h₂
+        exact ⟨p'',c'',o::pre,post,by simp [aScan,h₁,hp],hpost,by simp [hos]⟩
+
+theorem height_append (xs ys : List Token) : height (xs ++ ys) = height xs + height ys := by
+  induction xs with
+  | nil => simp [height]
+  | cons t ts ih => simp [height,ih,Int.add_assoc]
+
+theorem nextCycle_shape (ts us : List Token) (h : nextCycle ts = some us) :
+    us.length = ts.length + 4 ∧ height us = height ts := by
+  unfold nextCycle at h
+  split at h
+  · rename_i os hs
+    have hu : os ++ [.B] = us := Option.some.inj h
+    have hs' := aScan_shape (ts ++ [.Z,.Z,.Z]) os .H .N 0 0 hs
+    rw [← hu]
+    constructor
+    · simp at hs' ⊢
+      omega
+    · rw [height_append] at hs' ⊢
+      simp [height,wt,offset] at hs' ⊢
+      omega
+  · contradiction
+
+theorem aScan_prefix_height (xs ys os : List Token) (p q : Phase) (c d : Nat)
+    (h : aScan p c (xs ++ ys) = some (q,d,os)) :
+    ∃ p', height (os.take xs.length) + offset p = height xs + offset p' := by
+  obtain ⟨p',c',pre,post,hp,hpost,hos⟩ := aScan_split xs ys os p q c d h
+  obtain ⟨hl,hh⟩ := aScan_shape xs pre p p' c c' hp
+  refine ⟨p',?_⟩
+  rw [hos,← hl,List.take_left]
+  exact hh
+
+def phaseScan : Phase → List Token → Phase
+  | p,[] => p
+  | p,t::ts => phaseScan (phaseNext p t) ts
+
+theorem synchronize (p : Phase) : phaseScan p [.B,.Z,.B,.Z] = .N := by
+  cases p <;> rfl
+
+#print axioms H117Extended.nextCycle_sound
+#print axioms H117Extended.nonhalt_of_cycle_invariant
+#print axioms H117Extended.aStep_shape
+#print axioms H117Extended.aScan_shape
+#print axioms H117Extended.nextCycle_shape
+#print axioms H117Extended.aScan_prefix_height
+#print axioms H117Extended.synchronize
+
 end H117Extended
