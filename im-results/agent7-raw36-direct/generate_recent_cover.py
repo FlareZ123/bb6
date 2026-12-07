@@ -23,6 +23,8 @@ def main():
     ap.add_argument('--extra',type=Path,action='append',default=[])
     ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--target',default='covered')
+    ap.add_argument('--d116-exact-residual',action='store_true',
+                    help='Require all D116 OPEN keys except the exact final A1 literal; emit an explicit conditional parent')
     ap.add_argument('--bound',type=int,default=0)
     ap.add_argument('--small',type=int,default=280)
     ap.add_argument('--shard',type=int,default=3000)
@@ -60,6 +62,14 @@ def main():
     a.out.mkdir(parents=True,exist_ok=True)
     (a.out/'missing.txt').write_text(''.join(t+'\n' for t in sorted(missing)))
     print('candidate evidence',len(ev),'unresolved',len(missing),'weighted bound',bound,flush=True)
-    generate_cover(g,ev,a.out,target,a.small,a.shard,index=a.index,bound=bound)
+    unresolved=None
+    if a.d116_exact_residual:
+        k='1RB---1RC1RE0RD1LD0LD1LE1RF0LE0RC0RA'
+        assert a.index==16 and a.target=='all'
+        assert norm(g['parent'])=='1RB---1RC---0RD---0LD1LE------------'
+        assert len(keys)==11864 and len(ev)==11863 and missing=={k}, (len(keys),len(ev),missing)
+        unresolved=(k,'D116A1RunTokens','BB6.Agent7D116A1RunTokens.table')
+        print('EXPLICIT CONDITIONAL premise (not an accepted proof):',k,flush=True)
+    generate_cover(g,ev,a.out,target,a.small,a.shard,index=a.index,bound=bound,unresolved=unresolved)
 
 if __name__=='__main__':main()
