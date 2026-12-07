@@ -1,0 +1,92 @@
+name: Raw133 F15 single interrupted subcut resume
+on: workflow_dispatch
+permissions:
+  contents: read
+  actions: read
+jobs:
+  missing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3,4,5,6]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_resume_ci.py missing ${{ matrix.group }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f15-resume-${{ matrix.group }}
+          path: /tmp/f15-out/
+  child18:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_resume_ci.py child 18
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f15-resumed-child-18
+          path: /tmp/f15-out/
+  child22:
+    needs: missing
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f15-resume-*
+          path: /tmp/f15-stage
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_resume_ci.py child 22
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f15-resumed-child-22
+          path: /tmp/f15-out/
+  parent:
+    needs: [child18,child22]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f15-resumed-child-*
+          path: /tmp/f15-stage
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          python3 im-results/agent30-raw133-0la-neighbor/f15_resume_ci.py parent
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw133-f15-closed
+          path: /tmp/f15-out/
