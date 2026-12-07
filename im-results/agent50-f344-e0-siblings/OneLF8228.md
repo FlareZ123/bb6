@@ -1,0 +1,29 @@
+# 8228: exact two-stack macro reduction and remaining obstruction
+
+Table `1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB` (D1 hole). At primitive step 5 the blank run is E([],11). In A, L excludes the scanned cell and R includes it; in E, L includes the scanned cell and R excludes it. All words are nearest-first. Each row is an exact prefix replacement, with arbitrary unchanged suffixes on both stacks. See OneLF8228.lean. The ten main identities compiled locally against the exact copied primitive zipper definitions. The explicit implicit-zero boundary cases are included for the original-source gate.
+
+| state | L prefix | R prefix | next | L replacement | R replacement | cost |
+|---|---|---|---|---|---|---:|
+|A|ε|111|A|010|ε|3|
+|A|ε|01|A|01|ε|2|
+|A|ε|10|E|ε|11|3|
+|A|ε|00|E|ε|11|5|
+|A|ε|110|E|0|11|6|
+|E|10|ε|E|ε|10|2|
+|E|0100|ε|E|ε|1111|8|
+|E|0101|ε|E|ε|1111|6|
+|E|00|ε|A|1|1|2|
+|E|011|ε|A|0|11|3|
+
+The only uncovered E prefix is 11, which is unsafe. The A prefix rules cover all possibilities with implicit zero padding. Arbitrary right strings are not safe: abstracting away the right stack permits a spurious left bad prefix via rules 8,0,4,8,2; thus left-only induction is insufficient. Small independent two-stack finite-state SAT/closure searches did not yield a certificate.
+
+## Partial return map, not a closed invariant
+
+At left-empty E homes, encode R as the positive lengths of one-runs separated by a single zero. Define U(a)=6a+1 and V(b)=6b+5. A derived return map for the case where a first V is encountered after U's is:
+
+    [5,U(a1),...,U(an),V(b),x,...]
+       -> [5,1,5^a1,...,1,5^an,1,5^b,x+6,...]
+
+Here 5^a denotes a list of a copies of the number 5, not exponentiation. The derivation uses A pushing X=010 for 111 and Y=01 for 01, followed by E removing pairs of X and producing a run of five ones separated by zero. The terminal sweep (no V before the last even run) needs separate analysis. Do not infer the full invariant from this map: arbitrary odd-run words can hit the hole.
+
+Observed exact macro homes include [5,1,1,1,13,12] -> [1,1,13,5,5,1,12] -> [7,13,5,5,1,12] -> [5,5,5,11,5,1,12], followed by repeated first-V reductions. A symbolic recurrence after that reduction gives [5,1^27,31,12], then three frontier returns give [5,5^10,11,5^4,1,12], then [5,1^64511,97,12]. These are leads, not a proof of the terminal case or never-halting. Useful next direction: prove the terminal transducer and a typed gap/run grammar akin to the completed 34324 invariant rather than continuing primitive simulations.

@@ -5,7 +5,7 @@ on:
       target:
         description: Exact one-hole symbolic proof to check
         type: choice
-        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914, 0LF944, 0LFPair, 0LFRecursion, 1LF27883, 1RAPair, 1LF3885, 1LF3882, 1RASweepPair, 1RA23450, 1RA257Pair, 1RA264Pair, 1RA34324]
+        options: [0RF33200, 0RD2273, 0RC19496, 0RB1624, 0RB1446, 1LA26093, 1LA17176, 1LA17181, 0LF5240, 0LF5271, 0LF13914, 0LF944, 0LFPair, 0LFRecursion, 1LF27883, 1RAPair, 1LF3885, 1LF3882, 1RASweepPair, 1RA23450, 1RA257Pair, 1RA264Pair, 1RA34324, 1LF8228Macros]
         default: 0RD2273
 permissions:
   contents: read
@@ -47,10 +47,12 @@ jobs:
             1RA257Pair) mod=OneRA257Pair ;;
             1RA264Pair) mod=OneRA264Pair ;;
             1RA34324) mod=OneRA34324 ;;
+            1LF8228Macros) mod=OneLF8228 ;;
             *) exit 2 ;;
           esac
           theorem="BB6.Agent50${mod}.never"
           if [[ "$mod" == ZeroLFPair ]]; then theorem="BB6.Agent50ZeroLFPair.rightPass"; fi
+          if [[ "$mod" == OneLF8228 ]]; then theorem="BB6.Agent50OneLF8228.rule9"; fi
           python tools/lean_compile_closure.py --workdir /tmp/a50-0rf --jobs 2 --manifest /tmp/a50-0rf-manifest.json --label "raw0-e0-$mod" --theorem "$theorem" "$d/$mod.lean" 2>&1 | tee /tmp/a50-0rf.log
           python im-results/agent4-raw109/audit_axioms.py /tmp/a50-0rf.log "$theorem"
       - uses: actions/upload-artifact@v4

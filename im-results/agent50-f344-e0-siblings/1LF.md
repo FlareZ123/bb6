@@ -20,3 +20,5 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 3882: [OneLF3882.lean](OneLF3882.lean) translates in the opposite direction. At primitive step 12,814 the blank run is A([],P++T). For arbitrary untouched right suffix R, 3,890 transitions send A([],P++R) to A([],P++B++R), with |P|=56, |B|=20, |T|=66. The entry is chunked into 13 literal equalities. Original-source Lean gate [47855299447](https://github.com/FlareZ123/bb6/actions/runs/47855299447) passed at commit c4f644cd9cdab799df611c383daf88175e1026d8, including exact dependency closure and standard-axiom audit. No whole-parent or global decrement yet. Next: finish 8228, consume all eight exact leaf proofs in the six-hole 1LF receiver.
 
 Exact partial receiver gate [47858803491](https://github.com/FlareZ123/bb6/actions/runs/47858803491) passed with seven of eight frozen hard leaves consumed. Only 8228 remains; this is not yet a full-parent theorem.
+
+8228 remains open. See [8228 exact macros and leads](OneLF8228.md), plus `OneLF8228.lean` for the ten arbitrary-tail macro identities. This is not a nonhalting certificate.
