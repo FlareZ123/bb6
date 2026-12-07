@@ -15,6 +15,12 @@ for f,h in c["tool_sha256"].items(): assert sha(tools/f) == h, f
 for module,_,_ in c["direct"].values(): assert (prior/(module+".lean")).is_file(), module
 spec = {
     "0RA": ("unresolved.json", 14413, {}),
+    "1LF": ("remaining_fresh.json", 14413, {
+        "8080": ("OneLF8080", "1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF"),
+        "10427": ("OneLF10427", "1RB0RC0LA---1LD0RE1LE1LC1LF0LD1RA1RF"),
+        "11529": ("OneLF11529", "1RB0RC0LA---1LD0RF1LE0LD1LF1RE1RA0LD"),
+        "27883": ("OneLF27883", "1RB0RC0LA---1LD0RF1LE0RA1LF0LD1RC0LE"),
+        "34119": ("OneLF34119", "1RB0RC0LA---1LD0RE1LE0RF1LF0LE1RD1RA")}),
     "0LF": ("remaining_fresh.json", 14413, {
         "944": ("ZeroLF944", "1RB0RC0LA0RB1LD---1LE1LB0LF1LA0RA0LD"),
         "5240": ("ZeroLF5240", "1RB0RC0LA0RA1LD0RB1LE---0LF1LB1LA0LD"),
@@ -60,7 +66,13 @@ late_specs = {
 late = late_specs.get(move, {})
 expected = {i: table for i, (module, table) in proofs.items()}
 expected.update({i: row[3] for i, row in late.items()})
-assert remaining == expected, remaining
+still_open = {
+    "3882": "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA",
+    "3885": "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC",
+    "8228": "1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB",
+} if move == "1LF" else {}
+assert set(expected).isdisjoint(still_open)
+assert remaining == {**expected, **still_open}, remaining
 for i, (module, table) in proofs.items():
     assert i not in c["direct"]
     c["direct"][i] = [module, "BB6.Agent50"+module+".never", table]
@@ -81,6 +93,14 @@ for i, (steps, expect_q, expect_a, table) in late.items():
 c["bound"] = bound
 cfg.write_text(json.dumps(c,indent=2)+"\n")
 out.mkdir(parents=True,exist_ok=True)
+if still_open:
+    # Preserve the exact accepted leaf bank, adding only literal-table proofs.
+    root=c["prefix"]+"SymbolicLeafBank"
+    (out/(root+".lean")).write_text("".join("import "+v[0]+"\n" for v in c["direct"].values())+"\n"+"\n".join("#print axioms "+v[1] for v in c["direct"].values())+"\n")
+    (out/"root.txt").write_text(root+"\n")
+    (data/"remaining_symbolic.json").write_text(json.dumps(still_open,indent=2)+"\n")
+    print("SYMBOLIC_PARTIAL",move,"new",sorted(proofs),"remaining",still_open,flush=True)
+    sys.exit(0)
 shutil.copyfile(here.parent/"agent50-f344-f1-onele"/"F1OneLEBase.lean",out/"F1OneLEBase.lean")
 subprocess.run([sys.executable,str(here.parent/"agent34-f344-f1rd"/"emit_late.py"),str(out),str(data),str(tools),str(cfg)],check=True)
 (out/"root.txt").write_text(c["prefix"]+"\n")
