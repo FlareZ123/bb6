@@ -194,7 +194,7 @@ theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
 open BB6.Agent13BlankDelay
 
 theorem weighted_codes : Cover (WeightedBound 0) table :=
-  Cover.leaf _ (fun m hm => weighted_never (never m hm))
+  Cover.leaf _ (fun m hm => weighted_never 0 m (never m hm))
 
 #print axioms never
 #print axioms weighted_codes
