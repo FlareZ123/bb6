@@ -1,4 +1,6 @@
 {
-  "run_id": "agent2-rng6-2026-12-06T19:50:27.072Z-middle-producer",
-  "claimed_at": "2026-12-06T19:50:27.072Z"
+  "run_id": "agent2-draw4-2026-12-07T03:40:43.979Z-f321-frontier",
+  "claimed_at": "2026-12-07T03:40:43.979Z",
+  "draw": 4,
+  "mode": "normal"
 }
