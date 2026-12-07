@@ -152,7 +152,7 @@ theorem jump_append (a b : Nat) (x y z : List Bool)
   | zero =>
     change x=y at hx
     subst x
-    exact hy
+    simpa only [Nat.zero_add] using hy
   | succ a ih =>
     obtain ⟨k,u,hu,hrest⟩ := hx
     rw [show (a+1)+b=a+b+1 by omega]
@@ -174,7 +174,7 @@ theorem safe_jump (a n : Nat) (x y : List Bool)
   | zero =>
     change x=y at h
     subst x
-    exact hs
+    simpa only [Nat.zero_add] using hs
   | succ a ih =>
     obtain ⟨k,u,hu,hrest⟩ := h
     have hh := safe_wrap_p k (a+n) u (ih u hrest)
