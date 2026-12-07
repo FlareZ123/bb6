@@ -30,7 +30,7 @@ theorem growth (k : Nat) : run0 table 948 (family k) = some (family (k+1)) := by
   simpa only [family,word,List.append_assoc,← List.append_assoc [true,true,true,true],he] using h
 theorem entry : run0 table 4166 ⟨0,[],[]⟩ = some (family 0) := by decide +kernel
 theorem never (m : Machine) (hm : compatible table m) : NeverHalts m :=
-  never_of_growth table family 4166 (fun _ => 948) entry (by decide) growth m hm
+  never_of_growth table family 4166 (fun _ => 948) entry (by intro k; decide) growth m hm
 #print axioms arbitraryTail
 #print axioms growth
 #print axioms entry
