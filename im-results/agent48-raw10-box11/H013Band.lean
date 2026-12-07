@@ -82,4 +82,54 @@ theorem shadowOK_e_high_band (s n : Nat) (y : Int)
 
 #print axioms shadowOK_e_high_band_oddpart
 #print axioms shadowOK_e_high_band
+
+/-- Mode-independent binary-tail safety. Two normalized phase bands
+suffice, with one signed-shadow reserve. No trailing-bit conditions
+or valuation bound are needed. -/
+theorem shadowOK_binary_bands (q : RecoveryMode) (s n : Nat) (y : Int)
+    (hn : 6≤n) (hs : 2<s)
+    (hb : s-2<2^(n-4) ∨ (2^n<8*(s-2) ∧ 20*(s-2)<3*2^n))
+    (hy : -(2:Int)^(n-4)≤y) (hy0 : y≤0) :
+    shadowOK (.stable q) (aExceptionBits s n) y := by
+  obtain ⟨j,rfl⟩ : ∃ j,n=j+6 := ⟨n-6,by omega⟩
+  rw [show j+6-4=j+2 by omega] at hb hy
+  have hp : (4:Nat)≤2^(j+2) := by
+    rw [Nat.pow_add]; have := Nat.two_pow_pos j; omega
+  have hP : (2:Nat)^(j+6)=16*2^(j+2) := by
+    rw [show j+6=j+2+4 by omega,Nat.pow_add]; simp; omega
+  have hs4 : s+1<2^(j+4) := by
+    rw [show j+4=j+2+2 by omega,Nat.pow_add]
+    simp
+    rcases hb with h|⟨h,h'⟩
+    · omega
+    · rw [hP] at h'; omega
+  have hq : (4:Int)≤2^(j+2) := by exact_mod_cast hp
+  have hQ : (2:Int)^(j+4)=4*2^(j+2) := by
+    rw [show j+4=j+2+2 by omega,Int.pow_add]; simp; omega
+  have hF : (2:Int)^(j+6)=16*2^(j+2) := by
+    rw [show j+6=j+2+4 by omega,Int.pow_add]; simp; omega
+  cases q with
+  | c0 =>
+    rw [show j+6=(j+3)+3 by omega]
+    exact shadowOK_c0_bits s (j+3) y hs4 (by rw [hQ]; omega) hy0
+  | e =>
+    rcases hb with h|⟨h,h'⟩
+    · rw [show j+6=(j+1)+5 by omega]
+      exact shadowOK_e_bits s (j+1) y hs h (by change -(2:Int)^(j+2)-2≤y; omega) hy0
+    · exact shadowOK_e_high_band s (j+6) y h h' (by rwa [show j+6-4=j+2 by omega]) hy0
+  | f =>
+    apply shadowOK_f_bits
+    · rw [Int.pow_succ,hF]; omega
+    · exact hy0
+  | f2 =>
+    rw [show j+6=(j+5)+1 by omega]
+    unfold shadowOK
+    rw [shadowFinish_f2_bits]
+    change shadowOK (.stable .f) (aExceptionBits (s/2) (j+5)) _
+    apply shadowOK_f_bits
+    · rw [hF]; split <;> omega
+    · split <;> omega
+
+#print axioms shadowOK_binary_bands
+
 end H013Separator
