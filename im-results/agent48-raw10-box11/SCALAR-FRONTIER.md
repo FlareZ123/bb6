@@ -84,8 +84,19 @@ All four new modules and StairLocal kernel-checked locally on Lean 4.36.0-rc2 wi
 
 Both modules checked locally on Lean 4.36.0-rc2 with standard axioms only. The existing CI source gate is extended. Prior rank modules passed full [CI 47863894728](https://github.com/FlareZ123/bb6/actions/runs/47863894728).
 
+## Exact word-only recurrence (2026-12-07, agent48)
+
+The following modules were locally compiled against the accepted scalar source with Lean 4.36.0-rc2 (standard foundational axioms only):
+
+- [H013PrefixSummary.lean](H013PrefixSummary.lean): exact mixed-prefix collapse into mode, natural carry and signed staircase. No need to bound the number of replay activations individually.
+- [H013PrefixTail.lean](H013PrefixTail.lean): exact F-tail saturation interval, including binary phase and signed deficit.
+- [H013NumericPrefix.lean](H013NumericPrefix.lean): exact numeric guarded counterpart preserves emitted tokens and failures.
+- [H013MarkerLedger.lean](H013MarkerLedger.lean): every successful stable epoch obeys (M'+g=M+1), where (M) counts pass and sealed markers and (g) counts charge events. Also (M'>0); for saturated input the next nominal exponent satisfies (e'+2M'=2M+4).
+- [H013FrozenPrefix.lean](H013FrozenPrefix.lean): a C0-fixed chronological prefix is governed by exponent/deficit arithmetic; positive final capacity suffices for all intermediate guards and identical output prefix.
+- [H013SharpTail.lean](H013SharpTail.lean): exact C0 first-zero and E odd-part saturation conditions.
+- [H013OutputShadow.lean](H013OutputShadow.lean): `wordEpoch` emits the next token word and width increment by tracking only signed shadow error, with no nominal bottom capacity. `stableEpoch_word` lifts zero-error output to a successful saturated-ranked source epoch.
+- [H013WordSeed.lean](H013WordSeed.lean): explicit authentic seed `wordSeed` reached after 49 scalar steps from the earlier late root, including the intervening dormant episode. Its size is 16, width 11, and it is saturated-ranked. `wordStep` takes only tokens and exponent and returns the next tokens and exponent (2(M+2-M')) when the output shadow is zero and terminal control is safe. `word_invariant_no_halt` and `word_total_no_halt` lift an invariant or totality of this map to original-machine nonhalting.
+
 ## Specific open mathematical task
 
-Prove an inductive root-epoch invariant starting from the authenticated late root (or a further kernel-checked concrete root). For a saturatedRanked stable root v, it now suffices to propagate safe terminal control and epochStair.maxInput(0)=0. The jump and next-root rank bounds are automatic. The remaining work is to derive a bound on the signed shadow and to propagate a terminal-control condition on the actual token signature; no need to evaluate adjacent large target thresholds or redo source tape mechanics. Use control carry macros and mixed-prefix phase bounds. Retain the output token word, not just its topology or signed weight. A scalar guard failure is only an obstruction to this proof, not a primitive halt.
-
-Previous finite exploration suggested that after initial exceptions, roots have actual capacity equal to nominal power of two, fresh reserve size-1, and rank zero. None of these is an induction. The old arbitrary-root reserve invariant is insufficient (counterexamples exist); target the authentic orbit. For any intervening dormant roots use the full root evaluator rather than silently assuming the stable criterion applies. No H013 Cover or global BB(6) decrement is claimed.
+Prove `∀ n, (wordRun n wordSeed).isSome` (or an inductive invariant implying it). This is now a width-independent word recurrence with an authenticated seed, not a conjectured numerical approximation. A partial failure of this map remains a failure of this saturated-root proof strategy, not an original-machine halt. The frozen chronological prefix and exact marker ledger may support a bounded-fringe or weighted-phase argument; no global bound on fringe or marker count has been proved. H013 has not been decided, and no global Cover decrement or BB(6) value is claimed.
