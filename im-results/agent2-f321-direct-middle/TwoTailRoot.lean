@@ -37,7 +37,7 @@ theorem two_tail_root {k A c T e h r : Nat}
     have hshape := root_one_shape hr.2 hc (by omega)
     have hA8 : A%8=0 := by
       rcases hshape with hz | heq
-      · exact hz
+      · omega
       · have hr' : ShiftRoot A 1 := by rw [←hc]; exact hr
         have he := root_equal_only_mod12 hr' hlarge (by omega)
         omega
