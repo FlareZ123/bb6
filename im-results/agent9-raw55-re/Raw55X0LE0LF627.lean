@@ -180,7 +180,6 @@ theorem scan_sound (w : List Bool) (p : Nat) (v L : List Bool)
 
 theorem seed : run0 table 13 ⟨0,[],[]⟩ = some (A [true] [true,false,false,true]) := by rfl
 
-#print axioms scan_sound
 
 
 structure DFA where
