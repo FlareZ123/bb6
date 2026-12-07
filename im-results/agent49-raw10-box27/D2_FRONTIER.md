@@ -11,7 +11,7 @@ Build `first_query_census.cpp` with g++ -O3 -std=c++17. Run `./census 2 3 1 3 4 
 | 1 | 49551 | 9627 | 36745 | 1197 | Complete candidate |
 | 3 | 64226 | 12843 | 47204 | 1610 | Complete candidate |
 | 4 | 132701 | 34006 | 86466 | 6921 | Complete candidate |
-| 6 | 54376 | 10521 | 39387 | 2293 | Seven difficult rows left |
+| 6 | 54376 | 10521 | 39387 | 2293 | Five open; two new inductive proof candidates |
 | 8 | 62101 | 13936 | 42299 | 3382 | Complete candidate |
 | 12 | 46226 | 7582 | 36562 | 233 | Complete candidate |
 | 13 | 29426 | 5587 | 22403 | 259 | Complete candidate |
@@ -25,7 +25,7 @@ All 38,522 initial timeout rows were tested with the baseline two-stack FAR pool
 
 ## Residual rows
 
-These eight rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
+These six rows are still open under the current *diagnostic* search. They have not been proved to run forever, and a long simulation is not such a proof.
 
 ```
 8,3,11,18,13,13,2,23,4,18,1,0
@@ -34,11 +34,13 @@ These eight rows are still open under the current *diagnostic* search. They have
 8,21,11,6,13,13,2,19,3,7,17,0
 8,23,11,6,13,13,2,19,3,5,17,0
 8,21,11,6,13,13,2,20,3,8,19,0
-8,3,11,6,13,13,2,23,3,12,19,0
-8,3,11,6,13,13,2,23,4,12,19,0
 ```
 
-All eight remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these eight; do not simply repeat them.
+All six remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these eight; do not simply repeat them.
+
+## D2/6: alternating-block return invariant (two literals, Lean candidate)
+
+For the two rows `[8,3,11,6,13,13,2,23,e,12,19,0]` with e=3 or 4, the state-A family has arbitrary left stack L and right stack 111·1^n·(01)^m, n,m≥0 (nearest first, left includes scanned cell). It is reached in 11 or 13 live steps from blank, with L empty, n=0, m=1. On A1 one move removes the left head and increments n. On A0 (including empty L) the exact B sweep moves through n ones, writing zeros. A and D sweeps transfer m alternating pairs through the left stack and back. The next state-A configuration is of the same family with n'=0, m'=m+1 and a new arbitrary left stack. All boundary atoms avoid F1, the sole halt instruction. The inductive invariant is over all n,m and all left tails, not a finite-prefix observation. See Box27D02V06AlternatingCounter.lean for a source-level formalization, integrated in the known bank. Its compiler gate remains pending; do not count these two as source-accepted yet.
 
 ## D2/20: new complete computational candidate using a return-language monoid
 

@@ -156,6 +156,7 @@ COUNTER16V17_ROWS=(
 )
 def initial_known_rows(d,v):
     known=KNOWN_ROWS
+    if (d,v)==(2,6):known=(*known,(8,3,11,6,13,13,2,23,3,12,19,0),(8,3,11,6,13,13,2,23,4,12,19,0))
     if (d,v)==(12,17):
         from generate_sweep_bank import ROWS
         known=(*known,*(x for row in ROWS for x in (row,ef_conjugate(row))))
