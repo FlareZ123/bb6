@@ -5,7 +5,7 @@ on:
     inputs:
       groups:
         type: string
-        default: '[0,1,2,3,4,5,6,7,8,9,10]'
+        default: '[0,1,2,3,4,5,6,7,8,9,10,11]'
         description: JSON group IDs; reuse already accepted unchanged groups
       source_ref:
         type: string
@@ -49,8 +49,16 @@ jobs:
           cd "$w"
           export LEAN_PATH=.:deps
           lean -o SweepPumping.olean SweepPumping.lean
-          lean -o Raw30OneREOneLAR33.olean Raw30OneREOneLAR33.lean
-          if [[ "$GROUP" == 0 ]]; then
+          if [[ "$GROUP" == 11 ]]; then
+            lean -o Raw45PadZipper.olean Raw45PadZipper.lean
+            mkdir -p r60-proof
+            gh api repos/FlareZ123/bb6/actions/artifacts/16071679376/zip > r60-proof.zip
+            echo '226ab4fc1cf7ad2745ba289c6317bb406aa23c0f03122e061a31dab19ad6f2df  r60-proof.zip' | sha256sum -c -
+            unzip -q r60-proof.zip -d r60-proof
+            cmp r60-proof/Raw30OneREOneLAR60.lean "$GITHUB_WORKSPACE/$d/Raw30OneREOneLAR60.lean"
+            cp r60-proof/Raw30OneREOneLAR60.olean .
+          elif [[ "$GROUP" == 0 ]]; then
+            lean -o Raw30OneREOneLAR33.olean Raw30OneREOneLAR33.lean
             lean -o Raw45PadZipper.olean Raw45PadZipper.lean
             for mod in Counter R25 R40 R41 R67 R95; do
               lean -o "Raw30OneREOneLA$mod.olean" "Raw30OneREOneLA$mod.lean"
