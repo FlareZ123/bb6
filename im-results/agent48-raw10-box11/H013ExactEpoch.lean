@@ -125,6 +125,95 @@ theorem stableEpoch_iff (v : NetView) :
       obtain ⟨r,hr⟩ := (rootViewClose_stable_iff u).2 (hproj ▸ hmode)
       exact ⟨r,by change (finishRecovery w v.epochTokens).bind rootViewClose=some (.stable .f r); simp [he,hr]⟩
 
+
+/-- Credit needed before closing to obtain a stable root of size at
+least a. F closes with a doubler, F2 with a zero-width seal. -/
+def ControlView.closeNeed (v : ControlView) (a : Nat) : Option Nat :=
+  match v with
+  | .stable .f => some (4*a-3)
+  | .stable .f2 => some (2*a-1)
+  | _ => none
+
+theorem ControlView.closeNeed_pos {v : ControlView} {a b : Nat}
+    (ha : 0<a) (h : v.closeNeed a=some b) : 0<b := by
+  cases v with
+  | stable q => cases q <;> simp [ControlView.closeNeed] at h <;> omega
+  | dormant v odd => simp [ControlView.closeNeed] at h
+
+theorem rootViewClose_target_iff (v : RecoveryView) (a : Nat) (ha : 0<a) :
+    (∃ r, rootViewClose v=some (.stable .f r) ∧ a≤r.size) ↔
+      ∃ b, v.control.closeNeed a=some b ∧ b≤v.mainCredit := by
+  cases v with
+  | stable q v =>
+    cases q with
+    | c0 => simp [rootViewClose,RecoveryView.control,ControlView.closeNeed]
+    | e => simp [rootViewClose,RecoveryView.control,ControlView.closeNeed,initialDormant]
+    | f =>
+      simp [rootViewClose,RecoveryView.control,ControlView.closeNeed,RecoveryView.mainCredit,NetView.push]
+      have H := v.credit_ge_size_iff (show 0<2*a-1 by omega)
+      omega
+    | f2 =>
+      simp [rootViewClose,RecoveryView.control,ControlView.closeNeed,RecoveryView.mainCredit,NetView.push]
+      have H := v.credit_ge_size_iff ha
+      omega
+  | dormant v => simp [rootViewClose,RecoveryView.control,ControlView.closeNeed]
+
+/-- Every positive stable output-size target is decidable by a single
+backward threshold, with no simulation of the main register needed. -/
+theorem stableEpoch_target_iff (v : NetView) (a : Nat) (ha : 0<a) :
+    (∃ r, scalarEpoch (.stable .f v)=some (.stable .f r) ∧ a≤r.size) ↔
+      ∃ b, (controlFinish (.stable .c0) v.epochTokens).closeNeed a=some b ∧
+        exactNeed (.stable .c0) v.epochTokens b≤2^(v.width+1) := by
+  let w : RecoveryView := .stable .c0 ⟨[],2^v.width,v.width+1⟩
+  have hw : w.mainCredit=2^(v.width+1) := by
+    simp [w,RecoveryView.mainCredit,NetView.credit,NetView.headDebt,Nat.pow_succ,Nat.mul_comm]
+  have hx : w.exactControl=.stable .c0 := rfl
+  have hc : w.control=.stable .c0 := rfl
+  constructor
+  · rintro ⟨r,hr,ha'⟩
+    change (finishRecovery w v.epochTokens).bind rootViewClose=some (.stable .f r) at hr
+    cases he : finishRecovery w v.epochTokens with
+    | none => simp [he] at hr
+    | some u =>
+      have hclose : rootViewClose u=some (.stable .f r) := by simpa [he] using hr
+      obtain ⟨b,hb,hc'⟩ := (rootViewClose_target_iff u a ha).1 ⟨r,hclose,ha'⟩
+      have hproj := finishRecovery_control he
+      rw [hc] at hproj
+      refine ⟨b,by rw [hproj]; exact hb,?_⟩
+      have H := (finishRecovery_exactNeed w v.epochTokens (ControlView.closeNeed_pos ha hb)).1 ⟨u,he,hc'⟩
+      simpa only [hx,hw] using H
+  · rintro ⟨b,hb,hneed⟩
+    have hp := ControlView.closeNeed_pos ha hb
+    obtain ⟨u,he,hc'⟩ := (finishRecovery_exactNeed w v.epochTokens hp).2 (by simpa only [hx,hw] using hneed)
+    have hproj := finishRecovery_control he
+    rw [hc] at hproj
+    obtain ⟨r,hr,ha'⟩ := (rootViewClose_target_iff u a ha).2 ⟨b,by rwa [← hproj],hc'⟩
+    exact ⟨r,by change (finishRecovery w v.epochTokens).bind rootViewClose=some (.stable .f r); simp [he,hr],ha'⟩
+
+/-- Exact stable successor size, expressed as adjacent threshold tests.
+In particular, testing the nominal power-of-four target is now
+necessary and sufficient, not merely a sufficient reserve estimate. -/
+theorem stableEpoch_size_iff (v : NetView) (a : Nat) (ha : 0<a) :
+    (∃ r, scalarEpoch (.stable .f v)=some (.stable .f r) ∧ a=r.size) ↔
+      (∃ b, (controlFinish (.stable .c0) v.epochTokens).closeNeed a=some b ∧
+        exactNeed (.stable .c0) v.epochTokens b≤2^(v.width+1)) ∧
+      ¬ (∃ b, (controlFinish (.stable .c0) v.epochTokens).closeNeed (a+1)=some b ∧
+        exactNeed (.stable .c0) v.epochTokens b≤2^(v.width+1)) := by
+  rw [← stableEpoch_target_iff v a ha,← stableEpoch_target_iff v (a+1) (by omega)]
+  constructor
+  · rintro ⟨r,hr,he⟩
+    refine ⟨⟨r,hr,by omega⟩,?_⟩
+    rintro ⟨u,hu,hu'⟩
+    rw [hr] at hu
+    cases hu
+    omega
+  · rintro ⟨⟨r,hr,hge⟩,hn⟩
+    have hlt : ¬ a+1≤r.size := fun h => hn ⟨r,hr,h⟩
+    exact ⟨r,hr,by omega⟩
+
+#print axioms stableEpoch_target_iff
+#print axioms stableEpoch_size_iff
+
 #print axioms finishRecovery_isSome_iff
 #print axioms stableEpoch_iff
 end H013Separator
