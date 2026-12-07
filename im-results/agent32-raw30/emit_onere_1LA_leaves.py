@@ -59,7 +59,10 @@ def finish(r,s):
 def manual_emit(r):
     mod,ns,kind=manual[r["i"]]
     s=start(r,[mod,"SparseBlankDelay"])
-    s += [f"theorem eq_table : table = {ns}.table := rfl",
+    s += [f"theorem eq_table : table = {ns}.table := by",
+          "  funext s", "  rcases s with ⟨q,b⟩",
+          "  have hq : q=0 ∨ q=1 ∨ q=2 ∨ q=3 ∨ q=4 ∨ q=5 := by omega",
+          "  rcases hq with rfl|rfl|rfl|rfl|rfl|rfl <;> cases b <;> rfl",
           "theorem safe (m : Machine) (hm : compatible table m) : WeightedBound 24000000 m := by",
           "  rw [eq_table] at hm"]
     if kind=="safe":s += [f"  exact {ns}.safe m hm"]
