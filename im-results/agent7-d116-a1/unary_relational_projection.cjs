@@ -6,6 +6,25 @@ const I=require("./unary_ice.cjs"),P=require("./unary_projection.cjs"),rules=I.r
 const modes="AEX",alphabet=side=>side==="L"?"#bl":"$rc";
 const key=(m,l,r)=>m+"|"+l+"|"+r;
 function initial(){return {L:P.unrestricted("L"),R:P.unrestricted("R"),C:new Set([...modes].map(m=>key(m,0,0)))}}
+// Initial source-accepted pre-gateway envelope. X is unrestricted except
+// for the unary stack shape. All genuine first-gateway paths stay inside.
+function initialGuarded(){
+ const G=require("./unary_gate_ice.cjs");
+ function make(side){const chars=alphabet(side),A=G.product(new Set([chars[0]]),side),go=[];
+  for(let i=0;i<A.nodes.length;i++)go.push([...chars].map(a=>A.read(i,a)));
+  return {D:{chars,go,start:A.start},A};
+ }
+ const l=make("L"),r=make("R"),C=new Set(),L=l.D,R=r.D;
+ for(const p of P.ctx(L))for(const q of P.ctx(R)){
+  const h=l.A.nodes[p][1],v=r.A.rsum(q);
+  if(h===7||h===8||v<0)continue;
+  C.add(key("X",p,q));
+  if(!G.valid.has(v))continue;
+  if([1,3,6].includes(h)&&(G.head[v]!==2||h===3))C.add(key("A",p,q));
+  if(h!==0&&G.head[v]!==2&&(!G.p10.has(v)||h===3))C.add(key("E",p,q));
+ }
+ return {L,R,C};
+}
 function build(side,S){
  const D=S[side],O=S[side==="L"?"R":"L"],C=S.C,chars=D.chars;
  const ctxD=P.ctx(D),ctxO=P.ctx(O),ctrl=[],ids=new Map(),edges=[],syms=[],si=new Map();
@@ -89,7 +108,7 @@ function run({maxRounds=20,maxMs=20000,maxDfa=30000,startState=null}={}){
  }
  return {status:"LIMIT_ROUNDS",rows,S};
 }
-module.exports={initial,build,post,minimize,gate,run};
+module.exports={initial,initialGuarded,build,post,minimize,gate,run};
 if(require.main===module){
  const [maxRounds=20,maxMs=60000,maxDfa=30000]=process.argv.slice(2).map(Number);
  const s=run({maxRounds,maxMs,maxDfa});console.log(JSON.stringify({...s,S:undefined},null,2));
