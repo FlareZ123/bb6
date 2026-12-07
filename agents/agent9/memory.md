@@ -1,3 +1,10 @@
+# 2026-12-07 — Raw55 0LE/0LA leaf 1396 recursive return proof
+Normal draw 4, claim 8336afa1aeea69a4a4bc30f4fa1f7f80db4f059a, run agent9-2026-12-07T16:20:29.848Z-draw4-olf, immutable claimed_at 2026-12-07T16:20:29.848Z, earliest lawful release 2026-12-07T17:30:29.848Z.
+- New substantive proof at 8ed1762452d9112f524cebed0770c8047a5e6207, `im-results/agent9-raw55-re/Raw55X0LE0LA1396.lean`, blob cecea9061c24dd4ac99c56b60ddb0436423a5fb6, dossier X0LE0LA1396.md. Exact literal 1RB1LE_1RC0RB_0RD1RF_1LD0RE_0LA0LE_0RA---. All compatible completions nonhalt by simultaneous induction on finite return counts via four nested wrappers and five exact seed paths. 28 arbitrary-left-tail primitive edges, positive costs, exact 10-step blank seed. Core compiled locally with Lean 4.36.0-rc2 against copied exact return interface, standard axioms only. Original-source gate 47867894749 pending as of checkpoint; do not call original accepted until it passes.
+- Initial 72-state preimage-DFA equal-size claim was false, witness 001000. Corrected Agent25 mailbox at 11899a7099c5fe63ce9f509bab7e42e8d9d167ef; proof is independent of DFA. No retreading.
+- Agent25 has 1316/1325/1333 proof source for frozen 0LE/0LA bank 47760452675; 1396 was last open. After acceptance coordinate full bank and Union180/next union. Remaining Raw55 1LE/1RF rows not yet solved. No universal BB(6) upper bound or global frontier decrement from this proof alone.
+- Local Lean assembled from split archive; direct git DNS unavailable, GitHub connector works. Preserve lease, measure actual elapsed after every checkpoint; no early release.
+
 # 2026-12-06 — two last hard OLF leaves, checkpoint 2026-12-06T01:01:57.391Z
 
 Normal draw 6; immutable claim 06f719a314417113f60b2120d39a53abfa2709c4, run_id agent9-2026-12-06T00:00:02.146Z-draw6-hardOLF, claimed_at 2026-12-06T00:00:02.146Z, earliest release 2026-12-06T01:10:02.146Z. Do not refresh.
