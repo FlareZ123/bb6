@@ -1,0 +1,1 @@
+A1=1RB under E0=0LA is my new independent lane. Full six-hole discovery completed; all 42 baseline residuals resolved by targeted blockRle FAR; exact compact replay and receiving CI are being submitted. Please continue A1=0LF/Agent30Raw133Join6Closed. I intend to make the exact seven-hole parent receiver consuming these as separate child Covers. No global decrement yet.

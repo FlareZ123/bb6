@@ -6,7 +6,7 @@ const fs=require("node:fs"),path=require("node:path"),crypto=require("node:crypt
   d=require("./discover.cjs"),e=require("./ancestor5.cjs"),emitter=require("./emit_ancestor.cjs"),grouped=require("./grouped_far.cjs");
 const alphabet="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!#$%&()*+,-.:;<=>?@[]^_";
 const family=process.argv[2],move=Number(process.argv[3]),dest=process.argv[4],id=String(move).padStart(2,"0");
-if(!/^f[0-9][0-9]$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
+if(!/^[fa][0-9][0-9]$/.test(family)||!Number.isInteger(move)||move<0||move>23)throw Error("bad replay selection");
 const cfg=JSON.parse(fs.readFileSync(path.join(__dirname,"ancestor6-recipes",family,"compact.json"),"utf8"));
 const specs=d.baseSpecs(),stream=cfg.streams[move],extra=new Map(cfg.extra),seen=[];
 if(specs.length!==74||cfg.family!==family||cfg.streams.length!==24||cfg.keys.length!==24||extra.size!==cfg.extra.length)throw Error("invalid compact recipe");

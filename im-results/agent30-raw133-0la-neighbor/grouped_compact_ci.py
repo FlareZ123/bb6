@@ -64,7 +64,7 @@ def parent(src,inputs,merged,out):
     suffix=".cover_of_remaining" if cfg["remaining"] else ".cover"
     data=g.compile_sources([HERE/f"Agent10Raw133{tag}.lean"],out,[src/m for m in g.IDS],base.bundle(merged),list(dict.fromkeys(x for m in g.IDS for x in provenance(family,m))),[namespace+".children",namespace+suffix],jobs=2)
     assert {p["branches"][m]["root"] for m in g.IDS}<=set(data["precompiled_core"]["reused_modules"])
-    print("FIVE-HOLE COVER",family,"RESIDUALS",len(cfg["remaining"]))
+    print("EXACT SIBLING COVER",family,"RESIDUALS",len(cfg["remaining"]))
 if __name__=="__main__":
     cmd=sys.argv[1]
     if cmd=="plan":plan(sys.argv[2],*(Path(x) for x in sys.argv[3:]))
