@@ -27,6 +27,17 @@ function blockRle(width,runs,cap,mod){
  return [[0,0,[]],([k,v,rs],b)=>{if(!k&&!rs.length&&!v&&!b)return [0,0,[]];let a=2*v+b;if(k+1<width)return [k+1,a,rs];if(rs.length&&rs[0][0]===a){let j=rs[0][1];return [0,0,[[a,j<cap+mod-1?j+1:cap],...rs.slice(1)]]}return [0,0,[[a,1],...rs.slice(0,runs-1)]]},JSON.stringify]
 }
 
+// Explicit asymmetric push tables are untrusted descriptors; the emitted
+// FAR certificate is independently validated by FARReuse.lean.
+function explicitPair(dl,dr){
+ const asym=[dl,dr].map(tab=>{
+  if(!Array.isArray(tab)||tab.length<2||tab.length%2||
+    tab.some(x=>!Number.isInteger(x)||x<0||x>=tab.length/2))throw Error("bad explicit DFA");
+  return [0,(s,b)=>tab[2*s+b],x=>x];
+ });
+ return {asym};
+}
+
 function learn(p,desc,limit=20000){
  const ds=desc.asym??[desc,desc],tab=ds.map(z=>[z[0]]),ids=ds.map(z=>new Map([[z[2](z[0]),0]])),D=[[],[]],edges=[[[[0,0]]],[[[0,0]]]],wait=[[[]],[[]]];
  const todo=[[0,0,0,0]],seen=new Set([0]);let failure=false,capped=false;
@@ -53,4 +64,4 @@ function enumerate(limit=10000){const root=parse("1RB0LF1RC1RA0RD0RB1LE---0LA---
  return {tree:visit(root),stats,maxQuery,open}
 }
 
-module.exports={parse,show,scan,gram,rle,blockRle,learn,baseSpecs,extraSpecs,far,enumerate};
+module.exports={parse,show,scan,gram,rle,blockRle,explicitPair,learn,baseSpecs,extraSpecs,far,enumerate};

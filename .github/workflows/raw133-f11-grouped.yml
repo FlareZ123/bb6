@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [repair, full, f01, f03, f21, f23, f08, f09, f10, f14, f15, f16, f17, f19, f20, f22, a19]
+        options: [repair, full, f01, f03, f21, f23, f08, f09, f10, f14, f15, f16, f17, f19, f20, f22, a19, a07, a08]
         default: repair
 permissions:
   contents: read
@@ -71,7 +71,7 @@ jobs:
             python "$NEIGHBOR/grouped_${FAMILY}_ci.py" plan /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
           elif [[ "$FAMILY" == f23 ]]; then
             python "$NEIGHBOR/grouped_f23_ci.py" plan /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
-          elif [[ "$FAMILY" == a19 || "$FAMILY" == f08 || "$FAMILY" == f10 || "$FAMILY" == f15 || "$FAMILY" == f16 || "$FAMILY" == f17 || "$FAMILY" == f19 ]]; then
+          elif [[ "$FAMILY" == a19 || "$FAMILY" == a07 || "$FAMILY" == a08 || "$FAMILY" == f08 || "$FAMILY" == f10 || "$FAMILY" == f15 || "$FAMILY" == f16 || "$FAMILY" == f17 || "$FAMILY" == f19 ]]; then
             python "$NEIGHBOR/grouped_compact_ci.py" plan "$FAMILY" /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"
           else
             python "$NEIGHBOR/grouped_ci.py" plan "$FAMILY" /tmp/grouped-src /tmp/grouped-core /tmp/grouped-prior "$GITHUB_OUTPUT"

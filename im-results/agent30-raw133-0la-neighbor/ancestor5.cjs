@@ -82,7 +82,7 @@ function buildBranch(d,x,opts={},previous=null){
   if(!Number.isInteger(x)||x<0||x>=24)throw Error("bad move");
   const rootLiteral=opts.root??ROOT, root=d.parse(rootLiteral), target=opts.target??TARGET, recipe={}, used=new Set(), far=[], open=[], residual=[], stats={};
   const replay=previous!==null, fallback=opts.fallback??LONG, limit=opts.limit??LIMIT;
-  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,phaseBlocks,modGram,positioned,xorRle:(...args)=>xorRle(d,...args),modStack:(...args)=>modStack(d,...args)};
+  const desc={gram:d.gram,rle:d.rle,blockRle:d.blockRle,explicitPair:d.explicitPair,phaseBlocks,modGram,positioned,xorRle:(...args)=>xorRle(d,...args),modStack:(...args)=>modStack(d,...args)};
   desc.asym=(a,b)=>({asym:[desc[a[0]](...a.slice(1)),desc[b[0]](...b.slice(1))]});
   const base=d.baseSpecs(), extra=d.extraSpecs().slice(0,opts.extraSpecCount), phases=phaseSpecs();
   let maxQuery=0, maxStates=0, longScans=0;
