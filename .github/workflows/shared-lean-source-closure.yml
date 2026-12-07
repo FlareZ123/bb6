@@ -35,7 +35,7 @@ on:
       preparation_profile:
         description: "Optional deterministic source preparation for an existing family consumer"
         type: choice
-        options: ["none", "raw133-one-rf-macro", "raw133-e0re1rf-runblock", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-a0rd-parent", "raw40-a1lb-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw36-d104", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108", "g16-counted-rules"]
+        options: ["none", "raw134-primitive-late", "raw133-one-rf-macro", "raw133-e0re1rf-runblock", "f412-f1-tree", "f412-f1-join", "f412-source-closure", "coverage-generators", "raw40-a0la", "raw40-a0la-complete", "raw40-a0rc-parent", "raw40-a0rd-parent", "raw40-a1lb-parent", "raw40-ten-family", "raw40-round4", "raw40-round5", "raw40-a1lc-enumerate", "raw40-a1lc-child", "raw40-a1lc-parent", "raw40-e0-child", "raw40-e1-child", "raw40-e0-manifest", "q0151-macro", "raw10-i-stream", "raw36-d112", "raw36-d112-child", "raw36-d112-join", "raw36-d104-run-grammar", "raw36-d104", "raw46-onelb-full", "raw46-root-after1lb", "raw132-rfle-1la", "raw132-rfle-1la-recover", "raw132-rfle-1lf", "raw132-branch", "raw46-after1lb0rb", "raw46-after1lb0rb0ra", "raw46-after1lb0rb0ra1rb0re1ra", "raw46-after1lb0rb0ra1rb0re1ra1la", "raw44-b10ra-sparse", "raw44-b10ra-child", "raw44-b10ra-parent", "raw44-b10lb-parent", "d-four-root-total-replay", "d-four-root-a108", "g16-counted-rules"]
         default: "none"
       raw40_child:
         description: "Raw40 A1=0LA C1 source-child selection when preparation_profile=raw40-a0la"
@@ -898,6 +898,11 @@ jobs:
           test -s im-results/agent10-tnf-multipump/Raw70Data.lean
           test -s im-results/agent10-tnf-multipump/Raw80Data.lean
           test -s im-results/agent10-tnf-multipump/Raw86Data.lean
+      - name: Generate exact Raw134 primitive late-query modules
+        if: ${{ inputs.preparation_profile == 'raw134-primitive-late' }}
+        run: |
+          set -euo pipefail
+          python3 im-results/agent1-multiparent-cut/generate_raw134_primitive_late.py im-results/agent1-multiparent-cut/generated-primitive-late
       - name: Install pinned Lean 4.36.0-rc2
         run: |
           set -euo pipefail
