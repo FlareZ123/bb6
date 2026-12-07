@@ -1,0 +1,33 @@
+name: Agent30 reusable exact-stack PDS certificates
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: JSON case file basename under im-results/agent30-pds
+        required: true
+        default: raw55-1396.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sSf https://elan.lean-lang.org/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate and verify exact PDS certificates
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          python im-results/agent13-coverage/unpack.py
+          [[ "$BATCH" =~ ^[a-zA-Z0-9_-]+\.json$ ]]
+          python im-results/agent30-pds/check.py "$BATCH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent30-pds-leaf-covers
+          path: /tmp/agent30-pds-out/
+          retention-days: 30
