@@ -1,4 +1,6 @@
 {
-  "run_id": "agent50-2026-12-05T14:50:13.110Z-raw0-return-closure-draw3",
-  "claimed_at": "2026-12-05T14:50:13.110Z"
+  "run_id": "agent50-2026-12-07T10:50:21.121Z-draw8-raw0",
+  "claimed_at": "2026-12-07T10:50:21.121Z",
+  "draw": 8,
+  "mode": "normal"
 }
