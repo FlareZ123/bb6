@@ -451,6 +451,15 @@ jobs:
             # The Raw46 0LE/1LA runs ended with runner shutdown under four-way
             # compilation; two workers leave more headroom for large modules.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 "$ROOT" | tee /tmp/a46-raw13.log
+          elif [ "$TARGET" = multiParentCut ] && [ "$PARENT" = raw134rf_1ld ]; then
+            # LD bank uses the specializations generated from the Agent13 implementation.
+            python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 \
+              --override BlockMacro1=im-results/agent13-block-far/BlockMacro1.lean \
+              --override BlockFAR1=im-results/agent13-block-far/BlockFAR1.lean \
+              --override BlockMacro2=im-results/agent13-block-far/BlockMacro2.lean \
+              --override BlockFAR2=im-results/agent13-block-far/BlockFAR2.lean \
+              --override BlockMacro4=im-results/agent13-block-far/BlockMacro4.lean \
+              --override BlockFAR4=im-results/agent13-block-far/BlockFAR4.lean "$ROOT" | tee /tmp/a46-raw13.log
           elif [ "$TARGET" = multiParentCut ] && [ "$PARENT" = raw133_0rd_1rf ]; then
             # This generated Raw133 macro/cut closure is large; keep CPU headroom for the runner agent.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 "$ROOT" | tee /tmp/a46-raw13.log
