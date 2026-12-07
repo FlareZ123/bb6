@@ -41,14 +41,14 @@ jobs:
           unzip -q "$w/deps.zip" -d "$w/deps"
           cp im-results/agent31-three-hole-tnf/SweepPumping.lean "$w/"
           cp im-results/agent24-raw45/Raw45PadZipper.lean "$w/"
-          cp "$d/"Raw30OneREOneLA{Counter,R25,R33,R41,R67,R95,LateCore}.lean "$d/emit_onere_1LA_leaves.py" "$d/discovery-onere-47467721478/1LA.json" "$w/"
+          cp "$d/"Raw30OneREOneLA{Counter,R25,R33,R40,R41,R67,R95,LateCore}.lean "$d/emit_onere_1LA_leaves.py" "$d/discovery-onere-47467721478/1LA.json" "$w/"
           cd "$w"
           export LEAN_PATH=.:deps
           lean -o SweepPumping.olean SweepPumping.lean
           lean -o Raw30OneREOneLAR33.olean Raw30OneREOneLAR33.lean
           if [[ "$GROUP" == 0 ]]; then
             lean -o Raw45PadZipper.olean Raw45PadZipper.lean
-            for mod in Counter R25 R41 R67 R95; do
+            for mod in Counter R25 R40 R41 R67 R95; do
               lean -o "Raw30OneREOneLA$mod.olean" "Raw30OneREOneLA$mod.lean"
             done
           else
