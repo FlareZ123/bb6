@@ -46,8 +46,9 @@ theorem capBlank (L : List Bool) :
       some ⟨0,true::L,false::p101⟩ := by rfl
 theorem leftStage (k : Nat) (L R : List Bool) :
     run0 table (5*k+5) ⟨0,false::(rep p100 k++p101++L),false::R⟩ =
-      some ⟨0,true::L,false::(rep p101 (k+1)++R)⟩ :=
-  join0 (leftSweep k (p101++L) R) (leftCap L (rep p101 k++R))
+      some ⟨0,true::L,false::(rep p101 (k+1)++R)⟩ := by
+  simpa only [rep,List.append_assoc] using
+    join0 (leftSweep k (p101++L) R) (leftCap L (rep p101 k++R))
 theorem leftReturn (k : Nat) (L : List Bool) :
     run0 table (5*(k+1)) (front k L) =
       some ⟨0,true::L,false::rep p101 (k+1)⟩ := by
@@ -100,7 +101,7 @@ theorem eAtom (L R : List Bool) :
 theorem eSweep (n : Nat) (L R : List Bool) :
     run0 table n ⟨4,true::L,rep [true] n++R⟩ =
       some ⟨4,true::(rep [false] n++L),R⟩ := by
-  simpa only [List.nil_append,Nat.one_mul] using
+  simpa only [List.nil_append,Nat.one_mul,List.append_assoc,List.cons_append] using
     (sweepR table 4 [true] [] [true] [false] 1 eAtom n L R)
 theorem eExit (L R : List Bool) :
     run0 table 4 ⟨4,true::L,false::true::false::true::R⟩ =
@@ -117,7 +118,7 @@ theorem rightStart (n : Nat) (S R : List Bool) (hS : S.headD false=false) :
     have H3 := eExit (rep [false] k++false::true::S.tail) R
     have H := join0 (join0 H1 H2) H3
     have he : rep [false] k++false::true::S.tail = rep [false] (k+1)++true::S.tail := by
-      simpa only [rep,List.append_assoc] using
+      simpa only [rep,List.append_assoc,List.cons_append,List.nil_append] using
         congrArg (fun w => w++true::S.tail) (rep_snoc [false] k)
     rw [he,show 2+k+4=k+1+5 by omega] at H
     exact H
@@ -146,7 +147,7 @@ theorem rightReturn (k : Nat) (L : List Bool) :
   have hrot : [true]++rep p001 k = rep p100 k++[true] :=
     rotate true [false,false] k
   have he : true::(rep p001 k++false::true::L) = rep p100 k++p101++L := by
-    simpa only [p101,List.append_assoc] using
+    simpa only [p101,List.append_assoc,List.cons_append,List.nil_append] using
       congrArg (fun w => w++false::true::L) hrot
   -- Rotate 1(001)^k to (100)^k1 before restoring the cap.
   have he' : false::true::false::false::true::(rep p001 k++false::true::L) =

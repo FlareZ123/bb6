@@ -5,7 +5,7 @@ on:
       target:
         description: "Exact child with a complete discovery candidate"
         type: choice
-        options: ["02v01", "02v03", "02v04", "02v08", "02v12", "02v13", "02v15", "02v17", "02v19", "02v20", "14v19", "16v05", "16v07", "16v08", "16v17", "16v18", "16v19", "16v20"]
+        options: ["02v01", "02v03", "02v04", "02v08", "02v12", "02v13", "02v15", "02v17", "02v18", "02v19", "02v20", "14v19", "16v05", "16v07", "16v08", "16v17", "16v18", "16v19", "16v20"]
         required: true
       shards:
         description: "Independent source-compilation shards (2-16)"
@@ -42,7 +42,7 @@ jobs:
           D=im-results/agent49-raw10-box27
           W=/tmp/sharded-box27
           mkdir -p "$W/generated"
-          [[ "$TARGET" =~ ^(02v(01|03|04|08|12|13|15|17|19|20)|14v19|16v(05|07|08|17|18|19|20))$ ]]
+          [[ "$TARGET" =~ ^(02v(01|03|04|08|12|13|15|17|18|19|20)|14v19|16v(05|07|08|17|18|19|20))$ ]]
           if [[ "$TARGET" == 14v19 ]]; then
             python "$D/generate_14v19_complete.py" "$W/residuals" "$W/generated" 2>&1 | tee "$W/generation.log"
           else

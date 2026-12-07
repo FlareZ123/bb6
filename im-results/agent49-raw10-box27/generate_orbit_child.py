@@ -218,17 +218,24 @@ def discover(d,s,v,dynamic_out=None):
                         import sweep_synth as synth
                         res,_,_=synth.solve(key,1)
                         if res is None:res,_,_=synth.solve(key,2)
-                        if res is None:raise RuntimeError(('unresolved sweep',key))
-                        idx=len(known)+len(dynamic_proofs)
-                        dynamic_proofs.append((key,res))
-                        known_index_by_row[key]=idx
-                        w=['known',idx]
-                        print('synthesized',idx,key,'entry/cost',res[0],res[2:4],flush=True)
+                        if res is None and -1 in key:
+                            # A branch is a coverage split on any unfilled slot,
+                            # not a claim that the blank run queries that slot.
+                            # Full children are checked independently by audit_sound.
+                            w=['split',key.index(-1),0]
+                        elif res is None:
+                            raise RuntimeError(('unresolved sweep',key))
+                        else:
+                            idx=len(known)+len(dynamic_proofs)
+                            dynamic_proofs.append((key,res))
+                            known_index_by_row[key]=idx
+                            w=['known',idx]
+                            print('synthesized',idx,key,'entry/cost',res[0],res[2:4],flush=True)
                     else:raise RuntimeError(('unresolved',key))
         tag=w[0]
-        if tag=='hole':
+        if tag in ('hole','split'):
             i,t=w[1:]
-            if row.count(-1)==1 and 0 not in row:
+            if tag=='hole' and row.count(-1)==1 and 0 not in row:
                 maxhalt=max(maxhalt,t);stats['last']+=1;stats['last_mass']+=mass;return ['last',i,t]
             orbit=sym(row,i);stats['orbit' if orbit else 'branch']+=1
             return ['orbit' if orbit else 'branch',i,[visit(row[:i]+[j]+row[i+1:],weight*(2 if orbit and j>=17 else 1)) for j in range(21 if orbit else 25)]]

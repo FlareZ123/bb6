@@ -7,6 +7,8 @@ Keeping the successful descriptor per residual avoids repeating broad searches.
 from return_monoid import return_monoid
 
 HINTS = {
+    # D2/20 partial-cylinder generator obstruction: 106/4010 stack states, 8219 joint states.
+    (8,22,11,20,13,13,2,15,4,-1,6,5): ("af",3,13,False),
     # D2/20: learned return grammar monoid + 2-bit suffix, 15/43 stack states, 729 joint states.
     (8,6,11,20,13,13,2,17,15,22,4,0): ("dfa","d2v20",2),
     # Longer phase alignment closes two D0=2/B1=6 carry rows.
