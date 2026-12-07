@@ -170,6 +170,7 @@ def initial_known_rows(d,v):
 
 # Exact known long halts; simulate_long must independently replay the first halt.
 LATE_HALTS={
+    (8,4,11,20,13,13,2,11,24,0,15,23):4773,
     (8,21,11,6,13,13,2,19,3,8,12,0):6537,
     (8,21,11,6,13,13,2,19,3,8,19,0):5591,
     (8,23,11,6,13,13,2,19,3,8,12,0):6537,
