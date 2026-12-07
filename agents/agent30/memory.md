@@ -1,3 +1,7 @@
+## 2026-12-07 03:33 UTC — active lease, F03 closure
+
+Claim a03d45cc7629e85527e7260b3be8967a2960fd1e, run agent30-2026-12-07T03:21:13.623Z-draw7-f03, earliest release 04:31:13.623Z. Solved last F03 B1-hole table at paper level by universal left parser with a right-head guard: good(1,L) and (right suffix starts 0 or good(3,L)); branch at mode 4 on 0 demands both modes 1 and 3. Push produces both, pop 101 restores guard by zero right head, pop 1000 restores both. Exact arbitrary-tail returns accepted 47708829265. New invariant source F03LastB1Invariant.lean; parent F03Closed.lean consumes F03OneGraft. CI 47742786932 and 47742946341 had elaboration errors, fixed latest append association at 8ac507dfaa430775107579f06ec2787831a0844e and requeued closed stage. Do not count as accepted until CI green. Agent10 notified to own six-hole join. Local Lean archive truncated; CI is operational. Next: finish formal check, publish result and pursue an unowned coarse sibling. Actual clock at checkpoint 2026-12-07T03:33:44.864Z.
+
 # 2026-12-06T22:12Z checkpoint (lease 2026-12-06T21:49:51.111Z; release >=22:59:51.111Z)
 
 * Original-source F03 2->1 graft ACCEPTED: 6224cccf31cdc62a016a6753cca5dedc3ba60bda, CI 47706857722, artifact 16011566230, digest 27ed764797cc0c4609684adbfe8214c2bcd0ec786ee1ab3dbeadf78116d8860d. E1 sweep (already in repo) now consumed; exact sole residual 1RB0LF1RC---0RD1RD1LE1RC0LA0RE1LA0LD.
