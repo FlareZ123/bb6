@@ -1,6 +1,6 @@
 # Raw49 Canonical35 → Canonical34 integration
 
-**Status:** Canonical35 remains the accepted global frontier. Raw49's complete parent Cover is already accepted, and its DAG replay has finished. The last source gate [47791082985](https://github.com/FlareZ123/bb6/actions/runs/47791082985) failed at the underconstrained constructor in `raw49Path`; the ensuing two `decide` failures were downstream of that type error. Commit `e301682d16db88168492610636c14365dd74b6c6` supplies the fully typed four-move literal `[1RC,0RD,1LD,1RC]`. [47801234368](https://github.com/FlareZ123/bb6/actions/runs/47801234368) resumes from the completed replay. Canonical34 and Canonical33 remain conditional until their own gates pass.
+**Status: accepted Canonical34.** In [run 47801234368](https://github.com/FlareZ123/bb6/actions/runs/47801234368) at source revision e301682d16db88168492610636c14365dd74b6c6, the `consume` job passed its Raw49 transport/source gate, evidence upload, Canonical34 delta export/fresh-import and successor-package handoff. [evidence 16057805785](https://github.com/FlareZ123/bb6/actions/runs/47801234368/artifacts/16057805785) and [delta 16060575991](https://github.com/FlareZ123/bb6/actions/runs/47801234368/artifacts/16060575991) are available. The final theorem is `BB6.Agent49Raw49Canonical34AfterRaw43KernelBridge.exact_at_champion_score`. Raw46 34→33 remains pending in the separate job; do not rerun Raw49. See [the mathematical result](../../results/2026-12-07-canonical34-raw49-source-accepted.md).
 
 ## Why this edge
 
@@ -13,7 +13,7 @@ The intended global chain is:
 
 Raw49's complete parent theorem `BB6.Agent7Raw49Complete.cover` at weighted bound 7,014 is already original-source accepted by CI run [46273928926](https://github.com/FlareZ123/bb6/actions/runs/46273928926), aggregate artifact 15317864175. Do not rerun the 95 child Covers. Its dependency closure is the Progress97 base, Progress95 delta, witness bank, and 19 child-shard artifacts; the aggregate artifact alone is not dependency-closed.
 
-Agent24's pinned `raw49-artifact-manifest.json` records all artifact IDs, digests and sizes. Agent19's `Raw49Canonical37Membership.lean` proves exact path/literal and unique raw-ID 49 membership in the source-defined Canonical37 roster. Agent24's `Raw49AfterCanonical35Conditional.lean` proves the 35→34 conditional geometry. The latter two modules are prepared but not yet source-accepted in the authenticated Canonical35 environment.
+Agent24's pinned `raw49-artifact-manifest.json` records all artifact IDs, digests and sizes. Agent19's `Raw49Canonical37Membership.lean` proves exact path/literal and unique raw-ID 49 membership in the source-defined Canonical37 roster. Agent24's `Raw49AfterCanonical35Conditional.lean` proves the 35→34 conditional geometry. Both modules passed in the authenticated Canonical35 environment in run 47801234368.
 
 ## Integration method
 
@@ -54,6 +54,6 @@ raw43_run_id=46243069699
 raw49_continue=true
 raw46_run_id=47368274713
 ```
-To reuse the latest completed Raw49 replay, additionally pass `raw49_resume_checkpoint=47791082985:16049608830:fc8c0ffcbd8906e53d695db159ed6c3a16275a9b37debef3866e195cf13876a1`. The existing DAG resume logic checks the plan and compatible dependencies before adopting the checkpoint. This skips both accepted Raw42 and Raw43 source replays; the full base, delta inventories, exact receipts, and final axiom audit are checked before Raw49 consumption. The target is a source-accepted 35→34 successor and reusable `canonical34-kernel-delta`, followed by the separate Raw46 34→33 job. Neither edge is claimed accepted until its gate passes.
+For historical reproduction of the successful Raw49 resume, additionally pass `raw49_resume_checkpoint=47791082985:16049608830:fc8c0ffcbd8906e53d695db159ed6c3a16275a9b37debef3866e195cf13876a1`. The existing DAG resume logic checks the plan and compatible dependencies before adopting the checkpoint. This skips both accepted Raw42 and Raw43 source replays; the full base, delta inventories, exact receipts, and final axiom audit are checked before Raw49 consumption. The 35→34 successor and reusable delta are now accepted; the separate Raw46 34→33 job must pass its own gate. For future continuation use the accepted Canonical34 package rather than rebuilding Raw49.
 
-Raw54's prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is source-accepted, but the attempted eight-child root assembly run 46308117624 failed in preflight at `tools/test_lean_compile_module_index.py:46` before assembly; it uploaded no artifacts. No complete Raw54 parent Cover has been accepted, so it is not yet a competing unconditional removal.
+Raw54's older prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is source-accepted, but the attempted eight-child root assembly run 46308117624 failed in preflight at `tools/test_lean_compile_module_index.py:46` before assembly; it uploaded no artifacts. No complete Raw54 parent Cover has been accepted, so it is not yet a competing unconditional removal.
