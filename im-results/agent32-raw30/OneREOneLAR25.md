@@ -8,7 +8,7 @@ Only D1 is unassigned. **Every completion is nonhalting from the blank tape.**
 The proof below is an unbounded paper proof from the literal transitions, with
 exact positive clocks. The executable regression checks the macro identities
 and rank independently; it is not the reason the all-time argument holds.
-Original-source Lean acceptance is still required before consuming a Cover.
+The [Lean formalization](Raw30OneREOneLAR25.lean) checks the five exact primitive clocks, binary rank, pending-J clearance and arbitrarily long blank-root prefixes against the copied `SweepPumping` zipper core in Lean 4.36.0-rc2. Unlike the exploratory regression, the formal proof uses literal untrimmed zipper words, with a separate implicit-blank kernel. The source-level `never` bridge is supplied; original-source CI acceptance is still required before consuming a Cover.
 
 ## Primitive kernels
 
