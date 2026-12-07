@@ -1,5 +1,20 @@
 # Raw55 exact local frontier
 
+**Mathematical status (7 December 2026, 06:13 UTC).** [Union176](Raw55Union176.lean) is the accepted simultaneous refinement: **74 five-hole residuals**, weighted bound **84192029983184729**, [source gate 47756387613](https://github.com/FlareZ123/bb6/actions/runs/47756387613). It consumes accepted Union175 (79 residuals, gate 47590398340), final OLF1LE parent (47719596482), and four LB1 C1 children (47720047799). All E1=0LF is discharged. The high bound is forced by the finite first query of OLF1LE/434; do not lower it to 100006. OLF1LE/990 corrected replay also accepted (47591255497).
+
+The exact 74 residual roster is grouped by E1: 0LB (8), 0LE (14), 1LB (6), 1LE (16), 1RA (13), 1RF (17). Global Canonical35 remains conditional on Raw55 and other Covers.
+
+**New independently accepted Covers not yet consumed by Union176:**
+- Final six 1LB/C1 children: [LB1BatchD](Raw55LB1BatchD.lean), [47757023665](https://github.com/FlareZ123/bb6/actions/runs/47757023665). All E1=1LB canonical residuals now have individual Covers.
+- 1RA/A1 children: [XBatchA](Raw55XBatchA.lean) (0LB,0LC,0LD; 47757330773), [XBatchB](Raw55XBatchB.lean) (0LF; 47759853903), [XBatchC](Raw55XBatchC.lean) (0RC,0RE,0RF,1LA; 47759658248), [XBatchE](Raw55XBatchE.lean) (1RF; 47760663273). XBatchD (1LB,1LC,1LF,1RE; 47759664229) still compiling.
+- [Union177](Raw55Union177.lean) joins the nine accepted 1RA rows with Union176, proposed 74→65; [gate 47761931651](https://github.com/FlareZ123/bb6/actions/runs/47761931651) pending. Do not treat 65 as accepted yet.
+- Two new all-completions nonhalting theorems for the final 1RA hard leaves: [six-phase packet growth and recursive digit carry](../../results/2026-12-07-raw55-1ra-two-hard-leaves-agent25.md). Gates 47759315999 and 47760273448 both accepted. Both respective parent gates now accepted.
+- 0LE: eleven complete frozen banks dispatched as XBatchF/G/H (47760926091, 47760932004, 47760937165). The only incomplete banks are 0LA (47760452675; 1316,1325,1333,1396), 0LF (47760474122; 622,627,721,1114), 1LF (47760521124; 331). Leaf 622 exact alternating growth source is in Raw55X0LE0LF622.lean, pending gate. Reuse these exact banks; do not repeat discovery.
+
+No exact BB(6) value or universal upper bound follows from the local results. All older status paragraphs below are historical and superseded by this checkpoint.
+
+---
+
 **Mathematical status (6 December 2026).** Current accepted simultaneous count is **80** at weighted bound 100006 (Union174); Union175 awaits [its source gate](https://github.com/FlareZ123/bb6/actions/runs/47590398340). The latest accepted simultaneous refinement is [Raw55Union173.lean](Raw55Union173.lean), source gate [47522428883](https://github.com/FlareZ123/bb6/actions/runs/47522428883). It gives **81 remaining five-hole residuals at weighted bound 100006**, down from the previously accepted 95 in Union172. The actual union filter removed 14 rows (both counts evaluated twice in the source gate; partition sum and refined_join kernel-checked). It consumes RE1BatchA/B/C/D, OLF1RAFinal and OLFBatchRest, without adding overlapping counts.
 
 The entire frozen **OLF0LA** subparent [47521276146](https://github.com/FlareZ123/bb6/actions/runs/47521276146) is now source-accepted. Its three formerly unresolved leaves 1660,2133,2135 have independent original-source proofs. [2133 and 2135 share a 309-state exact correlated DFA](../../results/2026-12-05-raw55-olf0la-correlated-pair-agent9.md), accepted [47521145723](https://github.com/FlareZ123/bb6/actions/runs/47521145723), proving weighted bound zero for all completions. [Union174](Raw55Union174.lean) (81→80) is now source-accepted [47524652397](https://github.com/FlareZ123/bb6/actions/runs/47524652397).
