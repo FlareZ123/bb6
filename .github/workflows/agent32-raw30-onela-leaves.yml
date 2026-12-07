@@ -5,7 +5,7 @@ on:
     inputs:
       groups:
         type: string
-        default: '[0,1,2,3,4,5,6,7,8,9,10,11]'
+        default: '[0,1,2,3,4,5,6,7,8,9,10,11,12]'
         description: JSON group IDs; reuse already accepted unchanged groups
       source_ref:
         type: string
@@ -49,7 +49,16 @@ jobs:
           cd "$w"
           export LEAN_PATH=.:deps
           lean -o SweepPumping.olean SweepPumping.lean
-          if [[ "$GROUP" == 11 ]]; then
+          if [[ "$GROUP" == 12 ]]; then
+            cp "$GITHUB_WORKSPACE/$d/"{Raw30OneREOneLAR39Macro,R39RepeatFeed,R39SymbolicSound,R39Machine}.lean .
+            lean -o Raw45PadZipper.olean Raw45PadZipper.lean
+            for mod in Raw30OneREOneLAR39Macro R39RepeatFeed R39SymbolicSound R39Machine; do
+              lean -s 262144 -o "$mod.olean" "$mod.lean" 2>&1 | tee "accepted/$mod.log"
+              ! grep -Eq 'sorryAx|native_decide|error:' "accepted/$mod.log"
+              cp "$mod.lean" "$mod.olean" accepted/
+            done
+            grep -F "'BB6.Agent32R39Machine.never' depends on axioms:" accepted/R39Machine.log
+          elif [[ "$GROUP" == 11 ]]; then
             lean -o Raw45PadZipper.olean Raw45PadZipper.lean
             mkdir -p r60-proof
             gh api repos/FlareZ123/bb6/actions/artifacts/16071679376/zip > r60-proof.zip
