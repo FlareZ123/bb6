@@ -1,6 +1,6 @@
 # D0=2 exact first-query frontier (2026-12-07)
 
-This is untrusted computational discovery for ten complete candidate children of Box27's accepted canonical113 residual roster. It is not a new accepted source theorem or a global BB(6) decrement. For D0=2 the queried next slot is B1 (index 3); each representative child fixes six of twelve table entries and represents 25^6 physical completions prior to E/F transport.
+This is untrusted computational discovery for eleven computational candidate children of the original 113-key Box27 roster (two already consumed into Canonical110). It is not a new accepted source theorem or a global BB(6) decrement. For D0=2 the queried next slot is B1 (index 3); each representative child fixes six of twelve table entries and represents 25^6 physical completions prior to E/F transport.
 
 ## Reproducible census
 
@@ -13,9 +13,9 @@ Build `first_query_census.cpp` with g++ -O3 -std=c++17. Run `./census 2 3 1 3 4 
 | 4 | 132701 | 34006 | 86466 | 6921 | Complete candidate |
 | 6 | 54376 | 10521 | 39387 | 2293 | Five open; two accepted nonhalting proofs |
 | 8 | 62101 | 13936 | 42299 | 3382 | Complete candidate |
-| 12 | 46226 | 7582 | 36562 | 233 | Complete candidate |
+| 12 | 46226 | 7582 | 36562 | 233 | Source accepted, consumed |
 | 13 | 29426 | 5587 | 22403 | 259 | Complete candidate |
-| 15 | 67026 | 13924 | 49641 | 780 | Complete candidate |
+| 15 | 67026 | 13924 | 49641 | 780 | Source accepted, consumed |
 | 17 | 79001 | 15085 | 58748 | 2008 | Complete candidate |
 | 18 | 167176 | 33962 | 118107 | 8420 | Complete candidate (last row inductive proof) |
 | 19 | 99326 | 21143 | 71179 | 3031 | Complete candidate |
@@ -35,7 +35,7 @@ These five rows are still open under the current *diagnostic* search. They have 
 8,21,11,6,13,13,2,20,3,8,19,0
 ```
 
-All five remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these eight; do not simply repeat them.
+All five remaining rows survive one million live transitions; several exhibit growing tape and long sweep-like behavior. Standard suffix, modular factor-set, run-factor and occurrence-count pools, plus longer alignment through period 16, failed on these five; do not simply repeat them.
 
 ## D2/18: growing-prefix binary counter (Lean candidate)
 

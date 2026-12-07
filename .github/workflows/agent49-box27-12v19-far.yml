@@ -7,6 +7,11 @@ on:
         type: choice
         options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "canonical113", "probe14v19", "far14v19", "residual14v19", "complete14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16", "siblings16b", "child16v05", "child16v17", "siblings16c", "child16v20", "child16v19", "canonical-after16", "counter02-preflight", "counter18-preflight"]
         default: "proofs"
+      box27_base_run:
+        description: "Optional accepted mixed successor run ID (default Canonical113)"
+        type: string
+        required: false
+        default: ""
       accepted_d16:
         description: "For canonical-after16: space-separated exact child D/V=run ID pairs (e.g. 2/12=123 16/17=456); legacy V=run means D16"
         type: string
@@ -1177,12 +1182,23 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.36.0-rc2
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Download exact accepted canonical113 base
+        if: ${{ inputs.box27_base_run == '' }}
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: 47751460316
           name: raw10-box27-canonical113
           path: /tmp/box27-after16/inputs/base
+      - name: Download exact accepted mixed predecessor
+        if: ${{ inputs.box27_base_run != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BASE_RUN: ${{ inputs.box27_base_run }}
+        run: |
+          set -euo pipefail
+          [[ "$BASE_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BASE_RUN" --jq '.conclusion + ":" + .path' | grep -Fx 'success:.github/workflows/agent49-box27-12v19-far.yml'
+          gh run download "$BASE_RUN" -R "$GITHUB_REPOSITORY" -n raw10-box27-after16 -D /tmp/box27-after16/inputs/base
       - name: Download selected accepted child closures
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

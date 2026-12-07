@@ -29,17 +29,30 @@ def main(inputs, output, values):
     if not values or len(set(values)) != len(values) or not set(values) <= ALLOWED:
         raise ValueError(f'not a nonempty distinct subset of remaining keys: {values}')
     VALUES = tuple(sorted(values))
-    N = 113 - len(VALUES)
     NAME = ('Box27CanonicalAfter16' + ''.join(f'V{v:02d}' for d,v in VALUES)
             if all(d == 16 for d,v in VALUES)
             else 'Box27CanonicalAfter' + ''.join(f'D{d:02d}V{v:02d}' for d,v in VALUES))
     previous = json.loads((inputs / 'base' / 'staged' / 'successor.json').read_text())
+    base = previous.get("module", BASE)
+    prior_count = int(previous.get("remaining_count", 113))
+    already_removed = {tuple(x) for x in previous.get("all_removed_keys", previous.get("removed_keys", []))}
+    if set(VALUES) & already_removed:
+        raise ValueError(f"attempt to remove previously consumed keys: {set(VALUES) & already_removed}")
+    if base != BASE and not re.fullmatch(r"Box27CanonicalAfter(?:16(?:V[0-9]{2})+|(?:D[0-9]{2}V[0-9]{2})+)", base):
+        raise ValueError(f"unexpected predecessor {base}")
+    if base != BASE and prior_count != 113-len(already_removed):
+        raise ValueError("inconsistent predecessor count")
+    N = prior_count - len(VALUES)
+    all_removed = sorted(already_removed | set(VALUES))
+    NAME = "Box27CanonicalAfter" + "".join(f"D{d:02}V{v:02}" for d,v in all_removed)
+    remaining = "remaining113" if base == BASE else "remainingNext"
+    cover = "cover_iff_remaining113" if base == BASE else "cover_iff_remainingNext"
     previous_bound = int(previous['threshold'])
     if previous_bound < 1687:
         raise ValueError('invalid canonical113 threshold')
     output.mkdir(parents=True, exist_ok=False)
     index = module_index()
-    expected = {"base": BASE, **{key_name(d,v): root_name(d,v) for d,v in VALUES}}
+    expected = {"base": base, **{key_name(d,v): root_name(d,v) for d,v in VALUES}}
     key_pairs = {key_name(d,v):(d,v) for d,v in VALUES}
     seen = {}
     bounds = {}
@@ -87,7 +100,7 @@ def main(inputs, output, values):
         d,v = VALUES[0]
         cases += f"    · rcases hremoved with ⟨rfl,rfl⟩\n"
         cases += f"      exact liftBound B {bounds[d,v]} (by omega) {d} {v} BB6.Agent49.Box27Orbit{d:02}V{v:02}.source_bound\n"
-    cases += "    · exact h d v (by simp [remainingNext, hr113, hremoved])\n"
+    cases += f"    · exact h d v (by simp [remainingNext, hr113, hremoved])\n"
     text = f"""{imports}
 
 set_option maxRecDepth 100000
@@ -97,10 +110,13 @@ open BB6Coverage BB6.Agent13BlankDelay
 open BB6.Agent49Box BB6.Agent49BoxBridge
 open BB6.Agent49.Box27CanonicalFrontier (canonicalKeys)
 open BB6.Agent49.Box27CanonicalD12Reduction (ChildBound liftBound)
-open BB6.Agent49.{BASE} (remaining113 cover_iff_remaining113)
+
+-- Qualify predecessor predicates to avoid same-name shadowing.
+abbrev remainingPrev := BB6.Agent49.{base}.{remaining}
+abbrev coverPrev := BB6.Agent49.{base}.{cover}
 
 def remainingNext (d v : Fin 25) : Bool :=
-  remaining113 d v && !decide ({tests})
+  remainingPrev d v && !decide ({tests})
 
 theorem remainingCountNext :
     (canonicalKeys.filter (fun (d,v) => remainingNext d v)).length = {N} := by
@@ -109,10 +125,10 @@ theorem remainingCountNext :
 theorem cover_iff_remainingNext (B : Nat) (hB : {B} ≤ B) :
     (∀ m, Fits raw10Remainder[27]! m → WeightedBound B m) ↔
     (∀ d v : Fin 25, remainingNext d v = true → ChildBound B d v) := by
-  have h113 := cover_iff_remaining113 B (by omega)
+  have h113 := coverPrev B (by omega)
   constructor
   · intro h d v hr
-    have hr113 : remaining113 d v = true := by
+    have hr113 : remainingPrev d v = true := by
       simp [remainingNext] at hr
       exact hr.1
     exact (h113.mp h) d v hr113
@@ -125,7 +141,7 @@ theorem cover_iff_remainingNext (B : Nat) (hB : {B} ≤ B) :
 end BB6.Agent49.{NAME}
 """
     (output / (NAME + ".lean")).write_text(text)
-    (output / "successor.json").write_text(json.dumps({"module": NAME, "bounds": {key_name(d,v):b for (d,v),b in bounds.items()}, "threshold":B, "remaining_count":N, "removed_keys":list(VALUES), "removed_d16":[v for d,v in VALUES if d==16], "base_threshold":previous_bound}, indent=2)+"\n")
+    (output / "successor.json").write_text(json.dumps({"module": NAME, "bounds": {key_name(d,v):b for (d,v),b in bounds.items()}, "threshold":B, "remaining_count":N, "removed_keys":list(VALUES), "all_removed_keys":all_removed, "predecessor_module":base, "removed_d16":[v for d,v in VALUES if d==16], "base_threshold":previous_bound}, indent=2)+"\n")
     print(text)
 if __name__ == "__main__":
     if len(sys.argv) < 4:
