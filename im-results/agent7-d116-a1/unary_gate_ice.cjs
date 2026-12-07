@@ -91,7 +91,7 @@ function run({maxRounds=1000,maxMs=10000,maxPairs=2000000,initial=null}={}){
   const k=I.refine(P,r);Object.assign(row,k);if(!k.added)throw Error("no refinement "+JSON.stringify(r));
  }
 }
-module.exports={product,abstract,run};
+module.exports={product,abstract,run,head,valid,p10,gate};
 if(require.main===module){
  const [maxRounds=1000,maxMs=10000,maxPairs=2000000]=process.argv.slice(2).map(Number);
  const s=run({maxRounds,maxMs,maxPairs});
