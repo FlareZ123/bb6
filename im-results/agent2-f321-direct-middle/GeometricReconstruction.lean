@@ -92,4 +92,28 @@ theorem geom_band {Y q : Int} (hY : 0≤Y) (hq : 0≤q) (hsep : 2*q≤Y) (e : Na
       rw [h2]
       omega
 #print axioms geom_band
+theorem geom_resonance_div7 {Y q : Int} {e : Nat}
+    (hsame : Y%7=q%7) (he : e%7=0) :
+    (7:Int)∣geom Y q e := by
+  cases e with
+  | zero => simp [geom]
+  | succ i =>
+    apply Int.dvd_iff_emod_eq_zero.mpr
+    rw [geom_same_mod hsame, Int.mul_emod]
+    have hi : ((i:Int)+1)%7=0 := by omega
+    rw [hi, Int.zero_mul, Int.zero_emod]
+
+theorem geom_integral_resonance_iff {Y q alpha : Int} {e : Nat}
+    (hne : Y≠q) (hsame : Y%7=q%7) (hq : q%7≠0) (ha : alpha%7≠0)
+    (hepos : 0<e) :
+    (∃ U : Int, 7*(Y-q)*U=alpha*(Y^e-q^e)) ↔ e%7=0 := by
+  constructor
+  · rintro ⟨U,hu⟩
+    exact geom_integral_mod7 hne hu hsame hq ha hepos
+  · intro he
+    obtain ⟨V,hV⟩ := geom_resonance_div7 hsame he
+    refine ⟨alpha*V,?_⟩
+    rw [←geom_identity Y q e, hV]
+    ac_rfl
+#print axioms geom_integral_resonance_iff
 end BB6.Agent2F321LongTail
