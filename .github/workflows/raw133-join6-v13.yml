@@ -6,6 +6,7 @@ on:
         description: Receiver version
         type: choice
         options:
+          - f20
           - v20
           - v19
           - v18
