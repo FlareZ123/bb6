@@ -86,7 +86,7 @@ theorem r1Succ (j : Nat) (hb : BlocksClock j) (h1 : R1Clock j) (h2 : R2Clock j) 
   have hc : clockB (j+1)+4*(j+1)+5 = 1+(4*j+4)+3+1+clockB j+(clockB j+4*j+5)+1+(clockB j+4*j+6)+(1+4*j+4+(4*j+4)+1) := by
     rw [clockB]; omega
   rw [hc]
-  simpa only [show 4*(j+1)+1=4*j+5 by omega] using J
+  simpa [show 4*(j+1)+1=4*j+5 by omega, show 4*j+4+1=4*j+5 by omega] using J
 
 theorem allRules (j : Nat) : BlocksClock j ∧ R1Clock j ∧ R2Clock j := by
   induction j with
