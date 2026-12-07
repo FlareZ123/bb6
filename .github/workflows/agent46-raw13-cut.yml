@@ -23,7 +23,7 @@ on:
       parent:
         description: Retained parent for the parameterized first-hole cut
         type: choice
-        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw46_1le, raw46_1re, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1rd, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw133_0re_1rf, raw133_0re_0lf, raw133_0re_1la, raw133_0re_1lb, raw133_0re_1ld, raw133_0re_1lf, raw134rf, raw134rf_1le, raw134rf_0lf, raw134rf_1ld, raw134rf_1lb]
+        options: [raw15, raw17, raw17_0lc, raw17_0lc_0rd, raw17_0lc_0rd_0rd, raw17_0lc_0rd_0re, raw17_0lc_1ld_1rc, raw17_0lc_1ld_0lc, raw17_0lc_1ld_0rd, raw17_0lc_1ld_1rd, raw17_0lc_0rd_1lb, raw17_0lc_0rd_1le, raw17_0lc_0rd_0le, raw17_0lc_0rd_1lc, raw17_0lc_0rd_1ra, raw17_0lc_0rd_1re, raw17_0lc_0rd_1rd, raw17_0lc_0rd_0ra, raw17_0lc_0rd_0rd_0re, raw17_0lc_0rd_0rd_0re_0rf, raw17_0lc_0rd_0rd_0re_0rf_1le, raw17_0lc_0rd_0rd_0le, raw17_0lc_0rd_0rd_0le_0rf, raw17_0lc_0rd_0rd_0le_0rf_1le, raw19, raw19_0la, raw19_0lb, raw19_0lb_0rd, raw46_0le, raw46_0ra, raw46_0re, raw46_1ra, raw46_1rb, raw46_1la, raw46_1le, raw46_1re, raw21, raw26, raw133, raw133_0rd_0ld, raw133_0rd_0lf, raw133_0rd_1la, raw133_0rd_1lb, raw133_0rd_1lf, raw133_0rd_1rf, raw133_0rd_1rd, raw133_0rd_1ld, raw133_0re_1rd, raw133_0re_0rf, raw133_0re_0ld, raw133_0re_1lc, raw133_0re_1rf, raw133_0re_0lf, raw133_0re_1la, raw133_0re_1lb, raw133_0re_1ld, raw133_0re_1lf, raw134rf, raw134rf_1le, raw134rf_0lf, raw134rf_1ld, raw134rf_1lb, raw134rf_1la]
         default: raw15
       canonical37_run_id:
         description: Successful run carrying canonical37-kernel-closure for multiParentMembership
@@ -161,7 +161,7 @@ jobs:
           python im-results/agent13-coverage/unpack.py
           D=im-results/agent46-raw13-cut
           if [ "$TARGET" = multiParentCut ]; then
-            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0re|raw17_0lc_1ld_1rc|raw17_0lc_1ld_0lc|raw17_0lc_1ld_0rd|raw17_0lc_1ld_1rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_1le|raw17_0lc_0rd_0le|raw17_0lc_0rd_1lc|raw17_0lc_0rd_1ra|raw17_0lc_0rd_1re|raw17_0lc_0rd_1rd|raw17_0lc_0rd_0ra|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw46_0le|raw46_0ra|raw46_0re|raw46_1ra|raw46_1rb|raw46_1la|raw21|raw133|raw133_0rd_0ld|raw133_0rd_0lf|raw133_0rd_1lb|raw133_0rd_1la|raw133_0rd_1lf|raw133_0rd_1rf|raw133_0rd_1rd|raw133_0rd_1ld|raw133_0re_1rd|raw133_0re_0rf|raw133_0re_0ld|raw133_0re_1lc|raw133_0re_1rf|raw133_0re_0lf|raw133_0re_1la|raw133_0re_1lb|raw133_0re_1ld|raw133_0re_1lf|raw134rf|raw134rf_1le|raw134rf_0lf|raw134rf_1ld|raw134rf_1lb) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
+            case "$PARENT" in raw15|raw17|raw17_0lc|raw17_0lc_0rd|raw17_0lc_0rd_0rd|raw17_0lc_0rd_0re|raw17_0lc_1ld_1rc|raw17_0lc_1ld_0lc|raw17_0lc_1ld_0rd|raw17_0lc_1ld_1rd|raw17_0lc_0rd_1lb|raw17_0lc_0rd_1le|raw17_0lc_0rd_0le|raw17_0lc_0rd_1lc|raw17_0lc_0rd_1ra|raw17_0lc_0rd_1re|raw17_0lc_0rd_1rd|raw17_0lc_0rd_0ra|raw17_0lc_0rd_0rd_0re|raw17_0lc_0rd_0rd_0re_0rf|raw17_0lc_0rd_0rd_0re_0rf_1le|raw17_0lc_0rd_0rd_0le|raw17_0lc_0rd_0rd_0le_0rf|raw17_0lc_0rd_0rd_0le_0rf_1le|raw26|raw19|raw19_0la|raw19_0lb|raw19_0lb_0rd|raw46_0le|raw46_0ra|raw46_0re|raw46_1ra|raw46_1rb|raw46_1la|raw21|raw133|raw133_0rd_0ld|raw133_0rd_0lf|raw133_0rd_1lb|raw133_0rd_1la|raw133_0rd_1lf|raw133_0rd_1rf|raw133_0rd_1rd|raw133_0rd_1ld|raw133_0re_1rd|raw133_0re_0rf|raw133_0re_0ld|raw133_0re_1lc|raw133_0re_1rf|raw133_0re_0lf|raw133_0re_1la|raw133_0re_1lb|raw133_0re_1ld|raw133_0re_1lf|raw134rf|raw134rf_1le|raw134rf_0lf|raw134rf_1ld|raw134rf_1lb|raw134rf_1la) ;; *) echo "Unsupported parent: $PARENT" >&2; exit 2;; esac
             A1=im-results/agent1-multiparent-cut
             OUT="$A1/run-$PARENT"
             rm -rf "$OUT"
@@ -226,6 +226,7 @@ jobs:
               raw134rf_1le) ROOT="$OUT/generated/Raw134Rf_1Le.lean" ;;
               raw134rf_1ld) ROOT="$OUT/generated/Raw134Rf_1Ld.lean" ;;
               raw134rf_1lb) ROOT="$OUT/generated/Raw134Rf_1Lb.lean" ;;
+              raw134rf_1la) ROOT="$OUT/generated/Raw134Rf_1La.lean" ;;
               raw134rf_0lf) ROOT="$OUT/generated/Raw134Rf_0Lf.lean" ;;
             esac
           elif [ "$TARGET" = multiParentMembership ]; then
@@ -452,6 +453,15 @@ jobs:
             # The Raw46 0LE/1LA runs ended with runner shutdown under four-way
             # compilation; two workers leave more headroom for large modules.
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 "$ROOT" | tee /tmp/a46-raw13.log
+          elif [ "$TARGET" = multiParentCut ] && [ "$PARENT" = raw134rf_1la ]; then
+            python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 \
+              --override BlockMacro2=im-results/agent13-block-far/BlockMacro2.lean \
+              --override BlockFAR2=im-results/agent13-block-far/BlockFAR2.lean \
+              --override BlockMacro5=im-results/agent13-block-far/BlockMacro5.lean \
+              --override BlockFAR5=im-results/agent13-block-far/BlockFAR5.lean \
+              --override BlockMacro6=im-results/agent13-block-far/BlockMacro6.lean \
+              --override BlockFAR6=im-results/agent13-block-far/BlockFAR6.lean \
+              "$ROOT" | tee /tmp/a46-raw13.log
           elif [ "$TARGET" = multiParentCut ] && [ "$PARENT" = raw134rf_1lb ]; then
             python tools/lean_compile_closure.py --workdir /tmp/a46-raw13 --jobs 2 \
               --override BlockMacro6=im-results/agent13-block-far/BlockMacro6.lean \

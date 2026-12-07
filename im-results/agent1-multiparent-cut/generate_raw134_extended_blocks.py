@@ -20,8 +20,8 @@ def main():
     for t in rows:
         w=t['width'];name=t['module']
         print('Generating',name,t['table'],flush=True)
-        data=generate(t['table'],out,width=w,runs=t['runs'],cap=t['cap'],mod=t['mod'],flip=t['flip'],name=name,minimize_left=True,left_mode=t['left_mode'],data_only=w==6)
-        if w==6:sparse_large(out,name,data)
+        data=generate(t['table'],out,width=w,runs=t['runs'],cap=t['cap'],mod=t['mod'],flip=t['flip'],name=name,minimize_left=True,left_mode=t['left_mode'],data_only=w>=5)
+        if w>=5:sparse_large(out,name,data,w)
         consumer(out,t,1000000)
     root=''.join(f"import {t['module']}Consumer\n" for t in rows)
     root+=''.join(f"#print axioms BB6Generated.{t['module']}.safe\n" for t in rows)

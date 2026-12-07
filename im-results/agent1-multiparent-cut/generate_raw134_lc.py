@@ -37,12 +37,14 @@ def trie(values,default,render):
         return a if a==b and a.startswith(".leaf") else f".fork ({a}) ({b})"
     return rec({i:v for i,v in enumerate(values) if v!=default},max(1,(len(values)-1).bit_length()))
 
-def sparse_large(out,name,data):
+def sparse_large(out,name,data,width=6):
+    alphabet=1<<width
+    sparse_ns='BB6.Agent1SparseBlockFAR6' if width==6 else 'BB6.Agent6SparseBlockFAR5'
     d,n=data["left_states"]-1,data["right_nodes"]-1
-    ns=f"BB6BlockFAR6.{name}"
-    edges=[[(b,t) for b in range(64) for t in data["edges"][64*v+b]] for v in range(n+1)]
+    ns=f"BB6BlockFAR{width}.{name}"
+    edges=[[(b,t) for b in range(alphabet) for t in data["edges"][alphabet*v+b]] for v in range(n+1)]
     moves=",".join("none" if m is None else f"some ⟨{str(bool(m[0])).lower()},{str(m[1]).lower()},{m[2]}⟩" for m in data["moves"])
-    s=f"import SparseBlockFAR6\n{OPTIONS}namespace {ns}\nopen BB6.Agent1SparseBlockFAR6\n"
+    s=f"import SparseBlockFAR{width}\n{OPTIONS}namespace {ns}\nopen {sparse_ns}\n"
     s+=f"def machine : Table := fun q b => ([{moves}] : List (Option Move))[2*q.val+b.toNat]?.getD none\n"
     def l(xs): return "["+",".join(map(str,xs))+"]"
     def pairs(xs): return "["+",".join(f"({a},{b})" for a,b in xs)+"]"
@@ -55,7 +57,7 @@ def sparse_large(out,name,data):
         ("edgeCodes",edges,[],"List (Nat × Nat)",pairs)]:
         s+=f"def {field} : VectorTrie ({ty}) := {trie(vals,default,fmt)}\n"
     z=hex(sum(1<<i for i in data["zero_states"]))
-    s+=f"""def cert : BB6.Agent1SparseBlockFAR6.Data {d} {n} := {{
+    s+=f"""def cert : {sparse_ns}.Data {d} {n} := {{
   start := 0
   pushCodes := pushCodes
   controlCodes := controlCodes
@@ -79,7 +81,7 @@ end {ns}
         for j in range(0,len(ranges),16):
             group=ranges[j:j+16]; module=f"{name}{kind.title()}{j//16}"
             imports.append(module)
-            s=f"import {name}Packed\n{OPTIONS}namespace {ns}\nopen BB6.Agent1SparseBlockFAR6\n"
+            s=f"import {name}Packed\n{OPTIONS}namespace {ns}\nopen {sparse_ns}\n"
             pieces=[]
             for i,k in group:
                 t=f"{kind}_{i}"
@@ -90,7 +92,7 @@ end {ns}
             (out/f"{module}.lean").write_text(s)
             groups.append((lo,total,t))
         finals.append(f"theorem {kind}_full : rangeCheck {dim} {f} 0 {dim+1} = true := {join(groups)}\n")
-    s="".join(f"import {m}\n" for m in imports)+OPTIONS+f"namespace {ns}\nopen BB6.Agent1SparseBlockFAR6\n"+"".join(finals)
+    s="".join(f"import {m}\n" for m in imports)+OPTIONS+f"namespace {ns}\nopen {sparse_ns}\n"+"".join(finals)
     s+="""theorem base_ok : cert.baseCheck = true := by
   simp only [Data.baseCheck, Bool.and_eq_true]
   exact ⟨⟨by decide +kernel, by decide +kernel⟩, rangeCheck_full _ _ zero_full⟩

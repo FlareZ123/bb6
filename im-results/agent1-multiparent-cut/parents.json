@@ -3614,5 +3614,75 @@
     "closed_cut_group_nodes": 500,
     "raw134_extended_blocks": "LB",
     "raw134_primitive_late": "LB"
+  },
+  "raw134rf_1la": {
+    "table": "1RB---1RC---0RD---1RE---0RF---1LA---",
+    "cut": 6,
+    "holes": 6,
+    "query_steps": 7,
+    "query_slot": 3,
+    "depth": 6,
+    "limit": 15000,
+    "bound": 1000000,
+    "certified": [
+      {
+        "table": "1RB1LD1RC0LA0RD0RA1RE1LA0RF0RB1LA---",
+        "module": "Raw134LaBlock00",
+        "kind": "static",
+        "import_module": "Raw134LaBlock00Consumer",
+        "safe": "BB6Generated.Raw134LaBlock00.safe"
+      },
+      {
+        "table": "1RB0LC1RC1LA0RD0LC1RE---0RF1RD1LA0LF",
+        "module": "Raw134LaBlock01",
+        "kind": "static",
+        "import_module": "Raw134LaBlock01Consumer",
+        "safe": "BB6Generated.Raw134LaBlock01.safe"
+      },
+      {
+        "table": "1RB1RB1RC1LC0RD0LC1RE---0RF1RD1LA0LF",
+        "module": "Raw134LaBlock02",
+        "kind": "static",
+        "import_module": "Raw134LaBlock02Consumer",
+        "safe": "BB6Generated.Raw134LaBlock02.safe"
+      },
+      {
+        "table": "1RB0LC1RC1LC0RD0LA1RE---0RF1RD1LA0LF",
+        "module": "Raw134LaBlock03",
+        "kind": "static",
+        "import_module": "Raw134LaBlock03Consumer",
+        "safe": "BB6Generated.Raw134LaBlock03.safe"
+      },
+      {
+        "table": "1RB0LC1RC1LC0RD0LC1RE---0RF1RD1LA0LF",
+        "module": "Raw134LaBlock04",
+        "kind": "static",
+        "import_module": "Raw134LaBlock04Consumer",
+        "safe": "BB6Generated.Raw134LaBlock04.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LF0RD0RA1RE1RA0RF---1LA1LB",
+        "module": "Raw134LaBlock05",
+        "kind": "static",
+        "import_module": "Raw134LaBlock05Consumer",
+        "safe": "BB6Generated.Raw134LaBlock05.safe"
+      },
+      {
+        "table": "1RB1LA1RC0LF0RD0RA1RE1RC0RF---1LA1LB",
+        "module": "Raw134PrimitiveLA1",
+        "source_table": "p",
+        "kind": "static",
+        "import_module": "Raw134PrimitiveLA1",
+        "safe": "BB6Generated.Raw134PrimitiveLA1.safe"
+      }
+    ],
+    "scan_depth_boundary": true,
+    "auto_late_state_far": true,
+    "extra_far_block_rle": true,
+    "extra_far_context_quotient": true,
+    "closed_cut_chunk_nodes": 125,
+    "closed_cut_group_nodes": 500,
+    "raw134_extended_blocks": "LA",
+    "raw134_primitive_late": "LA"
   }
 }
