@@ -11,6 +11,8 @@ HERE = Path(__file__).resolve().parent
 CONFIG = json.loads((HERE / "parents.json").read_text())
 
 def generate_certified_sources(cfg, out):
+    if cfg.get("raw134_ld_blocks"):
+        subprocess.run([sys.executable, str(HERE/"generate_raw134_ld_blocks.py"), str(out/"generated")], check=True)
     for target in cfg.get("certified", []):
         if target.get("list_far"):
             subprocess.run([sys.executable, str(HERE/"emit_list_far.py"),

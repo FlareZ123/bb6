@@ -102,7 +102,7 @@ theorem never : ∀ k, ∃ c, run machine k primBlank = some c := cert.sound mac
 """
     (out/f"{name}Proof.lean").write_text(s+f"end {ns}\n")
 
-def consumer(out,t):
+def consumer(out,t,bound=20000):
     s=suffix(t["width"]);name=t["module"];ns="BB6BlockFAR"+s
     source=f"{ns}.{name}.machine";never=f"{ns}.{name}.never"
     imports=f"import BlockFARBridge{s}\nimport {name}Proof\nimport WeightedTNF\n"; transport=""
@@ -115,7 +115,7 @@ def consumer(out,t):
         source,never="originalMachine","neverOriginal"
     (out/f"{name}Consumer.lean").write_text(imports+OPTIONS+f"namespace BB6Generated.{name}\nopen BB6Coverage BB6.Agent13BlankDelay\n"+transport+
         f"def sourceTable : PartialMachine := {ns}.partialTable {source}\n"
-        f"theorem safe (m : Machine) (hm : compatible sourceTable m) : WeightedBound 20000 m :=\n  weighted_never 20000 m ({ns}.transfer_never _ m hm {never})\n"
+        f"theorem safe (m : Machine) (hm : compatible sourceTable m) : WeightedBound {bound} m :=\n  weighted_never {bound} m ({ns}.transfer_never _ m hm {never})\n"
         f"#print axioms safe\nend BB6Generated.{name}\n")
 
 def main():

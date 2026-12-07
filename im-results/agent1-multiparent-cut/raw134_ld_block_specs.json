@@ -1,0 +1,32 @@
+[
+  {
+    "table": "1RB0LA1RC1LA0RD0RF1RE---0RF0LB1LD1RA",
+    "width": 2,
+    "runs": 3,
+    "flip": true,
+    "cap": 1,
+    "mod": 1,
+    "left_mode": "suffix",
+    "module": "Raw134LdBlock0"
+  },
+  {
+    "table": "1RB0LE1RC1RC0RD---1RE1LD0RF0LF1LD1LA",
+    "width": 1,
+    "runs": 3,
+    "flip": false,
+    "cap": 1,
+    "mod": 1,
+    "left_mode": "suffix",
+    "module": "Raw134LdBlock1"
+  },
+  {
+    "table": "1RB0LF1RC---0RD0RB1RE0LA0RF1RF1LD0RE",
+    "width": 4,
+    "runs": 8,
+    "flip": false,
+    "cap": 1,
+    "mod": 1,
+    "left_mode": "suffix",
+    "module": "Raw134LdBlock2"
+  }
+]

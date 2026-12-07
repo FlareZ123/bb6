@@ -1,6 +1,6 @@
 # Raw134 LD: a residue-typed packet invariant for the RF trio (rows 37, 38, 40)
 
-**Result, 5 December 2026:** the three exact C1-hole descendants with E1=1RF and D1=1LA,1LE,1RA are nonhalting for every completion of C1. The proof is a positive-time inductive language on marker configurations; it does not depend on a conjectural exponential epoch formula or on a finite simulation cutoff. The distinct D1=1LF row 39 is not covered.
+**Historical complementary paper proof:** the three exact C1-hole descendants with E1=1RF and D1=1LA,1LE,1RA are nonhalting for every completion of C1. The proof is a positive-time inductive language on marker configurations; it does not depend on a conjectural exponential epoch formula or on a finite simulation cutoff. The distinct D1=1LF row 39 is not covered by this argument; a separate alternating-carry theorem is source-accepted in [47364637359](https://github.com/FlareZ123/bb6/actions/runs/47364637359). The RF trio's alternative recursive seven-zero-carry proof is source-accepted in [47363236506](https://github.com/FlareZ123/bb6/actions/runs/47363236506).
 
 The common table is
 
@@ -99,4 +99,4 @@ The authentic entry M(5,0,empty) is type A. Each marker therefore reaches anothe
 
 ## Formal gate and remaining work
 
-Paper-level proof with exact finite primitive witnesses. The RD quartet has separate generated Lean proof pending original-source acceptance; this RF trio has not yet been transported to Lean. Row39 (D1=1LF) is genuinely different at R=11V and is excluded from all claims here. The receiving Raw134 LD cut remains incomplete until all eight growth leaves and the separate discovery/Cover obligations are formally integrated. Do not decrement Canonical37 from this document.
+This document is the complementary paper-level proof with exact finite primitive witnesses. The three leaves' alternative original-source Lean Covers in `Raw134LdRFCovers.lean` passed run 47363236506; row 39's separate `Raw134LdRF39Cover.lean` passed run 47364637359. The RD quartet passed run 47499980614. All forty hard LD leaves are source accepted; the exact receiving Cut and parent composition remain necessary. See [the maintained LD dossier](Raw134-0RF-1LD.md).
