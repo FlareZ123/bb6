@@ -68,6 +68,10 @@ theorem encRep (n : Nat) (ds : List (Bool × Bool)) (e : Bool) :
     simp only [List.replicate_succ,List.cons_append,enc,ih]
     rfl
 
+theorem encRepNil (n : Nat) (e : Bool) :
+    enc (List.replicate n (true,true)) e = ones (3*n) ++ enc [] e := by
+  simpa only [List.append_nil] using encRep n [] e
+
 def cfg (k : Nat) (ds : List (Bool × Bool)) (e : Bool) : Z0 :=
   ⟨0,false::true::ones (3*k),enc ds e⟩
 
@@ -90,7 +94,7 @@ theorem advance (v : Bool) (k : Nat) (ds : List (Bool × Bool)) (e : Bool) :
         apply live_source (parent v) (live_exact (parent v) (by omega) h)
         exact ⟨rfl,stack_refl _,stack_symm (stack_pad [false,true] 1)⟩
       have h'' := live_trans (parent v) h' (blankReturn v (3*(k+1)))
-      simpa only [cfg,encRep,List.append_nil,enc] using h''
+      simpa only [cfg,encRepNil,enc,Nat.mul_zero,ones,rep] using h''
     · refine ⟨0,List.replicate (k+1) (true,true) ++ [(true,false)],false,?_⟩
       have h := push0010 v (true::ones (3*k)) []
       have h' : Live (parent v) (cfg k [] true) ⟨0,false::true::ones (3*k+2),[false,true]⟩ := by
@@ -104,23 +108,23 @@ theorem advance (v : Bool) (k : Nat) (ds : List (Bool × Bool)) (e : Bool) :
       have ht := live_trans (parent v) (live_trans (parent v) h' hh') (blankReturn v (3*k+5))
       have he : 3*k+5 = 3*(k+1)+2 := by omega
       rw [he,ones_add] at ht
-      simpa only [cfg,encRep,enc,List.append_assoc] using ht
+      simpa only [cfg,encRep,enc,List.append_assoc,Nat.mul_zero,show ones 0=[] from rfl,show ones 2=[true,true] from rfl,List.cons_append,List.nil_append] using ht
   | cons d ds =>
     rcases d with ⟨a,b⟩
     cases a
     · cases b
       · refine ⟨k+1,ds,e,?_⟩
         have h := live_exact (parent v) (by omega) (push010 v (true::ones (3*k)) (enc ds e))
-        simpa only [cfg,enc,show 3*(k+1)=3*k+3 by omega] using h
+        simpa only [cfg,enc,show 3*(k+1)=3+3*k by omega,ones_add,show ones 3=[true,true,true] from rfl,List.cons_append,List.nil_append] using h
       · refine ⟨0,List.replicate k (true,true) ++ (true,false)::ds,e,?_⟩
         have h := start011 v (true::ones (3*k)) (enc ds e)
         have h' := live_prefix (parent v) h (finish v (3*k+2) (false::enc ds e))
         rw [ones_add] at h'
-        simpa only [cfg,encRep,enc,List.append_assoc] using h'
+        simpa only [cfg,encRep,enc,List.append_assoc,Nat.mul_zero,show ones 0=[] from rfl,show ones 2=[true,true] from rfl,List.cons_append,List.nil_append] using h'
     · refine ⟨0,List.replicate k (true,true) ++ (false,b)::ds,e,?_⟩
       have h := startOne v (true::ones (3*k)) (b::enc ds e)
       have h' := live_prefix (parent v) h (finish v (3*k) (false::true::b::enc ds e))
-      simpa only [cfg,encRep,enc] using h'
+      simpa only [cfg,encRep,enc,Nat.mul_zero,show ones 0=[] from rfl] using h'
 
 def Inv (z : Z0) : Prop := ∃ k ds e, ZEq z (cfg k ds e)
 
