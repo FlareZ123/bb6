@@ -4,6 +4,10 @@ set -euo pipefail
 label=${1:?branch label}
 prefix=${2:?prefix}
 : "${LEAN:=$(command -v lean)}"
+if [[ "$label" == OneREOneLA ]]; then
+  python3 fetch_onela_inputs.py "$prefix.final"
+  exit 0
+fi
 case "$label" in
   OneREOneRF)
     python3 prepare_onere_1RF.py 1RF.json "$prefix.final"
