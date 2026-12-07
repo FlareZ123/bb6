@@ -50,7 +50,7 @@ private theorem intpowmono' {a b : Int} (ha : 0≤a) (hab : a≤b) (e : Nat) :
   | succ e ih =>
     rw [Int.pow_succ,Int.pow_succ]
     exact Int.le_trans (Int.mul_le_mul_of_nonneg_right ih ha)
-      (Int.mul_le_mul_of_nonneg_left hab (Int.pow_nonneg (by omega)))
+      (Int.mul_le_mul_of_nonneg_left hab (Int.pow_nonneg (m:=e) (show 0≤q by omega)))
 
 private theorem intpowexpmono' {a : Int} (ha : 1≤a) {e E : Nat} (he : e≤E) :
     a^e≤a^E := by
