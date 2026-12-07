@@ -50,7 +50,7 @@ private theorem intpowmono' {a b : Int} (ha : 0≤a) (hab : a≤b) (e : Nat) :
   | succ e ih =>
     rw [Int.pow_succ,Int.pow_succ]
     exact Int.le_trans (Int.mul_le_mul_of_nonneg_right ih ha)
-      (Int.mul_le_mul_of_nonneg_left hab (Int.pow_nonneg (m:=e) (show 0≤q by omega)))
+      (Int.mul_le_mul_of_nonneg_left hab (Int.pow_nonneg (m:=e) ha))
 
 private theorem intpowexpmono' {a : Int} (ha : 1≤a) {e E : Nat} (he : e≤E) :
     a^e≤a^E := by
@@ -59,7 +59,8 @@ private theorem intpowexpmono' {a : Int} (ha : 1≤a) {e E : Nat} (he : e≤E) :
   have h : 1≤a^d := by
     have := intpowmono' (a:=1) (b:=a) (by decide) ha d
     simpa only [Int.one_pow] using this
-  have hh := Int.mul_le_mul_of_nonneg_left h (Int.pow_nonneg (by omega) (m:=e))
+  have hp : 0≤a^e := Int.pow_nonneg (by omega : 0≤a)
+  have hh := Int.mul_le_mul_of_nonneg_left h hp
   simpa using hh
 
 theorem terminal_parameter_floor {k g e : Nat} {q : Int}
