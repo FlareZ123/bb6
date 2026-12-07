@@ -161,6 +161,7 @@ def initial_known_rows(d,v):
     if (d,v)==(14,20):known=(*known,*COUNTER20_ROWS)
     if (d,v)==(16,1):known=(*known,(8,19,11,6,13,13,16,1,8,23,3,-1))
     if (d,v)==(16,17):known=(*known,*COUNTER16V17_ROWS)
+    if (d,v)==(16,20):known=(*known,(8,16,11,-1,13,13,16,20,23,4,18,21))
     return known
 
 LATE_QUERIES={
