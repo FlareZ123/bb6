@@ -187,6 +187,146 @@ theorem terminal_root_high {m b r g : Nat} {C a f L B : Int}
     rw [←hx]
     exact hhi
 
+
+private theorem qpow_large {q : Int} (hq : 3≤q) {e : Nat} (he : 4≤e) :
+    6*q*(e:Int)≤q^e := by
+  induction e with
+  | zero => omega
+  | succ e ih =>
+    by_cases h : e=3
+    · subst e
+      have hq2 := Int.mul_le_mul_of_nonneg_right hq (show 0≤q by omega)
+      have hq3 := Int.mul_le_mul_of_nonneg_right (show 9≤q*q by omega) (show 0≤q by omega)
+      have hq4 := Int.mul_le_mul_of_nonneg_right (show 27≤q*q*q by omega) (show 0≤q by omega)
+      simp only [Int.pow_succ,Int.pow_zero,Int.one_mul]
+      omega
+    · have h1 := Int.mul_le_mul_of_nonneg_right (ih (by omega)) (show 0≤q by omega)
+      have h2 := Int.mul_le_mul_of_nonneg_left hq (show 0≤6*q*(e:Int) from
+        Int.mul_nonneg (by omega) (by omega))
+      have h3 := Int.mul_le_mul_of_nonneg_left (show (e:Int)+1≤3*(e:Int) by omega) (show 0≤6*q by omega)
+      rw [Int.pow_succ,Int.natCast_succ]
+      rw [show (6*q*(e:Int))*3=6*q*(3*(e:Int)) by ac_rfl] at h2
+      omega
+
+/-- Exact parametric equation in the terminal-Far case. The factor 4^g
+strengthens the exponent bound rather than weakening it. -/
+theorem terminal_parametric {k g M b r t δ j : Nat} {q f L u : Int}
+    (hg : 1≤g) (hM : 3≤M) (hm : M+2*g=24*k+21)
+    (hL : (2:Int)^(2*g)*L=42*(k:Int)+44)
+    (hr : 0<r) (hb : 2≤b) (hq : 3≤q) (hbq : (b:Int)≤q)
+    (hwidth : 2^b≤2*q) (hf : f≤q)
+    (hu : 2≤u) (hn : b+2*r≤4*r)
+    (hδ : 1≤δ ∧ δ<b+2*r)
+    (hM' : (b+2*r)*(t+1)=M+δ)
+    (heq : q*(42*(r:Int)+u*q^t)=L+7*f)
+    (hj : k+1≤2^j) :
+    let G : Int := 2^(2*g)
+    let e := t+1
+    q≤(t:Int) ∧ e<j+7 ∧ 2^b≤2*(j+7) ∧
+    12*G*q<(e:Int) ∧ G*q^e<42*(k:Int)+44 ∧
+    14*(r:Int)*((e:Int)-12*G*q)=
+      4*G*u*q^e-7*(b:Int)*(e:Int)-14*(g:Int)+7*(δ:Int)-29-28*G*f := by
+  let G : Int := 2^(2*g)
+  let e := t+1
+  change G*L=42*(k:Int)+44 at hL
+  have hG := Int.pow_pos (n:=2) (m:=2*g) (by decide)
+  change 0<G at hG
+  have hG4 : 4*(g:Int)≤G := four_ge_linear g
+  have hLbd := reduced_low_bound hg hM hm hL
+  have hpos := Int.pow_pos (n:=q) (m:=t) (by omega)
+  have heq' : 42*(r:Int)*q+u*q^e=L+7*f := by
+    dsimp [e]
+    rw [Int.pow_succ]
+    grind
+  have hpow : 0<q^e := Int.pow_pos (by omega)
+  have huq : 2*q^e≤u*q^e := Int.mul_le_mul_of_nonneg_right hu (by omega)
+  have h35 : 35*(r:Int)*q<L := by
+    have hh := Int.mul_le_mul_of_nonneg_right (show 1≤(r:Int) by omega) (show 0≤q by omega)
+    rw [Int.one_mul] at hh
+    rw [show 42*(r:Int)*q=42*((r:Int)*q) by ac_rfl] at heq'
+    rw [show 35*(r:Int)*q=35*((r:Int)*q) by ac_rfl]
+    omega
+  have hnm : M<4*r*(t+1) := by
+    have h1 := Nat.mul_le_mul_right (t+1) hn
+    omega
+  have hnm' : (M:Int)<4*(r:Int)*((t:Int)+1) := by exact_mod_cast hnm
+  have hqt : q≤(t:Int) := by
+    by_cases h : q≤(t:Int)
+    · exact h
+    · have hh := Int.mul_le_mul_of_nonneg_left (show (t:Int)+1≤q by omega) (show 0≤(r:Int) by omega)
+      grind
+  have he4 : 4≤e := by dsimp [e]; omega
+  have hQ : G*q^e<42*(k:Int)+44 := by
+    have hh := Int.mul_lt_mul_of_pos_left (show q^e<L by
+      have hx := Int.mul_le_mul_of_nonneg_right (show 1≤(r:Int) by omega) (show 0≤q by omega)
+      rw [Int.one_mul] at hx
+      rw [show 42*(r:Int)*q=42*((r:Int)*q) by ac_rfl] at heq'
+      omega) hG
+    omega
+  have hqL : q^e<42*(k:Int)+44 := by
+    have hh := Int.mul_le_mul_of_nonneg_right (show 1≤G by omega) (show 0≤q^e by omega)
+    simp at hh
+    omega
+  have hj' : (k:Int)+1≤2^j := by exact_mod_cast hj
+  have h2e := two_pow_ge (show 2≤q by omega) e
+  have he' : (2:Int)^e<2^(j+7) := by
+    rw [Int.pow_add (2:Int) j 7,show (2:Int)^7=128 by decide]
+    omega
+  have hej : e<j+7 := by
+    by_cases h : e<j+7
+    · exact h
+    · have hh := p2mono (show j+7≤e by omega)
+      omega
+  have hbe : 2^b≤2*(j+7) := by
+    have hh : (2:Int)^b≤2*((j+7:Nat):Int) := by dsimp [e] at hej; omega
+    exact_mod_cast hh
+  have hM'' : ((b:Int)+2*(r:Int))*(e:Int)=(M:Int)+(δ:Int) := by
+    dsimp [e]
+    exact_mod_cast hM'
+  have hex : 14*(r:Int)*((e:Int)-12*G*q)=
+      4*G*u*q^e-7*(b:Int)*(e:Int)-14*(g:Int)+7*(δ:Int)-29-28*G*f := by
+    have heqG := congrArg (fun x : Int => 4*G*x) heq'
+    simp only [Int.mul_add,Int.add_mul,Int.mul_sub,Int.sub_mul] at heqG hM'' ⊢
+    rw [show 4*G*L=4*(G*L) by ac_rfl,hL] at heqG
+    rw [show 4*G*(42*(r:Int)*q)=168*((r:Int)*G*q) by grind,
+        show 4*G*(u*q^e)=4*G*u*q^e by ac_rfl,
+        show 4*G*(7*f)=28*G*f by grind] at heqG
+    rw [show 2*(r:Int)*(e:Int)=2*((r:Int)*(e:Int)) by ac_rfl] at hM''
+    rw [show 14*(r:Int)*(e:Int)=14*((r:Int)*(e:Int)) by ac_rfl,
+        show 14*(r:Int)*(12*G*q)=168*((r:Int)*G*q) by grind,
+        show 7*(b:Int)*(e:Int)=7*((b:Int)*(e:Int)) by ac_rfl]
+    omega
+  have hqpow := qpow_large hq he4
+  have hnum : 0<4*G*u*q^e-7*(b:Int)*(e:Int)-14*(g:Int)+7*(δ:Int)-29-28*G*f := by
+    have h1 := Int.mul_le_mul_of_nonneg_left huq (show 0≤4*G by omega)
+    have h2 := Int.mul_le_mul_of_nonneg_left hqpow (show 0≤8*G by omega)
+    have h3 := Int.mul_le_mul_of_nonneg_right hbq (show 0≤(e:Int) by omega)
+    have h4 := Int.mul_le_mul_of_nonneg_left hf (show 0≤28*G by omega)
+    have h5 := Int.mul_le_mul_of_nonneg_left (show 4≤(e:Int) by omega) (show 0≤G*q by exact Int.mul_nonneg (by omega) (by omega))
+    have h6 := Int.mul_le_mul_of_nonneg_right (show 1≤G by omega) (show 0≤q*(e:Int) from Int.mul_nonneg (by omega) (by omega))
+    have h7 := Int.mul_le_mul_of_nonneg_left (show 1≤q by omega) (show 0≤G by omega)
+    have h8 : 4*G*u*q^e≥48*(G*q*(e:Int)) := by
+      rw [show 4*G*(u*q^e)=4*G*u*q^e by ac_rfl,show 4*G*(2*q^e)=8*(G*q^e) by grind] at h1
+      rw [show 8*G*(6*q*(e:Int))=48*(G*q*(e:Int)) by grind,
+          show 8*G*q^e=8*(G*q^e) by ac_rfl] at h2
+      omega
+    rw [show 28*G*f=28*(G*f) by ac_rfl,show 28*G*q=28*(G*q) by ac_rfl] at h4
+    rw [show G*q*4=4*(G*q) by ac_rfl] at h5
+    rw [Int.one_mul,←Int.mul_assoc] at h6
+    rw [Int.mul_one] at h7
+    rw [show 7*(b:Int)*(e:Int)=7*((b:Int)*(e:Int)) by ac_rfl,
+        show 28*G*f=28*(G*f) by ac_rfl]
+    omega
+  have heG : 12*G*q<(e:Int) := by
+    by_cases h : 12*G*q<(e:Int)
+    · exact h
+    · have hh := Int.mul_nonpos_of_nonneg_of_nonpos (show 0≤14*(r:Int) by omega)
+        (show (e:Int)-12*G*q≤0 by omega)
+      omega
+  exact ⟨hqt,hej,hbe,heG,hQ,hex⟩
+
+#print axioms terminal_parametric
+
 #print axioms reduced_low_bound
 #print axioms terminal_high_factor
 #print axioms terminal_root_high
