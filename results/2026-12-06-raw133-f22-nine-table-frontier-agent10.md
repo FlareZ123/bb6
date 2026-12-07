@@ -1,4 +1,10 @@
-# Raw133 F22: exact residual reduction and new unbounded counter proofs
+# Raw133 F22: unconditional five-hole Cover and exact residual reduction
+
+**Current accepted boundary (7 December 2026): F22 is closed.** `BB6.Agent10Raw133Join6V18.f22_cover : Cover (WeightedBound 1000000) Agent10Raw133F22.parent` is source-accepted in [run 47699871724](https://github.com/FlareZ123/bb6/actions/runs/47699871724), revision `ce4443fa62dd0e97f92ac2f832c3d164e1e4abb7`. The same module's `six_hole_cover_of_remaining` at bound 2^280 requires exactly seven coarse five-hole Covers (F03, F09, F14, F15, F16, F17, F20) and no F22 fine premise; the checked cylinder size sum is 68,359,375. This closes the F22 child, not the six-hole parent, Raw133, or the global Canonical35 frontier. [Accepted source](../im-results/agent30-raw133-0la-neighbor/Agent10Raw133Join6V18.lean); [compiled receiving artifact 16009091582](https://github.com/FlareZ123/bb6/actions/runs/47699871724/artifacts/16009091582), SHA-256 `bde6b273d2590229c39746bfa60ad89eeeb296dea21dda61b33b4c5780b031cb`.
+
+**Final F22 leaf:** P110 `1RB0LF1RC0RB0RD0RF1LE0RD0LA---1LA1RE` has the unconditional all-completion nonhalting theorem `BB6.Agent10F22P110Cycle.cover (B : Nat)` in [F22P110CycleProof.lean](../im-results/agent30-raw133-0la-neighbor/F22P110CycleProof.lean), source-accepted [run 47699519653](https://github.com/FlareZ123/bb6/actions/runs/47699519653), revision `4edc1b0c5bda7ecd5ca7317fccdf8082a2fa9c22`. Its guarded 289-return prefix reaches the translated cycle; each traversal preserves the fixed core and adds 228 outer `101` blocks for arbitrary initial block count. The compiled closure artifact 16008532370 (SHA-256 `11f3adbc30315e582c1f55747bd36a383287d8f3d5f23de778af89c5ba52915a`) is pinned by [V18](../im-results/agent30-raw133-0la-neighbor/join6-v18-pins.json). The V18 receiver checks source hashes, exact table identity, reuse of V17 and P110 roots, and named theorem axiom profiles. The accepted lineage was restored in `b9a9f3b7` after a duplicate rewrite; do not re-solve P110 or use the cancelled duplicate run 47738469604.
+
+The following sections preserve the mathematical development and the historical V11–V17 receiving boundaries; their residual counts are superseded by V18.
 
 **Theorem (6 December 2026).** For the six-hole Raw133 cylinder
 `P = 1RB0LF_1RC---_0RD---_1LE---_0LA---_------`,
@@ -85,7 +91,7 @@ script consumes the exact source-and-object closures of that parent and
 the seventeen Cover theorems; it does not rerun discovery.
 [Pin manifest](../im-results/agent30-raw133-0la-neighbor/f22-v2-pins.json).
 
-**Remaining:** F22 roster indices 5,6,66,75,87,110,111,113,131,
+**Historical V2 remaining:** F22 roster indices 5,6,66,75,87,110,111,113,131,
 with exact literal rows in the V2 source. No claim that these nine
 nonhalt or halt; no claim that F22 is unconditional. The original
 one-hole index roster and the frozen descriptor inputs are discovery
@@ -99,7 +105,7 @@ artifacts, while the formal theorem depends on exact checked tables.
 
 For the remaining P131, an exact arbitrary-length binary decrement macro is locally kernel accepted: [F22P131Countdown.lean](../im-results/agent30-raw133-0la-neighbor/F22P131Countdown.lean). See [handoff](../im-results/agent30-raw133-0la-neighbor/F22P131-countdown-handoff.md) for the conjectural guarded full-sweep recurrence. This is not a full nonhalting proof.
 
-## Successor theorem: one F22 fine obligation (6 December, 19:12 UTC)
+## Historical V17 successor: one F22 fine obligation (6 December, 19:12 UTC)
 
 **Accepted V17:** [source](../im-results/agent30-raw133-0la-neighbor/Agent10Raw133Join6V17.lean), [CI 47688927280](https://github.com/FlareZ123/bb6/actions/runs/47688927280), commit ad97e3d9685b54d631e8d458f37b4f944664d313. V15 had four remaining fine literals. V16 incorporated P75 from the previous incarnation (accepted run 47687502452). V17 incorporates two new unconditional all-completion nonhalting Covers, the exact literals:
 
@@ -108,6 +114,6 @@ For the remaining P131, an exact arbitrary-length binary decrement macro is loca
 
 Both conclusions are `cover (B : Nat)`, for arbitrary weighted bound. V17 `f22_cover_of_remaining` reduces the F22 parent at 10^6 to the single P110 literal `1RB0LF1RC0RB0RD0RF1LE0RD0LA---1LA1RE`; `six_hole_cover_of_remaining` reduces the six-hole cylinder at 2^280 to seven coarse five-hole Covers and this one fine Cover. Local size sum is 7*25^5+25 = 68,359,400. The global Canonical37 roster is unchanged; neither F22 nor Raw133 is closed.
 
-**P110 exact reductions:** [macro core](../im-results/agent30-raw133-0la-neighbor/F22P110MacroCore.lean) and [handoff](../im-results/agent30-raw133-0la-neighbor/F22P110MacroCore.md). Arbitrary-length B/D scans and the 10n+3-step outer transport law are locally kernel-accepted. Finite word/frame abstractions still produce spurious bad paths; this is not a nonhalting proof.
+**P110 precursor reductions (superseded by the accepted full proof above):** [macro core](../im-results/agent30-raw133-0la-neighbor/F22P110MacroCore.lean) and [handoff](../im-results/agent30-raw133-0la-neighbor/F22P110MacroCore.md). Arbitrary-length B/D scans and the 10n+3-step outer transport law are locally kernel-accepted. Finite word/frame abstractions still produce spurious bad paths; this is not a nonhalting proof.
 
 **Correction:** the earlier finite bound 5,348 in F22P111LateQuery is for a different literal with D1=0RF, not P111. V16's initial exact-table check rejected the erroneous identity. The corrected V16, and V17 above, use exact matching literals; the misnamed finite proof is not counted among the residual discharges.
