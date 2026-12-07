@@ -47,7 +47,7 @@ The leading block ends at U=B−W. The exact split yields
     7(Y−q)U=alpha(Y^e−q^e),
     7U=alpha sum_{i=0}^{e−1} Y^(e−1−i) q^i.
 
-[GeometricReconstruction.lean](GeometricReconstruction.lean) proves this identity and the modular resonance: if Y=q mod7 with q,alpha nonzero mod7 and e>0, integral U forces e=0 mod7.
+[GeometricReconstruction.lean](GeometricReconstruction.lean) proves this identity and the modular resonance: if Y=q mod7 with q,alpha nonzero mod7 and e>0, integral U exists if and only if e=0 mod7. It also proves Y^i <= geom(Y,q,i+1) <= 2Y^i when 0<=2q<=Y.
 
 [separated_roster.py](separated_roster.py) uses exact Python integer arithmetic for r,k,q^e and sparse polynomial arithmetic in Y for all source counters. Signs are determined by the leading coefficient only when Y exceeds the sum of absolute coefficients; otherwise it evaluates exactly or fails closed on a bit cap. It checks every core guard, the last guard of each F block (sufficient for all earlier F guards), leading H feasibility, target equality, Middle parity, and the known phase-one/phase-two root valuation signatures. **It does not prove root reachability or unreachability.** The finite sweep
 
@@ -65,7 +65,7 @@ The last column is v2(A0) or v2(A0−2) as appropriate for the phase-one Equal s
 
 ## Constructive guard proof
 
-[GuardBand.lean](GuardBand.lean) proves that for the HFHHH core, with input shifted total R and first coordinate X, the band 5P<=R<=6P, P>=64, 0<L<=P and target equation 7(64X−39R−14)+L=16P imply all five exact source guards and the final Middle inequalities. [BlockConverse.lean](BlockConverse.lean) proves the converse of the leading H rank/scale balances, and of F rank/scale balances given final interiority and the final F guard. [HFHHHFeeder.lean](HFHHHFeeder.lean) composes them into an actual guarded feeder sufficiency theorem with parity, conditional on the arithmetic balances of a specified anchor. All locally kernel-checked; full source-closure run 47909212470 dispatched. This theorem does not assert Root for the specified anchor and does not by itself certify the concrete rows; use the sparse computations as a guide to a formal witness if useful.
+[GuardBand.lean](GuardBand.lean) proves that for the HFHHH core, with input shifted total R and first coordinate X, the band 5P<=R<=6P, P>=64, 0<L<=P and target equation 7(64X−39R−14)+L=16P imply all five exact source guards and the final Middle inequalities. [BlockConverse.lean](BlockConverse.lean) proves the converse of the leading H rank/scale balances, and of F rank/scale balances given final interiority and the final F guard. [HFHHHFeeder.lean](HFHHHFeeder.lean) composes them into an actual guarded feeder sufficiency theorem with parity, conditional on the arithmetic balances of a specified anchor. Full source closure accepted [47909212470](https://github.com/FlareZ123/bb6/actions/runs/47909212470), including the block converses. This theorem does not assert Root for the specified anchor and does not by itself certify the concrete rows; use the sparse computations as a guide to a formal witness if useful.
 
 ## Next mathematical target
 
