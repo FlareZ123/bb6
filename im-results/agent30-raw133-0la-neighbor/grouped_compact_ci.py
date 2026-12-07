@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
 """Generic exact receiving adapter for compact local sibling discovery."""
-import sys,json,re
+import sys,json,re,base64,zlib,hashlib
 from pathlib import Path
 import grouped_ci as g
 import join5_ci as base
 HERE=Path(__file__).resolve().parent
 SRC=Path("/tmp/grouped-src")
 def config(family):
-    return HERE/"ancestor6-recipes"/family/"compact.json"
+    path=HERE/"ancestor6-recipes"/family/"compact.json"
+    encoded=path.with_suffix(".json.b64")
+    if encoded.is_file():
+        payload=zlib.decompress(base64.b64decode(encoded.read_text()))
+        expected=path.with_suffix(".json.sha256").read_text().strip()
+        assert hashlib.sha256(payload).hexdigest()==expected,(family,"compact recipe digest")
+        if path.is_file():
+            assert path.read_bytes()==payload
+        else:
+            path.write_bytes(payload)
+    return path
 def provenance(family,move):
     return g.PROV+[HERE/"replay_compact.cjs",Path(__file__),config(family),SRC/move/"recipe.json"]
 g.provenance=provenance
