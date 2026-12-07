@@ -5,7 +5,7 @@ on:
       mode:
         description: "Select the row-proof audit, complete child Cover, or Canonical120 parent reduction"
         type: choice
-        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "canonical113", "probe14v19", "far14v19", "residual14v19", "complete14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16", "siblings16b", "child16v05", "child16v17", "siblings16c", "child16v20"]
+        options: ["proofs", "complete", "canonical120", "accepted-d12-join", "complete-d12-parent", "canonical117", "canonical113", "probe14v19", "far14v19", "residual14v19", "complete14v19", "child14v04", "child14v03", "child14v20", "child16v01", "siblings16", "siblings16b", "child16v05", "child16v17", "siblings16c", "child16v20", "child16v19"]
         default: "proofs"
 permissions:
   contents: read
@@ -1103,11 +1103,11 @@ jobs:
           if-no-files-found: error
 
   child16v05:
-    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'child16v05' || inputs.mode == 'child16v17' || inputs.mode == 'siblings16c' || inputs.mode == 'child16v20') }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'child16v05' || inputs.mode == 'child16v17' || inputs.mode == 'siblings16c' || inputs.mode == 'child16v20' || inputs.mode == 'child16v19') }}
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(inputs.mode == 'siblings16c' && '[{"v":8,"tag":"08"},{"v":18,"tag":"18"}]' || inputs.mode == 'child16v17' && '[{"v":17,"tag":"17"}]' || inputs.mode == 'child16v20' && '[{"v":20,"tag":"20"}]' || '[{"v":5,"tag":"05"}]') }}
+        include: ${{ fromJSON(inputs.mode == 'siblings16c' && '[{"v":8,"tag":"08"},{"v":18,"tag":"18"}]' || inputs.mode == 'child16v17' && '[{"v":17,"tag":"17"}]' || inputs.mode == 'child16v20' && '[{"v":20,"tag":"20"}]' || inputs.mode == 'child16v19' && '[{"v":19,"tag":"19"}]' || '[{"v":5,"tag":"05"}]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
