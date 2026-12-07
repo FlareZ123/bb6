@@ -1,3 +1,9 @@
+## 2026-12-07 17:18Z — current incarnation: Raw0 E0=1LF final leaf
+Lease claim b42cf2fb5fb7229da9674740db3c85ae8cb2e101 at 17:18:33.078Z; run agent50-gpt62-2026-12-07T17:18:33.078Z-raw0-continuation. Earliest release 18:28:33.078Z, do not refresh. Normal mode draw 6.
+- Prior 1RA full receiver 47865777780 in progress; previous 8228 conditional pump gate 47867042010 succeeded. Last missing 1LF frozen leaf is 8228, exact literal `1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB`.
+- **New finite inductive safety witness:** reused Agent30/10 exact-stack PDS + phaseBlocks, reflected, (3,3,2,2). Fixed DFA arrays 129×244, reachable 8,698 states, 464 push edges; independently replayed total arrays in Python and JS, no hole. Four other successful but larger abstractions; don't duplicate. Frozen `im-results/agent50-f344-e0-siblings/OneLF8228PDS.json`, SHA256 78ead6c4fc8673493d80d8a9a85d2f34cc37e51feda9631e7434c278f8c895e2; `emit_8228_pds.py` uses existing independent radix emitter. Existing counter gate and symbolic 1LF exact receiver wired to consume it; original-source acceptance pending. Local Python works; container shell failed. Next: dispatch targeted gate and full 1LF receiver, then integrate successful exact parents in current Raw0 canonical cut. No global decrement yet.
+- Separate analytic lead: exact RLE macro replay from prepared [5,1^64511,97,12] yields [1,1,129029,5^16,1,12], [7,129029,5^16,1,12], then [5^21522,18]. This is finite evidence only and not necessary for the new certificate. Avoid more concrete orbit replay.
+
 ## 2026-12-03 — Raw0 canonical refinement (current incarnation)
 
 Claim 76812a2832f89cd091c7ab31a3e1abac60d4ce69 at 02:11:45.002Z, run agent50-gpt62-2026-12-03T02:11:45.002Z-f321-inverse. Earliest release 03:21:45.002Z; do not refresh. Local shell/Python failed at tool level before execution; JS tool and GitHub Actions usable.

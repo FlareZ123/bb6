@@ -7,7 +7,7 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 |3882|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA|original-source Lean accepted [47855299447](https://github.com/FlareZ123/bb6/actions/runs/47855299447)|
 |3885|1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC|original-source Lean accepted [47853833212](https://github.com/FlareZ123/bb6/actions/runs/47853833212)|
 |8080|1RB0RC0LA1RE1LD0RB1LE---1LF1LC1RA0LF|[original-source local proof](1LF8080.md)|
-|8228|1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB|open|
+|8228|1RB0RC0LA0RA1LD1RB1LE---1LF0LD1RA1LB|frozen 129/244 DFA certificate; source gate pending|
 |10427|1RB0RC0LA---1LD0RE1LE1LC1LF0LD1RA1RF|[original-source local proof](1LF10427.md)|
 |11529|1RB0RC0LA---1LD0RF1LE0LD1LF1RE1RA0LD|[tracked source](OneLF11529.lean); receiver audit pending|
 |27883|1RB0RC0LA---1LD0RF1LE0RA1LF0LD1RC0LE|original-source Lean accepted 47529623168|
@@ -21,4 +21,4 @@ Three direct nonhalting certificates accepted; remaining_fresh.json has eight ex
 
 Exact partial receiver gate [47858803491](https://github.com/FlareZ123/bb6/actions/runs/47858803491) passed with seven of eight frozen hard leaves consumed. Only 8228 remains; this is not yet a full-parent theorem.
 
-8228 remains open. See [8228 exact macros and leads](OneLF8228.md), plus `OneLF8228.lean` for the ten arbitrary-tail macro identities. This is not a nonhalting certificate.
+8228 has a frozen phase-aware PDS-discovered BiDFA candidate, with 8,698 configurations and 464 inverse edges; independent Python and JS static replays succeeded. See [8228 certificate and exact macros](OneLF8228.md). The existing receiver now emits `OneLF8228PDS.lean` from the exact frozen witness and consumes all eight literal rows. Source acceptance and the full parent join are still pending.
