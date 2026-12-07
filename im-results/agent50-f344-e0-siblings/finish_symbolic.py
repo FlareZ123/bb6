@@ -15,6 +15,19 @@ for f,h in c["tool_sha256"].items(): assert sha(tools/f) == h, f
 for module,_,_ in c["direct"].values(): assert (prior/(module+".lean")).is_file(), module
 spec = {
     "0RA": ("unresolved.json", 14413, {}),
+    "1RA": ("remaining_fresh.json", 14413, {
+        "3450": ("OneRAAliases", "1RB0RC0LA1LB1LD1RA1LE1LA1RA0LF1LD---"),
+        "10718": ("OneRAAliases", "1RB0RC0LA0LF1LD0RD1LE1RC1RA1LB0LA---"),
+        "11784": ("OneRAAliases", "1RB0RC0LA---1LD0RD1LE1RF1RA0LF0RB0LE"),
+        "11879": ("OneRAAliases", "1RB0RC0LA---1LD0RD1LE1RF1RA0LF1RB0LE"),
+        "12307": ("OneRAAliases", "1RB0RC0LA---1LD0RD1LE1RC1RA1LF0LA0LB"),
+        "23425": ("OneRAAliases", "1RB0RC0LA1LB1LD0LF1LE1LA1RA0LC0RE---"),
+        "23450": ("OneRAAliases", "1RB0RC0LA1LB1LD0LF1LE0LE1RA0LC0RE---"),
+        "25711": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LA1RA1LF1RC0LB"),
+        "25991": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE1LD1RA1LF1RC0LB"),
+        "26414": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD1LE"),
+        "26415": ("OneRAAliases", "1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD0LF"),
+        "34324": ("OneRAAliases", "1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA")}),
     "1LF": ("remaining_fresh.json", 14413, {
         "3882": ("OneLF3882", "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA1LA"),
         "3885": ("OneLF3885", "1RB0RC0LA1RA1LD0RB1LE---1LF0LC1LA0RC"),
@@ -75,7 +88,8 @@ assert set(expected).isdisjoint(still_open)
 assert remaining == {**expected, **still_open}, remaining
 for i, (module, table) in proofs.items():
     assert i not in c["direct"]
-    c["direct"][i] = [module, "BB6.Agent50"+module+".never", table]
+    theorem = f"BB6.Agent50OneRAAliases.Leaf{i}.never" if move == "1RA" else "BB6.Agent50"+module+".never"
+    c["direct"][i] = [module, theorem, table]
 for i, (steps, expect_q, expect_a, table) in late.items():
     tape, q, head = set(), 0, 0
     actions = [table[i:i+3] for i in range(0,36,3)]
