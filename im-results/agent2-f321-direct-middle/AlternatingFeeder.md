@@ -106,12 +106,20 @@ The actual Middle guards strengthen the leading scale classification dramaticall
 
 The exceptional divisibility branch is now eliminated for authentic roots, not merely compressed. Odd b forces r=1, so q=b+2 is strictly below the long-region threshold. For even b, the divisibility 2^b-1 | L forces b=4 mod6, hence a=2^b-1=1 mod7. Thus K=2 mod7 and L=2 mod7. In the high split, K=2^delta v with 1≤delta≤3; a(42r+v)=L gives v=2 mod7 and v even. Consequently delta=3, so 16 divides K, contradiction. In the low split, s is odd (m odd, q even); s=1 is impossible mod7, hence s≥3. The equation K2^s+42ra=L then gives L+42r=0 mod8. Both authentic even-tail leading labels have c+3+h=24k+26. The exact anchor balance therefore forces A=6 mod8. Phase two requires A=0 mod4. In phase one, A=6 mod8 would require an Equal predecessor b0=(A-6)/2 divisible by four; for b0>1, Root(b0,b0) has no possible last step: High outputs odd second, Far outputs first 2 mod4, all resets output second 1 or 2. Thus no authentic anchor with this residue exists.
 
-The four arithmetic declarations in [EvenLongObstruction.lean](EvenLongObstruction.lean) are kernel-checked locally with only propext and Quot.sound. [RootTailWindows.lean](RootTailWindows.lean) supplies the full source/root bridge, pending CI. In particular every authentic H^h F^r H^b M feeder satisfies the two simultaneous quadratic windows without the previous divisibility exception:
+The four arithmetic declarations in [EvenLongObstruction.lean](EvenLongObstruction.lean) are kernel-checked locally with only propext and Quot.sound. [RootTailWindows.lean](RootTailWindows.lean) supplies the full source/root bridge, accepted [47758966494](https://github.com/FlareZ123/bb6/actions/runs/47758966494). In particular every authentic H^h F^r H^b M feeder satisfies the two simultaneous quadratic windows without the previous divisibility exception:
 
     q^2 < 2bm+(3b+15)q  or  q^2 < bm+(2b+j+18)q,
     b^2 < 2rm+(2r+j+17)b.
 
 The earlier O(log^3 k) long-region list remains applicable to prepared feeders; authentic feeders have no such long candidates. This is a uniform elimination of an infinite family, not yet a full exclusion of the alternating epoch or a decision of F321.
+
+### Full-width valuation tests on the authentic predecessor
+
+An even nontrivial diagonal (a,a) must have been produced by Far, and a+2=4^n*v with n>=1 and v odd, using the entire forced Far run. A phase-one anchor A=2 mod4 has an Equal parent a=(A-6)/2, so A-2=2*4^n*v. A phase-two anchor has A=4^n*v, n>=1. These exact valuations are stronger than mod8 signatures.
+
+For any odd-denominator window p<=m obtained by AlternatingResidue, 2^p divides 7A+L. If phase two and v2(L)<p then v2(L) must be positive even. If phase one and L=2 mod4, then 2^p divides 7(A-2)+(L+14); if v2(L+14)<p it must be odd and at least three. Unlike tests restricted to the trailing High length b, these tests can look all the way to m. ExactTwo.lean checks the elementary dyadic valuation transfer locally; RootValuationWindows.lean supplies source lemmas, source CI pending.
+
+For b=r=1, c=1,h=m, the original exact equations yield 49u+42k+9=44P and 49A+1218k+1234=240P. Since P=1+7k mod49, k=3 mod7. Together with k=3 mod4 this gives k=3 mod28, leaving a single arithmetic progression, not just a necessary mod4 condition.
 
 ## Remaining work
 

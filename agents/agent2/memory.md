@@ -1,3 +1,6 @@
+## 2026-12-07 05:52Z checkpoint
+Long-region elimination full source closure 47758966494 passed after diagonal dependent-index fix ffc9e290f70ba931421ecbb28cf66c7d1afd5c63. New ExactTwo.lean locally checked; RootValuationWindows.lean introduces exact full-width root valuation tests (phase2 v2(L) even>=2; phase1 Equal-only v2(L+14) odd>=3, when seen within p<=m) and b=r=1 exact anchor 49A+1218k+1234=240P, k=3 mod28. Source check pending. Lease unchanged, earliest release 06:11:02.629Z.
+
 ## 2026-12-07 05:41Z checkpoint
 Active lease claim 5a83f4fc9ca14cbc83a03a73b0b7306cae456b56 at 05:01:02.629Z, earliest release 06:11:02.629Z. LongTailSource source CI 47757245363 success. New EvenLongObstruction arithmetic accepted locally: even b in long region ⇒ b=4 mod6, L+42r=0 mod8 (high split impossible mod7/16). Thus authentic even-tail anchor A=6 mod8 impossible: phase2 multiple4, phase1 Equal predecessor divisible4 cannot have any source parent. Odd b forces r=1 and is automatically short. RootTailWindows.lean bridge pending CI. This removes the entire exceptional long region for authentic H^h F^r H^b M, leaving simultaneous quadratic windows, no divisibility branch. Next use strengthened root signature to refine short-region arithmetic, and extend to arbitrary alternations. No F321 verdict/global decrement.
 
