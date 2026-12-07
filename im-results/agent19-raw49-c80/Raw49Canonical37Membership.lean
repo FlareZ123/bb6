@@ -5,6 +5,7 @@ set_option maxHeartbeats 0
 
 namespace BB6.Agent19Raw49Canonical37Membership
 open BB6Coverage BB6.Agent50TNFPilot BB6.Agent31StableParentBatch
+open BB6.Agent31FourHoleRoster
 open BB6.Agent47CanonicalFrontier BB6.Agent47CanonicalRefinement
 open BB6.Agent29Raw47AfterRaw112Conditional
 
@@ -24,7 +25,7 @@ def raw49Parent : PartialMachine := fun s =>
   | _,_ => none
 
 /-- The path-addressed parent is exactly the literal Raw49 table. -/
-theorem p49_literal : p49 = raw49Parent := by decide
+theorem p49_literal : p49 = raw49Parent := sameTable_sound (by decide)
 
 /-- The path-addressed table is rooted at the common blank first transition. -/
 theorem p49_root :
@@ -32,11 +33,11 @@ theorem p49_root :
 
 /-- Raw49 occurs exactly once in the source roster38, before Raw47 is removed. -/
 theorem p49_count38 :
-    (baseRoster.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
+    (BB6.Agent29Raw47AfterRaw112Conditional.baseRoster.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
 
 /-- The unique source-roster occurrence carries the exact raw index 49. -/
 theorem p49_id38 :
-    (baseRoster.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
+    (BB6.Agent29Raw47AfterRaw112Conditional.baseRoster.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
 
 /-- Raw49 is distinct from the only parent removed at the Raw47 step. -/
 theorem p49_distinct_p47 : ¬ sameTable p49 p47 := by decide
@@ -44,11 +45,11 @@ theorem p49_distinct_p47 : ¬ sameTable p49 p47 := by decide
 /-- Therefore the exact Raw49 parent survives in the actual source-defined
     roster37, not merely in the reconstructed JSON index. -/
 theorem p49_count37 :
-    (roster37.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
+    (BB6.Agent29Raw47AfterRaw112Conditional.roster37.filter (fun e => sameTable e.2 p49)).length = 1 := by decide
 
 /-- The surviving Canonical37 occurrence is still raw index 49. -/
 theorem p49_id37 :
-    (roster37.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
+    (BB6.Agent29Raw47AfterRaw112Conditional.roster37.filter (fun e => sameTable e.2 p49)).map Prod.fst = [49] := by decide
 
 #print axioms p49_literal
 #print axioms p49_root

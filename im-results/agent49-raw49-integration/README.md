@@ -1,6 +1,6 @@
 # Raw49 Canonical35 → Canonical34 integration
 
-**Status:** Canonical35 accepted; Raw49 integration repair dispatched in [47761504940](https://github.com/FlareZ123/bb6/actions/runs/47761504940), not yet source-accepted. This is an intermediate result, not a new mathematical result and not an exact BB(6) proof.
+**Status:** Canonical35 accepted; Raw49 complete DAG replay reached final source checks in [47761504940](https://github.com/FlareZ123/bb6/actions/runs/47761504940); the membership source did not elaborate, so no Canonical34 acceptance. The actual failed source errors are missing sameTable namespace, ambiguous roster names, and undecidable function equality. These are corrected using sameTable_sound and qualified Canonical37 definitions. The completed replay checkpoint artifact is pinned for the next exact resume. This is an intermediate result, not a new mathematical result and not an exact BB(6) proof.
 
 ## Why this edge
 
@@ -43,7 +43,7 @@ The exact insertion is preserved in `workflow-step-fragment.yml`. A failed repla
 
 Canonical35 was accepted in [47708579119](https://github.com/FlareZ123/bb6/actions/runs/47708579119). The first Raw49 continuation [47729840047](https://github.com/FlareZ123/bb6/actions/runs/47729840047) failed **before replay**: all 19 shard wrappers were present but their actual import roots were nested under `raw49children`. Commit a033ead6 fixes wrapper discovery, preserves exact child roster checking, and sorts roots deterministically. Commit 62f9128b adds direct authenticated Canonical35 resume, 66bc311d adds regression tests, and 5feb02ac wires the route into the existing workflow.
 
-The current run [47761504940](https://github.com/FlareZ123/bb6/actions/runs/47761504940) uses:
+The completed replay run [47761504940](https://github.com/FlareZ123/bb6/actions/runs/47761504940) uses:
 ```
 raw42_run_id=46207246661
 canonical37_run_id=47650270651
@@ -54,6 +54,6 @@ raw43_run_id=46243069699
 raw49_continue=true
 raw46_run_id=47368274713
 ```
-This skips both accepted Raw42 and Raw43 source replays; the full base, delta inventories, exact receipts, and final axiom audit are checked before Raw49 consumption. The target is a source-accepted 35→34 successor and reusable `canonical34-kernel-delta`, followed by the separate Raw46 34→33 job. Neither edge is claimed accepted until its gate passes.
+To reuse the completed Raw49 replay, additionally pass `raw49_resume_checkpoint=47761504940:16038805769:be1d908af245ccc969c77215ddac87eac97e9f4f2b4ecb1ebaa0d14f5b432c5e`. The existing DAG resume logic checks the plan and compatible dependencies before adopting the checkpoint. This skips both accepted Raw42 and Raw43 source replays; the full base, delta inventories, exact receipts, and final axiom audit are checked before Raw49 consumption. The target is a source-accepted 35→34 successor and reusable `canonical34-kernel-delta`, followed by the separate Raw46 34→33 job. Neither edge is claimed accepted until its gate passes.
 
 Raw54's prepared 35→34 interface is still conditional on its whole-parent Cover: the E1=1RB child is source-accepted, but the attempted eight-child root assembly run 46308117624 failed in preflight at `tools/test_lean_compile_module_index.py:46` before assembly; it uploaded no artifacts. No complete Raw54 parent Cover has been accepted, so it is not yet a competing unconditional removal.

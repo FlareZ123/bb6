@@ -43,6 +43,11 @@ on:
         required: false
         type: string
         default: ''
+      raw49_resume_checkpoint:
+        description: 'Optional failed Raw49 replay checkpoint as run_id:artifact_id:artifact_sha256; resume checked DAG chunks'
+        required: false
+        type: string
+        default: ''
       raw49_continue:
         description: 'After Raw43 acceptance and delta upload, also consume Raw49'
         required: false
@@ -682,11 +687,28 @@ jobs:
           name: raw49-transfer-aggregate
           path: /tmp/raw49-aggregate
       
-      - name: Transport and source-check Raw49 on Canonical35
-        id: raw49_source_gate
-        if: ${{ always() && inputs.raw49_continue && inputs.raw43_run_id != '' && ((steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success') || steps.canonical35_resume_download.outcome == 'success') && steps.raw49_download_base.outcome == 'success' && steps.raw49_download_delta.outcome == 'success' && steps.raw49_download_witness.outcome == 'success' && steps.raw49_download_shards.outcome == 'success' && steps.raw49_download_aggregate.outcome == 'success' }}
+      - name: Authenticate and download Raw49 replay checkpoint
+        id: raw49_resume_download
+        if: ${{ always() && inputs.raw49_resume_checkpoint != '' && steps.canonical35_resume_download.outcome == 'success' && steps.raw49_download_aggregate.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          RAW49_RESUME: ${{ inputs.raw49_resume_checkpoint }}
+        run: |
+          set -euo pipefail
+          [[ "$RAW49_RESUME" =~ ^([0-9]+):([0-9]+):([a-f0-9]{64})$ ]]
+          run="${BASH_REMATCH[1]}"; artifact="${BASH_REMATCH[2]}"; digest="${BASH_REMATCH[3]}"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '.status + ":" + .path' | grep -Fx 'completed:.github/workflows/agent10-raw42-after-canonical37.yml'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" > /tmp/raw49-checkpoint-artifacts.json
+          jq -e --argjson id "$artifact" --arg digest "sha256:$digest" '.artifacts | map(select(.id == $id and .name == "raw49-kernel-replay-checkpoint" and .digest == $digest and .expired == false)) | length == 1' /tmp/raw49-checkpoint-artifacts.json
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n raw49-kernel-replay-checkpoint -D /tmp/raw49-resume
+          test -s /tmp/raw49-resume/raw49-kernel-replay/report.json
+
+      - name: Transport and source-check Raw49 on Canonical35
+        id: raw49_source_gate
+        if: ${{ always() && inputs.raw49_continue && inputs.raw43_run_id != '' && ((steps.raw43_source_gate.outcome == 'success' && steps.upload_canonical35_delta.outcome == 'success') || steps.canonical35_resume_download.outcome == 'success') && steps.raw49_download_base.outcome == 'success' && steps.raw49_download_delta.outcome == 'success' && steps.raw49_download_witness.outcome == 'success' && steps.raw49_download_shards.outcome == 'success' && steps.raw49_download_aggregate.outcome == 'success' && (inputs.raw49_resume_checkpoint == '' || steps.raw49_resume_download.outcome == 'success') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RAW49_RESUME: ${{ inputs.raw49_resume_checkpoint }}
           CANONICAL37_RUN_ID: ${{ inputs.canonical37_run_id }}
           DELTA36_RUN_ID: ${{ steps.canonical36_resume_pin.outputs.run_id }}
           DELTA36_PIN: ${{ steps.canonical36_resume_pin.outputs.pin || steps.canonical36_artifact_pin.outputs.pin }}
@@ -706,6 +728,7 @@ jobs:
             raw43_work=/tmp/canonical35-kernel-delta
             resume_args+=(--canonical35-delta-run-id "$DELTA35_RUN_ID" --canonical35-artifact-id "$DELTA35_ARTIFACT_ID" --canonical35-artifact-digest "$DELTA35_ARTIFACT_DIGEST" --canonical37-base-dir /tmp/canonical37-base)
           fi
+          if [[ -n "$RAW49_RESUME" ]]; then resume_args+=(--resume-from /tmp/raw49-resume/raw49-kernel-replay); fi
           python -m py_compile im-results/agent49-raw49-integration/check_after_canonical35.py
           python -m py_compile tools/successor_delta.py
           timeout --kill-after=30s 240m python im-results/agent49-raw49-integration/check_after_canonical35.py \
