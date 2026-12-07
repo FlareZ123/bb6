@@ -11,13 +11,14 @@ def auto_batch(ids):
     is_olf=batch.startswith("Raw55OLFBatch") or batch=="Raw55OLF1RAFinal"
     is_rd=batch=="Raw55ZeroRDFull"
     is_re=batch.startswith("Raw55RE1Batch")
+    is_x=batch.startswith("Raw55XBatch")
     is_z=batch in ("Raw55ZeroRCFull","Raw55Z1LFFinal")
     roster=(root.parent/"agent25-raw55/Raw55-open.txt").read_text().splitlines()
     swept="1RB---_1RC---_0RD0RC_1LD0RE_---1LB_------"
     previous=(set(json.loads((root.parent/"agent25-raw55/olf_subparents.json").read_text())) if is_olf else {tag for tag,_ in json.loads((root/"lb1_discovery_runs.json").read_text())["Raw55LB1BatchA"]})
     complete={}
     seen=set()
-    if is_z or is_rd or is_re:
+    if is_z or is_rd or is_re or is_x:
         previous=set()
     if batch=="Raw55ZeroRCFull":
         for tag,spec in sorted(json.loads((root/"zero_rc_subparents.json").read_text()).items()):
@@ -32,10 +33,18 @@ def auto_batch(ids):
         for rid in ids:
             d=Path(tmp)/str(rid)
             subprocess.run(["gh","run","download",str(rid),"--repo","FlareZ123/bb6","--name","raw55-lf-discovery","--dir",str(d)],check=True)
-            bank=list(d.rglob("z*_discovery.json" if is_z else "rd0e*_discovery.json" if is_rd else "re1e*_discovery.json" if is_re else "olf*_discovery.json" if is_olf else "lb1c*_discovery.json"))
+            bank=list(d.rglob("z*_discovery.json" if is_z else "rd0e*_discovery.json" if is_rd else "re1e*_discovery.json" if is_re else "olf*_discovery.json" if is_olf else "x*_discovery.json" if is_x else "lb1c*_discovery.json"))
             assert len(bank)==1,(rid,bank)
             spec=json.loads(bank[0].read_text())
-            if is_rd:
+            if is_x:
+                e,i,mv=spec["move"],spec["extra_slot"],spec["extra_move"]
+                assert i=={"0LE":8,"1LE":8,"1RA":1,"1RF":11}[e]
+                cells=["1RB","---","1RC","---","0RD","---","1LD","0RE","---",e,"---","---"]
+                assert cells[i]=="---"
+                cells[i]=mv
+                parent="_".join(cells[k]+cells[k+1] for k in range(0,12,2))
+                tag=f"X{e}_{i}_{mv}"
+            elif is_rd:
                 c=spec["e0"]
                 tag="RD0E"+c
                 parent=f"1RB---_1RC---_0RD---_1LD0RE_{c}0RD_------"
@@ -57,7 +66,7 @@ def auto_batch(ids):
                 parent=f"1RB---_1RC---_0RD{c}_1LD0RE_---1LB_------"
             assert bank[0].name==tag.lower()+"_discovery.json"
             assert tag not in seen and tag not in previous and parent!=swept
-            assert spec["move"]==("0RC" if is_z else "0RD" if is_rd else "1RE" if is_re else "0LF" if is_olf else "1LB") and spec["parent"]==parent and roster.count(parent)==1
+            assert spec["move"]==("0RC" if is_z else "0RD" if is_rd else "1RE" if is_re else "0LF" if is_olf else e if is_x else "1LB") and spec["parent"]==parent and roster.count(parent)==1
             assert spec["bound"]==55000
             seen.add(tag)
             missing=spec.pop("missing",[])
@@ -120,6 +129,8 @@ def auto_batch(ids):
             subprocess.run([sys.executable,str(root/"generate_siblings.py"),tag],check=True)
             complete[tag]=parent
     assert complete,"No complete new bank; do not claim a union"
+    if is_x:
+        assert set(complete)==seen, (complete,seen)
     if is_rd:
         assert set(complete)=={"RD0E"+c for c in ("0LF","0RF","1LA","1LB","1LF","1RF")}
     tags=sorted(complete)
@@ -177,7 +188,7 @@ def auto_batch(ids):
     (root/(batch+"Generated.lean")).write_text("\n".join(lines).replace("WeightedBound 55000",f"WeightedBound {branch_bound}")+"\n")
     print("UNION",len(tags),271-len(tags),",".join(tags),flush=True)
 
-if batch.startswith(("Raw55RE1Batch","Raw55OLFBatch")) or batch in ("Raw55LB1BatchB","Raw55LB1BatchC","Raw55LB1BatchD","Raw55OLFBatchNew","Raw55OLF1RAFinal","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
+if batch.startswith(("Raw55RE1Batch","Raw55OLFBatch","Raw55XBatch")) or batch in ("Raw55LB1BatchB","Raw55LB1BatchC","Raw55LB1BatchD","Raw55OLFBatchNew","Raw55OLF1RAFinal","Raw55ZeroRCFull","Raw55Z1LFFinal","Raw55ZeroRDFull"):
     auto_batch(json.loads((root/"lb1_discovery_runs.json").read_text())[batch])
     sys.exit(0)
 
