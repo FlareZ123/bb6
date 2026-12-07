@@ -197,7 +197,8 @@ theorem phase (P : List Nat) (m : Nat) (U W L : List Bool)
       ← pack_front P m (true::U.tail)] at h4
     have h := join0 (join0 (join0 h1 h2) h3) h4
     refine ⟨6*k+3+c+(frontN P m-3+6),?_,?_⟩
-    · simp [frontN,List.sum_cons]; omega
+    · change 6*k+3+c+(frontN P m-3+6)+n=4*(n+P.sum+m)+1
+      omega
     · rw [hW]
       exact h
 
@@ -294,7 +295,7 @@ theorem return_good (xs : List Nat) (hx : Good xs) :
     have hsum : ys.sum=xs.sum+4 := by
       dsimp [ys]
       rw [bump_sum _ (by simp),List.sum_append]
-      simp; omega
+      simp <;> omega
     refine ⟨ys,32+4*(xs.sum+1),⟨hge,by rw [hsum]; have h := hx.2; omega⟩,by omega,?_⟩
     exact rootMacro xs 1 [] hp (by decide) rfl
   · subst xs
