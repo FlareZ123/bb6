@@ -1,0 +1,215 @@
+import BinaryGrowthCore
+import F02CorrelatedProof
+namespace BB6.Agent10F17Radix4
+open BB6Coverage BB6.Agent13BlankDelay BB6.Agent47WeightedHalt BB6.Agent19HardRoot
+open BB6Coverage.Agent31Pump BB6.CorrelatedMacro BB6.TernaryCounter BB6.BinaryGrowth
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+
+def parent : PartialMachine := forgetHaltRows (literal [
+  some ⟨true,true,1⟩, some ⟨false,false,5⟩,
+  some ⟨true,true,2⟩, none,
+  some ⟨false,true,3⟩, some ⟨false,true,4⟩,
+  some ⟨true,false,4⟩, some ⟨false,true,0⟩,
+  some ⟨false,false,0⟩, some ⟨false,false,2⟩,
+  some ⟨false,false,4⟩, some ⟨true,false,5⟩])
+
+def P : List Bool := [false,false,true,false]
+def Q : List Bool := [false,false,true,true]
+def Z : List Bool := [false,false,false,true]
+def H : List Bool := [false,false,true,true,true]
+def pair : List Bool := [true,true]
+def sec (n : Nat) (R : List Bool) : Z0 := ⟨0,[false],rep P n++R⟩
+def cursor (n : Nat) (R : List Bool) : Z0 := ⟨0,false::rep Q n,R⟩
+
+theorem push (L R : List Bool) :
+    run0 parent 4 ⟨0,false::L,P++R⟩ =
+      some ⟨0,false::(Q++L),R⟩ := by rfl
+theorem pop (L R : List Bool) :
+    run0 parent 4 ⟨0,pair++Q++L,R⟩ =
+      some ⟨0,pair++L,P++R⟩ := by rfl
+theorem scan (n : Nat) (R : List Bool) :
+    run0 parent (4*n) (sec n R) = some (cursor n R) := by
+  simpa only [sec,cursor,List.append_nil] using transferR parent Q P 4 n push [] R
+
+theorem popRep (n : Nat) (L R : List Bool) :
+    run0 parent (4*n) ⟨0,pair++rep Q n++L,R⟩ =
+      some ⟨0,pair++L,rep P n++R⟩ := by
+  simpa only [List.nil_append] using sweepL parent 0 pair [] Q P 4 pop n L R
+
+theorem finish2 (n : Nat) (R : List Bool) :
+    Live parent ⟨0,pair++rep Q n,R⟩ (sec (n+1) R) := by
+  have h := popRep n [] R
+  simp only [List.append_nil] at h
+  have h2 : run0 parent 4 ⟨0,pair,rep P n++R⟩ =
+      some ⟨0,[],P++(rep P n++R)⟩ := by rfl
+  have hh := join0 h h2
+  apply live_target parent (live_exact parent (by omega) hh)
+  exact ⟨rfl,stack_blank 1,by simp [sec,rep,List.append_assoc,stack_refl]⟩
+
+theorem finish4 (n : Nat) (R : List Bool) :
+    Live parent ⟨0,pair++pair++rep Q n,R⟩ (sec n (H++false::R)) := by
+  cases n with
+  | zero =>
+    have h : run0 parent 6 ⟨0,pair++pair,R⟩ =
+        some ⟨0,[],H++false::R⟩ := by rfl
+    apply live_target parent (live_exact parent (by omega) h)
+    exact ⟨rfl,stack_blank 1,stack_refl _⟩
+  | succ n =>
+    have h : run0 parent 6 ⟨0,pair++pair++rep Q (n+1),R⟩ =
+        some ⟨0,pair++rep Q n,H++false::R⟩ := by rfl
+    exact live_prefix parent h (finish2 n (H++false::R))
+
+theorem scan01 (L R : List Bool) :
+    run0 parent 4 ⟨0,false::L,false::true::false::R⟩ =
+      some ⟨0,false::(pair++L),false::R⟩ := by rfl
+
+theorem phase1 (n : Nat) (R : List Bool) :
+    Live parent (sec n (H++R)) (sec (n+1) (Z++R)) := by
+  have h : run0 parent 7 (cursor n (H++R)) =
+      some ⟨0,pair++rep Q n,Z++R⟩ := by rfl
+  exact live_prefix parent (scan n _) (live_prefix parent h (finish2 n _))
+
+theorem phase2 (n : Nat) (R : List Bool) :
+    Live parent (sec n (Z++R)) (sec (n+1) ([false,true,true]++R)) := by
+  have h : run0 parent 5 (cursor n (Z++R)) =
+      some ⟨0,pair++rep Q n,[false,true,true]++R⟩ := by rfl
+  exact live_prefix parent (scan n _) (live_prefix parent h (finish2 n _))
+
+theorem phase3 (n : Nat) (R : List Bool) :
+    Live parent (sec n ([false,true,true]++R)) (sec (n+1) ([false,true]++R)) := by
+  have h : run0 parent 7 (cursor n ([false,true,true]++R)) =
+      some ⟨0,pair++rep Q n,[false,true]++R⟩ := by rfl
+  exact live_prefix parent (scan n _) (live_prefix parent h (finish2 n _))
+
+def enc : List (Bool × Bool) → List Bool
+  | [] => [false,false,true]
+  | (a,b)::ds => false::false::a::b::enc ds
+
+theorem encRep (k : Nat) (ds : List (Bool × Bool)) :
+    enc (List.replicate k (false,true)++ds) = rep Z k++enc ds := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp only [List.replicate_succ,List.cons_append,enc,rep,ih]; rfl
+
+def carryCfg (n k : Nat) (R : List Bool) : Z0 :=
+  ⟨0,false::(rep Q k++pair++rep Q n),R⟩
+
+theorem finishCarry (n k : Nat) (R : List Bool) :
+    Live parent ⟨0,pair++rep Q k++(pair++rep Q n),R⟩
+      (sec n (H++rep Z k++false::R)) := by
+  have h := popRep k (pair++rep Q n) R
+  have h2 := finish4 n (rep P k++R)
+  have hh := live_prefix parent h h2
+  have hr : false::(rep P k++R) = rep Z k++false::R := by
+    have e := rotate false [false,false,true] k
+    change false::rep P k = rep Z k++[false] at e
+    simpa only [List.cons_append,List.append_assoc,List.nil_append] using congrArg (· ++ R) e
+  have he : H++false::(rep P k++R) = H++rep Z k++false::R := by rw [hr,List.append_assoc]
+  simpa only [he] using hh
+
+theorem carryPush (n k : Nat) (R : List Bool) :
+    run0 parent 4 (carryCfg n k (P++R)) =
+      some (carryCfg n (k+1) R) := by
+  simpa only [carryCfg,rep,List.append_assoc] using push (rep Q k++pair++rep Q n) R
+
+theorem carryBlank (n k : Nat) :
+    Live parent (carryCfg n k []) (sec n (H++enc (List.replicate k (false,true)))) := by
+  have h : run0 parent 5 (carryCfg n k []) =
+      some ⟨0,pair++rep Q k++(pair++rep Q n),[false,true]⟩ := by
+    simp only [carryCfg,List.append_assoc]; rfl
+  have hh := live_prefix parent h (finishCarry n k [false,true])
+  have he := encRep k []
+  rw [List.append_nil] at he
+  rw [he]
+  simpa only [enc,List.append_assoc,List.cons_append,List.nil_append] using hh
+
+theorem carryEnd (n k : Nat) (ds : List (Bool × Bool)) :
+    ∃ ds', Live parent (carryCfg n k (enc ds)) (sec n (H++enc ds')) := by
+  induction ds generalizing k with
+  | nil =>
+    have h := carryPush n k []
+    have hh := live_prefix parent h (carryBlank n (k+1))
+    have he : ZEq (carryCfg n k (P++[])) (carryCfg n k (enc [])) :=
+      ⟨rfl,stack_refl _,stack_symm (stack_pad [false,false,true] 1)⟩
+    exact ⟨_,live_source parent hh he⟩
+  | cons d ds ih =>
+    rcases d with ⟨a,b⟩
+    cases a
+    · cases b
+      · refine ⟨List.replicate k (false,true)++(true,false)::ds,?_⟩
+        have h : run0 parent 5 (carryCfg n k (enc ((false,false)::ds))) =
+            some ⟨0,pair++rep Q k++(pair++rep Q n),[false,true,false]++enc ds⟩ := by
+          simp only [carryCfg,enc,List.append_assoc]; rfl
+        have hh := live_prefix parent h (finishCarry n k ([false,true,false]++enc ds))
+        simpa only [encRep,enc,List.append_assoc,List.cons_append,List.nil_append] using hh
+      · refine ⟨List.replicate k (false,true)++(true,true)::ds,?_⟩
+        have h : run0 parent 5 (carryCfg n k (enc ((false,true)::ds))) =
+            some ⟨0,pair++rep Q k++(pair++rep Q n),[false,true,true]++enc ds⟩ := by
+          simp only [carryCfg,enc,List.append_assoc]; rfl
+        have hh := live_prefix parent h (finishCarry n k ([false,true,true]++enc ds))
+        simpa only [encRep,enc,List.append_assoc,List.cons_append,List.nil_append] using hh
+    · cases b
+      · obtain ⟨ds',h⟩ := ih (k+1)
+        exact ⟨ds',live_prefix parent (carryPush n k (enc ds)) h⟩
+      · refine ⟨List.replicate k (false,true)++(false,false)::ds,?_⟩
+        have h : run0 parent 7 (carryCfg n k (enc ((true,true)::ds))) =
+            some ⟨0,pair++rep Q k++(pair++rep Q n),[false,false,false]++enc ds⟩ := by
+          simp only [carryCfg,enc,List.append_assoc]; rfl
+        have hh := live_prefix parent h (finishCarry n k ([false,false,false]++enc ds))
+        simpa only [encRep,enc,List.append_assoc,List.cons_append,List.nil_append] using hh
+
+theorem phase0 (n : Nat) (ds : List (Bool × Bool)) :
+    ∃ ds', Live parent (sec n ([false,true]++enc ds)) (sec n (H++enc ds')) := by
+  obtain ⟨ds',h⟩ := carryEnd n 0 ds
+  have he : ∃ R, enc ds = false::R := by cases ds with
+    | nil => exact ⟨_,rfl⟩
+    | cons d ds => cases d; exact ⟨_,rfl⟩
+  obtain ⟨R,hR⟩ := he
+  have h1 : run0 parent 4 (cursor n ([false,true]++enc ds)) =
+      some (carryCfg n 0 (enc ds)) := by
+    rw [hR]
+    exact scan01 (rep Q n) R
+  exact ⟨ds',live_prefix parent (scan n _) (live_prefix parent h1 h)⟩
+
+def pre : Fin 4 → List Bool
+  | 0 => [false,true]
+  | 1 => H
+  | 2 => Z
+  | 3 => [false,true,true]
+
+def Inv (z : Z0) : Prop :=
+  ∃ (n : Nat) (ds : List (Bool × Bool)) (ph : Fin 4),
+    ZEq z (sec n (pre ph++enc ds))
+
+theorem progress (z : Z0) (hz : Inv z) :
+    ∃ k z', 0<k ∧ run0 parent k z=some z' ∧ Inv z' := by
+  obtain ⟨n,ds,ph,he⟩ := hz
+  have h : ∃ n' ds' ph', Live parent (sec n (pre ph++enc ds))
+      (sec n' (pre ph'++enc ds')) := by
+    have hh : ph = 0 ∨ ph = 1 ∨ ph = 2 ∨ ph = 3 := by omega
+    rcases hh with hh|hh|hh|hh <;> subst ph
+    · obtain ⟨ds',h⟩ := phase0 n ds
+      exact ⟨n,ds',1,h⟩
+    · exact ⟨n+1,ds,2,phase1 n (enc ds)⟩
+    · exact ⟨n+1,ds,3,phase2 n (enc ds)⟩
+    · exact ⟨n+1,ds,0,phase3 n (enc ds)⟩
+  obtain ⟨n',ds',ph',h⟩ := h
+  obtain ⟨k,w,hk,hw,he'⟩ := live_source parent h (z_symm he)
+  exact ⟨k,w,hk,hw,n',ds',ph',he'⟩
+
+theorem entry : run0 parent 32 ⟨0,[],[]⟩ =
+    some ⟨0,[],rep P 1++H++enc []⟩ := by rfl
+
+theorem never (m : Machine) (hm : compatible parent m) : NeverHalts m :=
+  BB6.Agent10F02Correlated.never_of_section parent Inv 32 _ entry
+    ⟨1,[],1,rfl,stack_blank 1,stack_refl _⟩ progress m hm
+
+theorem cover (B : Nat) : Cover (WeightedBound B) parent := by
+  apply Cover.leaf
+  intro m hm
+  exact weighted_never B m (never m hm)
+
+#print axioms carryEnd
+#print axioms cover
+end BB6.Agent10F17Radix4
