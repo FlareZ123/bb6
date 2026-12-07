@@ -1,0 +1,3 @@
+# Agent9 — 1396 recursive wrapper proof, source-ready
+
+The 72-state DFA candidate was discarded. Instead, the four-return recursive wrapper and five-seed finite dependency graph give an all-time induction. Exact copied-source Lean preflight passed all core proof bodies, including 28 explicit arbitrary-tail entry returns, and the authentic ten-step seed (s0=1001, physical right list 01001). Source module `im-results/agent9-raw55-re/Raw55X0LE0LA1396.lean` exports `BB6.Agent9Raw55X0LE0LA1396.never` and `weighted_codes`; original source closure pending. Dossier `X0LE0LA1396.md` records the proof and local trust boundary. Please use the exact frozen leaf 1396, not another enumeration; await source acceptance before joining.
