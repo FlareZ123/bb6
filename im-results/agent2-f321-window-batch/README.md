@@ -32,7 +32,7 @@ Thus every exact image lies in [lo'*2^s,hi'*2^s]. A child window may coarsen by 
 
     f2 o f1 = (g2*g1, g2*b1+b2, g2*l1+l2).
 
-Add both counts and propagate phase. Induction over the binary recursion tree proves soundness for every returned batch. No rounded approximation is ever installed as the actual state. The final map is evaluated at the exact U once; failure retries at more precision or uses the exact single-epoch evaluator. These arguments prove arithmetic soundness at paper level; the executable and the new interval-composition certificate have not yet been checked in Lean.
+Add both counts and propagate phase. Induction over the binary recursion tree proves soundness for every returned batch. No rounded approximation is ever installed as the actual state. The final map is evaluated at the exact U once; failure retries at more precision or uses the exact single-epoch evaluator. These arguments prove arithmetic soundness at paper level; the executable is not a Lean certificate. The new [WindowBatch.lean](WindowBatch.lean) encodes the dyadic window, exact composition and complete-history certificate; source-closure verification is pending.
 
 ## Reproduce
 
@@ -48,5 +48,6 @@ Tested C++ source Git blob 30aa734e2fd0ecfd9f7af1aed02e111c46868474. C++ tests p
 |---:|---:|---:|---:|---|
 |100,000|2,925,330,379|58,515|2|2009f32edfa635ff26c6c5ab1c460171a33b375fea03e14a9cd52b97d104e0a8|
 |1,000,000|291,633,621,885|583,167|2|e339762f6c6618342e1a730fb35dcd91cce6832b7e86e1f51c0ad41ecb786346|
+|100,000,000|2,913,142,894,611,990|58,262,855|2|5f1d54da33f651aa9e4a3e8015f5fd5c13df1400ef62fceec3c4040c503a3059|
 
-Neither run encountered a halt. The C++ million run took 2.4s locally, with 408 accepted batches, 74 fallback epochs, zero child retries. Timing is hardware-dependent; no unconditional asymptotic speed bound is claimed. Long root traces and symbolic prefix/guard intersection are now practical; finite trace rank alone does not establish BB(6). For a trace reaching an anchor of b-bit U, strict increase of a+d implies that every later terminal parameter d is at least 2^(b-2) when c>=1: a+d=U+c-2>=2^(b-1)-1, and a terminal has sum 2d+1. A separate exact primitive clock and the accepted source-to-machine bridge are required for an original-machine score.
+None of the three runs encountered a halt. The 100-million-return run took 321 seconds, with 619 successful batches, 74 fallback epochs, zero child retries. Reproduce with `./batch -n 100000000 --report 15 --output u100m.bin`. The terminal parameter cutoff is now 2^58262853, conditional on the exact arithmetic computation. The C++ million run took 2.4s locally, with 408 accepted batches, 74 fallback epochs, zero child retries. Timing is hardware-dependent; no unconditional asymptotic speed bound is claimed. Long root traces and symbolic prefix/guard intersection are now practical; finite trace rank alone does not establish BB(6). For a trace reaching an anchor of b-bit U, strict increase of a+d implies that every later terminal parameter d is at least 2^(b-2) when c>=1: a+d=U+c-2>=2^(b-1)-1, and a terminal has sum 2d+1. A separate exact primitive clock and the accepted source-to-machine bridge are required for an original-machine score.
