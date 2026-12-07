@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate exact literal-bound leaf proof adapters and chunked late-query proofs.
 The finite simulator is untrusted: Lean checks every chunk and the unique hole.
-The two unresolved rows are explicitly excluded, never installed as axioms.
+The unresolved row is explicitly excluded, never installed as an axiom.
 """
 import json,re,sys
 from pathlib import Path
@@ -14,10 +14,10 @@ assert [r["i"] for r in rows]==list(range(104))
 assert len({r["table"] for r in rows})==104
 assert all(len(r["table"])==36 and r["table"].count("---")==1 for r in rows)
 manual={i:("Raw30OneREOneLACounter",f"BB6.Agent32Raw30OneREOneLACounter.R{i}","never") for i in [8,9,35,36,68,98,100]}
-for i in [25,33,40,41,67,95]:
+for i in [25,33,40,41,67,95,60]:
     mod=f"Raw30OneREOneLAR{i}"
     manual[i]=(mod,f"BB6.Agent32{mod}","safe" if i==33 else "never")
-residual={39,60}
+residual={39}
 block=[r for r in rows if "certificate" in r]
 late=[r for r in rows if r["query"] is not None]
 assert len(block)==43 and len(late)==46
@@ -94,7 +94,7 @@ def late_emit(r):
 long=[r for r in late if r["query"]>50000]
 short=[r for r in late if r["query"]<=50000]
 assert len(long)==4 and len(short)==42
-groups=[list(manual)]+[[r["i"]] for r in long]+[[r["i"] for r in short[i::6]] for i in range(6)]
+groups=[[i for i in manual if i!=60]]+[[r["i"]] for r in long]+[[r["i"] for r in short[i::6]] for i in range(6)]+[[60]]
 assert sorted(i for g in groups for i in g)==sorted(set(manual)|{r["i"] for r in late})
 out=[]
 for i in groups[group]:
