@@ -1,7 +1,7 @@
 """Untrusted discovery/emission for exact E/F-quotiented six-hole certificates."""
 from pathlib import Path
 from collections import Counter,defaultdict,deque
-import sys,json
+import sys,json,os
 from generate_slice import simulate,cert,boolean
 ROOT=[8,-1,11,-1,13,13,-1,-1,-1,-1,-1,-1]
 
@@ -184,8 +184,23 @@ LATE_QUERIES={
     (8,23,11,20,13,13,16,8,-1,4,16,21):(8,4165),
 }
 
+def replay_fast_hint(row,hint):
+    # A C++ result is only a search hint, never a proof. Reconstruct the
+    # actual Python certificate or the actual exact simulated witness.
+    if hint is None:return None
+    if hint[0]=='far':
+        from refined_far import descriptor
+        kind,*args=hint[1].split(',')
+        c=learn(row,descriptor(kind,tuple(map(int,args)),rle),120000)
+        return ['far',c] if c is not None else None
+    if hint[0]=='sim':
+        w=simulate_long(row,hint[1],hint[2])
+        return w if w[0]!='timeout' else None
+    return None
+
 def discover(d,s,v,dynamic_out=None):
     root=ROOT.copy();root[6]=d;root[s]=v
+    hints=json.loads(Path(os.environ['BOX27_FAST_HINTS']).read_text()) if os.environ.get('BOX27_FAST_HINTS') else {}
     known=initial_known_rows(d,v)
     known_index_by_row={row:i for i,row in enumerate(known)}
     stats=Counter();maxhalt=0
@@ -207,6 +222,8 @@ def discover(d,s,v,dynamic_out=None):
                 i,t=LATE_QUERIES[key]
                 w=simulate_long(row,t,64)
                 assert w==('last',i,t),w
+            elif (fast:=replay_fast_hint(row,hints.get(','.join(map(str,row))))) is not None:
+                w=fast
             else:
                 _,c=solve(key)
                 if c is not None:w=['far',c]

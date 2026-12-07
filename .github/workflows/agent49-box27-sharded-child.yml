@@ -5,7 +5,7 @@ on:
       target:
         description: "Exact child with a complete discovery candidate"
         type: choice
-        options: ["02v01", "02v03", "02v04", "02v06", "02v08", "02v12", "02v13", "02v15", "02v17", "02v18", "02v19", "02v20", "14v19", "16v05", "16v07", "16v08", "16v17", "16v18", "16v19", "16v20"]
+        options: ["02v01", "02v03", "02v04", "02v06", "02v08", "02v12", "02v13", "02v15", "02v17", "02v18", "02v19", "02v20", "03v01", "03v03", "03v08", "03v10", "03v12", "03v13", "03v14", "03v15", "03v16", "14v19", "16v05", "16v07", "16v08", "16v17", "16v18", "16v19", "16v20"]
         required: true
       shards:
         description: "Independent source-compilation shards (2-16)"
@@ -42,14 +42,18 @@ jobs:
           D=im-results/agent49-raw10-box27
           W=/tmp/sharded-box27
           mkdir -p "$W/generated"
-          [[ "$TARGET" =~ ^(02v(01|03|04|06|08|12|13|15|17|18|19|20)|14v19|16v(05|07|08|17|18|19|20))$ ]]
+          [[ "$TARGET" =~ ^(02v(01|03|04|06|08|12|13|15|17|18|19|20)|03v(01|03|08|10|12|13|14|15|16)|14v19|16v(05|07|08|17|18|19|20))$ ]]
           if [[ "$TARGET" == 14v19 ]]; then
             python "$D/generate_14v19_complete.py" "$W/residuals" "$W/generated" 2>&1 | tee "$W/generation.log"
           else
             d=$((10#${TARGET:0:2}))
             v=$((10#${TARGET:3:2}))
             s=7
-            if (( d == 2 )); then s=3; fi
+            if (( d == 2 || d == 3 || d == 4 )); then s=3; fi
+            if (( d == 3 || d == 4 )); then
+              python "$D/fast_hints.py" "$d" "$s" "$v" "$W/hints" --deep
+              export BOX27_FAST_HINTS="$W/hints/fast-hints.json"
+            fi
             python "$D/generate_orbit_child.py" "$d" "$s" "$v" "$W/generated" --synthesize 2>&1 | tee "$W/generation.log"
             python "$D/compact_join.py" "$W/generated/Box27Orbit${TARGET:0:2}V${TARGET:3:2}Source.lean"
           fi
@@ -217,7 +221,7 @@ jobs:
           test -n "$B"
           ns="BB6.Agent49.$PREFIX"
           parent="8,-1,11,-1,13,13,$D0,$V,-1,-1,-1,-1"
-          if (( D0 == 2 )); then parent="8,-1,11,$V,13,13,2,-1,-1,-1,-1,-1"; fi
+          if (( D0 == 2 || D0 == 3 || D0 == 4 )); then parent="8,-1,11,$V,13,13,$D0,-1,-1,-1,-1,-1"; fi
           python tools/lean_compile_closure.py --workdir "$W/closure" --source-root "$W/generated" --source-root "$W/old/generated" --source-root im-results/agent13-coverage --source-root im-results/agent48-box27-nested-counter --jobs 4 --manifest "$W/closure/manifest.json" --precompiled-manifest "$W/merged/manifest.json" --precompiled-dir "$W/merged" --theorem "$ns.source_bound" --parent-table "$parent" --weighted-bound "$B" --artifact-name "$ARTIFACT" --provenance-input "$W/generated/shard-plan.json" "$W/generated/${PREFIX}Source.lean" 2>&1 | tee "$W/lean.log"
           # The root audit checks all transitive axioms even when part objects are reused.
           python im-results/agent4-raw109/audit_axioms.py "$W/lean.log" "$ns.source_bound" "$ns.bound"

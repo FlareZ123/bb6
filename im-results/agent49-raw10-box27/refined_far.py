@@ -260,11 +260,14 @@ def run_factors(k,cap,mod,with_bit=True):
         return b,1,f[-(k-1):] if k>1 else (),fs|{f}
     return (0,0,(),frozenset()),push
 
+def descriptor(kind,args,rle):
+    return {"gm":grams_mod,"f":factors,"r":rle,"count":factor_count,"af":aligned_factors,"rf":run_factors,"dfa":return_monoid,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
+
 def hinted(row,learn,rle):
     hint=HINTS.get(tuple(row))
     if hint is None:return None,None
     kind,*args=hint
-    desc={"gm":grams_mod,"f":factors,"r":rle,"count":factor_count,"af":aligned_factors,"rf":run_factors,"dfa":return_monoid,"g":lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1))}[kind](*args)
+    desc=descriptor(kind,args,rle)
     c=learn(row,desc,120000)
     if c is None:raise RuntimeError(("saved descriptor no longer closes",row,hint))
     return ("far","hint:"+str(hint)),c
@@ -296,7 +299,7 @@ def d2_aligned(row,learn):
 def expanded_literal(row,learn,rle):
     """Expensive rescue only for new complete descendants of an unresolved
     partial cylinder. Do not silently drop any branch if it fails."""
-    if -1 in row or row[6]!=2:return None,None
+    if -1 in row or row[6] not in (2,3,4):return None,None
     pools=[
       ("g",lambda k:(0,lambda x,b:((x<<1)|b)&((1<<k)-1)),[(k,) for k in range(12,65,2)]),
       ("gm",grams_mod,[(k,m) for k in range(1,7) for m in range(2,9)]),
