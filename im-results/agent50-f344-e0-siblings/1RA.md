@@ -15,7 +15,7 @@ First discovery run 47528591609; successful 1RA leaf-bank artifact 15935903818, 
 |25991|1RB0RC0LA---1LD0RF1LE1LD1RA1LF1RC0LB|original-source Lean accepted 47862638955|
 |26414|1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD1LE|two-count sweep proof; original-source gate pending|
 |26415|1RB0RC0LA---1LD0RF1LE0LB1RA0LC0RD0LF|two-count sweep proof; original-source gate pending|
-|34324|1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA|open|
+|34324|1RB0RC0LA---1LD1RF1LE1RA1RA0LF1LD1LA|finite gap-stack grammar; original-source gate pending|
 
 10718 (false) and 12307 (true): same right-frontier family after 1053 steps in D. Left zipper P++T, right empty; for every arbitrary suffix L the exact 427-step macro returns P++B++L, with P=001001100110101010010 and B=11010101010101001. Induction gives unbounded executions for both tables. Copied-interface local Lean check passed. Original-source Lean gate 47529876291 passed.
 
@@ -30,3 +30,5 @@ Simulation leads, not proofs: 3450/23425/23450/25711/25991 sweep growing interva
 25711/25991: [OneRA257Pair.lean](OneRA257Pair.lean) gives twelve arbitrary-tail sweeps, with independent block counts, from `E([],11010 (1110)^(n+1) 10 (1110)^(m+3))` to the same family at `(n+1,m+2)`. Entry 540/496, exact costs 622+40n+80m / 590+40n+80m. Diagonal m=2n gives positive growth. Original-source Lean gate [47862638955](https://github.com/FlareZ123/bb6/actions/runs/47862638955) passed.
 
 26414/26415: [OneRA264Pair.lean](OneRA264Pair.lean), from C at the right frontier, left zipper `00100 (11100)^a 1101101100 (110)^b 111` returns to the same family with (a+3,b+3) in 1902+480a / 1932+480a primitive steps. Authentic entry at a=3,b=2 is 1926/1956. The proof uses 24 arbitrary-tail sweeps, with the second region never read during this round. Local copied-interface check passed; original-source gate pending.
+
+34324: [OneRA34324.lean](OneRA34324.lean) proves a finite grammar closed under positive-cost accelerated E-state transitions, without assuming complete frontier rounds terminate. Encode L by isolated ones separated by zero gaps G, and R by a first run r and a tail T of runs 2 or 8. At r=2, G belongs to `(2|8|15|412|1112)*(epsilon|1|41|111)`; at r=4,6,8 the finite residual productions track partially consumed prefixes. The exact primitive identities prove one-gap consumption, two-gap consumption, blank-left scan, and the large-gap scan `(g::G,r,T) -> (reverse(r::T) ++ [1,g-3] ++ G,2,[])`. The grammar excludes unsafe gap 3 and excludes scanning run 6. Every safe configuration has a positive-step safe successor. Blank entry reaches E([],1101111) at step 22 and then the grammar. Local copied-interface Lean check passed with no sorry; original-source gate pending.
